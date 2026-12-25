@@ -2,7 +2,7 @@
 
 [Onderzoeksverslag](https://robbertvdzon.github.io/hkh-zoekproeftuin/) · [Experimenten](https://robbertvdzon.github.io/hkh-zoekproeftuin/#experimenten)
 
-We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De Spring Modulith-app bevat bronimport, extractie en database-inspectie. [DatabaseCatalog](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
+We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De Spring Modulith-app bevat bronimport, extractie, ontologiebeheer en database-inspectie. [DatabaseCatalog](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
 
 De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/#module-3) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De oorspronkelijke graph blijft apart. De nieuwe app koppelt nog geen personen tussen bronnen.
 
@@ -153,3 +153,67 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
 - De veldcontrole gebruikt de oude synoniemenlijst. Bij Terra komt in drie
   extra hypotheekakten de gebeurtenis hypotheekverstrekking voor. De primaire
   score blijft ongewijzigd. Controleer dit lokaal in de transcriptieantwoorden.
+
+## Proef 07 — een groeiende lijst met entiteittypen
+
+Bekijk [de conceptlijst](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html)
+of na het starten van de app [de lokale verwerking](http://127.0.0.1:8097/ontologie.html).
+De Flyway-migratie maakt 51 typen en vijf voorgestelde synoniemen aan.
+Alle tellingen beginnen op nul. Nieuwe afspraken verwerken we in een volgende migratie
+met dezelfde ID’s en in de publieke lijst. De eerste versie van de app beheert één proef.
+
+### Van concept naar verwerking
+
+1. Beoordeel eerst de lijst en spreek het budget in USD af. Bij installatie is er geen
+   wachtrij en kan de browser geen betaalde proef starten.
+2. Alleen na goedkeuring plant `python3 tools/ontology/prepare.py --approved --usd BEDRAG`
+   vanuit de projectroot de proef in. De lokale import en `prive/o4/sample.json`
+   zijn nodig. Het script wisselt de zeven collecties af, sluit de eerdere 350 uit
+   en zet de status op PAUSED. Met `--size` en `--interval` zijn omvang en
+   controlefrequentie apart instelbaar. Beide zijn standaard 100.
+3. Start één app met OPENAI_API_KEY in de omgeving. Klik lokaal op Starten.
+   Pauzeren laat een lopende aanvraag afronden. De wachtrij, het verbruik en de
+   voortgang blijven in PostgreSQL. RUNNING gaat na een herstart door als er geen
+   onbevestigde aanvraag is. De tijdschatting loopt achter bij een volgende controle.
+4. De [publieke interface](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/Ontology.kt)
+   geeft de voortgang en bediening. De module source geeft Terra alleen openbare
+   tekstvelden. Terra ziet één bron en de actuele lijst, inclusief voorlopige typen.
+   Een letterlijk fragment moet de term bevatten. Dit bewijst de betekenis nog niet.
+5. Bij wijzigingen ontvangt Astra na elk interval en na een restgroep de lijst,
+   frequenties en één voorbeeld per nieuw type of alias. Alleen nieuwe typen kunnen
+   worden hernoemd, verplaatst, samengevoegd, afgewezen of als eigenschap gemarkeerd.
+   Synoniemen vereisen een voorstel van Terra. REVIEW en CHECK vragen handmatige
+   beoordeling via de besluitenlijst. Er is geen automatische correctie van oude bronnen.
+
+### Controle en herstel
+
+Open `tools/sql nieuw` voor de alleen-lezen lokale SQL-console. De lokale API
+biedt `GET /api/ontology`, `/api/ontology/types/{id}` en `/api/ontology/calls/{id}`.
+Het laatste adres bevat volledige berichten. Houd deze lokaal. Zoek het query_id
+van de modelaanvraag op in `target/logs/zoekproeftuin.log`.
+
+```sql
+select id,parent,name,aliases,status,sources from ontology_counts order by id;
+select source_id,term,evidence,call_id from ontology_evidence where effective_id=23;
+select type_id,action,reason,before_value,after_value from ontology_change order by id;
+select id,query_id,status,model,tokens_in,tokens_out,cost,reserved from ontology_call;
+```
+
+Een bron telt per type één keer. Na MERGE blijft het origineel bewaard en gebruikt
+de telling de doel-ID. Een boventype erft geen tellingen. Kosten en reserveringen
+zijn microdollars op basis van de standaardtarieven bij implementatie, zonder
+korting. Controleer de tarieven voor een volgende proef. Bij onvoldoende ruimte
+voor de maximale aanvraag pauzeert de app. Bij ERROR of een achtergebleven BUSY
+controleer je eerst de lokale aanvraag, het providerverbruik en de laatst voltooide
+positie. Er is bewust geen automatische betaalde herkansing. Herstel van een
+mislukte aanvraag en het terugdraaien van besluiten vereisen handmatige databasecontrole.
+
+### Testen zonder provider
+
+De integratietest draait uitsluitend in een aparte lokale testdatabase met fictieve
+bronnen en modelantwoorden. Maak die database eenmalig en voer daarna de tests uit.
+
+```sh
+docker compose exec -T database createdb -U proeftuin ontology_test_07
+HKH_TEST_DB=ontology_test_07 mvn clean verify
+```

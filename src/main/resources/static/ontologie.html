@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>HKH · Entiteittypen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1080px;padding:4vw;background:#f8f6ef;color:#132d31;font:16px/1.5 system-ui}
+header,nav,article header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+small,label{font-size:.86rem;color:#00675e;font-weight:600}
+h1,h2{font:400 clamp(2.1rem,5vw,4rem)/1.1 Georgia;margin:.5em 0}
+h2{font-size:1.45rem;line-height:1.4}
+em,article[data-state=REVIEW] strong{color:#a03920}
+form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;border-block:1px solid #bdccc2;padding:1.2em 0}
+label{flex:1 1 175px}
+label:first-child{flex-grow:3}
+input,button,select{display:block;color:inherit;padding:.6em;border:1px solid #718c82;border-radius:4px;background:white;font:16px system-ui}
+input,select{width:100%;margin-top:5px;height:44px}
+button{color:white;background:#00675e;height:44px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+article{background:#fffefa;padding:1.3em;margin:1.2em 0;border-left:3px solid #00675e}
+article[data-state=REVIEW]{border-color:#b64022}
+blockquote{margin:.75em 0;padding-left:1em;border-left:2px solid #cbd5cd}
+summary,a{cursor:pointer;color:#00675e}
+mark{background:#fae3a9}
+p,article,small{overflow-wrap:anywhere}
+details p{white-space:pre-wrap}
+</style>
+<style>
+section{border-top:1px solid #bdccc2;padding:1em 0;margin-top:1em}
+details{padding:.35rem 0 .35rem .8rem;border-left:1px solid #bdccc2}
+summary{font-weight:600;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:1rem}
+#chart{width:100%;height:130px}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1em}
+#stats article{margin:.4em 0;padding:1em}
+strong{font-size:1.25rem}
+#tree>details{background:#fffefa;padding:.8rem;margin:.5rem 0}
+#tree button,details button{font-size:.92em;height:auto;padding:.45em}
+#lookup{margin:1rem 0}
+</style>
+<header><a href="/">← Beweringen</a><small>HKH / LOKAAL</small></header>
+<h1>Entiteiten <em>in het archief</em></h1>
+<nav><a href="#lijst">Typen en bronnen</a><a href="#audit">Besluiten</a><a href="#recent">Aanvragen</a><a href="/api/inspection/tables">Tabellen ↗</a></nav>
+<section>
+<header><strong id="state" aria-live="polite"></strong><button id="run" disabled>Starten</button></header>
+<p id="info"></p><p id="error" role="alert"></p>
+<div id="stats"></div>
+<h2>Groei van de lijst</h2>
+<canvas id="chart" width="1000" height="130"></canvas>
+<small id="legend"></small>
+</section>
+<section id="lijst">
+<h2>Typen en bronnen</h2>
+<p>Elke bron telt per type één keer. Een subtype telt niet automatisch mee bij zijn ouder. Nieuwe voorstellen zijn voorlopig tot de controle.</p>
+<label>Zoek een type of synoniem<input type="search" id="lookup" placeholder="Bijvoorbeeld woonhuis"></label>
+<div id="tree"></div>
+</section>
+<section id="audit"><h2>Besluiten van Astra</h2><div id="changes"></div></section>
+<section id="recent"><h2>Laatste 25 aanvragen</h2><div id="calls"></div></section>
+<script src="ontologie.js"></script>

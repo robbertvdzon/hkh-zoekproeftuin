@@ -30,8 +30,8 @@
   <aside aria-label="Voortgang">
     <small>Stand van de proeftuin</small>
     <div>
-      <p>Zeven modellen lazen dezelfde 350 bronnen. Terra vond 30 van de 31 verwachte typen. Hoeveel kwaliteit levert de goedkopere Luna in?</p>
-      <a href="generatie.html">Vergelijk kwaliteit, snelheid en kosten →</a>
+      <p>De eerste lijst met entiteittypen is klaar voor beoordeling. We kijken bijvoorbeeld of een school en een schoolgebouw apart terug te vinden moeten zijn.</p>
+      <a href="startlijst.html">Bekijk de 51 typen en vijf voorgestelde synoniemen →</a>
     </div>
   </aside>
 
@@ -121,6 +121,7 @@
       <p>In <a href="ontologie.html#typen">de inventarisatie van typen</a> kun je bekijken hoe modellen dit soort informatie indelen. Zo blijken <em>ligt in</em> en <em>gelegen in</em> verschillende labels voor een vergelijkbaar verband.</p>
       <p>In <a href="indeling.html">proef 05</a> vergelijken we per label de voorgestelde hoofdtypen en de richting van relaties.</p>
       <p>In <a href="generatie.html#opschoning">proef 06</a> kun je voor elk van de 586 labels vijf indelingen vergelijken.</p>
+      <p>De <a href="startlijst.html#voorstel">eerste typenboom</a> is het voorstel voor de volgende proef.</p>
       <h3>Hoe ver kwamen we in module 3?</h3>
       <p>Uit 104 analyses (100 echte records en vier fictieve voorbeelden) kwamen 888 entiteiten, 669 relaties en 676 bewijsstukken. Slechts 13 entiteiten kwamen in meerdere artikelen voor. Dat maakt het lastig om te meten of je via een relatie nieuwe bronnen vindt.</p>
       <p>De lokale viewer toont per relatie de richting, onzekerheid en bewijsfragmenten. De oorspronkelijke gegevens blijven lokaal.</p>
@@ -133,6 +134,13 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-07">
+        <small>Proef 07 · 25 december 2026 · Voorbereid</small>
+        <h3>Kunnen we de lijst tijdens het lezen betrouwbaar uitbreiden?</h3>
+        <p>We verwachten dat Terra bestaande typen hergebruikt en dat Astra onnodige varianten herkent. De conceptlijst heeft 51 typen en vijf synoniemen. Na gezamenlijke beoordeling willen we 100 nieuwe bronnen één voor één verwerken en alleen bij wijzigingen een controle uitvoeren.</p>
+        <p>We meten unieke bronnen per type, nieuwe typen, synoniemen, samenvoegingen, twijfelgevallen en kosten. De techniek is met fictieve antwoorden getest. De meting op archiefbronnen is nog niet gestart.</p>
+        <a href="startlijst.html">Bekijk de conceptlijst en de open keuzes →</a>
+      </article>
       <article id="proef-06">
         <small>Proef 06 · 25 december 2026 · Meting afgerond</small>
         <h3>Hoe goed herkennen en ordenen Luna, Terra en Sol historische typen?</h3>
@@ -195,7 +203,7 @@
     <small>05 / Architectuur</small>
     <div>
       <h2>Hoe volg je een query?</h2>
-      <p>De Kotlin-app heeft drie Spring Modulith-modules. <code>source</code> leest de exports, <code>extraction</code> bewaart de beweringen en <code>inspection</code> toont de databasecatalogus. Het publieke contract beschrijft welke tabellen je terugkrijgt, in welke volgorde en wat er bij een databasefout gebeurt.</p>
+      <p>De Kotlin-app heeft vier Spring Modulith-modules. <code>source</code> leest de exports, <code>extraction</code> bewaart de beweringen, <code>ontology</code> beheert de typen en het bewijs per bron en <code>inspection</code> toont de databasecatalogus. Het publieke contract beschrijft welke tabellen je terugkrijgt, in welke volgorde en wat er bij een databasefout gebeurt.</p>
       <ol>
         <li>Vraag lokaal <code>GET /api/inspection/tables</code> op. De app geeft de aanvraag een uniek nummer.</li>
         <li><code>DatabaseCatalog.listTables()</code> leest via Spring JDBC de tabelnamen uit PostgreSQL. Je ziet onder meer <code>source_record</code>, <code>extraction_run</code> en <code>claim</code>.</li>
