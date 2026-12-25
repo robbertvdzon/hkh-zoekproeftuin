@@ -22,7 +22,7 @@ function branch([id,,name,alias,definition,opus],term) {
 const tabs = [...document.querySelectorAll('[role=tab]')]
 const lists = [
     {heading:'Acht hoofdtypen en 43 subtypen', example:'Woonhuis of school',
-        intro:'Klap een type open voor de betekenis en eventuele synoniemen. De nieuwe telling begint voor alle typen op nul.'},
+        intro:'Elk subtype staat direct onder een hoofdtype. Plaats, Dorp en Stad staan bijvoorbeeld naast elkaar onder Locatie. Klap een type open voor de betekenis en eventuele synoniemen. De nieuwe telling begint voor alle typen op nul.'},
     {heading:'Gebeurtenissen',example:'Koop of brand',kind:'G',items:events,
         intro:'Wat gebeurde er? We combineren formuleringen die dezelfde gebeurtenis beschrijven. De rubrieken helpen bij het bladeren en zijn zelf geen typen.'},
     {heading:'Relaties',example:'Kind van of schrijft',kind:'R',items:relations,

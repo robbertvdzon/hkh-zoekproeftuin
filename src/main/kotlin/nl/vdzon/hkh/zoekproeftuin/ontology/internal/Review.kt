@@ -29,7 +29,7 @@ internal class Review(
         val known = classification.types()
         val pending = known.filter { it.status=="NEW" }.map { it.id }.toMutableSet()
         val aliases = changes().filter { it.alias!=null }.map { it.type to it.alias }.toMutableSet()
-        val active = known.filter { it.status=="ACTIVE" }.map { it.id }.toSet()
+        val active = known.filter { it.status=="ACTIVE" }.associateBy { it.id }
         for (d in decisions.sortedBy { it.action in aliasActions }) {
             require(d.reason.isNotBlank())
             val before = db.queryForObject("select to_jsonb(t)::text from ontology_type t where id=?",String::class.java,d.id)!!
@@ -55,10 +55,11 @@ internal class Review(
         """,name,d.id)==1)
     }
 
-    private fun applyType(d: Decision, active: Set<Long>) {
+    private fun applyType(d: Decision, active: Map<Long, EntityType>) {
         when (d.action) {
             "MOVE","MERGE" -> {
-                require(d.target in active)
+                val target = requireNotNull(active[d.target])
+                if (d.action=="MOVE") require(target.parent==null)
                 val sql = if (d.action=="MOVE") "parent=?, status='ACTIVE'" else "merged_into=?, status='MERGED'"
                 db.update("update ontology_type set $sql where id=?",d.target,d.id)
             }

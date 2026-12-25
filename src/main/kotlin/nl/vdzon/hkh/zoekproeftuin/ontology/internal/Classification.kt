@@ -31,7 +31,7 @@ internal fun validLabel(value: String?) =
 @Component
 internal class Classification(private val db: JdbcTemplate, private val json: ObjectMapper) {
     fun types(): List<EntityType> = db.query("""
-        select row_to_json(t)::text from ontology_counts t where status in ('ACTIVE','NEW') order by id
+        select row_to_json(t)::text from (select id,name,parent,aliases,definition,status,sources from ontology_counts) t where status in ('ACTIVE','NEW') order by id
     """) { r,_ -> json.readValue(r.getString(1),EntityType::class.java) }
 
     fun apply(job: Job, content: String) {
@@ -51,7 +51,7 @@ internal class Classification(private val db: JdbcTemplate, private val json: Ob
 
     private fun resolve(call: Long, hit: Hit, known: List<EntityType>): Long {
         if (hit.id!=null) return known.single { it.id==hit.id }.id
-        require(hit.parent==null || known.any { it.id==hit.parent && it.status=="ACTIVE" })
+        require(hit.parent==null || known.any { it.id==hit.parent && it.status=="ACTIVE" && it.parent==null })
         val name = requireNotNull(hit.name)
         known.owner(name)?.let { return it.id }
         // Een verworpen of betwist begrip mag niet stilzwijgend opnieuw meetellen.
