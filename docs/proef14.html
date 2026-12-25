@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Welke typen komen voor in het archief? · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main {max-width:980px;margin:2.5rem auto 5rem}
+    h1 {font-size:3.1rem}
+    h2 {font-size:2rem;margin-top:1.6em}
+    p {max-width:760px}
+    [id] {scroll-margin-top:5rem}
+    select {width:auto;margin:0} button,select {font:inherit;padding:.45em .8em;border:1px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer}
+    button[aria-pressed=true] {color:white;background:var(--teal)}
+    .filters {display:flex;gap:.45em;align-items:center}
+    label {margin-left:auto}
+    th,td {padding:.6em}
+    tbody tr:nth-child(odd) {background:#fffdf8}
+    #typen :is(td,th):nth-child(2) {text-align:left;width:43%}
+    #typen :is(td,th):nth-child(3) {text-align:left}
+    #summary {color:var(--teal);font-weight:bold}
+  </style>
+  <script defer src="uitkomst14.js"></script>
+  <script defer src="proef14.js"></script>
+</head>
+<body>
+<header><a href="index.html">HKH-zoekproeftuin</a><a href="index.html#proef-14">Onderzoekslogboek ↗</a></header>
+<nav><a href="#typen">Typen</a><a href="#dekking">Bronnen per collectie</a><a href="#controle">Controle</a></nav>
+<main>
+  <small>Proef 14 · Tussenstand · 25 december 2026</small>
+  <h1>Welke typen komen voor in het archief?</h1>
+  <p class="lead" id="progress"></p>
+  <p>We lezen per collectie in groepen van maximaal 100. Elke telling geeft aan in hoeveel verschillende records een lezer het type heeft herkend. Eén bron kan meerdere typen opleveren. De tellingen zijn voorlopig.</p>
+  <h2 id="typen">Voorstel voor de lijst</h2>
+  <div class="filters">
+    <button data-kind="E" aria-pressed="true">Entiteiten</button>
+    <button data-kind="G" aria-pressed="false">Gebeurtenissen</button>
+    <button data-kind="R" aria-pressed="false">Relaties</button>
+    <label for="collection">Collectie</label>
+    <select id="collection"><option value="-1">Alle beoordeelde bronnen</option></select>
+  </div>
+  <p id="summary" aria-live="polite"></p>
+  <table><thead><tr><th>Type</th><th>Ook zoeken op</th><th>Herkomst</th><th>Bronnen ↓</th></tr></thead><tbody id="results"></tbody></table>
+  <p>De zoektermen helpen bij het terugvinden van varianten. De kolom ‘Herkomst’ vergelijkt de naam met de <a href="startvoorstel.html">119 typen van de startlijst</a>. Een nieuw voorstel vraagt nog beoordeling.</p>
+  <h2 id="dekking">Bronnen per collectie</h2>
+  <table><thead><tr><th>Collectie</th><th>Totaal</th><th>Waarvan extra</th><th>Met documenttekst</th><th>Pdf zonder tekst</th><th>Bekeken</th><th>Met type</th></tr></thead><tbody id="coverage"></tbody></table>
+  <p>De export telt 24.290 records. De aanvullende catalogus bevat 114 extra nummers. Ook lege records blijven in het totaal staan. ‘Bekeken’ telt de records van afgeronde groepen, inclusief lege records. De documentkolommen beschrijven wat beschikbaar is, ook in collecties die nog aan de beurt komen.</p>
+  <p>We gebruiken de inhoudelijke metadata en de beschikbare documenttekst. Scans en foto's zijn niet visueel beoordeeld. Bij 259 pdf's ontbreekt de tekst. Ook een aanwezige tekst kan onvolledig zijn door fouten bij het omzetten van de scan.</p>
+  <h2 id="controle">Wat telt als bewijs?</h2>
+  <p>Een naam in het veld voor een echtgenoot ondersteunt ‘Gehuwd met’. Die naam geeft geen trouwdatum. Het gecombineerde veld voor crematorium of laatste rustplaats geeft op zichzelf geen uitsluitsel over een begrafenis.</p>
+  <p>Na elke groep bekijken we welke termen bij elkaar horen. Een beroep blijft een rol van een persoon. Een wijding kan als afzonderlijke gebeurtenis terugkomen. We bewaren de bronverwijzingen lokaal zodat we twijfelgevallen kunnen terugzoeken.</p>
+  <p>De lezers werken binnen de chatsessie. Er zijn voor deze proef geen losse modelaanroepen via betaalde API’s gedaan. Het tokenverbruik van de chatsessie is niet gemeten.</p>
+</main>
+</body>
+</html>
