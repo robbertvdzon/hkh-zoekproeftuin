@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>HKH · Relaties verkennen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1220px;padding:4vw;background:#f5f4ef;color:#173c38;font:16px/1.5 system-ui}
+h1,h2{font:normal 2.4rem Georgia;margin:.4em 0}
+h2{font-size:1.75rem}
+small,summary{color:#655132}
+main{display:grid;grid-template-columns:minmax(240px,30%) 1fr;gap:2rem;margin-top:2rem}
+input,button,article{font:inherit;text-align:left;border:1px solid #d5dad4;padding:.75em;background:white;color:inherit;border-radius:6px;overflow-wrap:anywhere}
+button,summary{cursor:pointer}
+input,aside button{width:100%}
+button:hover,button[aria-current=true]{background:#175c51;color:white}
+nav{max-height:65vh;overflow:auto;margin-top:1em}
+aside button{margin-bottom:4px}
+article{margin:1em 0;border-left:4px solid #ba8537}
+article button{background:#edf5f2;padding:.4em}
+summary{margin-top:.7em}
+pre{white-space:pre-wrap;font-size:.85em}
+@media(max-width:700px){main{display:block}nav{max-height:25vh}}
+</style>
+<header><small>HKH &nbsp; / &nbsp; MODULE 3 &nbsp; / &nbsp; LOKALE MOMENTOPNAME</small>
+<h1>Relaties verkennen</h1><div id="stats"></div></header>
+<main>
+<aside><input type="search" aria-label="Zoek entiteit" placeholder="Naam, type of ID" id="search"><nav></nav></aside>
+<section aria-live="polite"></section>
+</main>
+<script>
+const data = /*DATA*/null
+const nodes = data?.nodes ?? []
+const edges = data?.edges ?? []
+const evidence = data?.evidence ?? []
+const byId = new Map(nodes.map(node => [node.id, node]))
+const search = document.querySelector('#search')
+const list = document.querySelector('nav')
+const panel = document.querySelector('section')
+document.querySelector('#stats').textContent =
+    nodes.length + ' entiteiten · ' + edges.length + ' relaties · ' + evidence.length + ' bewijsstukken'
+
+function element(tag, text) {
+    const item = document.createElement(tag)
+    item.textContent = text
+    return item
+}
+
+function nodeLink(node) {
+    const link = element('button', node.name + ' · ' + node.type_id)
+    link.title = node.id
+    link.onclick = () => { location.hash = encodeURIComponent(node.id) }
+    return link
+}
+
+function details(label, value) {
+    const box = document.createElement('details')
+    box.append(element('summary', label), element('pre', JSON.stringify(value, null, 2)))
+    return box
+}
+
+function relationship(edge, node) {
+    const outgoing = edge.subject_id === node.id
+    const other = byId.get(outgoing ? edge.object_entity_id : edge.subject_id)
+    const sources = evidence.filter(row => row.relation_id === edge.id)
+    const card = document.createElement('article')
+    const arrow = outgoing ? ' → ' : ' ← '
+    card.append(element('strong', node.name + arrow + edge.relation_type_id + arrow))
+    card.append(other ? nodeLink(other) : element('span', edge.object_value))
+    card.append(element('p', edge.relation_text))
+    card.append(element('small', [edge.year, edge.certainty].filter(Boolean).join(' · ')))
+    card.append(details('Relatie en bewijs (' + sources.length + ')', {edge, sources}))
+    return card
+}
+
+function filterNodes() {
+    const query = search.value.toLowerCase().trim()
+    const matches = nodes.filter(node =>
+        [node.name, node.type_id, node.id].some(value => value.toLowerCase().includes(query)))
+    list.replaceChildren(...matches.map(node => {
+        const button = nodeLink(node)
+        button.setAttribute('aria-current', node.id === selected()?.id)
+        return button
+    }))
+    if (!matches.length) list.append('Geen treffers')
+}
+
+function selected() {
+    return byId.get(decodeURIComponent(location.hash.slice(1))) ?? nodes[0]
+}
+
+function showNode() {
+    const node = selected()
+    if (!node) return
+    const links = edges.filter(edge => [edge.subject_id, edge.object_entity_id].includes(node.id))
+    panel.replaceChildren(element('h2', node.name), details(node.type_id + ' · ' + node.id, node))
+    panel.append(element('p', links.length + ' directe relaties · de pijl wijst naar het object.'))
+    for (const link of links) panel.append(relationship(link, node))
+    filterNodes()
+}
+
+search.oninput = filterNodes
+window.onhashchange = showNode
+showNode()
+</script>
+</html>

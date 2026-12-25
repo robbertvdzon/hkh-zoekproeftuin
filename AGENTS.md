@@ -1,0 +1,29 @@
+# Werkafspraken voor de HKH-zoekproeftuin
+
+## Samenwerken
+
+- Robbert bepaalt de onderzoeksvraag en beoordeelt het resultaat. Jij schrijft, test en documenteert de code. Leg in het Nederlands uit hoe een stap werkt en hoe Robbert die zelf kan onderzoeken.
+- Werk per experiment met een concrete vraag, hypothese, kleine proef en meetbare uitkomst. Maak aannames en beperkingen zichtbaar. Bouw alleen de modules die de huidige stap nodig heeft.
+- Commit afgerond werk altijd. Controleer eerst de diff en neem geen los werk van anderen mee. Bij wijzigingen aan GitHub Pages in `docs/` ook pushen naar de Pages-bron en de gepubliceerde pagina controleren. Push ander werk op verzoek.
+- De repository is openbaar. Houd bronmateriaal, lokale exports, prompts met echte gegevens, kasboeken, logs en secrets buiten Git en Pages. Wijzig geen productiegegevens. Externe dataverwerking en betaalde proeven vereisen passende toestemming en budget.
+
+## Leesbaarheid is een oplevercriterium
+
+- Schrijf eerst het contract. Iemand die alleen de interface en domeintypen leest moet de operatie kunnen gebruiken. Beschrijf in Nederlandse KDoc doel, invoer, resultaat, volgorde, eenheden, ontbrekende waarden, fouten en neveneffecten waar relevant. Voeg bij zoekgedrag een klein voorbeeld toe met de betekenis van de score.
+- Gebruik precieze Engelse namen. Laat de hoofdmethodes de stappen in leesvolgorde tonen. Elke korte functie doet één herkenbaar ding. Splits lange ketens, geneste voorwaarden en verborgen bijwerkingen uit in benoemde stappen.
+- Licht lastige keuzes, algoritmes en aannames toe bij de code. Houd SQL en gewichten inspecteerbaar. Gebruik aparte resourcebestanden voor prompts en een kleine eigen LlmClient zodra modelaanroepen nodig zijn. Maak alternatieven verwisselbaar waar we ze vergelijken.
+- Beschrijf in de README hoe je de stap uitvoert, de data inspecteert en het resultaat controleert. Gebruik fictieve voorbeelden in tests en publieke documentatie.
+
+## Spring Modulith
+
+- Kotlin, JDK 21, Maven, Spring Boot 4, Spring Modulith, Jackson 3, Spring JDBC, Flyway en PostgreSQL met pgvector.
+- Elk direct subpackage van `nl.vdzon.hkh.zoekproeftuin` is een functionele module. Alleen de applicatiestart staat erboven. De moduleroot bevat uitsluitend kleine publieke interfaces en hun noodzakelijke domeintypen.
+- Zet implementaties, repositories, clients en configuratie standaard in `internal`. REST-controllers en hun request/response-DTO's horen in `api`. Vertaal aan de grens naar domeintypen. Gebruik alleen de publieke contracten van andere modules.
+- Declareer per module expliciete `allowedDependencies` in `src/main/java/.../package-info.java`, zonder wildcards. Werk de verwachte modules en toegestane domeintypen bij in `ModulithArchitectureTest` en `ModuleApiConventionTest`. Bewaak ook de werkelijk gecompileerde metadata.
+- Voeg tests toe voor gedrag en foutgevallen. Voer `mvn clean verify` uit en controleer database- en UI-wijzigingen ook met een lokale proef. Behoud de tag `module-3-baseline` als referentie.
+
+## Onderzoek en logging
+
+- Lever bij iedere nieuwe opslagvorm meteen een manier om alle gegevens te bekijken en te bevragen. Houd SQL-voorbeelden, lokale tools en de graphviewer bruikbaar bij schemawijzigingen. Toon bij relaties richting, bron, bewijs en onzekerheid. Een afgeleide bewering is geen oorspronkelijke bron.
+- Geef iedere query een ID dat terugkomt in de response en alle stappen. Log bewerking, doorlopen stappen, aantallen, duur en fouttype. Draag de context expliciet over bij parallel werk. Toon bij zoekexperimenten per methode de kandidaten, scores, selectie en redenen in een lokale inspectieweergave.
+- Log geen sleutels, persoonsgegevens, vrije zoektekst, broninhoud of ruwe modelberichten. Gebruik voor DEBUG alleen veilige SQL-sjablonen zonder ingevulde waarden. Maak volledige requests en responses waar toegestaan apart lokaal inspecteerbaar.

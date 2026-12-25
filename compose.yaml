@@ -1,0 +1,18 @@
+services:
+  database:
+    image: pgvector/pgvector:pg17
+    ports:
+      - "127.0.0.1:54330:5432"
+    environment:
+      POSTGRES_DB: proeftuin
+      POSTGRES_USER: proeftuin
+      POSTGRES_PASSWORD: local-only
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "proeftuin", "-d", "proeftuin"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  database:

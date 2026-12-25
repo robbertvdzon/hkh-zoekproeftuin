@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+umask 077
+mkdir -p prive
+temp=$(mktemp prive/graph.XXXXXX)
+trap 'rm -f "$temp"' EXIT
+tools/sql oud -Atq < tools/graph.sql > "$temp"
+python3 - "$temp" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+data = json.loads(Path(sys.argv[1]).read_text())
+template = Path('tools/graph.html').read_text()
+# Ook een letterlijk </script> uit een bron moet gewone tekst blijven.
+payload = json.dumps(data).replace('<', r'\u003c')
+Path('prive/graph.html').write_text(template.replace('/*DATA*/null', payload))
+print(len(data['nodes'] or []), 'entiteiten in prive/graph.html')
+PY

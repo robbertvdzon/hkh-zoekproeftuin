@@ -1,0 +1,15 @@
+#!/bin/sh
+# Start psql in de gekozen lokale container. Standaard zijn transacties alleen-lezen.
+set -eu
+cd "$(dirname "$0")/.."
+database=${1:-nieuw}
+if [ "$#" -gt 0 ]; then shift; fi
+tty=-i
+if [ -t 0 ] && [ -t 1 ]; then tty=-it; fi
+case "$database" in
+  nieuw) container=$(docker compose ps -q database); user=proeftuin; db=proeftuin ;;
+  oud) container=hkh-zoekproeftuin-db; user=zoekproeftuin; db=hkh_zoekproeftuin ;;
+  *) echo "Gebruik: tools/sql [nieuw|oud] [psql-opties]" >&2; exit 2 ;;
+esac
+exec docker exec "$tty" -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=15000' \
+  "$container" psql -X -v ON_ERROR_STOP=1 -U "$user" -d "$db" "$@"
