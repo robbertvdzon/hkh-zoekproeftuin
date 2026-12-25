@@ -17,7 +17,7 @@ internal class QueuePreparation(
     @Transactional
     fun prepare(
         size: Int, interval: Int, microUsd: Long, replayIds: List<String>?, separateFields: Boolean,
-        collectionRules: Boolean
+        collectionRules: Boolean, flatList: Boolean = false
     ): Boolean {
         require(size>0 && interval>0 && microUsd>0)
         if (runs.lockState() != "DRAFT") return false
@@ -28,7 +28,7 @@ internal class QueuePreparation(
             if (ids.any { sources.findPublicText(it, split) == null }) return false
         }
         if (ids.size!=size) return false
-        runs.prepare(QueuePlan(ids, interval, microUsd, split, collectionRules))
+        runs.prepare(QueuePlan(ids, interval, microUsd, split, collectionRules, flatList))
         LoggerFactory.getLogger(javaClass).info("stap=ingepland aantal={} interval={} microUsd={}",size,interval,microUsd)
         return true
     }

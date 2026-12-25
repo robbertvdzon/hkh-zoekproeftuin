@@ -26,7 +26,7 @@ internal class Review(
         val active = known.filter { it.status=="ACTIVE" }.associateBy { it.id }
         for (type in known.filter { it.status=="NEW" }) {
             val decision = typeActions[type.id]?.singleOrNull()
-            val safe = validateType(type,decision,active)
+            val safe = validateType(type, decision, active, job.flatList)
             record(job.id,safe) { applyType(safe) }
         }
         // Na de typen, want een nieuw type kan zojuist zijn afgewezen.
@@ -37,12 +37,14 @@ internal class Review(
         }
     }
 
-    private fun validateType(type: ArchiveType, decision: Decision?, active: Map<Long, ArchiveType>): Decision {
+    private fun validateType(
+        type: ArchiveType, decision: Decision?, active: Map<Long, ArchiveType>, flatList: Boolean
+    ): Decision {
         val manual = Decision(type.id,"REVIEW","Lokale controle nodig wegens ontbrekend, dubbel of ongeldig typebesluit")
         if (decision==null || decision.reason.isBlank()) return manual
         val target = active[decision.target]
         val valid = when(decision.action) {
-            "MOVE" -> type.kind=="E" && target?.kind=="E" && target.parent==null
+            "MOVE" -> !flatList && type.kind=="E" && target?.kind=="E" && target.parent==null
             "MERGE" -> target?.kind==type.kind
             "RENAME" -> validLabel(decision.name) && repository.available(type.kind,requireNotNull(decision.name))
             "ACCEPT","ATTRIBUTE","REJECT","REVIEW" -> true

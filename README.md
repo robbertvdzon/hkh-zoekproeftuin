@@ -165,6 +165,36 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
   extra hypotheekakten de gebeurtenis hypotheekverstrekking voor. De primaire
   score blijft ongewijzigd. Controleer dit lokaal in de transcriptieantwoorden.
 
+## Proef 12 — groei van de platte startlijst
+
+[Lokale inspectie op 8102](http://127.0.0.1:8102/ontologie.html) · [Voorstel op Pages](https://robbertvdzon.github.io/hkh-zoekproeftuin/startvoorstel.html)
+
+Het verzoek in [proeftuin.http](proeftuin.http) kiest met `flatList` de 119 beoordeelde
+typen. In een vergrendelde conceptproef vervangt JdbcRunRepository de oude startlijst.
+De bestaande proeven blijven intact. Controleer of de ingepakte lijst gelijk is aan Pages
+met `node tools/ontology/startlist.cjs | diff -u src/main/resources/startlist.jsonl -`.
+Synoniemen en ruimere zoekwoorden delen de kolom aliases. De veldregels herkennen
+daardoor ook Straat als Weg, Krantenartikel als Artikel en de gebeurtenis Publicatie als
+Verschijning. De prompt bevat de actuele lijst zonder tellingen of bovenliggende typen.
+Nieuwe voorstellen met een bovenliggend type worden geweigerd. Astra kan samenvoegen,
+hernoemen of afwijzen. Een verplaatsing blijft ter beoordeling staan.
+
+### Opzet reproduceren
+
+1. Gebruik de volledige lokale import, de selectie van proef 04 en de wachtrij van
+   proef 11. Maak de map `prive/o12` en voer `python3 -B tools/ontology/sample12.py`
+   één keer uit. De loting sluit de eerdere 450 bronnen uit. De zeven collecties
+   wisselen elkaar af, elk met 50 verschillende bronnen. Het plan blijft lokaal.
+2. Gebruik een aparte, lege database ontology_12 en start de app op poort 8102.
+   Importeer de bronnen via REST of kopieer de 350 geselecteerde source_record-rijen
+   uit de lokale import. Alleen de geselecteerde openbare tekstvelden gaan naar Terra.
+3. Gebruik de voorbereiding onder Proef 12 in het HTTP-bestand. Controleer de status
+   PAUSED, 350 bronnen, interval 25 en het budget. Pas voor de start- of pauzeaanvraag
+   de basispoort aan naar 8102. Alleen de startaanvraag zet de betaalde verwerking aan.
+   De grens van US$ 10 geldt uitsluitend voor de oorspronkelijke proef.
+4. Met `tools/sql proef12 -c "select kind,name,sources from ontology_counts where status='ACTIVE' order by sources desc"`
+   controleer je de tellingen. Open lokaal per type **Bronnen en bewijs** voor de onderbouwing.
+
 ## Proef 11 — zeven extractors met één ontologie
 
 [Vergelijk proeven 08, 09 en 11](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef11.html).

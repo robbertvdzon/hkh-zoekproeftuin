@@ -1,0 +1,119 @@
+{"kind":"E","name":"Persoon","definition":"Individueel mens. Beroepen en functies zijn rollen.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Familie","definition":"Verwante personen als benoemde groep.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Organisatie","definition":"Instelling of georganiseerd verband.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Bedrijf","definition":"Organisatie die goederen of diensten levert.","aliases":["Onderneming","Bakkerij","Nertsenfokkerij"],"inverse":[]}
+{"kind":"E","name":"Vereniging","definition":"Organisatie met leden.","aliases":["Voetbalclub"],"inverse":[]}
+{"kind":"E","name":"Stichting","definition":"Organisatie met een stichtingsvorm.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Bestuursorgaan","definition":"Instantie met openbaar gezag.","aliases":[],"inverse":[]}
+{"kind":"E","name":"School","definition":"Onderwijsinstelling als organisatie.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Parochie","definition":"Lokale kerkelijke gemeenschap.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Locatie","definition":"Geografisch aanwijsbare plek of gebied.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Plaats","definition":"Benoemde nederzetting.","aliases":["Dorp","Stad"],"inverse":[]}
+{"kind":"E","name":"Wijk","definition":"Benoemd deel van een plaats.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Perceel","definition":"Afgebakend stuk grond.","aliases":["Grondperceel"],"inverse":[]}
+{"kind":"E","name":"Water","definition":"Een herkenbaar water in het landschap, stilstaand of stromend.","aliases":["Beek"],"inverse":[]}
+{"kind":"E","name":"Park","definition":"Als park ingericht terrein.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Landgoed","definition":"Benoemd terrein met bijbehorende bebouwing.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Rechtsgebied","definition":"Gebied met een eigen juridische bevoegdheid.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Bouwwerk","definition":"Door mensen aangelegde constructie.","aliases":["Verdedigingswerk","Bunker","Lunet"],"inverse":[]}
+{"kind":"E","name":"Gebouw","definition":"Overdekte constructie.","aliases":["Flatgebouw","Koetshuis","Landhuis","Schuur","Winkelpand","Jachthuis"],"inverse":[]}
+{"kind":"E","name":"Kasteel","definition":"Versterkte residentie of als kasteel aangeduid gebouw.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Woning","definition":"Gebouw of eenheid voor bewoning.","aliases":["Woonhuis"],"inverse":[]}
+{"kind":"E","name":"Boerderij","definition":"Fysiek agrarisch gebouw.","aliases":["Stolpboerderij"],"inverse":[]}
+{"kind":"E","name":"Kerkgebouw","definition":"Gebouw voor kerkdiensten.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Schoolgebouw","definition":"Onderwijsgebouw als fysieke plek.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Molen","definition":"Constructie aangedreven door wind, water of andere kracht.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Dijk","definition":"Opgeworpen waterkering.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Weg","definition":"Aangelegde verkeersverbinding.","aliases":["Straat","Bomenlaan","Oprijlaan"],"inverse":[]}
+{"kind":"E","name":"Plein","definition":"Open ruimte in een bebouwde omgeving.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Document","definition":"Afzonderlijk identificeerbare geschreven bron.","aliases":["Volmacht","Rouwkaart"],"inverse":[]}
+{"kind":"E","name":"Publicatie","definition":"Uitgegeven werk.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Boek","definition":"Zelfstandige uitgave in boekvorm.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Artikel","definition":"Afzonderlijke bijdrage aan een publicatie.","aliases":["Krantenartikel"],"inverse":[]}
+{"kind":"E","name":"Krant","definition":"Periodieke nieuwsuitgave.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Tijdschrift","definition":"Periodiek blad.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Akte","definition":"Geschrift waarin een rechtshandeling is vastgelegd.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Kaart","definition":"Cartografische weergave.","aliases":["Landkaart"],"inverse":[]}
+{"kind":"E","name":"Afbeelding","definition":"Een visuele voorstelling als zelfstandig werk.","aliases":["Schilderij"],"inverse":[]}
+{"kind":"E","name":"Foto","definition":"Fotografische opname.","aliases":["Luchtfoto"],"inverse":[]}
+{"kind":"E","name":"Prent","definition":"Gedrukte voorstelling.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Ansichtkaart","definition":"Kaart met afbeelding om te versturen.","aliases":["Prentbriefkaart"],"inverse":[]}
+{"kind":"E","name":"Voorwerp","definition":"Afzonderlijk tastbaar object.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Gereedschap","definition":"Werktuig om een handeling uit te voeren.","aliases":["Naald","Naainaald","Oliespuit","Gietvorm"],"inverse":[]}
+{"kind":"E","name":"Voertuig","definition":"Transportmiddel.","aliases":["Fiets","Bakfiets"],"inverse":[]}
+{"kind":"E","name":"Schip","definition":"Vaartuig voor vervoer over water.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Kledingstuk","definition":"Draagbaar kledingobject.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Munt","definition":"Afzonderlijk geldstuk.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Grenspaal","definition":"Fysieke markering van een grens.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Gemeente","definition":"Bestuurlijk gebied met grenzen die door de tijd veranderen. Gebruik Bestuursorgaan voor het bestuur zelf.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Duin","definition":"Herkenbaar duin of duingebied. Zo kun je locaties in het duinlandschap terugvinden.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Raadhuis","definition":"Het gebouw waar het gemeentebestuur zetelt of zetelde.","aliases":["gemeentehuis"],"inverse":[]}
+{"kind":"E","name":"Fabrieksgebouw","definition":"Het pand voor industriële productie. De onderneming zelf is een Bedrijf.","aliases":["Fabriekspand"],"inverse":[]}
+{"kind":"E","name":"Ruimtelijk plan","definition":"Een concreet plan voor de inrichting van een gebied. Een plan bewijst geen uitvoering.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Brief","definition":"Afzonderlijk bericht dat een afzender aan een geadresseerde richt.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Bezwaarschrift","definition":"Document waarmee bezwaar wordt gemaakt. Het indienen is een aparte gebeurtenis.","aliases":[],"inverse":[]}
+{"kind":"E","name":"Hamer","definition":"Proefvoorbeeld voor gereedschap. Bewaar de precieze soort in de beschrijving.","aliases":["voorhamer","klauwhamer","houten hamer"],"inverse":[]}
+{"kind":"G","name":"Geboorte","definition":"Een persoon wordt geboren. De geboorteplaats kan apart worden vastgelegd.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Huwelijk","definition":"Twee personen trouwen. Een vermelding van een echtgenoot bewijst op zichzelf geen huwelijksdatum.","aliases":["huwelijkssluiting"],"inverse":[]}
+{"kind":"G","name":"Overlijden","definition":"Een persoon sterft. Houd overlijden en begraven uit elkaar.","aliases":["sterfte"],"inverse":[]}
+{"kind":"G","name":"Verhuizing","definition":"Een persoon of organisatie verandert van adres of vestigingsplaats.","aliases":["Emigratie"],"inverse":[]}
+{"kind":"G","name":"Aanleg","definition":"Een weg, park, watergang of andere voorziening wordt aangelegd.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Bouw","definition":"Een nieuw bouwwerk ontstaat.","aliases":["Wederopbouw","woningbouw"],"inverse":[]}
+{"kind":"G","name":"Verbouwing","definition":"Een bestaand gebouw verandert van vorm of indeling.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Restauratie","definition":"Een gebouw of voorwerp wordt in een eerdere staat teruggebracht.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Sloop","definition":"Een bestaand bouwwerk wordt geheel of gedeeltelijk afgebroken.","aliases":["afbraak","slopen"],"inverse":[]}
+{"kind":"G","name":"Brand","definition":"Een plek, voorwerp of gebouw wordt door vuur getroffen.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Naamswijziging","definition":"Een bestaande plek of instelling krijgt een andere naam.","aliases":["straatnaamwijziging"],"inverse":[]}
+{"kind":"G","name":"Verkoop","definition":"Eén transactie met koper, verkoper en het verkochte goed.","aliases":["koop","aankoop","grondverkoop"],"inverse":[]}
+{"kind":"G","name":"Schenking","definition":"Een goed of bedrag wordt zonder tegenprestatie overgedragen.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Lening","definition":"Iemand verstrekt of ontvangt een lening. Alleen een geldbedrag is onvoldoende bewijs.","aliases":["geldlening"],"inverse":[]}
+{"kind":"G","name":"Hypotheekvestiging","definition":"Een hypotheekrecht wordt gevestigd. De bron moet het onderpand of het recht duidelijk maken.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Oprichting","definition":"Een organisatie wordt in het leven geroepen.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Opening","definition":"Een gebouw of voorziening gaat voor het eerst open.","aliases":["schoolopening"],"inverse":[]}
+{"kind":"G","name":"Jubileum","definition":"Een bestaansduur of jaarlijkse mijlpaal staat centraal.","aliases":["jubileumviering"],"inverse":[]}
+{"kind":"G","name":"Bezoek","definition":"Een persoon of groep bezoekt een plek of instelling.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Tentoonstelling","definition":"Werk of voorwerpen worden tijdens een expositie getoond.","aliases":["tentoonstelling houden","expositie"],"inverse":[]}
+{"kind":"G","name":"Bezetting","definition":"Een gebied komt onder controle van een bezettingsmacht.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Bevrijding","definition":"Een plaats of gebied wordt van een bezettingsmacht bevrijd.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Vervaardiging","definition":"Een voorwerp of kunstwerk wordt gemaakt.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Vondst","definition":"Een voorwerp of spoor wordt aangetroffen.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Oogst","definition":"Een gewas wordt binnengehaald.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Verschijning","definition":"Een werk verschijnt. Zo blijft het moment te onderscheiden van de uitgave zelf.","aliases":["publicatie"],"inverse":[]}
+{"kind":"G","name":"Opgraving","definition":"Archeologisch graafonderzoek. Ook zonder vondst kan er een opgraving zijn.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Besluitvorming","definition":"Een instantie behandelt of neemt een besluit. Leg vast of het besluit daadwerkelijk is genomen.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Bezwaarindiening","definition":"Iemand dient formeel bezwaar in. Alleen onvrede uitspreken is onvoldoende.","aliases":["Bezwaar indienen"],"inverse":[]}
+{"kind":"G","name":"Herdenking","definition":"Bijeenkomst ter herinnering aan personen of gebeurtenissen.","aliases":[],"inverse":[]}
+{"kind":"G","name":"Oorlog","definition":"Een benoemd gewapend conflict. Een bezetting of bevrijding heeft een eigen verloop.","aliases":[],"inverse":[]}
+{"kind":"R","name":"Ouder van","definition":"De eerste persoon is een ouder van de tweede.","aliases":[],"direction":"Persoon → Persoon","inverse":["kind van","is kind van"]}
+{"kind":"R","name":"Gehuwd met","definition":"Beide personen zijn volgens de bron met elkaar getrouwd.","aliases":["is gehuwd met","is getrouwd met"],"direction":"Persoon ↔ Persoon","inverse":[]}
+{"kind":"R","name":"Erfgenaam van","definition":"De eerste erft van de tweede. Dit bewijst geen familieband.","aliases":[],"direction":"Persoon → Persoon","inverse":[]}
+{"kind":"R","name":"Geboren in","definition":"Verbindt iemand met de geboorteplaats.","aliases":["geboren te","wordt geboren in"],"direction":"Persoon → Plaats","inverse":[]}
+{"kind":"R","name":"Overleden in","definition":"Verbindt iemand met de plaats van overlijden.","aliases":["overleden te","overlijdt in"],"direction":"Persoon → Plaats","inverse":[]}
+{"kind":"R","name":"Woont in","definition":"Een persoon woont op deze plek.","aliases":["woonachtig in"],"direction":"Persoon → Woning","inverse":["bewoond door"]}
+{"kind":"R","name":"Gevestigd in","definition":"Een organisatie heeft hier een vestiging.","aliases":["is gevestigd in"],"direction":"Organisatie → Plaats","inverse":[]}
+{"kind":"R","name":"Ligt in","definition":"De locatie ligt binnen een groter gebied.","aliases":["gelegen in","bevindt zich in"],"direction":"Gebouw → Wijk","inverse":[]}
+{"kind":"R","name":"Ligt aan","definition":"Een gebouw of terrein ligt direct aan een weg of water.","aliases":["gelegen aan"],"direction":"Gebouw → Straat","inverse":[]}
+{"kind":"R","name":"Grenst aan","definition":"Twee gebieden delen een grens. Nabijheid alleen is onvoldoende.","aliases":[],"direction":"Perceel ↔ Perceel","inverse":[]}
+{"kind":"R","name":"Onderdeel van","definition":"Het eerste is een deel van het tweede.","aliases":["deel van","maakt deel uit van"],"direction":"Gebouw → Landgoed","inverse":[]}
+{"kind":"R","name":"Lid van","definition":"De bron noemt een lidmaatschap.","aliases":["is lid van"],"direction":"Persoon → Vereniging","inverse":[]}
+{"kind":"R","name":"Werkt bij","definition":"De bron verbindt een persoon aan een werkgever.","aliases":["werkte bij"],"direction":"Persoon → Bedrijf","inverse":[]}
+{"kind":"R","name":"Bestuurt","definition":"De eerste heeft een bestuurlijke functie bij de tweede.","aliases":[],"direction":"Persoon → Organisatie","inverse":[]}
+{"kind":"R","name":"Eigenaar van","definition":"De bron noemt eigendom. Bewoning alleen volstaat niet.","aliases":[],"direction":"Persoon → Perceel","inverse":["eigendom van","behoort toe aan"]}
+{"kind":"R","name":"Koopt","definition":"De koper verwerft het goed bij een verkoop.","aliases":[],"direction":"Persoon → Perceel","inverse":[]}
+{"kind":"R","name":"Verkoopt","definition":"De verkoper draagt het goed bij een verkoop over.","aliases":[],"direction":"Persoon → Perceel","inverse":[]}
+{"kind":"R","name":"Leent van","definition":"De lener staat vooraan, de uitlener achteraan.","aliases":[],"direction":"Persoon → Persoon","inverse":["leent aan"]}
+{"kind":"R","name":"Geschreven door","definition":"De tweede is de auteur van het werk.","aliases":[],"direction":"Artikel → Persoon","inverse":["schrijft","schreef"]}
+{"kind":"R","name":"Uitgegeven door","definition":"De tweede is de uitgever van de publicatie.","aliases":[],"direction":"Boek → Organisatie","inverse":["geeft uit","gaf uit"]}
+{"kind":"R","name":"Gepubliceerd in","definition":"Het artikel verscheen in deze uitgave.","aliases":[],"direction":"Artikel → Krant","inverse":[]}
+{"kind":"R","name":"Gaat over","definition":"Het tweede is onderwerp van het eerste.","aliases":["beschrijft","heeft betrekking op"],"direction":"Document → Persoon","inverse":[]}
+{"kind":"R","name":"Beeldt af","definition":"Het onderwerp is zichtbaar op de afbeelding.","aliases":["toont"],"direction":"Foto → Gebouw","inverse":["afgebeeld op"]}
+{"kind":"R","name":"Gemaakt door","definition":"De tweede vervaardigde het eerste.","aliases":["vervaardigd door"],"direction":"Voorwerp → Persoon","inverse":["maakt"]}
+{"kind":"R","name":"Gefotografeerd door","definition":"De tweede maakte de opname.","aliases":[],"direction":"Foto → Persoon","inverse":[]}
+{"kind":"R","name":"Gebouwd door","definition":"De tweede bouwde het eerste.","aliases":[],"direction":"Gebouw → Bedrijf","inverse":[]}
+{"kind":"R","name":"Vindt plaats in","definition":"De gebeurtenis speelt zich hier af.","aliases":["vond plaats in"],"direction":"Gebeurtenis → Locatie","inverse":[]}
+{"kind":"R","name":"Neemt deel aan","definition":"De eerste was deelnemer aan de gebeurtenis.","aliases":[],"direction":"Persoon → Gebeurtenis","inverse":[]}
+{"kind":"R","name":"Broer of zus van","definition":"De bron noemt een broer of zus. Bewaar de precieze aanduiding bij de bron.","aliases":["Broer van","zus van"],"direction":"Persoon ↔ Persoon","inverse":[]}
+{"kind":"R","name":"Organiseert","definition":"De eerste organiseert de gebeurtenis. Deelname alleen zegt daar niets over.","aliases":[],"direction":"Organisatie → Gebeurtenis","inverse":["georganiseerd door"]}
+{"kind":"R","name":"Gevonden op","definition":"Verbindt een voorwerp met de vindplaats. De huidige bewaarplaats kan elders zijn.","aliases":["aangetroffen op"],"direction":"Voorwerp → Locatie","inverse":[]}
+{"kind":"R","name":"Reproductie van","definition":"Verbindt een kopie met een herkenbaar origineel.","aliases":[],"direction":"Afbeelding → Afbeelding","inverse":[]}
+{"kind":"R","name":"Volgt onderwijs aan","definition":"De persoon was leerling aan deze school. Bewaar de periode als die bekend is.","aliases":["was leerling van","Oud-leerling van"],"direction":"Persoon → School","inverse":[]}

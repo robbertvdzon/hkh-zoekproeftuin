@@ -31,8 +31,9 @@ internal class JdbcTypeRepository(private val db: JdbcTemplate) : TypeRepository
         for (hit in hits) {
             val inserted = db.update("""
                 insert into ontology_field_hit(source_id,field,value,type_id)
-                select ?,?,?,id from ontology_type where kind=? and name=? and origin is null
-            """, sourceId, hit.field, hit.value, hit.kind, hit.name)
+                select ?,?,?,id from ontology_type where kind=? and origin is null
+                and (name=? or exists(select from unnest(aliases) a where lower(a)=lower(?)))
+            """, sourceId, hit.field, hit.value, hit.kind, hit.name, hit.name)
             check(inserted == 1)
         }
     }

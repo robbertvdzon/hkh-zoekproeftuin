@@ -55,3 +55,13 @@ X-HKH: local
 Content-Type: application/json
 
 < ./prive/o11/plan.json
+
+### Proef 12 – platte lijst met 350 nieuwe bronnen
+GET http://127.0.0.1:8102/api/ontology
+
+### Bereid proef 12 voor in een lege database. De lokale loting bevat de bronsleutels.
+POST http://127.0.0.1:8102/api/ontology/prepare
+X-HKH: local
+Content-Type: application/json
+
+< ./prive/o12/plan.json

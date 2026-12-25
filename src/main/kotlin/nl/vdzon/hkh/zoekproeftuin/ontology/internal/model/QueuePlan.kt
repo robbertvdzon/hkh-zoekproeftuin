@@ -5,5 +5,6 @@ internal data class QueuePlan(
     val interval: Int,
     val budget: Long,
     val separateFields: Boolean = false,
-    val collectionRules: Boolean = false
+    val collectionRules: Boolean = false,
+    val flatList: Boolean = false
 )

@@ -38,6 +38,7 @@ internal class Classification(private val repository: TypeRepository, private va
     private fun save(job: Job,hit: Hit,known: List<ArchiveType>) {
         val source = requireNotNull(job.source)
         hit.verify(source.text)
+        require(!job.flatList || hit.parent == null) { "niveau" }
         val id = resolve(job.id,hit,known)
         val type = known.find { it.id==id }
         val inverse = type?.inverse.orEmpty().any { it.equals(hit.term,true) }

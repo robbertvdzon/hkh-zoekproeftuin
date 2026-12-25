@@ -26,8 +26,7 @@ def public_text(collection, header, row):
     return ' | '.join(parts)
 
 
-def sample():
-    rng = random.Random(42026)
+def sample_pool():
     totals = {c: 0 for c in FIELDS}
     eligible = {c: [] for c in FIELDS}
     lines = subprocess.check_output(['tools/sql','nieuw','-Atq','-c',QUERY]).decode().splitlines()
@@ -41,6 +40,12 @@ def sample():
         text = public_text(collection, header.split('\t'), row)
         if text and not re.search(r'@|https?://|www\.', text, re.I):
             eligible[collection].append([key, text])
+    return eligible, totals
+
+
+def sample():
+    rng = random.Random(42026)
+    eligible, totals = sample_pool()
     result = {}
     for c, rows in eligible.items():
         rows.sort(key=lambda r: len(r[1]))

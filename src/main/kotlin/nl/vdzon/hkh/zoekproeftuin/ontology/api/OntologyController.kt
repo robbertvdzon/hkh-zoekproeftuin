@@ -22,7 +22,7 @@ internal class OntologyController(
             return ResponseEntity.badRequest().build<Void>()
         }
         if (budget<=0 || plan.size<=0 || plan.interval<=0) return ResponseEntity.badRequest().build<Void>()
-        val planned = queue.prepare(plan.size,plan.interval, budget, plan.replayIds, plan.separateFields, plan.collectionRules)
+        val planned = queue.prepare(plan.size,plan.interval, budget, plan.replayIds, plan.separateFields, plan.collectionRules, plan.flatList)
         return ResponseEntity.status(if (planned) 201 else 409).body(service.progress())
     }
 

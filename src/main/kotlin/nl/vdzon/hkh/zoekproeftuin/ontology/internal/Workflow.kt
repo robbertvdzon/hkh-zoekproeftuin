@@ -1,6 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
 import java.util.UUID
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.PromptType
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.collections.CollectionExtractor
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.FieldHit
 import nl.vdzon.hkh.zoekproeftuin.ontology.Ontology
@@ -103,9 +104,14 @@ internal class Workflow(
         log.info("stap=controle_overgeslagen positie={} wijzigingen=0", run.processed)
     }
 
+    private fun promptTypes(run: Run): List<Any> {
+        val types = classification.types()
+        return if (run.flatList) types.map(::PromptType) else types
+    }
+
     private fun planReview(run: Run, proposals: List<Proposal>): Job? {
-        val input = ReviewInput(proposals, classification.types())
-        val request = Reservation(run.processed, Model.ASTRA, Model.ASTRA.request(input, json))
+        val input = ReviewInput(proposals, promptTypes(run))
+        val request = Reservation(run.processed, Model.ASTRA, Model.ASTRA.request(input, json, flatList = run.flatList))
         return reserve(run, request)
     }
 
@@ -120,8 +126,8 @@ internal class Workflow(
             return null
         }
 
-        val input = ClassificationInput(source.text, classification.types())
-        val body = Model.TERRA.request(input, json, extractor?.instructions().orEmpty())
+        val input = ClassificationInput(source.text, promptTypes(run))
+        val body = Model.TERRA.request(input, json, extractor?.instructions().orEmpty(), run.flatList)
         val request = Reservation(run.nextPosition, Model.TERRA, body)
         return reserve(run, request, source, evidence)
     }
@@ -144,7 +150,7 @@ internal class Workflow(
         val id = calls.reserve(MDC.get("queryId"), request)
         log.info("stap=gereserveerd aanvraag={} positie={} model={} microUsd={}",
             id, request.position, request.model, request.amount)
-        return Job(id, request, source, evidence)
+        return Job(id, request, source, evidence, run.flatList)
     }
 
     /** Ook een onvolledig antwoord kan geld kosten. Bewaar het vóór de inhoudelijke controle. */

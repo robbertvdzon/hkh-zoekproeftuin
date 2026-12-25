@@ -7,7 +7,8 @@ internal data class Run(
     val progress: OntologyProgress,
     val reviewed: Int,
     val separateFields: Boolean = false,
-    val collectionRules: Boolean = false
+    val collectionRules: Boolean = false,
+    val flatList: Boolean = false
 ) {
     val processed = progress.processed
     val nextPosition = processed + 1

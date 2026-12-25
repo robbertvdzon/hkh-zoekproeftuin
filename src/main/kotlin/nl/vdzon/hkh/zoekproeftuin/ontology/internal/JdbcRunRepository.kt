@@ -15,10 +15,27 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
     override fun lockState() = db.queryForObject("select state from ontology_run for update", String::class.java)!!
 
     override fun prepare(plan: QueuePlan) {
+        if (plan.flatList) installFlatList()
         val positions = plan.sourceIds.mapIndexed { index, id -> arrayOf<Any>(index + 1, id) }
         db.batchUpdate("insert into ontology_queue(position,source_id) values (?,?)", positions)
-        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?,separate_fields=?,collection_rules=?",
-            plan.interval, plan.budget, plan.separateFields, plan.collectionRules)
+        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?,separate_fields=?,collection_rules=?,flat_list=?",
+            plan.interval, plan.budget, plan.separateFields, plan.collectionRules, plan.flatList)
+    }
+
+    /** Alleen binnen de vergrendelde voorbereiding van een lege proef. */
+    private fun installFlatList() {
+        check(lockState() == "DRAFT")
+        val lines = requireNotNull(javaClass.getResource("/startlist.jsonl")).readText().lines()
+        val rows = lines.filter(String::isNotBlank).map { arrayOf<Any>(it) }
+        check(rows.isNotEmpty())
+        db.update("delete from ontology_type")
+        db.batchUpdate("""
+            insert into ontology_type(kind,name,definition,aliases,direction,reverse_terms)
+            select kind,name,definition,aliases,direction,inverse
+            from jsonb_to_record(?::jsonb) as t(
+                kind text,name text,definition text,aliases text[],direction text,inverse text[]
+            )
+        """, rows)
     }
 
     override fun resume(): Boolean = db.update("""
@@ -61,7 +78,7 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
     }
 
     override fun current(): Run = db.queryForObject("""
-        select state,every_n,budget,issue,reviewed,separate_fields,collection_rules,
+        select state,every_n,budget,issue,reviewed,separate_fields,collection_rules,flat_list,
           (select count(*) from ontology_queue where completed) as processed,
           (select count(*) from ontology_queue) as planned,
           spent,reserved,tokens_in,tokens_out,elapsed
@@ -83,6 +100,7 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
             elapsedMs = row.getLong("elapsed"),
             issue = row.getString("issue")
         )
-        Run(progress, row.getInt("reviewed"), row.getBoolean("separate_fields"), row.getBoolean("collection_rules"))
+        Run(progress, row.getInt("reviewed"), row.getBoolean("separate_fields"), row.getBoolean("collection_rules"),
+            row.getBoolean("flat_list"))
     }!!
 }

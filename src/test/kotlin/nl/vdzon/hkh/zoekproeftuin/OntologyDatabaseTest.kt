@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin
 
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.FieldHit
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Reservation
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.*
 import nl.vdzon.hkh.zoekproeftuin.source.internal.PublicSourceReader
@@ -33,6 +34,38 @@ class OntologyDatabaseTest {
         JdbcRunRepository(db), JdbcCallRepository(db), PublicSourceReader(db), types,
         Review(JdbcReviewRepository(db), json, types), client, json, tx
     )
+
+    @Test
+    fun `platte lijst koppelt veldnamen en zoektermen aan hetzelfde type en telt unieke bronnen`() {
+        Flyway.configure().dataSource(source).load().migrate()
+        tx.executeWithoutResult { status ->
+            status.setRollbackOnly()
+            insertSource(1, "voorhamer")
+            db.update("delete from ontology_queue")
+            val runs = JdbcRunRepository(db)
+            val planner = QueuePreparation(runs, PublicSourceReader(db), json)
+            assertTrue(planner.prepare(1, 1, 2000000, listOf("test/1"), false, false, flatList = true))
+            val initial = types.types()
+            assertTrue(runs.current().flatList)
+            assertEquals(mapOf("E" to 55,"G" to 31,"R" to 33), initial.groupingBy { it.kind }.eachCount())
+            assertTrue(initial.all { it.parent == null && it.sources == 0L })
+            val fields = listOf(
+                FieldHit("straat", "Testweg", "E", "Straat"),
+                FieldHit("jaar", "1910", "G", "Publicatie"),
+                FieldHit("vorm", "krantenartikel", "E", "Krantenartikel")
+            )
+            types.storeFields("test/1", fields)
+            messages.add("""{"hits":[{"kind":"E","id":null,"name":"Voorhamer","definition":"Hamer",
+                "term":"voorhamer","quote":"voorhamer"}]}""")
+            assertTrue(worker.setRunning(true))
+            worker.tick()
+            worker.tick()
+            assertEquals("DONE", worker.progress().state)
+            val found = types.types().filter { it.sources > 0 }
+            assertEquals(setOf("Weg", "Verschijning", "Artikel", "Hamer"), found.map { it.name }.toSet())
+            assertTrue(found.all { it.sources == 1L })
+        }
+    }
 
     @Test
     fun `collectieproef bewaart rollen lokaal en stuurt uitsluitend de vrije tekst met de juiste prompt`() {
