@@ -3,7 +3,12 @@ package nl.vdzon.hkh.zoekproeftuin.ontology.internal.model
 import nl.vdzon.hkh.zoekproeftuin.ontology.model.OntologyProgress
 
 /** De wachtrij begint bij positie 1. Na de laatste bron volgt nog één controle. */
-internal data class Run(val progress: OntologyProgress, val reviewed: Int, val separateFields: Boolean = false) {
+internal data class Run(
+    val progress: OntologyProgress,
+    val reviewed: Int,
+    val separateFields: Boolean = false,
+    val collectionRules: Boolean = false
+) {
     val processed = progress.processed
     val nextPosition = processed + 1
     val allSourcesRead = processed == progress.planned

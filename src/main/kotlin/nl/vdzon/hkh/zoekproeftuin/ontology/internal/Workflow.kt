@@ -1,6 +1,8 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
 import java.util.UUID
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.collections.CollectionExtractor
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.FieldHit
 import nl.vdzon.hkh.zoekproeftuin.ontology.Ontology
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.ClassificationInput
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Job
@@ -110,19 +112,31 @@ internal class Workflow(
     private fun planNextSource(run: Run): Job? {
         val id = runs.pendingSourceId(run.nextPosition)
         val source = requireNotNull(sources.findPublicText(id, run.separateFields))
+        val extractor = if (run.collectionRules) CollectionExtractor.forCollection(source.collection) else null
+        val evidence = extractor?.extractMetadata(source) ?: FieldRules.extract(source.fields)
+        log.info("stap=veldregels positie={} collectie={} treffers={}", run.nextPosition, source.collection, evidence.size)
         if (source.text.isBlank()) {
-            classification.storeFields(source)
-            runs.markProcessed(run.nextPosition)
-            runs.recordGrowth(run.nextPosition)
-            log.info("stap=alleen_velden positie={}", run.nextPosition)
+            finishLocalSource(id, run.nextPosition, evidence)
             return null
         }
+
         val input = ClassificationInput(source.text, classification.types())
-        val request = Reservation(run.nextPosition, Model.TERRA, Model.TERRA.request(input, json))
-        return reserve(run, request, source)
+        val body = Model.TERRA.request(input, json, extractor?.instructions().orEmpty())
+        val request = Reservation(run.nextPosition, Model.TERRA, body)
+        return reserve(run, request, source, evidence)
     }
 
-    private fun reserve(run: Run, request: Reservation, source: PublicSource? = null): Job? {
+    /** Zonder vrije tekst volstaan de veldregels en is geen reservering nodig. */
+    private fun finishLocalSource(id: String, position: Int, evidence: List<FieldHit>) {
+        classification.storeFields(id, evidence)
+        runs.markProcessed(position)
+        runs.recordGrowth(position)
+        log.info("stap=alleen_velden positie={}", position)
+    }
+
+    private fun reserve(
+        run: Run, request: Reservation, source: PublicSource? = null, evidence: List<FieldHit> = emptyList()
+    ): Job? {
         if (!run.canReserve(request.amount)) {
             runs.pause("Budget bereikt")
             return null
@@ -130,7 +144,7 @@ internal class Workflow(
         val id = calls.reserve(MDC.get("queryId"), request)
         log.info("stap=gereserveerd aanvraag={} positie={} model={} microUsd={}",
             id, request.position, request.model, request.amount)
-        return Job(id, request, source)
+        return Job(id, request, source, evidence)
     }
 
     /** Ook een onvolledig antwoord kan geld kosten. Bewaar het vóór de inhoudelijke controle. */
@@ -152,7 +166,7 @@ internal class Workflow(
     private fun finish(job: Job, content: String) {
         when (job.model) {
             Model.TERRA -> {
-                classification.storeFields(requireNotNull(job.source))
+                classification.storeFields(requireNotNull(job.source).id, job.evidence)
                 classification.apply(job, content)
                 runs.markProcessed(job.position)
             }

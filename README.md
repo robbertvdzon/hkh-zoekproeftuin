@@ -36,7 +36,7 @@ Stop met Ctrl+C en `docker compose stop`. Het volume blijft bewaard.
 
 Start één webapp. De oude opstartprofielen zijn vervangen door REST-calls.
 [proeftuin.http](proeftuin.http) bevat de verzoeken voor IntelliJ. Standaard luistert
-de app op 8097. Het HTTP-bestand wijst naar proef 09 op 8100. Proef 08 draait op 8099. Pas @base aan voor de standaardpoort.
+de app op 8097. Het HTTP-bestand wijst naar proef 11 op 8101. Proef 08 draait op 8099 en proef 09 op 8100. Pas @base aan voor de standaardpoort.
 De twee onderstaande shellscripts zijn kleine REST-clients en gebruiken HKH_PORT.
 
 De zeven Windows-1252-bestanden blijven buiten Git. [ExportLayout](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/ExportLayout.kt)
@@ -164,6 +164,59 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
 - De veldcontrole gebruikt de oude synoniemenlijst. Bij Terra komt in drie
   extra hypotheekakten de gebeurtenis hypotheekverstrekking voor. De primaire
   score blijft ongewijzigd. Controleer dit lokaal in de transcriptieantwoorden.
+
+## Proef 11 — zeven extractors met één ontologie
+
+[Vergelijk proeven 08, 09 en 11](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef11.html).
+De lijst met actieve typen na Astra beantwoordt een andere vraag dan het aantal bronnen
+dat vóór de controle bij een bestaand type werd gevonden. Daarom tonen we beide metingen.
+
+### Lees de code in deze volgorde
+
+1. [CollectionExtractor](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/collections/CollectionExtractor.kt)
+   kiest op collectienaam één van zeven implementaties. Iedere implementatie beschrijft de regels
+   voor die collectie. Bekijk bijvoorbeeld de [transcripties](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/collections/TranscriptieExtractor.kt).
+2. [PublicSourceReader](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/PublicSourceReader.kt)
+   levert de vrije tekst en de vaste velden apart aan. De aanvullende velden voor de zeven regels
+   staan in localFields. De titel en omschrijving vormen samen het enige tekstveld voor Terra.
+3. [Metadata](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/collections/Metadata.kt)
+   bewaart bij elk kandidaat-type de onderbouwende kolom en waarde. De broncollectie kan zelf
+   het type Afbeelding of Voorwerp onderbouwen. Namen zijn voorlopige aanwijzingen.
+4. [Workflow.planNextSource](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Workflow.kt)
+   slaat bronnen zonder vrije tekst direct op. Anders krijgt Terra de lijst, de vrije tekst en
+   [de instructie van die collectie](src/main/resources/prompts/collections). De instructie voor
+   bidprentjes wordt in deze proef nooit verzonden. Voorstellen komen uit de tekstverwerking.
+   De vaste regels selecteren uitsluitend bestaande starttypen.
+
+### Lokaal bekijken
+
+De afzonderlijke PostgreSQL-database ontology_11 bevat dezelfde 100 bronnen. De wachtrij
+is voorbereid via [proeftuin.http](proeftuin.http) met collectionRules op true. De server
+zet dan automatisch separateFields aan en bewaart de strategie in ontology_run.
+De optie staat standaard uit voor de oudere varianten. Een bestaande proef wordt niet opnieuw
+ingepland. Start een nieuwe betaalde proef alleen met een nieuw afgesproken maximumbudget.
+
+```sh
+java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --server.port=8101 \
+  --spring.datasource.url=jdbc:postgresql://127.0.0.1:54330/ontology_11
+```
+
+Open [Typen en bronnen](http://127.0.0.1:8101/ontologie.html). Zoek Persoon, open Bronnen
+en bewijs en klap de uitgeverscontrole uit. De originele kolomwaarde is alleen lokaal zichtbaar.
+De controle zoekt treffers die mogelijk een organisatienaam of een krant betreffen.
+
+```sh
+tools/sql proef11 -c "select kind,name,sources from ontology_counts where status='ACTIVE' and origin is not null order by sources desc"
+tools/sql proef11 -Atq <tools/ontology/audit_input.sql
+tools/sql proef11 -Atq <tools/ontology/audit_people.sql
+python3 -B tools/ontology/compare_collections.py > prive/vergelijking11.js
+diff -u docs/uitkomst11.js prive/vergelijking11.js
+```
+
+De meetcode controleert bronvolgorde, oorspronkelijke regels, velden, starttypen en prompts.
+De actieve typen worden vergeleken op categorie en naam. Een nieuwe naam moet vóór publicatie
+handmatig zijn goedgekeurd in tools/ontology/reviewed_labels.txt. Alleen generieke labels,
+aantallen en verbruik staan op Pages. De oorspronkelijke antwoorden blijven lokaal.
 
 ## Proef 10 — veldanalyse per collectie
 

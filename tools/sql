@@ -9,8 +9,9 @@ if [ -t 0 ] && [ -t 1 ]; then tty=-it; fi
 case "$database" in
   nieuw) container=$(docker compose ps -q database); user=proeftuin; db=proeftuin ;;
   proef09) container=$(docker compose ps -q database); user=proeftuin; db=ontology_09 ;;
+  proef11) container=$(docker compose ps -q database); user=proeftuin; db=ontology_11 ;;
   oud) container=hkh-zoekproeftuin-db; user=zoekproeftuin; db=hkh_zoekproeftuin ;;
-  *) echo "Gebruik: tools/sql [nieuw|proef09|oud] [psql-opties]" >&2; exit 2 ;;
+  *) echo "Gebruik: tools/sql [nieuw|proef09|proef11|oud] [psql-opties]" >&2; exit 2 ;;
 esac
 exec docker exec "$tty" -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=15000' \
   "$container" psql -X -v ON_ERROR_STOP=1 -U "$user" -d "$db" "$@"

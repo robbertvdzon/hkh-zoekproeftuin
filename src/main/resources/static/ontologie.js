@@ -30,7 +30,19 @@ function expandable(title,path,render){
 function request(id,title){
     return expandable(title,'/calls/'+id,(row,data)=>row.append(tag('pre',JSON.stringify(data[0],null,2))))
 }
-function evidence(row,hits){
+function evidence(row,hits,type){
+    if (type.name === 'Persoon') {
+        const publishers = hits.filter(h => ['9:Uitgever','24:Uitgever'].includes(h.field))
+        if (publishers.length) {
+            const review = details('Controleer persoonsherkenning bij uitgevers ('+publishers.length+')')
+            for (const hit of publishers) {
+                const other = hits.some(h => h.source_id === hit.source_id && !publishers.includes(h))
+                review.append(tag('p',hit.source_id+' · '+(other?'ook ander bewijs':'alleen uitgeversveld')),
+                    tag('blockquote',hit.evidence))
+            }
+            row.append(review)
+        }
+    }
     if(!hits.length) row.append(tag('p','Nog geen bewijs.'))
     for(const h of hits) {
         row.append(tag('p',h.source_id+' · '+h.title),tag('blockquote',h.evidence),
@@ -47,12 +59,12 @@ function branch(type,term,opened){
     const row=details(type.name+' · '+type.sources+status)
     row.dataset.id=type.id
     row.open=!!term || opened.has(String(type.id))
-    row.append(tag('p',type.definition))
+    row.append(tag('small',type.origin == null ? 'Startlijst' : 'Voorgesteld bij aanvraag '+type.origin),tag('p',type.definition))
     if(type.direction) row.append(tag('p','Voorbeeldrichting · '+type.direction))
     if(inverse) row.append(tag('p','Omgekeerd · '+inverse))
     if(aliases) row.append(tag('p','Ook bekend als '+aliases))
     if(type.merged_into) row.append(tag('p','Samengevoegd met type '+type.merged_into))
-    row.append(expandable('Bronnen en bewijs','/types/'+type.id,evidence),...children)
+    row.append(expandable('Bronnen en bewijs','/types/'+type.id,(node,hits)=>evidence(node,hits,type)),...children)
     return row
 }
 function tree(){

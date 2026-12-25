@@ -8,5 +8,6 @@ internal data class Plan(
     val size: Int = 100,
     val interval: Int = 100,
     val replayIds: List<String>? = null,
-    val separateFields: Boolean = false
+    val separateFields: Boolean = false,
+    val collectionRules: Boolean = false
 )

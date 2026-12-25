@@ -17,8 +17,8 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
     override fun prepare(plan: QueuePlan) {
         val positions = plan.sourceIds.mapIndexed { index, id -> arrayOf<Any>(index + 1, id) }
         db.batchUpdate("insert into ontology_queue(position,source_id) values (?,?)", positions)
-        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?,separate_fields=?",
-            plan.interval, plan.budget, plan.separateFields)
+        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?,separate_fields=?,collection_rules=?",
+            plan.interval, plan.budget, plan.separateFields, plan.collectionRules)
     }
 
     override fun resume(): Boolean = db.update("""
@@ -61,7 +61,7 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
     }
 
     override fun current(): Run = db.queryForObject("""
-        select state,every_n,budget,issue,reviewed,separate_fields,
+        select state,every_n,budget,issue,reviewed,separate_fields,collection_rules,
           (select count(*) from ontology_queue where completed) as processed,
           (select count(*) from ontology_queue) as planned,
           spent,reserved,tokens_in,tokens_out,elapsed
@@ -83,6 +83,6 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
             elapsedMs = row.getLong("elapsed"),
             issue = row.getString("issue")
         )
-        Run(progress, row.getInt("reviewed"), row.getBoolean("separate_fields"))
+        Run(progress, row.getInt("reviewed"), row.getBoolean("separate_fields"), row.getBoolean("collection_rules"))
     }!!
 }

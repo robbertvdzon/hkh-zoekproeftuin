@@ -14,6 +14,7 @@ interface PublicSources {
     fun eligibleIds(excluded: Set<String>): Map<String,List<String>>
 
     /** Met separateFields bevat text uitsluitend vrije tekst (mogelijk leeg) en fields de vaste velden.
+     * localFields bevat aanvullende catalogusvelden voor lokale regels. Verstuur deze nooit naar het model.
      * Leest alleen toegestane velden van een beschreven interne bronsleutel.
      * Geeft null bij een ontbrekende bron, ontbrekend internetnummer, lege tekst of contactlink.
      */

@@ -16,8 +16,8 @@ internal enum class Model(val code: String, val input: Long, val output: Long, v
     fun cost(inTokens: Int, outTokens: Int) = input * inTokens + output * outTokens
     fun reserve(body: String) = cost(body.toByteArray().size + 512, limit)
 
-    fun request(data: Any, json: ObjectMapper): String {
-        val prompt = javaClass.getResource("/prompts/${name.lowercase()}.txt")!!.readText()
+    fun request(data: Any, json: ObjectMapper, instructions: String = ""): String {
+        val prompt = javaClass.getResource("/prompts/${name.lowercase()}.txt")!!.readText() + instructions
         val messages = listOf(mapOf("role" to "system","content" to prompt),
             mapOf("role" to "user","content" to json.writeValueAsString(data)))
         return json.writeValueAsString(mapOf(

@@ -1,0 +1,1 @@
+Museumobject. Herken het specifieke voorwerptype en expliciet gebruik, vervaardiging of herkomst. Materiaal en afmetingen zijn eigenschappen. Verwerving is geen vervaardiging.

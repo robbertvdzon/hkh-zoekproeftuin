@@ -35,6 +35,48 @@ class OntologyDatabaseTest {
     )
 
     @Test
+    fun `collectieproef bewaart rollen lokaal en stuurt uitsluitend de vrije tekst met de juiste prompt`() {
+        Flyway.configure().dataSource(source).load().migrate()
+        tx.executeWithoutResult { status ->
+            status.setRollbackOnly()
+            val header = MutableList(35) { "" }
+            val row = MutableList(35) { "" }
+            header[7] = "7:Auteur(s)"
+            header[24] = "24:Uitgever"
+            row[5] = "De molen"
+            row[6] = "Verbouwing"
+            row[7] = "Voorbeeld, Noor"
+            row[19] = "Interne aantekening"
+            row[21] = "1234"
+            row[24] = "Uitgeverij Test"
+            db.update("insert into source_record values ('test/1','artikelen','1',2,?,?,'test',true,'')",
+                header.joinToString("\t"), row.joinToString("\t"))
+
+            val runs = JdbcRunRepository(db)
+            val planner = QueuePreparation(runs, PublicSourceReader(db), json)
+            assertTrue(planner.prepare(1, 1, 2000000, listOf("test/1"), separateFields = false, collectionRules = true))
+            assertTrue(runs.current().collectionRules)
+            assertTrue(runs.current().separateFields)
+            messages.add("""{"hits":[]}""")
+            assertTrue(worker.setRunning(true))
+            worker.tick()
+            worker.tick()
+            assertEquals("DONE", worker.progress().state)
+
+            val request = db.queryForObject("select request::text from ontology_call", String::class.java)!!
+            val sent = json.readTree(request).path("messages")
+            assertTrue(sent.path(0).path("content").asString().contains("Artikel. Herken het onderwerp"))
+            val input = json.readTree(sent.path(1).path("content").asString())
+            assertEquals("De molen\nVerbouwing", input.path("text").asString())
+            for (privateValue in listOf("Voorbeeld, Noor", "Interne aantekening", "Uitgeverij Test")) {
+                assertFalse(request.contains(privateValue))
+            }
+            val found = types.types().filter { it.sources > 0 }.map { it.name }.toSet()
+            assertEquals(setOf("Persoon", "Organisatie", "Geschreven door", "Uitgegeven door"), found)
+        }
+    }
+
+    @Test
     fun `bidprentje krijgt veldbewijs zonder modelaanvraag en de volgende bron behoudt haar positie`() {
         Flyway.configure().dataSource(source).load().migrate()
         tx.executeWithoutResult { status ->

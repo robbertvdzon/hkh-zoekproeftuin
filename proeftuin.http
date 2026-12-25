@@ -1,5 +1,5 @@
 # IntelliJ HTTP Client. Start de app eerst. Pas de poort zo nodig aan.
-@base = http://127.0.0.1:8100
+@base = http://127.0.0.1:8101
 
 ### Bekijk voortgang, typen en controlebesluiten
 GET {{base}}/api/ontology
@@ -20,7 +20,7 @@ POST {{base}}/api/ontology/prepare
 X-HKH: local
 Content-Type: application/json
 
-{"size":100,"interval":100,"budgetUsd":10,"separateFields":true}
+{"size":100,"interval":100,"budgetUsd":10,"collectionRules":true}
 
 ### Start of hervat de betaalde proef
 POST {{base}}/api/ontology/control
@@ -45,10 +45,13 @@ GET {{base}}/api/ontology/types/1
 ### Bekijk de eerste proef naast de herhaling
 GET http://127.0.0.1:8099/api/ontology
 
+### Proef 09 met algemene veldregels
+GET http://127.0.0.1:8100/api/ontology
+
 ### Herhaal uitsluitend in een lege proef met geïmporteerde bronnen.
-# Gebruik een lokaal bestand met size, interval, budgetUsd, separateFields en replayIds.
+# Gebruik een lokaal bestand met size, interval, budgetUsd, collectionRules en replayIds.
 POST {{base}}/api/ontology/prepare
 X-HKH: local
 Content-Type: application/json
 
-< ./prive/o9/plan.json
+< ./prive/o11/plan.json

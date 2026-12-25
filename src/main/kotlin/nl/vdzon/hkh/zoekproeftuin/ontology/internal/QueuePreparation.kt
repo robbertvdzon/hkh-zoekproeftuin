@@ -16,17 +16,19 @@ internal class QueuePreparation(
     /** Reserveer één wachtrij in een lege proef. Selecteren kost geen tokens en start de worker niet. */
     @Transactional
     fun prepare(
-        size: Int, interval: Int, microUsd: Long, replayIds: List<String>?, separateFields: Boolean
+        size: Int, interval: Int, microUsd: Long, replayIds: List<String>?, separateFields: Boolean,
+        collectionRules: Boolean
     ): Boolean {
         require(size>0 && interval>0 && microUsd>0)
         if (runs.lockState() != "DRAFT") return false
+        val split = separateFields || collectionRules
         val ids = replayIds ?: interleave(sources.eligibleIds(previousSample()), size)
         if (replayIds != null) {
             if (ids.distinct().size != size) return false
-            if (ids.any { sources.findPublicText(it, separateFields) == null }) return false
+            if (ids.any { sources.findPublicText(it, split) == null }) return false
         }
         if (ids.size!=size) return false
-        runs.prepare(QueuePlan(ids, interval, microUsd, separateFields))
+        runs.prepare(QueuePlan(ids, interval, microUsd, split, collectionRules))
         LoggerFactory.getLogger(javaClass).info("stap=ingepland aantal={} interval={} microUsd={}",size,interval,microUsd)
         return true
     }

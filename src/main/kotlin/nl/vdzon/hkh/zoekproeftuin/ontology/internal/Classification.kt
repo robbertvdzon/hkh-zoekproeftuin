@@ -3,6 +3,7 @@ package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.ArchiveType
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Hit
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Job
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.FieldHit
 import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper
 
@@ -11,8 +12,8 @@ internal fun validLabel(value: String?) =
 
 @Component
 internal class Classification(private val repository: TypeRepository, private val json: ObjectMapper) {
-    fun storeFields(source: nl.vdzon.hkh.zoekproeftuin.source.model.PublicSource) {
-        repository.saveFields(source.id, FieldRules.extract(source.fields))
+    fun storeFields(sourceId: String, hits: List<FieldHit>) {
+        repository.saveFields(sourceId, hits)
     }
 
     fun types() = repository.types()

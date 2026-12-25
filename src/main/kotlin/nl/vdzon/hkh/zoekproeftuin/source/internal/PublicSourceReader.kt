@@ -75,5 +75,17 @@ internal fun splitSource(id: String, collection: String, header: String, line: S
         if (collection != "bidprent" && index in 5..6) free.add(value)
         else fixed[names[index]] = value
     }
-    return PublicSource(id, free.joinToString("\n"), fixed)
+    val localColumns = when (collection) {
+        "bidprent" -> listOf(5, 7, 11, 28)
+        "artikelen" -> listOf(22, 24)
+        "beeldbank" -> listOf(13)
+        "library" -> listOf(22)
+        else -> emptyList()
+    }
+    val localFields = localColumns.mapNotNull { index ->
+        val key = names.getOrNull(index) ?: return@mapNotNull null
+        val value = clean(values.getOrNull(index).orEmpty())
+        if (value.isBlank()) null else key to value
+    }.toMap()
+    return PublicSource(id, free.joinToString("\n"), fixed, collection, localFields)
 }
