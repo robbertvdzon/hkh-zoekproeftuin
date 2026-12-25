@@ -221,3 +221,18 @@ bronnen en modelantwoorden. Maak die database eenmalig en voer daarna de tests u
 docker compose exec -T database createdb -U proeftuin ontology_test_07
 HKH_TEST_DB=ontology_test_07 mvn clean verify
 ```
+
+### Drie startlijsten beoordelen
+
+De [entiteiten](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html#entiteiten),
+[gebeurtenissen](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html#gebeurtenissen)
+en [relaties](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html#relaties)
+hebben ieder een eigen tabblad. De laatste twee zijn concepten voor bespreking.
+De lokale verwerking blijft beperkt tot entiteittypen.
+
+De selectie in `docs/gebeurtenissen.js` en `docs/relaties.js` gebruikt de
+inventarisatie en de indelingsvoorstellen uit proef 04–06. We behouden onderscheid
+dat de beantwoording verandert, zoals koper en verkoper. Formuleringen van dezelfde
+gebeurtenis staan bij elkaar. De rubrieken zijn navigatiehulp. Richtingen zijn
+voorbeelden van het gewenste gebruik. Voor tellingen per formulering leest
+`docs/boom.js` de bestaande geaggregeerde labels van Opus, Terra en Sol.

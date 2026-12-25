@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Welke entiteittypen gebruiken we? · HKH</title>
+  <title>Drie startlijsten voor de kennisgraaf · HKH</title>
   <link rel="stylesheet" href="stijl.css?v=4">
   <style>
     main {max-width:820px;margin:3rem auto}
@@ -18,6 +18,17 @@
     button {background:var(--teal);color:white;cursor:pointer;margin:.35em 0}
     [id] {scroll-margin-top:6rem}
     @media(max-width:600px){nav{display:flex}#tree details{padding-left:.5rem}}
+    [role=tablist] {display:flex;gap:.3rem;border-bottom:1px solid var(--teal)}
+    [role=tab] {flex:1;background:transparent;color:var(--teal);font-weight:600;margin:0;border:0;border-radius:4px 4px 0 0;padding:.85rem .1rem}
+    [role=tab][aria-selected=true] {background:var(--teal);color:white}
+    [role=tab]:focus-visible {outline:3px solid var(--rust);outline-offset:-3px}
+    #panel h2 {margin-top:1rem}
+    #tree table {font-size:.83rem;margin:.75rem 0}
+    #tree td,#tree th {padding:.35rem;text-align:right}
+    #tree td:first-child,#tree th:first-child {text-align:left}
+    #tree .direction {color:var(--rust);font-weight:600}
+    #total {margin-left:.65rem}
+    @media(max-width:540px){[role=tab]{font-size:clamp(12px,3.55vw,16px);flex:auto}#tree table{font-size:.74rem}#tree td,#tree th{padding:.2rem .1rem}}
   </style>
 </head>
 <body>
@@ -26,18 +37,28 @@
 <main>
   <small>Proef 07 · Concept · 25 december 2026</small>
   <h1>Welke typen <em>houden we?</em></h1>
-  <p class="lead">Een school kan verhuizen terwijl het schoolgebouw blijft staan. Welke verschillen moeten we bewaren om historische vragen te beantwoorden?</p>
-  <p>Dit voorstel bouwt voort op de <a href="generatie.html#opschoning">eerdere modelvergelijking</a>. De 51 typen zijn een eerste selectie. Er is geen streefgetal. De 100 nieuwe bronnen zijn nog niet verwerkt.</p>
-  <h2 id="voorstel">Acht hoofdtypen en 43 subtypen</h2>
-  <p>Klap een type open voor de betekenis en eventuele synoniemen. De cijfers tonen in hoeveel van de eerdere 350 bronnen elk model precies dit label voorstelde. Een streepje bij Terra of Sol betekent nul of één keer. Varianten en onderliggende typen tellen niet mee. De nieuwe telling begint voor alle typen op nul.</p>
-  <label>Zoek een type of synoniem<input type="search" id="term" placeholder="Probeer woonhuis of school"></label>
-  <button id="expand">Alles uitklappen</button>
+  <p class="lead">Een boerderij is een entiteit. De verkoop is een gebeurtenis. Wie de boerderij verkocht en wie haar kocht, leggen we vast met relaties.</p>
+  <p>Deze drie conceptlijsten zijn gebaseerd op de <a href="generatie.html#opschoning">vergelijking van 350 bronnen</a>. Ze liggen voor ter beoordeling. De proef met 100 nieuwe bronnen is nog niet gestart.</p>
+  <div id="voorstel" role="tablist" aria-label="Startlijsten">
+    <button role="tab" id="entiteiten" aria-selected="true" aria-controls="panel">Entiteiten</button>
+    <button role="tab" id="gebeurtenissen" aria-selected="false" tabindex="-1" aria-controls="panel">Gebeurtenissen</button>
+    <button role="tab" id="relaties" aria-selected="false" tabindex="-1" aria-controls="panel">Relaties</button>
+  </div>
+  <div role="tabpanel" id="panel" aria-labelledby="entiteiten">
+  <h2 id="heading"></h2>
+  <p id="intro"></p>
+  <p id="method"></p>
+  <label>Zoek een type of variant<input type="search" id="term"></label>
+  <button id="expand">Alles uitklappen</button><small id="total" aria-live="polite"></small>
   <div id="tree"></div>
+  <div id="entityNotes">
   <p>Onder Locatie beginnen we met <strong>Water</strong>. Terra mag zelf subtypen voorstellen. In de eerdere proef gebruikte Opus één keer het label Water en elf keer het specifiekere Waterloop.</p>
   <h3>Hoe specifiek wordt een voorwerp?</h3>
   <p>Stel dat de eerste bron een voorhamer noemt. Terra mag dan onder Voorwerp het type Hamer voorstellen, met voorhamer als zoekvariant. Ook een houten hamer en een klauwhamer vallen onder Hamer. Astra controleert elke voorgestelde variant. De oorspronkelijke term blijft bij de bron staan.</p>
   <p>Zo kan de zoekfunctie later eerst alle hamers tonen en de precieze term per bron laten zien. Hamer is een voorbeeld in de prompt en staat nog niet in de startlijst.</p>
+  </div>
   <h2 id="keuzes">Welke keuzes willen we samen maken?</h2>
+  <div id="entityQuestions">
   <article>
     <h3>Wanneer bedoelen we hetzelfde?</h3>
     <p>Voorgesteld zijn bedrijf en onderneming, perceel en grondperceel, woning en woonhuis, kaart en landkaart, ansichtkaart en prentbriefkaart. Kaart betekent hier uitsluitend een geografische kaart. Verwijs bij twijfel naar de bron.</p>
@@ -51,14 +72,34 @@
     <h3>Gebouw, organisatie of terrein?</h3>
     <p>Een school is de instelling, een schoolgebouw het pand. Een boerderij duidt hier het gebouw aan. Voor de exploitant gebruiken we bedrijf of persoon. Een landgoed is een locatie die meerdere gebouwen kan omvatten.</p>
   </article>
+  </div>
+  <div id="eventQuestions" hidden>
+    <article><h3>Wanneer is iets echt gebeurd?</h3>
+      <p>Een bouwplan bewijst geen bouw. Mijn voorstel is een besluit of plan apart te houden totdat een bron de uitvoering bevestigt. Willen we besluiten zelf ook als gebeurtenis kunnen vinden?</p></article>
+    <article><h3>Eén verkoop of twee gebeurtenissen?</h3>
+      <p>Koop en verkoop beschrijven dezelfde transactie vanuit twee kanten. Ik stel één gebeurtenis voor met afzonderlijke rollen voor koper en verkoper. De datum van een akte kan afwijken van de overdrachtsdatum.</p></article>
+    <article><h3>Is een hypotheek ook een lening?</h3>
+      <p>Ik houd lening en hypotheekvestiging apart. De modellen noemden ook hypotheekverlening en hypotheekverstrekking. Zonder context is onduidelijk of die woorden de lening of het vestigen van het recht beschrijven.</p></article>
+  </div>
+  <div id="relationQuestions" hidden>
+    <article><h3>Kunnen we de richting omdraaien?</h3>
+      <p>Alle drie de modellen keerden ‘kind van’ om naar ‘ouder van’. Bij ‘gehuwd met’ maakt de volgorde niet uit. ‘Koopt’ en ‘verkoopt’ verbinden juist verschillende personen met hetzelfde goed.</p></article>
+    <article><h3>Wat hoort bij het voorwerp zelf?</h3>
+      <p>Ik stel voor ‘gemaakt van’ vast te leggen als materiaal. ‘Gemaakt door’ verbindt het werk aan een maker. Willen we ook kunnen doorklikken van een materiaal naar andere voorwerpen?</p></article>
+    <article><h3>Welke relaties gelden wanneer?</h3>
+      <p>Bewoning en eigendom kunnen veranderen. Mijn voorstel is alleen een begin- of einddatum vast te leggen als de bron die noemt. Een oude koopakte zegt niets over de huidige eigenaar.</p></article>
+  </div>
+  </div>
   <h2 id="proef">Hoe toetsen we dit?</h2>
-  <p>Na beoordeling van de lijst en het budget leest Terra één nieuwe bron per keer. Alleen letterlijke bewijsfragmenten tellen mee. Nieuwe typen komen voorlopig in de lijst. Een nieuw synoniem wacht op controle.</p>
+  <p>Alleen de entiteittypen staan nu in de lokale database. Gebeurtenissen en relaties zijn voorstellen voor later. Na beoordeling van de entiteittypen en het budget leest Terra één nieuwe bron per keer. Alleen letterlijke bewijsfragmenten tellen mee. Nieuwe typen komen voorlopig in de lijst. Een nieuw synoniem wacht op controle.</p>
   <p>Astra beoordeelt wijzigingen na 100 bronnen of aan het einde van een kortere reeks. We volgen nieuwe typen, synoniemen, afwijzingen, samenvoegingen, twijfelgevallen en kosten. De bronkoppelingen blijven lokaal beschikbaar voor handmatige controle.</p>
   <a href="#voorstel">Terug naar de typen ↑</a>
 </main>
 <script src="typen.js"></script>
 <script src="extra.js"></script>
 <script src="startlijst.js?v=2"></script>
-<script src="boom.js"></script>
+<script src="gebeurtenissen.js"></script>
+<script src="relaties.js"></script>
+<script src="boom.js?v=3"></script>
 </body>
 </html>
