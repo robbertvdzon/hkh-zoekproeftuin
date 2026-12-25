@@ -1,45 +1,17 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.ArchiveType
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Hit
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Job
 import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper
-
-internal data class ArchiveType(
-    val id: Long, val kind: String, val name: String, val parent: Long?, val aliases: List<String>,
-    val definition: String, val status: String, val sources: Long,
-    val direction: String?, val inverse: List<String>
-)
-
-internal data class Hit(
-    val id: Long?, val term: String, val quote: String, val alias: String? = null,
-    val name: String? = null, val parent: Long? = null, val definition: String? = null,
-    val kind: String, val direction: String? = null, val reversed: Boolean = false
-) {
-    fun verify(text: String) {
-        require(kind in setOf("E","G","R")) { "categorie" }
-        require(term.isNotBlank() && term.length<=100 && term in quote) { "term" }
-        require(quote.length<=400 && '\n' !in quote && quote in text) { "citaat" }
-        require(alias==null || (!reversed && alias==term && validLabel(alias))) { "alias" }
-        require(!reversed || kind=="R") { "richting" }
-        if (id!=null) {
-            require(name==null && parent==null && definition==null && direction==null) { "bestaand" }
-            return
-        }
-        require(validLabel(name) && !definition.isNullOrBlank() && definition.length<=240) { "type" }
-        require(kind=="E" || parent==null) { "niveau" }
-        if (kind=="R") {
-            require(direction!=null && direction.split('→','↔').let { parts ->
-                parts.size==2 && parts.all { validLabel(it.trim()) }
-            }) { "richting" }
-        } else require(direction==null) { "richting" }
-    }
-}
 
 internal fun validLabel(value: String?) =
     value!=null && value.trim()==value && Regex("[\\p{L}][\\p{L} '’-]{0,69}").matches(value)
 
 @Component
 internal class Classification(private val repository: TypeRepository, private val json: ObjectMapper) {
-    fun storeFields(source: nl.vdzon.hkh.zoekproeftuin.source.PublicSource) {
+    fun storeFields(source: nl.vdzon.hkh.zoekproeftuin.source.model.PublicSource) {
         repository.saveFields(source.id, FieldRules.extract(source.fields))
     }
 

@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.api
 
+import nl.vdzon.hkh.zoekproeftuin.extraction.api.model.ImportRequest
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.ImportCommand
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.LocalTrial
 import org.springframework.beans.factory.annotation.Value
@@ -8,8 +9,6 @@ import org.springframework.web.bind.annotation.*
 import org.springframework.web.server.ResponseStatusException
 import java.nio.file.Files
 import java.nio.file.Path
-
-internal data class ImportRequest(val includeCachedAnalyses: Boolean = false)
 
 /** Beide lokale opdrachten wachten op voltooiing. Alleen de server kiest de bestandspaden. */
 @RestController

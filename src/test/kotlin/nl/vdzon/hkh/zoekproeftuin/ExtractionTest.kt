@@ -2,8 +2,8 @@ package nl.vdzon.hkh.zoekproeftuin
 
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.EvidenceCheck
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.MemorialDates
-import nl.vdzon.hkh.zoekproeftuin.extraction.internal.Proposal
-import nl.vdzon.hkh.zoekproeftuin.source.SourceRecord
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.Proposal
+import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
 import nl.vdzon.hkh.zoekproeftuin.source.internal.ExportLayout
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test

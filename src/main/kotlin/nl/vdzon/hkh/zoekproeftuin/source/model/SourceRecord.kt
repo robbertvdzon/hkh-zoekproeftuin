@@ -1,4 +1,4 @@
-package nl.vdzon.hkh.zoekproeftuin.source
+package nl.vdzon.hkh.zoekproeftuin.source.model
 
 /**
  * Eén beschreven catalogusrecord. [text] volgt de leesversie uit module 3.

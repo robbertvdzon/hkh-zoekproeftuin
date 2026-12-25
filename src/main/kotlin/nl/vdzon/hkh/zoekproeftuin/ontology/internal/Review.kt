@@ -1,13 +1,12 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.ArchiveType
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Decision
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Job
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Proposal
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Verdicts
 import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper
-
-internal data class Verdicts(val decisions: List<Decision>)
-internal data class Decision(
-    val id: Long, val action: String, val reason: String, val target: Long? = null, val name: String? = null
-)
-internal data class Proposal(val type: Long, val alias: String?, val evidence: String)
 
 @Component
 internal class Review(

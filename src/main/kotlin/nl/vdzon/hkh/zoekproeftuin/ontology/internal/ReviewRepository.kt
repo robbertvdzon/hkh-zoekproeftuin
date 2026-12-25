@@ -1,57 +1,34 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
-import org.springframework.jdbc.core.JdbcTemplate
-import org.springframework.stereotype.Repository
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Decision
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Proposal
 
-/** Open voorstellen en de wijzigingen die na lokale validatie zijn toegestaan. */
-@Repository
-internal class ReviewRepository(private val db: JdbcTemplate) {
-    // Eén letterlijk voorbeeld per nieuw type of alias. De complete bewijslijst blijft lokaal.
-    fun changes() = db.query("""
-        select distinct on (h.type_id,h.proposed_alias) h.type_id,h.proposed_alias,h.evidence
-        from ontology_hit h join ontology_call c on c.id=h.call_id
-        join ontology_type t on t.id=h.type_id
-        where c.position>(select reviewed from ontology_run)
-          and (t.status='NEW' or h.proposed_alias is not null)
-        order by h.type_id,h.proposed_alias,h.id
-    """) { r,_ -> Proposal(r.getLong(1),r.getString(2),r.getString(3)) }
+/** Voorstellen en wijzigingen die de lokale controle hebben doorstaan. */
+internal interface ReviewRepository {
+    /** Lees één bewijsfragment per nieuw type of nieuwe zoekvariant sinds de vorige controle. */
+    fun changes(): List<Proposal>
 
-    fun available(kind: String,name: String) = db.queryForObject("""
-        select not exists(select from ontology_type t where kind=? and
-            (lower(name)=lower(?) or exists(select from unnest(t.aliases || t.reverse_terms) a where lower(a)=lower(?))))
-    """,Boolean::class.java,kind,name,name)==true
+    /** Controleer of de naam vrij is binnen deze categorie, inclusief zoekvarianten. */
+    fun available(kind: String, name: String): Boolean
 
-    fun snapshot(id: Long): String = db.queryForObject(
-        "select to_jsonb(t)::text from ontology_type t where id=?", String::class.java, id
-    )!!
+    /** Lees de toestand van één type als JSON voor het wijzigingslog. */
+    fun snapshot(id: Long): String
 
-    fun addAlias(id: Long, name: String) {
-        check(db.update("""
-            update ontology_type set aliases=array_append(aliases,?::text) where id=? and status='ACTIVE'
-        """, name, id) == 1)
-    }
+    /** Voeg een zoekvariant toe aan een actief type. */
+    fun addAlias(id: Long, name: String)
 
-    fun move(id: Long, parent: Long) {
-        db.update("update ontology_type set parent=?, status='ACTIVE' where id=?", parent, id)
-    }
+    /** Verplaats een type naar een andere hoofdgroep en activeer het. */
+    fun move(id: Long, parent: Long)
 
-    fun merge(id: Long, target: Long) {
-        db.update("update ontology_type set merged_into=?, status='MERGED' where id=?", target, id)
-    }
+    /** Laat de tellingen naar het doeltype verwijzen. Bewaar het oorspronkelijke bewijs. */
+    fun merge(id: Long, target: Long)
 
-    fun rename(id: Long, name: String) {
-        db.update("update ontology_type set name=?,status='ACTIVE' where id=?", name, id)
-    }
+    /** Wijzig de naam en activeer het type. */
+    fun rename(id: Long, name: String)
 
-    fun setStatus(id: Long, status: String) {
-        db.update("update ontology_type set status=? where id=?", status, id)
-    }
+    /** Bewaar de uitkomst van de beoordeling. */
+    fun setStatus(id: Long, status: String)
 
-    fun audit(call: Long,decision: Decision,before: String) {
-        db.update("""
-            insert into ontology_change(call_id,type_id,action,reason,before_value,after_value)
-            select ?,id,?,?,?::jsonb,to_jsonb(t) from ontology_type t where id=?
-        """,call, decision.action, decision.reason, before, decision.id)
-    }
-
+    /** Bewaar het besluit met de toestand vóór en na de wijziging. */
+    fun audit(call: Long, decision: Decision, before: String)
 }

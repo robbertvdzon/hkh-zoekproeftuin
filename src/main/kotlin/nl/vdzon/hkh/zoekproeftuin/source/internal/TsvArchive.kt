@@ -1,7 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.source.internal
 
 import nl.vdzon.hkh.zoekproeftuin.source.Archive
-import nl.vdzon.hkh.zoekproeftuin.source.SourceRecord
+import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
 import org.slf4j.LoggerFactory
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.stereotype.Service

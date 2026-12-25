@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin
 
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Reservation
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.*
 import nl.vdzon.hkh.zoekproeftuin.source.internal.PublicSourceReader
 import org.flywaydb.core.Flyway
@@ -18,7 +19,7 @@ class OntologyDatabaseTest {
     private val db = JdbcTemplate(source)
     private val tx = TransactionTemplate(DataSourceTransactionManager(source))
     private val json = jacksonObjectMapper()
-    private val types = Classification(TypeRepository(db), json)
+    private val types = Classification(JdbcTypeRepository(db), json)
     private val messages = mutableListOf<String>()
     private val client = object : ModelClient {
         override fun ready() = true
@@ -29,8 +30,8 @@ class OntologyDatabaseTest {
         }
     }
     private val worker = Workflow(
-        RunRepository(db), CallRepository(db), PublicSourceReader(db), types,
-        Review(ReviewRepository(db), json, types), client, json, tx
+        JdbcRunRepository(db), JdbcCallRepository(db), PublicSourceReader(db), types,
+        Review(JdbcReviewRepository(db), json, types), client, json, tx
     )
 
     @Test
@@ -50,7 +51,7 @@ class OntologyDatabaseTest {
             db.update("update ontology_run set state='RUNNING',budget=2000000,separate_fields=true")
             worker.tick()
             assertEquals(1, worker.progress().processed)
-            val view = Inspection(db, json, PublicSourceReader(db))
+            val view = JdbcInspection(db, json, PublicSourceReader(db))
             assertTrue(view.calls().isEmpty())
             val death = types.types().single { it.name == "Overlijden" }
             assertEquals(1L, death.sources)
@@ -74,7 +75,7 @@ class OntologyDatabaseTest {
             insertSource(1)
             db.update("update ontology_run set state='RUNNING',budget=2000000")
             val request = Reservation(1, Model.TERRA, "{}")
-            CallRepository(db).reserve(java.util.UUID.randomUUID().toString(), request)
+            JdbcCallRepository(db).reserve(java.util.UUID.randomUUID().toString(), request)
 
             worker.tick()
             assertEquals("RUNNING", worker.progress().state)
@@ -83,7 +84,7 @@ class OntologyDatabaseTest {
             assertEquals("ERROR", worker.progress().state)
             assertEquals("Onbevestigde aanvraag", worker.progress().issue)
             assertEquals(request.amount, worker.progress().reserved)
-            assertEquals(1, Inspection(db, json, PublicSourceReader(db)).calls().size)
+            assertEquals(1, JdbcInspection(db, json, PublicSourceReader(db)).calls().size)
         }
     }
 
@@ -127,8 +128,8 @@ class OntologyDatabaseTest {
             worker.tick()
             assertEquals("DONE",worker.progress().state)
             assertEquals(400L,worker.progress().tokensIn)
-            assertTrue(Inspection(db,json,PublicSourceReader(db)).invalid().isEmpty())
-            assertEquals(2,Inspection(db,json,PublicSourceReader(db)).decisions().size)
+            assertTrue(JdbcInspection(db,json,PublicSourceReader(db)).invalid().isEmpty())
+            assertEquals(2,JdbcInspection(db,json,PublicSourceReader(db)).decisions().size)
         }
     }
 
@@ -182,7 +183,7 @@ class OntologyDatabaseTest {
             assertEquals(hammer.id,accepted.id)
             assertEquals(1L,accepted.sources)
             assertEquals(setOf("voorhamer","houten hamer"),accepted.aliases.toSet())
-            val hits = Inspection(db,json,PublicSourceReader(db)).evidence(accepted.id)
+            val hits = JdbcInspection(db,json,PublicSourceReader(db)).evidence(accepted.id)
             assertEquals("test",hits.first().path("title").asString())
             assertEquals(accepted.aliases.toSet(),hits.map { it.path("term").asString() }.toSet())
         }
@@ -212,7 +213,7 @@ class OntologyDatabaseTest {
             assertEquals(100L,worker.progress().tokensIn)
             assertEquals(3L,types.types().sumOf { it.sources })
             assertEquals(2,db.queryForObject("select count(*) from ontology_invalid",Int::class.java))
-            assertTrue(Inspection(db,json,PublicSourceReader(db)).evidence(relation).single().path("reversed").asBoolean())
+            assertTrue(JdbcInspection(db,json,PublicSourceReader(db)).evidence(relation).single().path("reversed").asBoolean())
         }
     }
 
@@ -230,7 +231,7 @@ class OntologyDatabaseTest {
             val id = types.types().single { it.name=="Reis" }.id
             messages.add("""{"decisions":[{"id":$id,"action":"MERGE","target":1,"reason":"test"}]}""")
             worker.tick()
-            val change = Inspection(db,json,PublicSourceReader(db)).decisions().single()
+            val change = JdbcInspection(db,json,PublicSourceReader(db)).decisions().single()
             assertEquals("REVIEW",change.path("action").asString())
             assertEquals("REVIEW",change.path("after_value").path("status").asString())
         }

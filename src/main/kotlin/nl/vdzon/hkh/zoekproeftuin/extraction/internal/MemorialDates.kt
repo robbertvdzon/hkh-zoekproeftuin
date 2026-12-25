@@ -1,13 +1,13 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 
-import nl.vdzon.hkh.zoekproeftuin.extraction.Claim
-import nl.vdzon.hkh.zoekproeftuin.extraction.ClaimExtractor
-import nl.vdzon.hkh.zoekproeftuin.source.SourceRecord
-import org.springframework.stereotype.Component
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.time.format.ResolverStyle
+import nl.vdzon.hkh.zoekproeftuin.extraction.model.Claim
+import nl.vdzon.hkh.zoekproeftuin.extraction.ClaimExtractor
+import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
+import org.springframework.stereotype.Component
 
 @Component
 internal class MemorialDates : ClaimExtractor {

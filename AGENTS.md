@@ -9,7 +9,7 @@
 
 ## Leesbaarheid is een oplevercriterium
 
-- Houd SQL binnen de eigen module in repositories. Gebruik Kotlin-dataklassen voor de invoer en uitvoer. De workflow beschrijft de stappen zonder SQL.
+- Maak voor iedere repository een interface met gedocumenteerde lees- en schrijfbewerkingen en een aparte implementatie. Houd SQL binnen de eigen module in de implementatie. Gebruik Kotlin-dataklassen voor de invoer en uitvoer. De workflow beschrijft de stappen zonder SQL.
 
 - Schrijf eerst het contract. Iemand die alleen de interface en domeintypen leest moet de operatie kunnen gebruiken. Beschrijf in Nederlandse KDoc doel, invoer, resultaat, volgorde, eenheden, ontbrekende waarden, fouten en neveneffecten waar relevant. Voeg bij zoekgedrag een klein voorbeeld toe met de betekenis van de score.
 - Gebruik precieze Engelse namen. Laat de hoofdmethodes de stappen in leesvolgorde tonen. Elke korte functie doet één herkenbaar ding. Splits lange ketens, geneste voorwaarden en verborgen bijwerkingen uit in benoemde stappen.
@@ -19,7 +19,7 @@
 ## Spring Modulith
 
 - Kotlin, JDK 21, Maven, Spring Boot 4, Spring Modulith, Jackson 3, Spring JDBC, Flyway en PostgreSQL met pgvector.
-- Elk direct subpackage van `nl.vdzon.hkh.zoekproeftuin` is een functionele module. Alleen de applicatiestart staat erboven. De moduleroot bevat uitsluitend kleine publieke interfaces en hun noodzakelijke domeintypen.
+- Elk direct subpackage van `nl.vdzon.hkh.zoekproeftuin` is een functionele module. Alleen de applicatiestart staat erboven. De moduleroot bevat uitsluitend kleine publieke interfaces. Plaats dataklassen in een model-package per module. Gebruik model voor contracttypen, internal.model voor interne gegevens en api.model voor REST-berichten. Deel alleen noodzakelijke contracttypen via een expliciete NamedInterface zoals source::model.
 - Zet implementaties, repositories, clients en configuratie standaard in `internal`. REST-controllers en hun request/response-DTO's horen in `api`. Vertaal aan de grens naar domeintypen. Gebruik alleen de publieke contracten van andere modules.
 - Declareer per module expliciete `allowedDependencies` in `src/main/java/.../package-info.java`, zonder wildcards. Werk de verwachte modules en toegestane domeintypen bij in `ModulithArchitectureTest` en `ModuleApiConventionTest`. Bewaak ook de werkelijk gecompileerde metadata.
 - Voeg tests toe voor gedrag en foutgevallen. Voer `mvn clean verify` uit en controleer database- en UI-wijzigingen ook met een lokale proef. Behoud de tag `module-3-baseline` als referentie.

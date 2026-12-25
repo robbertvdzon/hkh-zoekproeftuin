@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.inspection.api
 
+import nl.vdzon.hkh.zoekproeftuin.inspection.api.model.TableResponse
 import nl.vdzon.hkh.zoekproeftuin.inspection.DatabaseCatalog
 import org.slf4j.LoggerFactory
 import org.springframework.web.bind.annotation.GetMapping
@@ -16,5 +17,3 @@ internal class DatabaseController(private val catalog: DatabaseCatalog) {
         return tables.map { TableResponse(it.schema, it.name) }
     }
 }
-
-internal data class TableResponse(val schema: String, val name: String)

@@ -1,7 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.inspection.internal
 
 import nl.vdzon.hkh.zoekproeftuin.inspection.DatabaseCatalog
-import nl.vdzon.hkh.zoekproeftuin.inspection.DatabaseTable
+import nl.vdzon.hkh.zoekproeftuin.inspection.model.DatabaseTable
 import org.slf4j.LoggerFactory
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Repository

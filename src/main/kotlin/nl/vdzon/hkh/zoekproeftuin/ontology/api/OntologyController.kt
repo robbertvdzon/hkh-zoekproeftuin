@@ -1,15 +1,13 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.api
 
+import nl.vdzon.hkh.zoekproeftuin.ontology.api.model.Control
+import nl.vdzon.hkh.zoekproeftuin.ontology.api.model.Plan
 import nl.vdzon.hkh.zoekproeftuin.ontology.Ontology
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.Inspection
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.QueuePreparation
-import java.math.BigDecimal
 import org.springframework.http.CacheControl
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
-
-internal data class Plan(val budgetUsd: BigDecimal, val size: Int = 100, val interval: Int = 100, val replayIds: List<String>? = null)
-internal data class Control(val running: Boolean)
 
 @RestController
 @RequestMapping("/api/ontology")

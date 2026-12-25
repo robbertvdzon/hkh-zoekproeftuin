@@ -1,12 +1,13 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 
-import nl.vdzon.hkh.zoekproeftuin.source.SourceRecord
-import org.springframework.stereotype.Component
-import tools.jackson.databind.ObjectMapper
 import java.nio.file.Files
 import java.nio.file.Path
 import java.security.MessageDigest
 import java.util.HexFormat
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.Proposal
+import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
+import org.springframework.stereotype.Component
+import tools.jackson.databind.ObjectMapper
 
 /** Hergebruik alleen een analyse waarvan de leesversie nog exact dezelfde SHA-256 heeft. */
 @Component

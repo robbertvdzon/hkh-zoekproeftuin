@@ -3,9 +3,7 @@ package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.ResolverStyle
-
-/** Een type per onderbouwende kolom. Een datum zonder bekende betekenis blijft metadata. */
-internal data class FieldHit(val field: String, val value: String, val kind: String, val name: String)
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.FieldHit
 
 internal object FieldRules {
     private val date = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT)

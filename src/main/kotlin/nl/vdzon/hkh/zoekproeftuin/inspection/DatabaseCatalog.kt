@@ -1,5 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.inspection
 
+import nl.vdzon.hkh.zoekproeftuin.inspection.model.DatabaseTable
+
 /** Lees de structuur van de lokale proeftuin zonder de inhoud van tabellen op te halen. */
 interface DatabaseCatalog {
     /**

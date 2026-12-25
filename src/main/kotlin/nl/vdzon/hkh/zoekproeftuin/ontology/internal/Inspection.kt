@@ -1,38 +1,27 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
-import nl.vdzon.hkh.zoekproeftuin.source.PublicSources
-import org.springframework.jdbc.core.JdbcTemplate
-import org.springframework.stereotype.Repository
-import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.JsonNode
 
-/** Lokale leesweergaven. Ruwe berichten worden pas geladen als de gebruiker erom vraagt. */
-@Repository
-internal class Inspection(private val db: JdbcTemplate, private val json: ObjectMapper, private val sources: PublicSources) {
-    fun types() = rows("select * from ontology_counts order by name")
-    fun growth() = rows("select * from ontology_growth order by position")
-    fun invalid() = rows("select * from ontology_invalid order by call_id,item")
-    fun decisions() = rows("select * from ontology_change order by id desc")
-    fun calls() = rows("""
-        select c.id,c.model,c.status,c.query_id,c.position,c.duration_ms,c.cost,
-            case when model like '%terra' then q.source_id end source_id
-        from ontology_call c join ontology_queue q using(position) order by c.id desc
-    """)
-    fun call(id: Long) = rows("select * from ontology_call where id=?",id)
-    fun evidence(id: Long): List<tools.jackson.databind.node.ObjectNode> {
-        val hits = rows("""
-            select e.*,c.query_id from ontology_evidence e left join ontology_call c on c.id=e.call_id
-            where e.effective_id=? or e.type_id=? order by e.id desc
-        """,id,id)
-        val titles = sources.titles(hits.map { it.path("source_id").asString() }.toSet())
-        return hits.map { hit ->
-            val row = hit as tools.jackson.databind.node.ObjectNode
-            row.put("title",titles[hit.path("source_id").asString()].orEmpty())
-            row
-        }
-    }
+/** Lokale leesweergaven voor de inspectiepagina. Details worden op aanvraag geladen. */
+internal interface Inspection {
+    /** Alle typen met tellingen in naamvolgorde. */
+    fun types(): List<JsonNode>
 
-    private fun rows(sql: String, vararg args: Any) =
-        db.query("select row_to_json(result_row)::text from ($sql) result_row", { row,_ ->
-            json.readTree(row.getString(1))
-        }, *args)
+    /** Ontwikkeling van de typenlijst per positie. */
+    fun growth(): List<JsonNode>
+
+    /** Afgekeurde treffers en reden per aanvraag. */
+    fun invalid(): List<JsonNode>
+
+    /** Beoordelingen met de nieuwste eerst. */
+    fun decisions(): List<JsonNode>
+
+    /** Aanvragen zonder berichtinhoud, nieuwste eerst. */
+    fun calls(): List<JsonNode>
+
+    /** Volledige lokale aanvraag en antwoord, leeg bij onbekende ID. */
+    fun call(id: Long): List<JsonNode>
+
+    /** Veldbewijs en modelcitaten inclusief brontitel voor dit type en samengevoegde typen. */
+    fun evidence(id: Long): List<JsonNode>
 }

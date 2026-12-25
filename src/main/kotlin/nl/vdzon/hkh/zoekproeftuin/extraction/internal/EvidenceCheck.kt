@@ -1,12 +1,8 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 
-import nl.vdzon.hkh.zoekproeftuin.extraction.Claim
-import nl.vdzon.hkh.zoekproeftuin.source.SourceRecord
-
-internal data class Proposal(
-    val subject: String, val relation: String, val objectValue: String,
-    val year: Int?, val certainty: String, val evidence: String,
-)
+import nl.vdzon.hkh.zoekproeftuin.extraction.model.Claim
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.Proposal
+import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
 
 /** Alleen een uniek letterlijk fragment in één origineel veld krijgt een vindplaats. */
 internal object EvidenceCheck {

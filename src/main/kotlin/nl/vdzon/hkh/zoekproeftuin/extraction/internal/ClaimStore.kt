@@ -1,39 +1,12 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 
-import nl.vdzon.hkh.zoekproeftuin.extraction.Claim
-import org.springframework.jdbc.core.JdbcTemplate
-import org.springframework.stereotype.Repository
+import nl.vdzon.hkh.zoekproeftuin.extraction.model.Claim
 
-@Repository
-internal class ClaimStore(private val jdbc: JdbcTemplate) {
-    fun exists(source: String, method: String, version: String) = jdbc.queryForObject(
-        "SELECT EXISTS(SELECT FROM extraction_run WHERE source_id=? AND method=? AND version=?)",
-        Boolean::class.java, source, method, version,
-    ) == true
+/** Bewaar analyse en beweringen als één transactie. */
+internal interface ClaimStore {
+    /** Is de bron al met deze methode en versie verwerkt? */
+    fun exists(source: String, method: String, version: String): Boolean
 
-    /** Nieuwe regels of een ander modelantwoord vragen een andere versie. */
-    @org.springframework.transaction.annotation.Transactional
-    fun save(source: String, method: String, version: String, response: String, claims: List<Claim>) {
-        val inserted = jdbc.update("""
-            INSERT INTO extraction_run(source_id,method,version,response)
-            VALUES (?,?,?,?::jsonb) ON CONFLICT DO NOTHING
-        """, source, method, version, response)
-        val runId = jdbc.queryForObject("""
-            SELECT id FROM extraction_run
-            WHERE source_id=? AND method=? AND version=? AND response=?::jsonb
-        """, Long::class.java, source, method, version, response)
-        if (inserted == 0 || claims.isEmpty()) return
-        jdbc.batchUpdate(INSERT, claims.mapIndexed { i, claim ->
-            arrayOf(runId, i, claim.subject, claim.predicate, claim.objectValue, claim.year,
-                claim.certainty, claim.evidence, claim.fieldIndex, claim.startOffset, claim.status, claim.reason)
-        })
-    }
-
-    private companion object {
-        const val INSERT = """
-            INSERT INTO claim(run_id,ordinal,subject,predicate,object_value,year,certainty,
-                              evidence,field_index,start_offset,status,reason)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
-        """
-    }
+    /** Bewaar antwoord en beweringen eenmaal. Een ander antwoord vraagt een nieuwe versie. */
+    fun save(source: String, method: String, version: String, response: String, claims: List<Claim>)
 }

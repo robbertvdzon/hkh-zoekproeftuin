@@ -1,12 +1,12 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
-import org.springframework.stereotype.Component
-import tools.jackson.databind.ObjectMapper
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.time.Duration
+import org.springframework.stereotype.Component
+import tools.jackson.databind.ObjectMapper
 
 /** Prijzen in microdollars per token. Reserveer conservatief één token per UTF-8-byte plus verpakking. */
 internal enum class Model(val code: String, val input: Long, val output: Long, val limit: Int) {

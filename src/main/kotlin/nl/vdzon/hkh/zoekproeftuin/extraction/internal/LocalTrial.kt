@@ -1,7 +1,8 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.Proposal
 import nl.vdzon.hkh.zoekproeftuin.source.Archive
-import nl.vdzon.hkh.zoekproeftuin.source.SourceRecord
+import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper

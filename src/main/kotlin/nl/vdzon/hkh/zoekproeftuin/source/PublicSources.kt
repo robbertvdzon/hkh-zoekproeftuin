@@ -1,7 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.source
 
-/** Eén geselecteerde archiefbron zonder beheervelden. Het id blijft lokaal. */
-data class PublicSource(val id: String, val text: String, val fields: Map<String, String> = emptyMap())
+import nl.vdzon.hkh.zoekproeftuin.source.model.PublicSource
 
 interface PublicSources {
     /** Lokale titels, geïndexeerd op bronsleutel. Ontbrekende sleutels worden overgeslagen.

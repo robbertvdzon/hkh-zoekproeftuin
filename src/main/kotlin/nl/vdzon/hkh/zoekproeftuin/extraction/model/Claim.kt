@@ -1,4 +1,4 @@
-package nl.vdzon.hkh.zoekproeftuin.extraction
+package nl.vdzon.hkh.zoekproeftuin.extraction.model
 
 /**
  * Eén brongebonden bewering, geen uitspraak over historische waarheid.

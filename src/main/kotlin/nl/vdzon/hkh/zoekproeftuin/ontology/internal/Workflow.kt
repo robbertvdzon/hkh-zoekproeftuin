@@ -1,7 +1,16 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
+import java.util.UUID
 import nl.vdzon.hkh.zoekproeftuin.ontology.Ontology
-import nl.vdzon.hkh.zoekproeftuin.source.PublicSource
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.ClassificationInput
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Job
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.PendingCall
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Proposal
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Reservation
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.ReviewInput
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Run
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Usage
+import nl.vdzon.hkh.zoekproeftuin.source.model.PublicSource
 import nl.vdzon.hkh.zoekproeftuin.source.PublicSources
 import org.slf4j.LoggerFactory
 import org.slf4j.MDC
@@ -10,15 +19,6 @@ import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
 import org.springframework.transaction.support.TransactionTemplate
 import tools.jackson.databind.ObjectMapper
-import java.util.UUID
-
-internal data class Job(val id: Long, val request: Reservation, val source: PublicSource?) {
-    val position = request.position
-    val model = request.model
-}
-
-private data class ClassificationInput(val text: String, val types: List<ArchiveType>)
-private data class ReviewInput(val changes: List<Proposal>, val types: List<ArchiveType>)
 
 /** Verwerkt per stap één bron met Terra of één groep voorstellen met Astra. */
 @Service

@@ -1,5 +1,8 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.api
 
+import nl.vdzon.hkh.zoekproeftuin.extraction.api.model.SearchResponse
+import nl.vdzon.hkh.zoekproeftuin.extraction.api.model.ClaimResponse
+import nl.vdzon.hkh.zoekproeftuin.extraction.api.model.SearchRequest
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.ClaimReader
 import org.slf4j.LoggerFactory
 import org.springframework.http.CacheControl
@@ -7,17 +10,6 @@ import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController
-
-internal data class SearchRequest(val text: String, val state: String, val method: String, val offset: Int)
-
-internal data class ClaimResponse(
-    val id: Long, val source: String, val line: Int, val method: String, val version: String,
-    val subject: String, val relation: String, val value: String, val year: Int?, val certainty: String,
-    val status: String, val reason: String, val evidence: String, val field: String?,
-    val start: Int?, val context: String?,
-)
-
-internal data class SearchResponse(val results: List<ClaimResponse>, val more: Boolean)
 
 @RestController
 internal class ClaimsController(private val reader: ClaimReader) {

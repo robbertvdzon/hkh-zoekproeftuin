@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin
 
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Hit
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.*
 import nl.vdzon.hkh.zoekproeftuin.source.internal.publicText
 import org.junit.jupiter.api.Assertions.*

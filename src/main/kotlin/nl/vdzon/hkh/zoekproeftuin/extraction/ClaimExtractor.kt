@@ -1,6 +1,8 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction
 
-import nl.vdzon.hkh.zoekproeftuin.source.SourceRecord
+import nl.vdzon.hkh.zoekproeftuin.extraction.model.Claim
+
+import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
 
 /** Leest rechtstreeks uit bronvelden, zonder netwerk, opslag of koppeling van naamgenoten. */
 interface ClaimExtractor {

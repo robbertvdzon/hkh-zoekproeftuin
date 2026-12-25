@@ -1,63 +1,26 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
-import org.springframework.jdbc.core.JdbcTemplate
-import org.springframework.stereotype.Repository
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.ArchiveType
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.FieldHit
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Hit
 
-/** Typen voor de volgende modelaanvraag en onderbouwing per bron. */
-@Repository
-internal class TypeRepository(private val db: JdbcTemplate) {
-    fun types(): List<ArchiveType> = db.query("""
-        select id,kind,name,parent,aliases,definition,status,sources,direction,reverse_terms
-        from ontology_counts where status in ('ACTIVE','NEW') order by id
-    """) { row, _ ->
-        ArchiveType(
-            id = row.getLong("id"),
-            kind = row.getString("kind"),
-            name = row.getString("name"),
-            parent = row.getObject("parent", Long::class.javaObjectType),
-            aliases = (row.getArray("aliases").array as Array<*>).filterIsInstance<String>(),
-            definition = row.getString("definition"),
-            status = row.getString("status"),
-            sources = row.getLong("sources"),
-            direction = row.getString("direction"),
-            inverse = (row.getArray("reverse_terms").array as Array<*>).filterIsInstance<String>()
-        )
-    }
+/** Typen en het bijbehorende bewijs per archiefbron. */
+internal interface TypeRepository {
+    /** Lees actieve en voorlopige typen op ID, met aantallen unieke bronnen. */
+    fun types(): List<ArchiveType>
 
-    fun saveFields(sourceId: String, hits: List<FieldHit>) {
-        for (hit in hits) {
-            val inserted = db.update("""
-                insert into ontology_field_hit(source_id,field,value,type_id)
-                select ?,?,?,id from ontology_type where kind=? and name=? and origin is null
-            """, sourceId, hit.field, hit.value, hit.kind, hit.name)
-            check(inserted == 1)
-        }
-    }
+    /** Bewaar kolom en waarde als bewijs voor bestaande starttypen. */
+    fun saveFields(sourceId: String, hits: List<FieldHit>)
 
-    fun invalid(callId: Long, item: Int, reason: String) {
-        db.update("insert into ontology_invalid values (?,?,?)", callId, item, reason)
-    }
+    /** Bewaar de reden van afwijzing voor een treffer, genummerd vanaf 1. */
+    fun invalid(callId: Long, item: Int, reason: String)
 
-    fun saveEvidence(callId: Long, sourceId: String, typeId: Long, hit: Hit) {
-        db.update("""
-            insert into ontology_hit(source_id,type_id,term,evidence,proposed_alias,call_id,reversed)
-            values (?,?,?,?,?,?,?) on conflict do nothing
-        """, sourceId, typeId, hit.term, hit.quote, hit.alias, callId, hit.reversed)
-    }
+    /** Bewaar één modeltreffer met citaat en leesrichting. Identieke treffers tellen één keer. */
+    fun saveEvidence(callId: Long, sourceId: String, typeId: Long, hit: Hit)
 
-    /** Een eerder samengevoegde naam verwijst naar het behouden type. */
-    fun existingId(kind: String, name: String): Long? = db.query("""
-        select id,merged_into,status from ontology_type where kind=? and lower(name)=lower(?)
-    """, { row, _ ->
-        when (row.getString("status")) {
-            "NEW" -> row.getLong("id")
-            "MERGED" -> row.getLong("merged_into")
-            else -> throw IllegalArgumentException("beoordeeld")
-        }
-    }, kind, name).singleOrNull()
+    /** Zoek een voorlopig of samengevoegd type. Geef null bij een nieuwe naam en weiger eerder afgewezen namen. */
+    fun existingId(kind: String, name: String): Long?
 
-    fun propose(call: Long, hit: Hit): Long = db.queryForObject("""
-        insert into ontology_type(kind,name,parent,definition,status,origin,direction)
-        values(?,?,?,?,'NEW',?,?) returning id
-    """, Long::class.java, hit.kind, hit.name, hit.parent, hit.definition, call, hit.direction)!!
+    /** Maak een voorlopig type en geef de nieuwe ID terug. */
+    fun propose(call: Long, hit: Hit): Long
 }

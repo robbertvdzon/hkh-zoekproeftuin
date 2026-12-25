@@ -268,7 +268,15 @@ mislukte aanvraag en het terugdraaien van besluiten vereisen handmatige database
 
 Begin bij [Workflow.plan](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Workflow.kt).
 Daar zie je wanneer de proef wacht, voorstellen laat beoordelen, stopt of de volgende bron leest.
-De repositories gebruiken Spring JDBC. De Kotlin-dataklassen beschrijven wat er door de stappen gaat.
+De links hieronder openen de interfaces. Elke methode beschrijft één lees- of schrijfbewerking.
+De SQL staat in het bijbehorende bestand met het voorvoegsel Jdbc, bijvoorbeeld
+[JdbcRunRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/JdbcRunRepository.kt).
+
+De dataklassen staan per module in drie pakketten. Kijk voor het proces in
+[internal.model](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/model),
+voor REST-berichten in [api.model](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/api/model)
+en voor het publieke contract in [model](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/model).
+De module source deelt PublicSource en SourceRecord via de expliciete Modulith-interface `source::model`.
 
 | Repository | Verantwoordelijkheid | Dataklassen |
 | --- | --- | --- |

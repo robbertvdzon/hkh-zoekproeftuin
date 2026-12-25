@@ -1,6 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.source.internal
 
-import nl.vdzon.hkh.zoekproeftuin.source.SourceRecord
+import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
 
 /** Dezelfde leesvelden als module 3. Beheervelden blijven buiten de modelinvoer. */
 internal enum class ExportLayout(val key: String, val titleIndex: Int, vararg val details: Int) {

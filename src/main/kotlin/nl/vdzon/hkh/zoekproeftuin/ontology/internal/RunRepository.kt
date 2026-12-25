@@ -1,99 +1,43 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
-import nl.vdzon.hkh.zoekproeftuin.ontology.OntologyProgress
-import org.springframework.jdbc.core.JdbcTemplate
-import org.springframework.stereotype.Repository
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.QueuePlan
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Run
 
-/** De wachtrij begint bij positie 1. Na de laatste bron volgt nog één controle. */
-internal data class Run(val progress: OntologyProgress, val reviewed: Int, val separateFields: Boolean = false) {
-    val processed = progress.processed
-    val nextPosition = processed + 1
-    val allSourcesRead = processed == progress.planned
-    val reviewDue = processed > reviewed && (allSourcesRead || processed % progress.interval == 0)
+/** Beheert de voortgang van één proef. Posities beginnen bij 1. */
+internal interface RunRepository {
+    /** Lees de status zonder vergrendeling. */
+    fun isRunning(): Boolean
 
-    /** Alle bedragen zijn miljoensten van een dollar, inclusief open reserveringen. */
-    fun canReserve(amount: Long) = amount <= progress.budget - progress.spent - progress.reserved
-}
+    /** Houd de proef vast tot het einde van de transactie en geef de status terug. */
+    fun lockState(): String
 
-internal data class QueuePlan(val sourceIds: List<String>, val interval: Int, val budget: Long, val separateFields: Boolean = false)
+    /** Bewaar de wachtrij in volgorde en laat de proef gepauzeerd. */
+    fun prepare(plan: QueuePlan)
 
-/** Beheert de ene proef en haar geordende wachtrij. De aanroeper bepaalt de transactiegrens. */
-@Repository
-internal class RunRepository(private val db: JdbcTemplate) {
-    fun isRunning() = db.queryForObject("select state from ontology_run", String::class.java) == "RUNNING"
+    /** Start alleen een gepauzeerde, gefinancierde proef zonder lopende aanvraag. */
+    fun resume(): Boolean
 
-    /** Houd de proef vergrendeld totdat de nieuwe wachtrij of reservering is vastgelegd. */
-    fun lockState() = db.queryForObject("select state from ontology_run for update", String::class.java)!!
+    /** Pauzeer een lopende proef. Geef false terug als de status niet veranderde. */
+    fun pause(reason: String? = null): Boolean
 
-    fun prepare(plan: QueuePlan) {
-        val positions = plan.sourceIds.mapIndexed { index, id -> arrayOf<Any>(index + 1, id) }
-        db.batchUpdate("insert into ontology_queue(position,source_id) values (?,?)", positions)
-        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?,separate_fields=?",
-            plan.interval, plan.budget, plan.separateFields)
-    }
+    /** Blokkeer verdere verwerking en bewaar de foutmelding. */
+    fun fail(reason: String)
 
-    fun resume(): Boolean = db.update("""
-        update ontology_run set state='RUNNING',issue=null where state='PAUSED'
-        and budget>0 and exists(select from ontology_queue)
-        and not exists(select from ontology_call where status='BUSY')
-    """) == 1
+    /** Sluit de proef na de laatste controle. */
+    fun complete()
 
-    fun pause(reason: String? = null): Boolean =
-        db.update("update ontology_run set state='PAUSED',issue=? where state='RUNNING'", reason) == 1
+    /** Lees de bronsleutel op deze positie. Een ontbrekende of verwerkte positie is een fout. */
+    fun pendingSourceId(position: Int): String
 
-    fun fail(reason: String) {
-        db.update("update ontology_run set state='ERROR',issue=?", reason)
-    }
+    /** Markeer één bron als verwerkt. Een tweede verwerking is een fout. */
+    fun markProcessed(position: Int)
 
-    fun complete() {
-        db.update("update ontology_run set state='DONE'")
-    }
+    /** Bewaar tot en met welke positie de voorstellen gecontroleerd zijn. */
+    fun markReviewed(position: Int)
 
-    fun pendingSourceId(position: Int): String = db.queryForObject(
-        "select source_id from ontology_queue where position=? and not completed", String::class.java, position
-    )!!
+    /** Bewaar de aantallen typen en synoniemen na deze stap, ook na herbeoordeling. */
+    fun recordGrowth(position: Int)
 
-    fun markProcessed(position: Int) {
-        val sql = "update ontology_queue set completed=true where position=? and not completed"
-        check(db.update(sql, position) == 1)
-    }
-
-    fun markReviewed(position: Int) {
-        db.update("update ontology_run set reviewed=?", position)
-    }
-
-    /** De controle vervangt de voorlopige telling op dezelfde positie. */
-    fun recordGrowth(position: Int) {
-        db.update("delete from ontology_growth where position=?", position)
-        db.update("""
-            insert into ontology_growth select ?,count(*),sum(cardinality(aliases))
-            from ontology_type where status in ('ACTIVE','NEW')
-        """, position)
-    }
-
-    fun current(): Run = db.queryForObject("""
-        select state,every_n,budget,issue,reviewed,separate_fields,
-          (select count(*) from ontology_queue where completed) as processed,
-          (select count(*) from ontology_queue) as planned,
-          spent,reserved,tokens_in,tokens_out,elapsed
-        from ontology_run cross join (
-          select sum(cost) spent,sum(reserved) reserved,sum(tokens_in) tokens_in,
-                 sum(tokens_out) tokens_out,sum(duration_ms) elapsed from ontology_call
-        ) usage
-    """) { row, _ ->
-        val progress = OntologyProgress(
-            state = row.getString("state"),
-            processed = row.getInt("processed"),
-            planned = row.getInt("planned"),
-            interval = row.getInt("every_n"),
-            budget = row.getLong("budget"),
-            spent = row.getLong("spent"),
-            reserved = row.getLong("reserved"),
-            tokensIn = row.getLong("tokens_in"),
-            tokensOut = row.getLong("tokens_out"),
-            elapsedMs = row.getLong("elapsed"),
-            issue = row.getString("issue")
-        )
-        Run(progress, row.getInt("reviewed"), row.getBoolean("separate_fields"))
-    }!!
+    /** Lees voortgang, controlemoment en budget in microdollars. */
+    fun current(): Run
 }

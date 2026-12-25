@@ -1,11 +1,11 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 
+import java.nio.file.Path
 import nl.vdzon.hkh.zoekproeftuin.extraction.ClaimExtractor
 import nl.vdzon.hkh.zoekproeftuin.source.Archive
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
 import org.springframework.transaction.annotation.Transactional
-import java.nio.file.Path
 
 /** Eén transactie houdt bronversies en bewijs bij elkaar. */
 @Component

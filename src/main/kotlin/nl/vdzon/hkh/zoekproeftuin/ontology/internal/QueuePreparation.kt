@@ -1,12 +1,13 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
+import java.nio.file.Path
+import kotlin.random.Random
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.QueuePlan
 import nl.vdzon.hkh.zoekproeftuin.source.PublicSources
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import tools.jackson.databind.ObjectMapper
-import java.nio.file.Path
-import kotlin.random.Random
 
 @Service
 internal class QueuePreparation(

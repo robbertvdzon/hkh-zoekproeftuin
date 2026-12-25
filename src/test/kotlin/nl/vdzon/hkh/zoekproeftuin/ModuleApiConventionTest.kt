@@ -4,6 +4,7 @@ import com.tngtech.archunit.core.importer.ClassFileImporter
 import com.tngtech.archunit.core.importer.ImportOption
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.springframework.stereotype.Repository
 import org.springframework.web.bind.annotation.RestController
 
 class ModuleApiConventionTest {
@@ -13,14 +14,24 @@ class ModuleApiConventionTest {
 
     @Test
     fun `alleen interfaces en expliciete domeintypen zijn publiek binnen de modulith`() {
-        val domainTypes = setOf("inspection.DatabaseTable", "source.SourceRecord", "extraction.Claim", "ontology.OntologyProgress", "source.PublicSource")
+        val domainTypes = setOf("inspection.model.DatabaseTable", "source.model.SourceRecord", "extraction.model.Claim", "ontology.model.OntologyProgress", "source.model.PublicSource")
         for (type in classes) {
             val path = type.packageName.removePrefix("$root.").split('.')
-            if (path.size == 1) {
+            if (path.size == 1 || path[1] == "model") {
                 assertTrue(type.isInterface || type.name.removePrefix("$root.") in domainTypes, type.name)
             } else {
                 assertTrue(path[1] in setOf("api", "internal"), type.name)
             }
+        }
+    }
+
+    @Test
+    fun `repositories hebben een eigen contract en dataklassen staan in model`() {
+        classes.filter { it.isAnnotatedWith(Repository::class.java) }.forEach { type ->
+            assertTrue(type.rawInterfaces.any { it.packageName.startsWith(root + ".") }, type.name)
+        }
+        classes.filter { type -> type.methods.any { it.name == "copy" } }.forEach { type ->
+            assertTrue(type.packageName.endsWith(".model"), type.name)
         }
     }
 

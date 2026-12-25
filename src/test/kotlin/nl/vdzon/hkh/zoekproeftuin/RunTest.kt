@@ -1,7 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin
 
-import nl.vdzon.hkh.zoekproeftuin.ontology.OntologyProgress
-import nl.vdzon.hkh.zoekproeftuin.ontology.internal.Run
+import nl.vdzon.hkh.zoekproeftuin.ontology.model.OntologyProgress
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Run
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 

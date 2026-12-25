@@ -1,13 +1,13 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 
-import org.springframework.stereotype.Component
-import tools.jackson.databind.JsonNode
-import tools.jackson.databind.ObjectMapper
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.time.Duration
+import org.springframework.stereotype.Component
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 
 /** Eén lokale aanvraag, zonder externe terugval of automatische herhaling. */
 internal interface LlmClient {

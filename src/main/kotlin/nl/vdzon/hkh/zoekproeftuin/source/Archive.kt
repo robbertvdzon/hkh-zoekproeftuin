@@ -1,5 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.source
 
+import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
+
 import java.nio.file.Path
 
 /** De zeven HKH-exports, met stabiele sleutels van de vorm collectie/nummer. */

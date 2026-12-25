@@ -1,6 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.source.internal
 
-import nl.vdzon.hkh.zoekproeftuin.source.PublicSource
+import nl.vdzon.hkh.zoekproeftuin.source.model.PublicSource
 import nl.vdzon.hkh.zoekproeftuin.source.PublicSources
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.stereotype.Repository
