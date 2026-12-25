@@ -1,0 +1,30 @@
+:root {
+  --ink: #132d31;
+  --teal: #00675e;
+  --rust: #b64022;
+  --line: #cbd5cd;
+  font: 18px/1.65 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f8f6ef;
+}
+body { width: min(1080px, 90%); margin: auto }
+header, footer { padding-block: 24px; font-size: 15px; font-weight: 650 }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line) }
+header a { color: inherit; text-decoration: none }
+header b { margin-right: .5em }
+i, em, a:hover { color: var(--rust) }
+main { max-width: 740px; margin: clamp(36px,6vw,76px) auto }
+small, label { color: var(--teal); font: bold .76rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em }
+h1, h2, .lead { font: 400 clamp(29px,4vw,39px)/1.14 Georgia, serif; margin: 1.45em 0 .45em; text-wrap: balance }
+h1 { font-size: clamp(30px,8.5vw,71px); letter-spacing: -.035em; margin: .2em 0 }
+.lead { color: var(--teal); font-size: 1.3rem; line-height: 1.4; margin: 1em 0 }
+section { margin-top: 2rem; background: #fffdf8; padding: clamp(15px,4vw,32px); border-block: 1px solid var(--line) }
+section h2 { margin-top: 0 }
+section p { font-size: .93rem }
+select { display: block; width: 100%; margin-top: .35rem; padding: .65rem .3rem; font: 500 16px system-ui; color: inherit; border: 1px solid var(--teal); border-radius: 6px; background: inherit }
+.result { font-size: .9rem; margin-top: 1em; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-variant-numeric: tabular-nums }
+.track { grid-column: 1/-1; height: 10px; background: #e6ece7 }
+.track span { display: block; height: 100%; background: var(--teal) }
+nav a { display: block; color: var(--teal); text-underline-offset: .2em; padding: .65em 0; border-top: 1px solid var(--line) }
+footer { border-top: 1px solid var(--line) }
+@media (max-width: 500px) { :root { font-size: 16px } header { font-size: 14px } }

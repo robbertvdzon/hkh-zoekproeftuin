@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>HKH-zoekproeftuin · Robbert van der Zon</title>
+  <link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<main>
+  <small>Historische Kring Heemskerk</small>
+  <h1>HKH-<em>zoekproeftuin</em></h1>
+  <p class="lead">Welke zoekmethode vindt de juiste historische bronnen, ook als je andere woorden gebruikt dan de archivaris?</p>
+  <p>Ik heb vijf zoekmethoden vergeleken op 19.985 beschrijvingen uit de collectie van de Historische Kring Heemskerk. Hieronder kun je de uitkomsten van die proef verkennen. De zoekopdrachten zelf draaien lokaal.</p>
+  <section aria-labelledby="vergelijk">
+    <h2 id="vergelijk">Vergelijk de zoekmethoden</h2>
+    <p>Voor 45 van de 50 toetsvragen waren vooraf bronnen aangewezen. Bij de overige vijf was er onvoldoende bewijs voor een antwoord.</p>
+    <label for="maat">Meetwaarde</label>
+    <select id="maat">
+      <option>Bronnen in de top 10 · Recall@10</option>
+      <option>Rangschikking · nDCG@10</option>
+      <option>Eerste treffer goed</option>
+      <option>Gemiddelde zoektijd</option>
+      <option>Zoektijd · 95e percentiel</option>
+    </select>
+    <div aria-live="polite">
+      <p id="uitleg"></p>
+      <div id="grafiek"></div>
+    </div>
+    <noscript>De volledige tabel staat bij de <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/ARCHITECTUUR.md">meetresultaten</a>.</noscript>
+  </section>
+  <h2>Wat valt op?</h2>
+  <p>Vectorzoeken vergelijkt de betekenis van de vraag met die van de beschrijvingen. Met de HNSW-index duurde dat gemiddeld <strong>46 milliseconden</strong>. De hybride aanpak die ook op kleine spellingverschillen zoekt, had gemiddeld 1.280 milliseconden nodig. Beide vonden ongeveer evenveel van de gezochte bronnen in de top tien.</p>
+  <p>Bij die kleine verschillen houd ik een slag om de arm. De lijst met verwachte bronnen is onvolledig en de toetsset is klein. Een verrassend goede vondst kan daardoor buiten de score vallen.</p>
+  <h2>Wat als de bron ontbreekt?</h2>
+  <p>Bij zes van de 45 vragen met bewijs zat er in de eerste vijf treffers geen enkele van de vooraf gekozen bronnen. Precies die vijf treffers kreeg het taalmodel te zien. Daarom wil ik eerst weten hoe ik betere bronnen kan vinden en pas daarna welk model er het beste antwoord mee schrijft.</p>
+  <h2>Verder onderzoeken</h2>
+  <p>Helpt het om van een persoon via een gebeurtenis bij een ander artikel uit te komen? De eerste proef met zo’n netwerk van relaties besloeg 104 artikelen. Dat is te weinig om iets te zeggen over de hele collectie.</p>
+  <nav aria-label="Projectdocumentatie">
+    <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/ARCHITECTUUR.md">Alle meetresultaten en de proefopzet ↗</a>
+    <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/POC-OVERDRACHT.md">Open onderzoeksvragen ↗</a>
+    <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin#bouwen-en-controleren">Zelf de Kotlin-proeftuin draaien ↗</a>
+  </nav>
+</main>
+<footer>Robbert van der Zon · HKH-zoekproeftuin</footer>
+<script src="vergelijk.js"></script>
+</body>
+</html>
