@@ -1,0 +1,10 @@
+.DS_Store
+.idea/
+.env*
+prive/
+target/
+saved-models/
+data/
+
+# Lokaal HKH-bronmateriaal
+/bronmateriaal/
