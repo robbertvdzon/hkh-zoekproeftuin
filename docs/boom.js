@@ -94,9 +94,6 @@ function select(index) {
     })
     document.getElementById('panel').setAttribute('aria-labelledby',tabs[index].id)
     document.getElementById('entityNotes').hidden=index!==0
-    ;['entityQuestions','eventQuestions','relationQuestions'].forEach((id,i)=>{
-        document.getElementById(id).hidden=index!==i
-    })
     const list=lists[index]
     document.getElementById('heading').textContent=list.heading
     document.getElementById('intro').textContent=list.intro

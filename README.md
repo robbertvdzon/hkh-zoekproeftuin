@@ -222,12 +222,12 @@ docker compose exec -T database createdb -U proeftuin ontology_test_07
 HKH_TEST_DB=ontology_test_07 mvn clean verify
 ```
 
-### Drie startlijsten beoordelen
+### Drie startlijsten
 
 De [entiteiten](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html#entiteiten),
 [gebeurtenissen](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html#gebeurtenissen)
 en [relaties](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html#relaties)
-hebben ieder een eigen tabblad. De laatste twee zijn concepten voor bespreking.
+hebben ieder een eigen tabblad. De laatste twee zijn startlijsten voor latere proeven.
 De lokale verwerking blijft beperkt tot entiteittypen.
 
 De selectie in `docs/gebeurtenissen.js` en `docs/relaties.js` gebruikt de
