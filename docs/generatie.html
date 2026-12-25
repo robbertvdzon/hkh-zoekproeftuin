@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zeven modellen lezen hetzelfde archief · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main { max-width:860px; margin:3rem auto }
+    .filters { display:flex; flex-wrap:wrap; gap:.75rem; align-items:end }
+    .filters label { flex:1 1 190px }
+    input, select { box-sizing:border-box; width:100%; height:46px; color:var(--ink); background:white; padding:.55em; border:1px solid var(--teal); border-radius:5px; font:16px system-ui; display:block; margin-top:.4rem }
+    .overflow { overflow:auto; max-height:60vh }
+    th { font-weight:550 }
+    thead th { background:#e6eee6; position:sticky; top:0; color:var(--teal) }
+    tbody tr:hover { background:#fffdf8 }
+    [id] {scroll-margin-top:5rem}
+    .note {font-size:.87rem}
+    #count {display:block;margin:1rem 0}
+    @media(max-width:600px){table{font-size:.8rem}td,th{padding:.5em .2em} th:first-child{overflow-wrap:anywhere; min-width:5rem}nav{display:flex}}
+    #answers {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1em;margin:1em 0}
+    #answers article {margin:0;padding:1em;overflow-wrap:anywhere}
+    #answers h3 {font-size:1.16rem;margin:.5em 0}
+    input[type=checkbox]{display:inline;width:18px;height:18px}
+    .overflow table {min-width:100%;width:max-content}
+    .overflow tbody th {position:sticky;left:0;background:#f8f6ef;max-width:32vw;overflow-wrap:anywhere}
+    .overflow thead th {z-index:1}
+    @media(max-width:600px){nav{gap:.4em 1em}}
+  </style>
+</head>
+<body>
+<header><a href="./#proef-06">← HKH-zoekproeftuin</a><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/tools/ontology">Onderzoekscode ↗</a></header>
+<nav aria-label="Onderdelen"><a href="#uitkomst">Uitkomst</a><a href="#typen">Typen vergelijken</a><a href="#kwaliteit">Kwaliteit</a><a href="#kosten">Kosten</a><a href="#opschoning">Opschoning</a></nav>
+<main>
+  <small>Proef 06 · 25 december 2026</small>
+  <h1 id="uitkomst">Zeven modellen, <em>350 bronnen</em></h1>
+  <p class="lead">Kan een klein model historische informatie even goed herkennen als een groter model?</p>
+  <p>Terra vond 30 van de 31 verwachte typen. Alleen Opus vond ze allemaal. Luna kostte minder dan één cent voor de hele steekproef, maar herkende geen auteurschap volgens de vaste meetregels.</p>
+  <p>We herhaalden <a href="ontologie.html">proef 04</a> met Luna, Terra en Sol. Daarna ordenden ze, net als in <a href="indeling.html">proef 05</a>, dezelfde <a href="#opschoning">586 labels van Opus</a>. Zo vergelijken we het herkennen en het ordenen afzonderlijk.</p>
+  <noscript>Schakel JavaScript in om de tabellen en de interactieve vergelijking te bekijken.</noscript>
+  <div class="overflow"><table id="scores" aria-label="Kwaliteit en kosten per model"></table></div>
+  <p class="note">¹ Treffer op een verwacht type in een specifiek record. De 31 controles zijn verdeeld over 21 bronnen. De laatste kolom is een raming in Amerikaanse dollars voor één inventarisatie van alle beschreven records.</p>
+  <h2 id="typen">Welke typen stelde elk model voor?</h2>
+  <p>Kies een categorie en zoek bijvoorbeeld op <i>gebouw</i>, <i>sloop</i> of <i>geschreven</i>. Elk getal telt de bronnen waarin een model dit label voorstelde. Een streepje betekent nul of één vermelding binnen dat model.</p>
+  <div class="filters">
+    <label>Soort<select id="kind"><option value="E">Entiteiten</option><option value="G">Gebeurtenissen</option><option value="R">Relaties</option></select></label>
+    <label>Toon labels van<select id="who"><option value="any">Alle modellen samen</option><option value="all">Alleen de overlap</option><option value="0">GPT-5.4</option><option value="1">GPT-5.4 nano</option><option value="2">Claude Opus 5.6</option><option value="3">Mistral Small 3.2</option><option value="4">Luna</option><option value="5">Terra</option><option value="6">Sol</option></select></label>
+    <label>Zoek een type<input id="term" type="search" placeholder="Typ een woord"></label>
+  </div>
+  <small id="count" aria-live="polite"></small>
+  <div class="overflow" id="scroll" tabindex="0" aria-label="Doorzoekbare lijst met typevoorstellen"><table id="labels" aria-label="Voorkomen per type en model"></table></div>
+  <p class="note">Deze publieke lijst toont herhaalde, gecontroleerde labels. We laten eenmalige labels, afwijkende tekens en een specifieke plannaam weg. Alleen hoofdletters, spaties en underscores zijn gelijkgetrokken. De overlap telt exact gelijke labels die elk model minstens tweemaal gebruikte.</p>
+  <h3>Hoe groot werden de woordenlijsten?</h3>
+  <div class="overflow"><table id="volumes" aria-label="Alle verschillende labels inclusief eenmalige voorstellen"></table></div>
+  <p>Deze aantallen bevatten ook eenmalige typen. Een grotere lijst kan zowel bijzondere begrippen als onnodige varianten bevatten.</p>
+  <h2 id="kwaliteit">Welke informatie blijft behouden?</h2>
+  <p>Op 21 bronnen koos ik vooraf 14 entiteittypen, 10 gebeurtenissen en 7 relaties om terug te vinden. Een treffer vereist de juiste categorie in het juiste record. De synoniemenlijst uit proef 04 bleef ongewijzigd. Die was afgestemd op de eerdere antwoorden en kan nieuwe formuleringen missen. Zo telt een flat als gebouw. Een algemene lening telt niet als hypotheek.</p>
+  <details><summary>Bekijk de 31 controlepunten per model</summary>
+    <p>De nummers zijn posities in de eerste groep van tien per collectie. Een streepje betekent dat het verwachte type ontbrak.</p>
+    <div class="overflow"><table id="anchors" aria-label="Controlepunten per bron"></table></div>
+  </details>
+  <h3>Een tweede controle via bronvelden</h3>
+  <p>Bij onderstaande gevallen geeft een ingevuld veld al een aanwijzing. Hoe vaak stelt het model het bijbehorende type voor? Deze controle overlapt met de eerste en gebruikt dezelfde antwoorden.</p>
+  <div class="overflow"><table id="fields" aria-label="Verwachte typen volgens de velden"></table></div>
+  <p>Terra miste de fotograaf in de eerste controle. Bij de veldcontrole vond Terra 91 van de 95 gevallen van auteurschap. Luna vond alle 13 hypotheken, maar slechts 20 van de 50 overlijdens. We kunnen ingevulde velden ook rechtstreeks uitlezen.</p>
+  <p><strong>Wat verandert één synoniem?</strong> De vaste lijst telde <em>hypotheekverstrekking</em> niet mee. Met dat extra woord stijgt Terra van 5 naar 8 van de 13. De tabel behoudt de oorspronkelijke meetregels.</p>
+  <p><strong>Beperking.</strong> Deze proeven meten herkenning van geselecteerde typen. Ze geven geen precisiescore voor alle voorstellen en toetsen ook geen identiteit, relatierichting of historische juistheid. Een score van 31 uit 31 is dus geen garantie voor een foutloze graph. Dezelfde AI-assistent stelde de controles op en beoordeelde de uitkomsten.</p>
+  <h2 id="kosten">Wat kost het hele archief?</h2>
+  <p>Per collectie delen we de kosten van vijf geslaagde groepen door 50 en vermenigvuldigen dat met het werkelijke aantal beschreven records. De beeldbank weegt daardoor het zwaarst. De schatting geldt voor deze prompt in groepen van tien, zonder herkansingen, en omvat geen latere feitenextractie of koppeling van personen.</p>
+  <div class="overflow"><table id="costs" aria-label="Geraamde kosten per collectie"></table></div>
+  <h3>Verbruik tijdens de proef</h3>
+  <div class="overflow"><table id="tokens" aria-label="Aanroepen en tokens"></table></div>
+  <h3>Snelheid en naleving van de prompt</h3>
+  <div class="overflow"><table id="speed"></table></div>
+  <p>De mediaan per geslaagde aanvraag omvat wachttijd en netwerk. Er liepen maximaal acht aanvragen tegelijk. De laatste kolom telt lijsten met meer dan de gevraagde zes typen per bron en categorie.</p>
+  <p>De drie nieuwe inventarisaties kostten samen circa US$ 0,38. Sol accepteerde de instelling <code>none</code> voor redeneren niet. Vijf afgewezen aanvragen zonder tokenverbruik tellen mee bij de aanroepen. Sol gebruikte daarna <code>low</code>. Luna en Terra gebruikten <code>none</code>. Bij enkele eerste aanvragen was de uitvoerlimiet 3.000 in plaats van 1.700 tokens.</p>
+  <p class="note">Nieuwe modellen tegen <a href="https://developers.openai.com/api/docs/models">OpenAI-standaardtarieven</a> in USD per miljoen tokens vóór credits en korting. Voor de vier eerdere modellen gelden de <a href="ontologie.html#kosten">tarieven van proef 04</a>.</p>
+  <h2 id="opschoning">Wat maken vijf modellen van dezelfde lijst?</h2>
+  <p>Elk model kreeg dezelfde drie lijsten met 207 entiteittypen, 160 gebeurtenistypen en 219 relatietypen, zonder bronteksten of streefgetal. De <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/ontology/cleanup.txt">zes opdrachten</a> waren synoniemen groeperen, hoofdtypen bepalen, eigenschappen en rollen onderscheiden, relaties omkeren waar nodig, weglatingen motiveren en voorkeursnamen kiezen.</p>
+  <div class="overflow"><table id="cleaned"></table></div>
+  <p class="note">De eerste vier rijen tellen unieke namen. Daarna tellen we toewijzingen en ten slotte oorspronkelijke labels zonder of met meerdere voorstellen. Een omkering kan ook bij een relatie meetellen. Nano en Mistral deden alleen de inventarisatie.</p>
+  <p>Opus, Terra en Sol deelden elk label precies één keer in. Luna sloeg er twee over en deelde er acht dubbel in. Volledigheid zegt nog niets over de betekenis. De drie nieuwe modellen behouden bijvoorbeeld <em>vakbond</em> als eigen type waar GPT-5.4 er een stichting van maakte.</p>
+  <p>Mijn keuze voor de volgende proef is Terra, met Luna als goedkope vergelijking. Test een vaste woordenlijst met ruimte voor onbekende typen op andere bronnen. Beoordeel ook onterechte toevoegingen voordat we opschalen.</p>
+  <h3>Vergelijk een oorspronkelijk label</h3>
+  <div class="filters">
+    <label>Lijst<select id="category"><option value="E">Entiteiten</option><option value="G">Gebeurtenissen</option><option value="R">Relaties</option></select></label>
+    <label>Label<select id="label"></select></label>
+    <label><input id="missing" type="checkbox"> Alleen ontbrekend of dubbel</label>
+  </div>
+  <div id="answers" aria-live="polite"></div>
+  <h3>Verbruik voor de opschoning</h3>
+  <div class="overflow"><table id="usage"></table></div>
+  <p class="note">¹ Som van de drie aanvraagduren per model. De aanvragen liepen parallel. Deze eenmalige kosten staan los van de archieframing.</p>
+  <h2 id="opzet">Waarom 50 per collectie?</h2>
+  <p>De beeldbank bevat ruim 60% van de beschreven records. Met gelijke aantallen krijgen kleine collecties zoals artikelen en transcripties voldoende ruimte om hun eigen typen te laten zien. Per collectie verdeelden we de teksten in tien lengtegroepen en trokken we uit elke groep vijf records met een vaste toevalsreeks.</p>
+  <p>Bij een eenvoudige willekeurige trekking van 50 records is de kans om een type met 5% prevalentie minstens één keer tegen te komen ongeveer 92%. Bij een type van 1% is dat slechts 39%. Dit zijn rekenvoorbeelden voor het voorkomen in de tekst. De werkelijke kans hangt ook af van tekstlengte en modelgedrag.</p>
+  <p>Alle modellen kregen dezelfde geselecteerde publieke velden, dezelfde volgorde en <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/ontology/prompt.txt">dezelfde Nederlandstalige opdracht</a>. We beperkten de selectie tot ingevulde internetnummers van vier of vijf cijfers en lieten teksten met links of e-mailadressen weg. Bij bidprentjes gebruikten we alleen geboorte- en overlijdensvelden. De raming extrapoleert ook naar records buiten deze selectie.</p>
+  <a href="./#proef-06">← Terug naar het onderzoekslogboek</a>
+</main>
+<script src="typen.js"></script>
+<script src="extra.js"></script>
+<script src="ontologie.js?v=6"></script>
+<script src="voorstellen.js"></script>
+<script src="groepen.js"></script>
+<script src="generatie.js"></script>
+</body>
+</html>

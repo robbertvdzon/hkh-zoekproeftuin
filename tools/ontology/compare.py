@@ -31,6 +31,10 @@ def read(model, category, length):
         text = '\n'.join(block['text'] for block in answer['content'] if block['type']=='text')
     else:
         text = answer['choices'][0]['message']['content']
+    return parse_groups(text, length)
+
+
+def parse_groups(text, length):
     proposals = defaultdict(list)
     for line in text.splitlines():
         if not line.strip() or line.startswith('```'):

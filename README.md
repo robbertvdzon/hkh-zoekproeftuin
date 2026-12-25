@@ -130,3 +130,26 @@ het antwoord, de duur, tokens en kosten. Bij een onderbreking blijft de reserver
 staan om dubbele kosten te voorkomen. De eerste meting gebruikte 14.955 invoer-
 en 42.930 uitvoertokens voor naar schatting US$ 0,85. Het aantal typen volgt uit
 inhoudelijke beoordeling. Meet op nieuwe bronnen welke vragen onbeantwoord blijven.
+
+## Proef 06 — Luna, Terra en Sol
+
+[Vergelijk de resultaten](https://robbertvdzon.github.io/hkh-zoekproeftuin/generatie.html).
+De inventarisatie gebruikt exact de lokale invoer en prompt van proef 04.
+De opschoning gebruikt dezelfde 586 Opus-labels als proef 05. Dit is een afzonderlijke
+taak, zodat elk model dezelfde keuzes voorgelegd krijgt. De zes instructies staan
+in `tools/ontology/cleanup.txt`. Sol accepteerde bij inventarisatie geen `none`,
+dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
+
+- Offline maakt `python3 tools/ontology/results.py` uit de lokale bestanden van
+  proef 04–06 opnieuw `prive/o6/extra.js` en `prive/o6/groepen.js`. Controleer
+  de labels en redenen voor je de bestanden naar docs kopieert. De volgorde
+  van de groepen volgt de oorspronkelijke labels in `voorstellen.js`.
+- Alleen met budget en OPENAI_API_KEY voert `python3 tools/ontology/generation.py pilot`
+  één groep per model uit. Gebruik daarna afzonderlijk de argumenten `sample`
+  voor 35 groepen per model en `cleanup` voor drie lijsten per model.
+  `retry` staat één inhoudelijke herkansing per mislukte inventarisatie toe.
+  Een reservering vóór het verzoek en een bestandslock begrenzen proef 06
+  tot US$ 2,80 binnen de gezamenlijke US$ 5. Bestaande resultaten blijven staan.
+- De veldcontrole gebruikt de oude synoniemenlijst. Bij Terra komt in drie
+  extra hypotheekakten de gebeurtenis hypotheekverstrekking voor. De primaire
+  score blijft ongewijzigd. Controleer dit lokaal in de transcriptieantwoorden.

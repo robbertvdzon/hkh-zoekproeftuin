@@ -63,8 +63,8 @@ def field_tests(records, batches):
     return {k:[found[k],n] for k,n in totals.items()}
 
 
-def model_result(alias, sample):
-    attempts = [json.loads(p.read_text()) for p in sorted(OUT.glob(f'call-{alias}-*.json'))]
+def model_result(alias, sample, directory=OUT, models=MODELS, names=NAMES):
+    attempts = [json.loads(p.read_text()) for p in sorted(directory.glob(f'call-{alias}-*.json'))]
     success = {a['batch']:a for a in attempts if a['ok']}
     assert set(success) == set(sample['batches']), alias
     labels = {key: Counter() for key in 'EGR'}
@@ -83,10 +83,10 @@ def model_result(alias, sample):
         paid = sum(v['cost'] for b,v in success.items() if b.startswith(c+'-'))
         costs[c] = round(paid*size/50,5)
     usage = [a['answer']['usage'] for a in attempts if 'usage' in a.get('answer',{})]
-    return dict(name=NAMES[alias], model=MODELS[alias][0], rates=MODELS[alias][1:],
+    return dict(name=names[alias], model=models[alias][0], rates=models[alias][1:],
                 labels=labels, checks=checks(records), fields=field_tests(records,sample['batches']),
                 overLimit=invalid, calls=len(attempts), costs=costs,
-                estimate=round(sum(costs.values()),4), sample=round(sum(a['cost'] for a in attempts),7),
+                estimate=round(sum(costs.values()),4), sample=round(sum(a['cost'] for a in attempts if a.get('error') != 400),7),
                 input=sum(u['prompt_tokens'] for u in usage),
                 output=sum(u['completion_tokens'] for u in usage))
 

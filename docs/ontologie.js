@@ -3,7 +3,7 @@ const byId = id => document.getElementById(id)
 const formatNumber = (n, digits = 2) => n.toLocaleString('nl-NL', {minimumFractionDigits: digits, maximumFractionDigits: digits})
 const money = (n, digits) => '$' + formatNumber(n, digits)
 const types = {E:'Entiteiten', G:'Gebeurtenissen', R:'Relaties'}
-const short = ['GPT-5.4','Nano','Opus','Mistral']
+const short = ['GPT-5.4','Nano','Opus','Mistral','Luna','Terra','Sol'].slice(0,models.length)
 const collection = {archief:'Archief', artikelen:'Artikelen', beeldbank:'Beeldbank',bidprent:'Bidprentjes',
     library:'Bibliotheek', objecten:'Objecten',transcripties:'Transcripties'}
 

@@ -36,7 +36,7 @@ def payload(alias, batch, rows):
         else:
             body['temperature'] = 0
     else:
-        body.update(max_completion_tokens=LIMIT, reasoning_effort='none', store=False)
+        body.update(max_completion_tokens=LIMIT, reasoning_effort='low' if alias=='sol' else 'none', store=False)
     return json.dumps(body, ensure_ascii=False).encode()
 
 
@@ -46,7 +46,7 @@ def request(alias, data):
     key = os.environ['OPENAI_API_KEY' if direct else 'OPENROUTER_TOKEN']
     req = urllib.request.Request(url + '/chat/completions', data,
         {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
-    with urllib.request.urlopen(req, timeout=100) as response:
+    with urllib.request.urlopen(req, timeout=300) as response:
         return json.load(response)
 
 
@@ -105,6 +105,11 @@ def run(job):
         item['ok'] = True
     except urllib.error.HTTPError as error:
         item['error'] = error.code
+        if error.code == 400:
+            detail = json.loads(error.read()).get("error", {})
+            item["param"] = detail.get("param")
+            item["code"] = detail.get("code")
+            item["cost"] = 0
     except Exception as error:
         item['error'] = type(error).__name__
     item['seconds'] = round(time.monotonic()-start, 2)
