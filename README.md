@@ -195,6 +195,25 @@ hernoemen of afwijzen. Een verplaatsing blijft ter beoordeling staan.
 4. Met `tools/sql proef12 -c "select kind,name,sources from ontology_counts where status='ACTIVE' order by sources desc"`
    controleer je de tellingen. Open lokaal per type **Bronnen en bewijs** voor de onderbouwing.
 
+### Rapport reproduceren
+
+Voer na de laatste controle onderstaande opdrachten uit. De export vergelijkt de verzonden
+tekst met de toegestane velden en controleert de lokale loting. Nieuwe namen, hernoemingen
+en toegevoegde zoektermen moeten vooraf als generieke woorden zijn beoordeeld in
+`tools/ontology/reviewed12.txt`. Ruwe antwoorden, citaten, bron-ID’s en motivaties blijven lokaal.
+
+```sh
+python3 -B tools/ontology/test_report12.py
+python3 -B tools/ontology/report12.py > prive/o12/result.js
+diff -u docs/uitkomst12.js prive/o12/result.js
+```
+
+[Het verslag](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef12.html) vergelijkt
+twee scenario’s voor sequentiële verwerking. De ene raming gebruikt alle 350 bronnen, de
+andere de laatste vier rondes met de langere lijst. Beide houden de gemeten omvang van
+de invoer gemiddeld gelijk en tellen de tijd tussen modelaanvragen mee. Dit zijn geen
+bovengrenzen bij verdere groei.
+
 ## Proef 11 — zeven extractors met één ontologie
 
 [Vergelijk proeven 08, 09 en 11](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef11.html).
