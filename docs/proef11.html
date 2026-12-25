@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zeven collecties, één woordenlijst · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main {max-width:950px;margin:2.6rem auto 5rem}
+    [id] {scroll-margin-top:5.5rem}
+    h1 {font-size:3.3rem}
+    h2 {font-size:2rem;margin-top:1.75em}
+    .lead {max-width:780px}
+    .cards {display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin:1.7rem 0}
+    .cards div {border-top:2px solid var(--teal);padding:.8rem 0}
+    .cards b {display:block;font:2rem Georgia;color:var(--teal);margin:.35rem 0}
+    .cards p {font-size:.89rem;line-height:1.45;margin:.45rem 0}
+    .filters {display:flex;align-items:end;gap:1rem}
+    label {flex:1}
+    input,select {box-sizing:border-box;font:400 .9rem system-ui;letter-spacing:normal;text-transform:none;padding:.55rem;width:100%;margin-top:.4rem;background:#fffdf8;color:var(--ink);border:1px solid var(--teal);border-radius:4px}
+    button {cursor:pointer;border:none;background:transparent;color:var(--teal);padding:0;text-decoration:underline;font:inherit}
+    .note,details {font-size:.9rem}
+    .muted {font-size:.82rem;color:#436363}
+    th,td {padding:.57rem .55rem}
+    th {color:var(--teal)}
+    tr:hover {background:#fffdf8}
+    td:last-child {color:var(--teal);font-weight:650}
+    .scroll {overflow:auto;max-height:430px;border-bottom:1px solid var(--line);margin:.75rem 0}
+    .scroll thead {position:sticky;top:0;background:#f8f6ef;z-index:1}
+    .scroll th {border:none;box-shadow:inset 0 -1px var(--line)}
+    .scroll td:nth-child(2),.scroll th:nth-child(2) {text-align:left}
+    .scroll td {padding:.4rem .55rem}
+    .scroll td:last-child {font-weight:650}
+    .highlight {background:#e2eee8}
+    .collection {background:#fffdf8;border-block:1px solid var(--line);padding:1.3rem 1.65rem;margin-top:1.5rem}
+    .collection select {max-width:350px}
+    .collection h3 {margin-top:1.1rem}
+    .collection p {font-size:.95rem}
+    .trackrow {display:grid;grid-template-columns:5rem 1fr 4rem;gap:.8rem;align-items:center;font-size:.92rem;margin:.5rem 0}
+    .trackrow div {background:#e4e9e3;height:14px}
+    .trackrow span {display:block;background:var(--teal);height:100%}
+    .trackrow:not(:last-child) span {background:#739591}
+    .trackrow b {text-align:right}
+    article {margin-bottom:1.4rem}
+    #matches {color:var(--teal);font-weight:600}
+  </style>
+</head>
+<body>
+<header><a href="./#proef-11">← HKH-zoekproeftuin</a><a href="collecties.html">De zeven veldanalyses ↗</a></header>
+<nav aria-label="Onderdelen">
+  <a href="#conclusie">Uitkomst</a><a href="#lijst">Typen vergelijken</a><a href="#herkenning">Herkenning</a>
+  <a href="#collectie">Per collectie</a><a href="#kosten">Kosten</a><a href="#methode">Methode</a>
+</nav>
+<main>
+  <small>Proef 11 · 25 december 2026 · Dezelfde 100 bronnen</small>
+  <h1 id="conclusie">Zeven collecties, <em>één woordenlijst</em></h1>
+  <p class="lead">Welke typen komen steeds terug? En vinden we met regels per collectie de bronnen terug die we eerder kwijtraakten?</p>
+  <div class="cards">
+    <div><small>Actief na controle</small><b id="active"></b><p>Inclusief de 105 typen waarmee elke proef begon.</p></div>
+    <div><small>In alle drie</small><b id="stable"></b><p>Nieuwe typen met dezelfde naam en categorie in alle drie de lijsten.</p></div>
+    <div><small>Persoon teruggevonden</small><b id="recovered"></b><p>Van de 26 bronnen die het label Persoon in proef 09 verloren.</p></div>
+  </div>
+  <p>Na de beoordeling bleven 87 nieuwe typen over. Daarvan kwamen er 17 alleen in proef 11 voor. Bij 71 van de 87 steunt het type op slechts één bron. Die typen verdienen een tweede blik voordat we de lijst vastzetten.</p>
+  <p>We vergelijken <a href="proef08.html">08 met alle geselecteerde waarden als tekst</a>, <a href="proef09.html">09 met algemene veldregels</a> en 11 met eigen veldregels en instructies per collectie. Alle proeven beginnen opnieuw met dezelfde lijst en bronvolgorde.</p>
+
+  <h2 id="lijst">Hoe veranderde de woordenlijst?</h2>
+  <p>Terra mag een nieuw type voorstellen. Astra beoordeelt de voorstellen na de laatste bron. De lokale regels kunnen alleen een bestaand starttype aanwijzen. Ze voegen zelf geen typen toe.</p>
+  <table id="growth" aria-label="Nieuwe typen en actieve aantallen na Astra"></table>
+  <p class="note" id="decisions"></p>
+  <h3>Vergelijk de actieve typen</h3>
+  <p>Per type zie je het aantal verschillende bronnen na de beoordeling. Een <strong>0</strong> betekent dat het type op de lijst staat zonder treffer. Een <strong>–</strong> betekent dat het type in die proef niet actief is.</p>
+  <div class="filters">
+    <label>Categorie<select id="kind"><option value="">Alle categorieën</option><option value="E">Entiteiten</option><option value="G">Gebeurtenissen</option><option value="R">Relaties</option></select></label>
+    <label>Welke typen<select id="group">
+      <option value="all">Alle actieve typen</option>
+      <option value="initial">Alleen de startlijst</option>
+      <option value="new">Alle nieuwe typen</option>
+      <option value="stable">Nieuw in alle drie</option>
+      <option value="unique">Uitsluitend in proef 11</option>
+      <option value="missing">Ontbreekt in proef 11</option>
+      <option value="once">Nieuw in 11 met één bron</option>
+    </select></label>
+    <label>Zoek een type<input type="search" id="term" placeholder="Bijvoorbeeld bezwaar"></label>
+  </div>
+  <p class="note"><span id="matches" aria-live="polite"></span> · Probeer <button data-term="bezwaar">bezwaar</button>, <button data-term="naald">naald</button> of <button data-term="persoon">persoon</button>. <button data-term="">Wis filters</button></p>
+  <div class="scroll" tabindex="0" aria-label="Typen met aantallen bronnen">
+    <table id="labels" aria-label="Actieve typen in drie proeven"></table>
+  </div>
+  <p class="muted">We vergelijken letterlijk op naam én categorie. Zo blijven Bezwaarindiening en Bezwaar indienen twee regels. Een verschil in formulering hoeft geen inhoudelijk verschil te zijn. Synoniemen tellen hier niet als zelfstandig type.</p>
+  <h2 id="herkenning">De lijst en de treffers zijn twee verschillende dingen</h2>
+  <p>Persoon, Akte en Krantenartikel stonden al in alle drie de startlijsten. In de tweede proef vielen bronnen weg doordat de relevante vermelding in een vast veld stond. In proef 11 herkennen we ook naamvormen, rollen en documenttypen in die velden.</p>
+  <table id="recognition" aria-label="Bronnen met een starttype vóór de controle"></table>
+  <p class="note">‘Terug’ telt uitsluitend bronnen waarin hetzelfde type in 08 voorkwam, in 09 ontbrak en in 11 terugkwam. ‘Nieuw t.o.v. 08’ telt bronnen met een treffer in 11 die geen treffer hadden in 08. Deze tellingen gebruiken de oorspronkelijke treffers vóór samenvoegingen.</p>
+  <p>Alle 13 verdwenen treffers voor Akte kwamen terug. Bij dezelfde 14 bronnen kwamen zowel Krantenartikel als Krant terug. Eén veld kan hier beide typen opleveren. Voor Persoon kwamen 22 van de 26 verdwenen treffers terug en kwamen er ook 28 bronnen bij die in proef 08 geen treffer hadden.</p>
+  <article>
+    <h3>Hoe betrouwbaar is het label Persoon?</h3>
+    <p id="publishers"></p>
+    <p>De lokale herkenning gebruikt naamvormen, zoals initialen of twee woorden met hoofdletters. Dat werkt soms ook bij een krant of een bedrijf. Een extra controle op onder meer ‘courant’, ‘blad’ en ‘uitgever’ geeft een waarschuwing, geen definitief oordeel.</p>
+    <p id="without"></p>
+  </article>
+  <details>
+    <summary>De zes vaste controles uit proef 08 en 09</summary>
+    <p>Eén bron kan meerdere controles opleveren. De regels zijn met deze velden in gedachten geschreven. De score meet behoud van catalogusinformatie en zegt nog weinig over onterechte toevoegingen.</p>
+    <table id="checks" aria-label="Aantal geslaagde veldcontroles"></table>
+  </details>
+  <h2 id="collectie">Wat verschilt per collectie?</h2>
+  <p>Een bron telt per categorie hooguit één keer. Een hogere dekking is geen bewijs dat een gevonden type terecht is. Bij de beeldbank en de objecten telt ook het type dat rechtstreeks uit de collectie volgt.</p>
+  <div class="collection">
+    <label>Collectie<select id="subset"></select></label>
+    <p id="strategy"></p>
+    <h3 id="chartTitle"></h3>
+    <div id="chart" aria-live="polite"></div>
+    <table id="coverage" aria-label="Bronnen met minstens één treffer per categorie"></table>
+    <p class="muted">‘Regels’ en ‘Terra’ zijn de afzonderlijke bijdragen binnen proef 11. Een bron kan in beide staan. In de kolom ‘Samen’ telt die bron maar één keer.</p>
+    <a id="analysis" href="collecties.html">Bekijk de velden en voorbeelden ↗</a>
+  </div>
+  <p id="channels"></p>
+  <h2 id="kosten">Kosten en doorlooptijd</h2>
+  <table id="usage" aria-label="Modelaanroepen en kosten per proef"></table>
+  <p id="budget"></p>
+  <p class="note">De bedragen gebruiken de standaardtarieven bij de meting, vóór kortingen en credits. De looptijd bevat ook wachttijd en bij 08 een herstart. Een andere lengte van de groeiende typenlijst beïnvloedt het tokenverbruik.</p>
+  <h2 id="methode">Hoe eerlijk is de vergelijking?</h2>
+  <p>Dezelfde 100 bronnen zijn in dezelfde volgorde verwerkt. We vergeleken lokaal de sleutels, oorspronkelijke regels, kolomkoppen en starttypen. Bij 11 controleerden we de feitelijk verzonden vrije tekst en de instructie per collectie. De 14 bidprentjes zijn volledig lokaal verwerkt.</p>
+  <p>De vrije tekst in 09 en 11 is gelijk. De veldregels en de instructies veranderden tegelijk. Eerdere treffers veranderen de lijst die de volgende aanvraag meekrijgt. Ook het model kan bij herhaling andere keuzes maken. Daardoor is het effect van de prompt alleen niet te isoleren.</p>
+  <article>
+    <h3>Wat willen we samen beoordelen?</h3>
+    <p>Behoud de regels voor documentsoorten. Bekijk bij nieuwe typen eerst de varianten met dezelfde betekenis en de typen met slechts één bron. Beoordeel daarnaast de uitgeversnamen en de vier nog ontbrekende persoonsvermeldingen. Die tweede controle gaat over de toepassing van de lijst.</p>
+    <p>De onafhankelijke steekproef van 350 nieuwe bronnen is nog niet uitgevoerd.</p>
+  </article>
+  <p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/collections">Zeven extractors</a> · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/main/resources/prompts/collections">Opdrachten per collectie</a> · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/ontology/compare_collections.py">Meetcode</a> · <a href="./#proef-11">Onderzoekslogboek</a></p>
+</main>
+<script src="uitkomst11.js"></script>
+<script src="proef11.js"></script>
+</body>
+</html>
