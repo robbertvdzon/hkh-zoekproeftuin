@@ -2,7 +2,6 @@ package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
 import nl.vdzon.hkh.zoekproeftuin.source.PublicSources
 import org.slf4j.LoggerFactory
-import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import tools.jackson.databind.ObjectMapper
@@ -11,18 +10,16 @@ import kotlin.random.Random
 
 @Service
 internal class QueuePreparation(
-    private val db: JdbcTemplate, private val sources: PublicSources, private val json: ObjectMapper
+    private val runs: RunRepository, private val sources: PublicSources, private val json: ObjectMapper
 ) {
     /** Reserveer één wachtrij in een lege proef. Selecteren kost geen tokens en start de worker niet. */
     @Transactional
     fun prepare(size: Int,interval: Int,microUsd: Long): Boolean {
         require(size>0 && interval>0 && microUsd>0)
-        if (db.queryForObject("select state from ontology_run for update",String::class.java)!="DRAFT") return false
+        if (runs.lockState() != "DRAFT") return false
         val ids = interleave(sources.eligibleIds(previousSample()),size)
         if (ids.size!=size) return false
-        db.batchUpdate("insert into ontology_queue(position,source_id) values (?,?)",
-            ids.mapIndexed { i,id -> arrayOf<Any>(i+1,id) })
-        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?",interval,microUsd)
+        runs.prepare(QueuePlan(ids, interval, microUsd))
         LoggerFactory.getLogger(javaClass).info("stap=ingepland aantal={} interval={} microUsd={}",size,interval,microUsd)
         return true
     }

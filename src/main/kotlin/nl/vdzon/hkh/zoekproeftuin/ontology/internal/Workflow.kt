@@ -1,11 +1,10 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
 import nl.vdzon.hkh.zoekproeftuin.ontology.Ontology
-import nl.vdzon.hkh.zoekproeftuin.ontology.OntologyProgress
+import nl.vdzon.hkh.zoekproeftuin.source.PublicSource
 import nl.vdzon.hkh.zoekproeftuin.source.PublicSources
 import org.slf4j.LoggerFactory
 import org.slf4j.MDC
-import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.scheduling.annotation.EnableScheduling
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
@@ -13,142 +12,159 @@ import org.springframework.transaction.support.TransactionTemplate
 import tools.jackson.databind.ObjectMapper
 import java.util.UUID
 
-internal data class Job(
-    val id: Long, val position: Int, val model: Model, val body: String,
-    val source: String? = null, val text: String? = null
-)
+internal data class Job(val id: Long, val request: Reservation, val source: PublicSource?) {
+    val position = request.position
+    val model = request.model
+}
 
+private data class ClassificationInput(val text: String, val types: List<ArchiveType>)
+private data class ReviewInput(val changes: List<Proposal>, val types: List<ArchiveType>)
+
+/** Verwerkt per stap één bron met Terra of één groep voorstellen met Astra. */
 @Service
 @EnableScheduling
 internal class Workflow(
-    private val db: JdbcTemplate, private val tx: TransactionTemplate, private val json: ObjectMapper,
-    private val sources: PublicSources, private val classification: Classification, private val review: Review,
-    private val client: ModelClient
+    private val runs: RunRepository,
+    private val calls: CallRepository,
+    private val sources: PublicSources,
+    private val classification: Classification,
+    private val review: Review,
+    private val client: ModelClient,
+    private val json: ObjectMapper,
+    private val transactions: TransactionTemplate
 ) : Ontology {
     private val log = LoggerFactory.getLogger(javaClass)
 
-    override fun progress() = db.queryForObject("""
-        select state,every_n,budget,issue,
-          (select count(*) from ontology_queue where completed) as processed,
-          (select count(*) from ontology_queue) as planned,
-          spent,reserved,tokens_in,tokens_out,elapsed
-        from ontology_run cross join (
-          select sum(cost) spent,sum(reserved) reserved,sum(tokens_in) tokens_in,
-                 sum(tokens_out) tokens_out,sum(duration_ms) elapsed from ontology_call
-        ) usage
-    """) { r,_ -> OntologyProgress(
-        r.getString("state"),r.getInt("processed"),r.getInt("planned"),r.getInt("every_n"),
-        r.getLong("budget"),r.getLong("spent"),r.getLong("reserved"),r.getLong("tokens_in"),
-        r.getLong("tokens_out"),r.getLong("elapsed"),r.getString("issue")
-    ) }!!
+    override fun progress() = runs.current().progress
 
     override fun setRunning(running: Boolean): Boolean {
-        if (!running) return db.update("update ontology_run set state='PAUSED' where state='RUNNING'")==1
-        return client.ready() && db.update("""
-            update ontology_run set state='RUNNING',issue=null where state='PAUSED'
-            and budget>0 and exists(select from ontology_queue)
-            and not exists(select from ontology_call where status='BUSY')
-        """)==1
+        if (!running) return runs.pause()
+        return client.ready() && runs.resume()
     }
 
-    /** De reservering wordt gecommit vóór de externe aanroep. Nooit automatisch opnieuw factureren. */
+    /** De betaalde aanroep vindt buiten de transactie plaats, pas na de reservering. */
     @Scheduled(fixedDelay = 250)
     fun tick() {
-        if (db.queryForObject("select state from ontology_run",String::class.java)!="RUNNING") return
+        if (!runs.isRunning()) return
         if (!client.ready()) {
-            db.update("update ontology_run set state='PAUSED',issue='API-sleutel ontbreekt' where state='RUNNING'")
+            runs.pause("API-sleutel ontbreekt")
             return
         }
-        MDC.putCloseable("queryId",UUID.randomUUID().toString()).use {
-            var job: Job? = null
-            val start = System.nanoTime()
-            try {
-                job = tx.execute { plan() } ?: return
-                val response = client.send(job.body)
-                val ms = (System.nanoTime()-start)/1_000_000
-                val content = recordUsage(job,response,ms)
-                tx.executeWithoutResult { finish(job,content) }
-                log.info("stap=opgeslagen aanvraag={} positie={} model={} duurMs={}",job.id,job.position,job.model,ms)
-            } catch (e: Exception) {
-                val issue = if (e is ProviderFailure) "HTTP ${e.status}" else e.javaClass.simpleName
-                tx.executeWithoutResult {
-                    db.update("update ontology_call set status='FAILED' where id=?",job?.id)
-                    db.update("update ontology_run set state='ERROR',issue=?",issue)
-                }
-                log.error("stap=gestopt aanvraag={} fout={} duurMs={}",job?.id,issue,(System.nanoTime()-start)/1_000_000)
-            }
+        MDC.putCloseable("queryId", UUID.randomUUID().toString()).use { processOneRequest() }
+    }
+
+    private fun processOneRequest() {
+        val start = System.nanoTime()
+        var job: Job? = null
+        try {
+            job = transactions.execute { plan() } ?: return
+            val response = client.send(job.request.body)
+            val content = recordUsage(job, response, elapsedMs(start))
+            transactions.executeWithoutResult { finish(job, content) }
+            log.info("stap=opgeslagen aanvraag={} positie={} model={} duurMs={}",
+                job.id, job.position, job.model, elapsedMs(start))
+        } catch (failure: Exception) {
+            stop(job, failure, elapsedMs(start))
         }
     }
 
+    /** Geeft alleen werk terug als de aanvraag veilig gereserveerd is. */
     private fun plan(): Job? {
-        val state = db.queryForObject("select state from ontology_run for update",String::class.java)
-        // Ook na een crash blokkeert een open reservering een tweede externe aanroep.
-        db.update("""
-            update ontology_run set state='ERROR',issue='Onbevestigde aanvraag'
-            where exists(select from ontology_call where status='BUSY' and created_at<now()-interval '10 minutes')
-        """)
-        if (state!="RUNNING" || db.queryForObject("select count(*) from ontology_call where status='BUSY'",Int::class.java)!=0) return null
-        val run = progress()
-        val n = run.processed
-        val reviewed = db.queryForObject("select reviewed from ontology_run",Int::class.java)!!
-        if (n>reviewed && (n%run.interval==0 || n==run.planned)) {
-            val changes = review.changes()
-            if (changes.isNotEmpty()) return reserve(run,n,Model.ASTRA,mapOf("changes" to changes))
-            db.update("update ontology_run set reviewed=?",n)
-            log.info("stap=controle_overgeslagen positie={} wijzigingen=0",n)
+        if (runs.lockState() != "RUNNING") return null
+        if (previousCallBlocksProgress()) return null
+
+        val run = runs.current()
+        if (run.reviewDue) {
+            val proposals = review.changes()
+            if (proposals.isNotEmpty()) return planReview(run, proposals)
+            skipEmptyReview(run)
         }
-        if (n==run.planned) {
-            db.update("update ontology_run set state='DONE'")
+
+        if (run.allSourcesRead) {
+            runs.complete()
             return null
         }
-        val id = db.queryForObject("select source_id from ontology_queue where position=? and not completed",String::class.java,n+1)!!
+        return planNextSource(run)
+    }
+
+    private fun previousCallBlocksProgress(): Boolean = when (calls.pending()) {
+        PendingCall.NONE -> false
+        PendingCall.BUSY -> true
+        PendingCall.OVERDUE -> {
+            runs.fail("Onbevestigde aanvraag")
+            true
+        }
+    }
+
+    private fun skipEmptyReview(run: Run) {
+        runs.markReviewed(run.processed)
+        log.info("stap=controle_overgeslagen positie={} wijzigingen=0", run.processed)
+    }
+
+    private fun planReview(run: Run, proposals: List<Proposal>): Job? {
+        val input = ReviewInput(proposals, classification.types())
+        val request = Reservation(run.processed, Model.ASTRA, Model.ASTRA.request(input, json))
+        return reserve(run, request)
+    }
+
+    private fun planNextSource(run: Run): Job? {
+        val id = runs.pendingSourceId(run.nextPosition)
         val source = requireNotNull(sources.findPublicText(id))
-        return reserve(run,n+1,Model.TERRA,mapOf("text" to source.text))?.copy(source=id,text=source.text)
+        val input = ClassificationInput(source.text, classification.types())
+        val request = Reservation(run.nextPosition, Model.TERRA, Model.TERRA.request(input, json))
+        return reserve(run, request, source)
     }
 
-    private fun reserve(run: OntologyProgress, n: Int, model: Model, input: Map<String,Any>): Job? {
-        val body = model.request(input + ("types" to classification.types()),json)
-        val amount = model.reserve(body)
-        if (amount+run.spent+run.reserved>run.budget) {
-            db.update("update ontology_run set state='PAUSED',issue='Budget bereikt'")
+    private fun reserve(run: Run, request: Reservation, source: PublicSource? = null): Job? {
+        if (!run.canReserve(request.amount)) {
+            runs.pause("Budget bereikt")
             return null
         }
-        val id = db.queryForObject("""
-            insert into ontology_call(query_id,position,model,request,reserved)
-            values (?::uuid,?,?,?::jsonb,?) returning id
-        """,Long::class.java,MDC.get("queryId"),n,model.code,body,amount)!!
-        log.info("stap=gereserveerd aanvraag={} positie={} model={} microUsd={}",id,n,model,amount)
-        return Job(id,n,model,body)
+        val id = calls.reserve(MDC.get("queryId"), request)
+        log.info("stap=gereserveerd aanvraag={} positie={} model={} microUsd={}",
+            id, request.position, request.model, request.amount)
+        return Job(id, request, source)
     }
 
+    /** Ook een onvolledig antwoord kan geld kosten. Bewaar het vóór de inhoudelijke controle. */
     private fun recordUsage(job: Job, response: String, ms: Long): String {
         val answer = json.readTree(response)
         val usage = answer.path("usage")
         val input = usage.path("prompt_tokens").asInt(-1)
         val output = usage.path("completion_tokens").asInt(-1)
-        require(input>0 && output>=0)
-        val cost = job.model.cost(input,output)
-        db.update("""
-            update ontology_call set response=?::jsonb,duration_ms=?,tokens_in=?,tokens_out=?,cost=?,reserved=0 where id=?
-        """,response,ms,input,output,cost,job.id)
-        log.info("stap=antwoord aanvraag={} in={} uit={} microUsd={}",job.id,input,output,cost)
+        require(input > 0 && output >= 0)
+        val cost = job.model.cost(input, output)
+        calls.recordResponse(job.id, response, Usage(input, output, cost, ms))
+        log.info("stap=antwoord aanvraag={} in={} uit={} microUsd={}", job.id, input, output, cost)
+
         val choice = answer.path("choices").path(0)
-        check(choice.path("finish_reason").asString()=="stop")
+        check(choice.path("finish_reason").asString() == "stop")
         return choice.path("message").path("content").asString()
     }
 
-    private fun finish(job: Job,content: String) {
+    private fun finish(job: Job, content: String) {
         when (job.model) {
-            Model.TERRA -> classification.apply(job,content)
+            Model.TERRA -> {
+                classification.apply(job, content)
+                runs.markProcessed(job.position)
+            }
             Model.ASTRA -> {
-                review.apply(job,content)
-                db.update("delete from ontology_growth where position=?",job.position)
+                review.apply(job, content)
+                runs.markReviewed(job.position)
             }
         }
-        db.update("""
-            insert into ontology_growth select ?,count(*),sum(cardinality(aliases))
-            from ontology_type where status in ('ACTIVE','NEW')
-        """,job.position)
-        db.update("update ontology_call set status='DONE' where id=?",job.id)
+        runs.recordGrowth(job.position)
+        calls.complete(job.id)
     }
+
+    private fun stop(job: Job?, failure: Exception, ms: Long) {
+        val issue = if (failure is ProviderFailure) "HTTP ${failure.status}" else failure.javaClass.simpleName
+        transactions.executeWithoutResult {
+            if (job != null) calls.fail(job.id)
+            runs.fail(issue)
+        }
+        log.error("stap=gestopt aanvraag={} fout={} duurMs={}", job?.id, issue, ms)
+    }
+
+    private fun elapsedMs(start: Long) = (System.nanoTime() - start) / 1_000_000
 }

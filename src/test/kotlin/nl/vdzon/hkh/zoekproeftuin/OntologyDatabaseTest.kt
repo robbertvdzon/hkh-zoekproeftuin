@@ -18,7 +18,7 @@ class OntologyDatabaseTest {
     private val db = JdbcTemplate(source)
     private val tx = TransactionTemplate(DataSourceTransactionManager(source))
     private val json = jacksonObjectMapper()
-    private val types = Classification(db,json)
+    private val types = Classification(TypeRepository(db), json)
     private val messages = mutableListOf<String>()
     private val client = object : ModelClient {
         override fun ready() = true
@@ -28,7 +28,31 @@ class OntologyDatabaseTest {
                 "usage" to mapOf("prompt_tokens" to 100,"completion_tokens" to 50)))
         }
     }
-    private val worker = Workflow(db,tx,json,PublicSourceReader(db),types,Review(db,json,types),client)
+    private val worker = Workflow(
+        RunRepository(db), CallRepository(db), PublicSourceReader(db), types,
+        Review(ReviewRepository(db), json, types), client, json, tx
+    )
+
+    @Test
+    fun `een onbevestigde aanvraag blokkeert een tweede betaling en stopt na tien minuten`() {
+        Flyway.configure().dataSource(source).load().migrate()
+        tx.executeWithoutResult { status ->
+            status.setRollbackOnly()
+            insertSource(1)
+            db.update("update ontology_run set state='RUNNING',budget=2000000")
+            val request = Reservation(1, Model.TERRA, "{}")
+            CallRepository(db).reserve(java.util.UUID.randomUUID().toString(), request)
+
+            worker.tick()
+            assertEquals("RUNNING", worker.progress().state)
+            db.update("update ontology_call set created_at=now()-interval '11 minutes'")
+            worker.tick()
+            assertEquals("ERROR", worker.progress().state)
+            assertEquals("Onbevestigde aanvraag", worker.progress().issue)
+            assertEquals(request.amount, worker.progress().reserved)
+            assertEquals(1, Inspection(db, json, PublicSourceReader(db)).calls().size)
+        }
+    }
 
     @Test
     fun `één bron per stap en alleen bij wijzigingen een controle`() {

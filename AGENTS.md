@@ -9,6 +9,8 @@
 
 ## Leesbaarheid is een oplevercriterium
 
+- Houd SQL binnen de eigen module in repositories. Gebruik Kotlin-dataklassen voor de invoer en uitvoer. De workflow beschrijft de stappen zonder SQL.
+
 - Schrijf eerst het contract. Iemand die alleen de interface en domeintypen leest moet de operatie kunnen gebruiken. Beschrijf in Nederlandse KDoc doel, invoer, resultaat, volgorde, eenheden, ontbrekende waarden, fouten en neveneffecten waar relevant. Voeg bij zoekgedrag een klein voorbeeld toe met de betekenis van de score.
 - Gebruik precieze Engelse namen. Laat de hoofdmethodes de stappen in leesvolgorde tonen. Elke korte functie doet één herkenbaar ding. Splits lange ketens, geneste voorwaarden en verborgen bijwerkingen uit in benoemde stappen.
 - Licht lastige keuzes, algoritmes en aannames toe bij de code. Houd SQL en gewichten inspecteerbaar. Gebruik aparte resourcebestanden voor prompts en een kleine eigen LlmClient zodra modelaanroepen nodig zijn. Maak alternatieven verwisselbaar waar we ze vergelijken.
@@ -32,4 +34,4 @@
 
 - Werk bij elke nieuwe proef en bij elke uitkomst in dezelfde wijziging het onderzoekslogboek in `docs/index.html#experimenten` bij. Geef de proef een vast anker en vermeld status, vraag, hypothese, opzet en meetwaarden. Noteer na uitvoering ook datum, omvang, uitkomst, beperkingen, besluit en volgende stap. Leg ook mislukte proeven en uitblijvende verbeteringen vast.
 - Actualiseer de voortgang en de link op Home en de betrokken onderdelen Brondata, Knowledge graph of Architectuur. Houd de historische vergelijking van module 3 apart. Publiceer alleen veilige samenvattingen en fictieve voorbeelden.
-- Controleer navigatie, interacties en weergave op mobiel en desktop. Commit en push naar `main` (Pages publiceert `/docs`). Controleer na de publicatie het nieuwe experiment op https://robbertvdzon.github.io/hkh-zoekproeftuin/ en geef de directe link aan Robbert.
+- Controleer navigatie, interacties en weergave op laptopformaat. Besteed geen tijd aan mobiele weergave. Commit en push naar `main` (Pages publiceert `/docs`). Controleer na de publicatie het nieuwe experiment op https://robbertvdzon.github.io/hkh-zoekproeftuin/ en geef de directe link aan Robbert.

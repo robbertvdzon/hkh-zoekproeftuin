@@ -264,6 +264,22 @@ controleer je eerst de lokale aanvraag, het providerverbruik en de laatst voltoo
 positie. Er is bewust geen automatische betaalde herkansing. Herstel van een
 mislukte aanvraag en het terugdraaien van besluiten vereisen handmatige databasecontrole.
 
+### Waar staat de SQL van de ontologie?
+
+Begin bij [Workflow.plan](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Workflow.kt).
+Daar zie je wanneer de proef wacht, voorstellen laat beoordelen, stopt of de volgende bron leest.
+De repositories gebruiken Spring JDBC. De Kotlin-dataklassen beschrijven wat er door de stappen gaat.
+
+| Repository | Verantwoordelijkheid | Dataklassen |
+| --- | --- | --- |
+| [RunRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/RunRepository.kt) | Wachtrij, voortgang, controlemoment en budget | QueuePlan, Run, OntologyProgress |
+| [CallRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/CallRepository.kt) | Aanvraag, reservering, antwoord en kosten | Reservation, Usage |
+| [TypeRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/TypeRepository.kt) | Typen, treffers en bewijs | ArchiveType, Hit |
+| [ReviewRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/ReviewRepository.kt) | Voorstellen en vastgelegde wijzigingen | Proposal, Decision |
+
+De leesweergave voor de lokale viewer staat in Inspection. Alleen de module source leest de archieftekst.
+Een voorbeeld met vijf bronnen en een controle na elke drie staat in [RunTest](src/test/kotlin/nl/vdzon/hkh/zoekproeftuin/RunTest.kt).
+
 ### Testen zonder provider
 
 De integratietest draait uitsluitend in een aparte lokale testdatabase met fictieve
