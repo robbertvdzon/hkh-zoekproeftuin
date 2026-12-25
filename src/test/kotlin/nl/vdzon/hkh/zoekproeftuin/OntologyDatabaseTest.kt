@@ -47,6 +47,9 @@ class OntologyDatabaseTest {
             assertTrue(planner.prepare(1, 1, 2000000, listOf("test/1"), false, false, flatList = true))
             val initial = types.types()
             assertTrue(runs.current().flatList)
+            val baseline = JdbcInspection(db, json, PublicSourceReader(db)).growth().single()
+            assertEquals(119, baseline.path("types").asInt())
+            assertEquals(83, baseline.path("aliases").asInt())
             assertEquals(mapOf("E" to 55,"G" to 31,"R" to 33), initial.groupingBy { it.kind }.eachCount())
             assertTrue(initial.all { it.parent == null && it.sources == 0L })
             val fields = listOf(

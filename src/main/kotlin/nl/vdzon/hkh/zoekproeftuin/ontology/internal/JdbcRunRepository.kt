@@ -36,6 +36,7 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
                 kind text,name text,definition text,aliases text[],direction text,inverse text[]
             )
         """, rows)
+        recordGrowth(0)
     }
 
     override fun resume(): Boolean = db.update("""
