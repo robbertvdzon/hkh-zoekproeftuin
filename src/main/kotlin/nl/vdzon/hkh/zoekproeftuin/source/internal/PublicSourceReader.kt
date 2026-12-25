@@ -27,17 +27,29 @@ internal class PublicSourceReader(private val db: JdbcTemplate) : PublicSources 
         return result
     }
 
-    override fun findPublicText(id: String): PublicSource? {
-        val sql = "select collection,raw_line from source_record where id=? and described"
+    override fun findPublicText(id: String, separateFields: Boolean): PublicSource? {
+        val sql = "select collection,raw_line,header from source_record where id=? and described"
         return db.query(sql, { row, _ ->
-            publicText(row.getString(1), row.getString(2))?.let { PublicSource(id, it) }
+            val collection = row.getString(1)
+            val line = row.getString(2)
+            publicText(collection, line)?.let { text ->
+                if (separateFields) splitSource(id, collection, row.getString(3), line)
+                else PublicSource(id, text)
+            }
         }, id).singleOrNull()
     }
 }
 
 // Zelfde nulgebaseerde kolommen als in proef 04. Geen koptekst als mogelijk bewijs.
 internal fun publicText(collection: String, line: String): String? {
-    val fields = when (collection) {
+    val fields = publicColumns(collection) ?: return null
+    val row = line.split('\t')
+    if (row.getOrNull(21)?.matches(Regex("[1-9][0-9]{3,4}")) != true) return null
+    val text = fields.mapNotNull(row::getOrNull).map(::clean).filter(String::isNotEmpty).joinToString("\n")
+    return text.takeIf { it.isNotBlank() && !Regex("(?i)@|https?://|www\\.").containsMatchIn(it) }
+}
+
+private fun publicColumns(collection: String) = when (collection) {
         "archief" -> listOf(3,5,6,7,8,9,25)
         "artikelen" -> listOf(5,6,7,8)
         "beeldbank" -> listOf(5,6,7,8,12,14)
@@ -45,11 +57,23 @@ internal fun publicText(collection: String, line: String): String? {
         "library" -> listOf(5,6,7,8,9)
         "objecten" -> listOf(5,6,7,8,9)
         "transcripties" -> listOf(3,4,5,6,7,8)
-        else -> return null
+        else -> null
+}
+
+private fun clean(value: String) = value.replace(Regex("(?i)<br\\s*/?>"), " ").trim()
+
+/** Titels en beschrijvingen zijn vrije tekst. Bidprentjes bevatten hier alleen plaatsen en datums. */
+internal fun splitSource(id: String, collection: String, header: String, line: String): PublicSource {
+    val columns = requireNotNull(publicColumns(collection))
+    val names = header.split('\t')
+    val values = line.split('\t')
+    val free = mutableListOf<String>()
+    val fixed = linkedMapOf<String, String>()
+    for (index in columns) {
+        val value = clean(values.getOrNull(index).orEmpty())
+        if (value.isBlank()) continue
+        if (collection != "bidprent" && index in 5..6) free.add(value)
+        else fixed[names[index]] = value
     }
-    val row = line.split('\t')
-    if (row.getOrNull(21)?.matches(Regex("[1-9][0-9]{3,4}")) != true) return null
-    val text = fields.mapNotNull(row::getOrNull).map { it.replace(Regex("(?i)<br\\s*/?>"), " ").trim() }
-        .filter(String::isNotEmpty).joinToString("\n")
-    return text.takeIf { it.isNotBlank() && !Regex("(?i)@|https?://|www\\.").containsMatchIn(it) }
+    return PublicSource(id, free.joinToString("\n"), fixed)
 }

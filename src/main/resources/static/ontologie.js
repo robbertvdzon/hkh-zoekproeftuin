@@ -35,7 +35,7 @@ function evidence(row,hits){
     for(const h of hits) {
         row.append(tag('p',h.source_id+' · '+h.title),tag('blockquote',h.evidence),
             tag('p',h.reversed?'Omgekeerde leesrichting':'Letterlijk aangetroffen term · '+h.term),
-            request(h.call_id,'Bekijk '+h.term+' in aanvraag '+h.call_id))
+            h.field ? tag('small','Vast veld · '+h.field) : request(h.call_id,'Bekijk '+h.term+' in aanvraag '+h.call_id))
     }
 }
 function branch(type,term,opened){

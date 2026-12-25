@@ -7,6 +7,22 @@ import org.junit.jupiter.api.Test
 
 class OntologyTest {
     @Test
+    fun `alleen geldige datums met de juiste veldnaam leveren een gebeurtenis`() {
+        val hits = FieldRules.extract(mapOf("8:Geboren op" to "29-02-1900",
+            "22:Overleden op" to "01-01-1980", "8:Datum" to "02-02-1980", "7:Auteur(s)" to "onbekend"))
+        assertEquals(listOf("Overlijden"), hits.map { it.name })
+    }
+
+    @Test
+    fun `vaste waarden blijven buiten de modeltekst`() {
+        val header = (0..9).joinToString("\t") { if (it == 7) "7:Auteur(s)" else "veld$it" }
+        val line = "\t\t\t\t\tTitel\tVerhaal\tVoorbeeld\t1900\tUitgever"
+        val source = nl.vdzon.hkh.zoekproeftuin.source.internal.splitSource("test", "library", header, line)
+        assertEquals("Titel\nVerhaal", source.text)
+        assertEquals("Geschreven door", FieldRules.extract(source.fields).single().name)
+    }
+
+    @Test
     fun `wachtrij trekt om en om en slaat lege collecties over`() {
         val groups = mapOf("a" to listOf("a1","a2"), "b" to listOf("b1"), "c" to emptyList())
         val ids = interleave(groups,5)

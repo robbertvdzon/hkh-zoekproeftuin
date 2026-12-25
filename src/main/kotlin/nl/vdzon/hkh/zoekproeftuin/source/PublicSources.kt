@@ -1,7 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.source
 
 /** Eén geselecteerde archiefbron zonder beheervelden. Het id blijft lokaal. */
-data class PublicSource(val id: String, val text: String)
+data class PublicSource(val id: String, val text: String, val fields: Map<String, String> = emptyMap())
 
 interface PublicSources {
     /** Lokale titels, geïndexeerd op bronsleutel. Ontbrekende sleutels worden overgeslagen.
@@ -14,8 +14,9 @@ interface PublicSources {
      */
     fun eligibleIds(excluded: Set<String>): Map<String,List<String>>
 
-    /** Leest alleen toegestane velden van een beschreven interne bronsleutel.
+    /** Met separateFields bevat text uitsluitend vrije tekst (mogelijk leeg) en fields de vaste velden.
+     * Leest alleen toegestane velden van een beschreven interne bronsleutel.
      * Geeft null bij een ontbrekende bron, ontbrekend internetnummer, lege tekst of contactlink.
      */
-    fun findPublicText(id: String): PublicSource?
+    fun findPublicText(id: String, separateFields: Boolean): PublicSource?
 }

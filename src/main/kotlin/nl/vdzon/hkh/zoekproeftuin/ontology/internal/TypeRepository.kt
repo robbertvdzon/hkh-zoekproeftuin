@@ -24,6 +24,16 @@ internal class TypeRepository(private val db: JdbcTemplate) {
         )
     }
 
+    fun saveFields(sourceId: String, hits: List<FieldHit>) {
+        for (hit in hits) {
+            val inserted = db.update("""
+                insert into ontology_field_hit(source_id,field,value,type_id)
+                select ?,?,?,id from ontology_type where kind=? and name=? and origin is null
+            """, sourceId, hit.field, hit.value, hit.kind, hit.name)
+            check(inserted == 1)
+        }
+    }
+
     fun invalid(callId: Long, item: Int, reason: String) {
         db.update("insert into ontology_invalid values (?,?,?)", callId, item, reason)
     }

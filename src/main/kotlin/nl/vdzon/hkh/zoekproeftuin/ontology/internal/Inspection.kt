@@ -20,7 +20,7 @@ internal class Inspection(private val db: JdbcTemplate, private val json: Object
     fun call(id: Long) = rows("select * from ontology_call where id=?",id)
     fun evidence(id: Long): List<tools.jackson.databind.node.ObjectNode> {
         val hits = rows("""
-            select e.*,c.query_id from ontology_evidence e join ontology_call c on c.id=e.call_id
+            select e.*,c.query_id from ontology_evidence e left join ontology_call c on c.id=e.call_id
             where e.effective_id=? or e.type_id=? order by e.id desc
         """,id,id)
         val titles = sources.titles(hits.map { it.path("source_id").asString() }.toSet())

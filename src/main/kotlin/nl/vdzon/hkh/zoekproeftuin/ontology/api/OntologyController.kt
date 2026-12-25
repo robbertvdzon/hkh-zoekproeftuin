@@ -8,7 +8,7 @@ import org.springframework.http.CacheControl
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
-internal data class Plan(val budgetUsd: BigDecimal, val size: Int = 100, val interval: Int = 100)
+internal data class Plan(val budgetUsd: BigDecimal, val size: Int = 100, val interval: Int = 100, val replayIds: List<String>? = null)
 internal data class Control(val running: Boolean)
 
 @RestController
@@ -24,7 +24,7 @@ internal class OntologyController(
             return ResponseEntity.badRequest().build<Void>()
         }
         if (budget<=0 || plan.size<=0 || plan.interval<=0) return ResponseEntity.badRequest().build<Void>()
-        val planned = queue.prepare(plan.size,plan.interval,budget)
+        val planned = queue.prepare(plan.size,plan.interval, budget, plan.replayIds)
         return ResponseEntity.status(if (planned) 201 else 409).body(service.progress())
     }
 

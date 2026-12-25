@@ -5,7 +5,7 @@ import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.stereotype.Repository
 
 /** De wachtrij begint bij positie 1. Na de laatste bron volgt nog één controle. */
-internal data class Run(val progress: OntologyProgress, val reviewed: Int) {
+internal data class Run(val progress: OntologyProgress, val reviewed: Int, val separateFields: Boolean = false) {
     val processed = progress.processed
     val nextPosition = processed + 1
     val allSourcesRead = processed == progress.planned
@@ -15,7 +15,7 @@ internal data class Run(val progress: OntologyProgress, val reviewed: Int) {
     fun canReserve(amount: Long) = amount <= progress.budget - progress.spent - progress.reserved
 }
 
-internal data class QueuePlan(val sourceIds: List<String>, val interval: Int, val budget: Long)
+internal data class QueuePlan(val sourceIds: List<String>, val interval: Int, val budget: Long, val separateFields: Boolean = false)
 
 /** Beheert de ene proef en haar geordende wachtrij. De aanroeper bepaalt de transactiegrens. */
 @Repository
@@ -28,7 +28,8 @@ internal class RunRepository(private val db: JdbcTemplate) {
     fun prepare(plan: QueuePlan) {
         val positions = plan.sourceIds.mapIndexed { index, id -> arrayOf<Any>(index + 1, id) }
         db.batchUpdate("insert into ontology_queue(position,source_id) values (?,?)", positions)
-        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?", plan.interval, plan.budget)
+        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?,separate_fields=?",
+            plan.interval, plan.budget, plan.separateFields)
     }
 
     fun resume(): Boolean = db.update("""
@@ -71,7 +72,7 @@ internal class RunRepository(private val db: JdbcTemplate) {
     }
 
     fun current(): Run = db.queryForObject("""
-        select state,every_n,budget,issue,reviewed,
+        select state,every_n,budget,issue,reviewed,separate_fields,
           (select count(*) from ontology_queue where completed) as processed,
           (select count(*) from ontology_queue) as planned,
           spent,reserved,tokens_in,tokens_out,elapsed
@@ -93,6 +94,6 @@ internal class RunRepository(private val db: JdbcTemplate) {
             elapsedMs = row.getLong("elapsed"),
             issue = row.getString("issue")
         )
-        Run(progress, row.getInt("reviewed"))
+        Run(progress, row.getInt("reviewed"), row.getBoolean("separate_fields"))
     }!!
 }

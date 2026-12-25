@@ -39,6 +39,10 @@ internal fun validLabel(value: String?) =
 
 @Component
 internal class Classification(private val repository: TypeRepository, private val json: ObjectMapper) {
+    fun storeFields(source: nl.vdzon.hkh.zoekproeftuin.source.PublicSource) {
+        repository.saveFields(source.id, FieldRules.extract(source.fields))
+    }
+
     fun types() = repository.types()
 
     /** Een fout in één treffer mag de andere categorieën niet wissen. Het antwoord blijft lokaal inspecteerbaar. */

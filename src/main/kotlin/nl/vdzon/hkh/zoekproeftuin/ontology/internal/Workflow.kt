@@ -109,7 +109,14 @@ internal class Workflow(
 
     private fun planNextSource(run: Run): Job? {
         val id = runs.pendingSourceId(run.nextPosition)
-        val source = requireNotNull(sources.findPublicText(id))
+        val source = requireNotNull(sources.findPublicText(id, run.separateFields))
+        if (source.text.isBlank()) {
+            classification.storeFields(source)
+            runs.markProcessed(run.nextPosition)
+            runs.recordGrowth(run.nextPosition)
+            log.info("stap=alleen_velden positie={}", run.nextPosition)
+            return null
+        }
         val input = ClassificationInput(source.text, classification.types())
         val request = Reservation(run.nextPosition, Model.TERRA, Model.TERRA.request(input, json))
         return reserve(run, request, source)
@@ -145,6 +152,7 @@ internal class Workflow(
     private fun finish(job: Job, content: String) {
         when (job.model) {
             Model.TERRA -> {
+                classification.storeFields(requireNotNull(job.source))
                 classification.apply(job, content)
                 runs.markProcessed(job.position)
             }

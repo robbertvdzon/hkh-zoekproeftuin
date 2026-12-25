@@ -34,6 +34,39 @@ class OntologyDatabaseTest {
     )
 
     @Test
+    fun `bidprentje krijgt veldbewijs zonder modelaanvraag en de volgende bron behoudt haar positie`() {
+        Flyway.configure().dataSource(source).load().migrate()
+        tx.executeWithoutResult { status ->
+            status.setRollbackOnly()
+            insertSource(1)
+            insertSource(2)
+            val columns = MutableList(26) { "" }
+            columns[21] = "1234"
+            columns[22] = "15-03-1900"
+            val header = MutableList(26) { "" }
+            header[22] = "22:Overleden op"
+            db.update("update source_record set collection='bidprent',header=?,raw_line=? where id='test/1'",
+                header.joinToString("\t"), columns.joinToString("\t"))
+            db.update("update ontology_run set state='RUNNING',budget=2000000,separate_fields=true")
+            worker.tick()
+            assertEquals(1, worker.progress().processed)
+            val view = Inspection(db, json, PublicSourceReader(db))
+            assertTrue(view.calls().isEmpty())
+            val death = types.types().single { it.name == "Overlijden" }
+            assertEquals(1L, death.sources)
+            val proof = view.evidence(death.id).single()
+            assertEquals("22:Overleden op", proof.path("field").asString())
+            assertTrue(proof.path("call_id").isNull)
+
+            messages.add("""{"hits":[]}""")
+            worker.tick()
+            worker.tick()
+            assertEquals(2, view.calls().single().path("position").asInt())
+            assertEquals("DONE", worker.progress().state)
+        }
+    }
+
+    @Test
     fun `een onbevestigde aanvraag blokkeert een tweede betaling en stopt na tien minuten`() {
         Flyway.configure().dataSource(source).load().migrate()
         tx.executeWithoutResult { status ->
