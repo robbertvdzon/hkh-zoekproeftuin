@@ -30,8 +30,8 @@
   <aside aria-label="Voortgang">
     <small>Stand van de proeftuin</small>
     <div>
-      <p>De zeven collecties zijn ingelezen. In de lokale viewer staan 3.547 beweringen uit datumvelden en modelantwoorden. Bij 922 daarvan vraagt de automatische controle om nader onderzoek.</p>
-      <a href="#proef-03">Bekijk het effect van twee extractieprompts →</a>
+      <p>Vier modellen lazen elk dezelfde 350 bronnen. Opus vond 31 van de 31 verwachte typen. Bij historische akten herkende GPT-5.4 alle getoetste verkopen en hypotheken.</p>
+      <a href="ontologie.html">Vergelijk de typen, kwaliteit en kosten →</a>
     </div>
   </aside>
 
@@ -77,6 +77,7 @@
         <div class="legend"><span>19.985 met beschrijving</span><span>4.305 zonder bruikbare titel</span></div>
       </figure>
       <p>Van de beschrijvingen telden er 903 meer dan honderd woorden. Slechts zes waren langer dan vierhonderd woorden. Bij tien proefvragen leverde het opdelen van teksten in kortere fragmenten geen extra verwachte bronnen op.</p>
+      <p>De <a href="ontologie.html#opzet">steekproef van 350 bronnen</a> geeft elk van de zeven collecties evenveel ruimte.</p>
       <p>Alle zeven bestanden hebben 35 kolommen. Dezelfde kolom kan per collectie iets anders betekenen. Kolom 8 bevat bijvoorbeeld de opnamedatum van een foto of de geboortedatum op een bidprentje. De import bewaart ook de 4.305 records die buiten de eerdere zoekproef vielen.</p>
       <details>
         <summary>Aantallen per collectie</summary>
@@ -117,6 +118,7 @@
         <summary>Noor → had als beroep → bakker</summary>
         <p>Onvoldoende bewijs. Iemand kan een winkel openen zonder daar zelf het brood te bakken. Voor dit beroep hebben we een andere bron nodig.</p>
       </details>
+      <p>In <a href="ontologie.html#typen">de inventarisatie van typen</a> kun je bekijken hoe modellen dit soort informatie indelen. Zo blijken <em>ligt in</em> en <em>gelegen in</em> verschillende labels voor een vergelijkbaar verband.</p>
       <h3>Hoe ver kwamen we in module 3?</h3>
       <p>Uit 104 analyses (100 echte records en vier fictieve voorbeelden) kwamen 888 entiteiten, 669 relaties en 676 bewijsstukken. Slechts 13 entiteiten kwamen in meerdere artikelen voor. Dat maakt het lastig om te meten of je via een relatie nieuwe bronnen vindt.</p>
       <p>De lokale viewer toont per relatie de richting, onzekerheid en bewijsfragmenten. De oorspronkelijke gegevens blijven lokaal.</p>
@@ -129,6 +131,14 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-04">
+        <small>Proef 04 · 25 december 2026</small>
+        <h3>Welke typen herkennen vier modellen in dezelfde 350 bronnen?</h3>
+        <p>Mijn verwachting was dat een groter model meer relevante typen zou herkennen met minder verschillende labels. Per collectie vergeleek ik 50 bronnen, verdeeld over korte en lange teksten.</p>
+        <p>Opus vond 31 van de 31 verwachte typen, GPT-5.4 vond er 25, nano 24 en Mistral 13. Opus gebruikte de kleinste lijst entiteittypen. Dit meet herkenning op 21 gecontroleerde bronnen. Onterechte toevoegingen zijn nog niet systematisch beoordeeld.</p>
+        <p>De proef kostte US$ 1,32. De raming voor alle 19.985 beschreven records varieert van US$ 0,39 tot US$ 49,89 per model. De volgende stap is synoniemen groeperen en de voorlopige lijst op nieuwe bronnen toetsen.</p>
+        <a href="ontologie.html">Bekijk de interactieve vergelijking →</a>
+      </article>
       <article id="proef-03">
         <small>Proef 03 · 25 december 2026</small>
         <h3>Helpt het om eerst een zin te kiezen?</h3>
@@ -173,6 +183,7 @@
         <li><code>DatabaseCatalog.listTables()</code> leest via Spring JDBC de tabelnamen uit PostgreSQL. Je ziet onder meer <code>source_record</code>, <code>extraction_run</code> en <code>claim</code>.</li>
         <li>Zoek de waarde van <code>X-Query-Id</code> uit de response op in het log. Je ziet de stappen, het aantal tabellen, de duur en bij DEBUG ook de SQL.</li>
       </ol>
+      <p>Voor proef 04 leest een afzonderlijk onderzoeksscript geselecteerde velden uit de lokale database. Alleen samengevatte resultaten gaan naar deze website.</p>
       <p>In de lokale viewer kun je zoeken op bronnummer, relatie of tekst en filteren op model en controlestatus. Bij een unieke vindplaats toont de viewer het oorspronkelijke veld met het citaat gemarkeerd. De oude graph blijft apart.</p>
       <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt">Lees het contract ↗</a> · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin#starten">Start de app lokaal ↗</a>
     </div>

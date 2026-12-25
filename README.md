@@ -98,3 +98,12 @@ Zoek op naam, type of ID. Kies een entiteit, volg een pijl door op de andere ent
 ## Verder ontwikkelen
 
 Lees [de werkafspraken](AGENTS.md). De architectuurtests controleren de modulegrenzen en publieke typen. De [oude handleiding](https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/module-3-baseline/README.md) blijft beschikbaar bij de tag.
+
+## Proef 04 · Typen vergelijken
+
+[Vergelijk de modellen op GitHub Pages](https://robbertvdzon.github.io/hkh-zoekproeftuin/ontologie.html). Dit verkennende experiment gebruikt Python 3.11+ naast de Kotlin-app. Het verandert geen brontabel. Gebruik de projectroot. Ruwe antwoorden staan lokaal in `prive/o4/call-*.json`. In `prive/o4/full.json` vind je ook de eenmalige typen.
+
+- `python3 tools/ontology/sample.py` maakt de selectie met seed 42026 uit de beschreven records. Alleen draaien voor een nieuwe proef met lege uitvoermap.
+- `python3 tools/ontology/run.py --budget 5 --batches 35` is de betaalde opdracht van deze proef. Die gebruikt OpenAI en OpenRouter. Kopieer deze opdracht alleen met passend budget en na controle van velden, tarieven en modelnamen. Standaard wordt één groep getest. De lokale reservering telt ook lopende of onzekere pogingen mee. Voor de twee afgebroken groepen is eenmalig `--attempts 2 --output-limit 3000` toegevoegd.
+- `python3 tools/ontology/report.py` berekent de uitkomsten uit de opgeslagen responses zonder netwerk. Controleer `prive/o4/summary.json` op onbedoelde namen of brongegevens voordat je de gegevens als `const models` in `docs/typen.js` opneemt. De 31 verwachtingen staan in `checks.txt`. De synoniemenlijst in `report.py` is achteraf samengesteld.
+- Houd de steekproef, configuratie, controles en antwoorden van een meetronde bij elkaar. Kies voor een andere proef een eigen map. De gepubliceerde kosten zijn een extrapolatie voor type-inventarisatie, exclusief extractie van individuele beweringen.

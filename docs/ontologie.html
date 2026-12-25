@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vier modellen lezen hetzelfde archief · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main { max-width:860px; margin:3rem auto }
+    .filters { display:flex; flex-wrap:wrap; gap:.75rem; align-items:end }
+    .filters label { flex:1 1 190px }
+    input, select { box-sizing:border-box; width:100%; height:46px; color:var(--ink); background:white; padding:.55em; border:1px solid var(--teal); border-radius:5px; font:16px system-ui; display:block; margin-top:.4rem }
+    .overflow { overflow:auto; max-height:60vh }
+    th { font-weight:550 }
+    thead th { background:#e6eee6; position:sticky; top:0; color:var(--teal) }
+    tbody tr:hover { background:#fffdf8 }
+    [id] {scroll-margin-top:5rem}
+    .note {font-size:.87rem}
+    #count {display:block;margin:1rem 0}
+    @media(max-width:600px){table{font-size:.8rem}td,th{padding:.5em .2em} th:first-child{overflow-wrap:anywhere; min-width:5rem}nav{display:flex}}
+  </style>
+</head>
+<body>
+<header><a href="./#proef-04">← HKH-zoekproeftuin</a><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/tools/ontology">Onderzoekscode ↗</a></header>
+<nav aria-label="Onderdelen"><a href="#uitkomst">Uitkomst</a><a href="#typen">Typen vergelijken</a><a href="#kwaliteit">Kwaliteit</a><a href="#kosten">Kosten</a><a href="#opzet">Steekproef</a></nav>
+<main>
+  <small>Proef 04 · 25 december 2026</small>
+  <h1 id="uitkomst">Vier modellen, <em>350 bronnen</em></h1>
+  <p class="lead">Welke soorten personen, plaatsen, gebeurtenissen en relaties zijn bruikbaar voor de kennisgraaf van Heemskerk?</p>
+  <p>Claude Opus 5.6 herkende de meeste verwachte typen en gebruikte de kleinste lijst entiteittypen. GPT-5.4 herkende alle getoetste verkopen en hypotheken. Bij auteurschap bleek het verschil veel groter.</p>
+  <noscript>Schakel JavaScript in om de tabellen en de interactieve vergelijking te bekijken.</noscript>
+  <div class="overflow"><table id="scores" aria-label="Kwaliteit en kosten per model"></table></div>
+  <p class="note">¹ Treffer op een verwacht type in een specifiek record. De 31 controles zijn verdeeld over 21 bronnen. De laatste kolom is een raming in Amerikaanse dollars voor één inventarisatie van alle beschreven records.</p>
+  <h2 id="typen">Welke typen stelde elk model voor?</h2>
+  <p>Kies een categorie en zoek bijvoorbeeld op <i>gebouw</i>, <i>sloop</i> of <i>geschreven</i>. Elk getal telt de bronnen waarin een model dit label voorstelde. Een streepje betekent nul of één vermelding binnen dat model.</p>
+  <div class="filters">
+    <label>Soort<select id="kind"><option value="E">Entiteiten</option><option value="G">Gebeurtenissen</option><option value="R">Relaties</option></select></label>
+    <label>Toon labels van<select id="who"><option value="any">Alle modellen samen</option><option value="all">Alleen de overlap</option><option value="0">GPT-5.4</option><option value="1">GPT-5.4 nano</option><option value="2">Claude Opus 5.6</option><option value="3">Mistral Small 3.2</option></select></label>
+    <label>Zoek een type<input id="term" type="search" placeholder="Typ een woord"></label>
+  </div>
+  <small id="count" aria-live="polite"></small>
+  <div class="overflow" id="scroll" tabindex="0" aria-label="Doorzoekbare lijst met typevoorstellen"><table id="labels" aria-label="Voorkomen per type en model"></table></div>
+  <p class="note">Deze publieke lijst toont herhaalde, gecontroleerde labels. We laten eenmalige labels, afwijkende tekens en een specifieke plannaam weg. Alleen hoofdletters, spaties en underscores zijn gelijkgetrokken. De overlap telt exact gelijke labels die elk model minstens tweemaal gebruikte.</p>
+  <h3>Hoe groot werden de woordenlijsten?</h3>
+  <div class="overflow"><table id="volumes" aria-label="Alle verschillende labels inclusief eenmalige voorstellen"></table></div>
+  <p>Hier tellen ook eenmalige voorstellen mee. Nano stelde 620 verschillende entiteittypen voor. Sommige zijn beroepen of materialen. Voor vragen over dezelfde persoon willen we bijvoorbeeld een bakker en een onderwijzer allebei als persoon kunnen terugvinden, met beroep als afzonderlijk kenmerk.</p>
+  <p>De vier modellen hebben 40 herhaalde entiteitlabels, zes gebeurtenislabels en twee relatielabels letterlijk gemeen. Bij gebeurtenissen zijn dit bezoek, verkoop, overlijden, bouw, sloop en verhuizing. Bij relaties gaat het om <em>ligt in</em> en <em>gemaakt door</em>. Verwante formuleringen als <em>gelegen in</em> verklaren een deel van de kleine overlap.</p>
+  <h2 id="kwaliteit">Welke informatie blijft behouden?</h2>
+  <p>Op 21 bronnen koos ik vooraf 14 entiteittypen, 10 gebeurtenissen en 7 relaties om terug te vinden. Een treffer vereist de juiste categorie in het juiste record. De synoniemen zijn na het lezen van de antwoorden gegroepeerd. Zo telt een flat als gebouw. Een algemene lening telt niet als hypotheek.</p>
+  <details><summary>Bekijk de 31 controlepunten per model</summary>
+    <p>De nummers zijn posities in de eerste groep van tien per collectie. Een streepje betekent dat het verwachte type ontbrak.</p>
+    <div class="overflow"><table id="anchors" aria-label="Controlepunten per bron"></table></div>
+  </details>
+  <h3>Een tweede controle via bronvelden</h3>
+  <p>Bij onderstaande gevallen geeft een ingevuld veld al een aanwijzing. Hoe vaak stelt het model het bijbehorende type voor? Deze controle overlapt met de eerste en gebruikt dezelfde antwoorden.</p>
+  <div class="overflow"><table id="fields" aria-label="Verwachte typen volgens de velden"></table></div>
+  <p>Opus noemde auteurschap bij 93 van de 95 records met een auteursveld. GPT-5.4 deed dat 18 keer. Mistral noemde op de bidprentjes geen geboorte of overlijden als gebeurtenis. We kunnen deze informatie rechtstreeks uit de velden halen. Dat spaart modelkosten en voorkomt dat een model het veld overslaat.</p>
+  <p><strong>Beperking.</strong> Deze proeven meten herkenning van geselecteerde typen. Ze geven geen precisiescore voor alle voorstellen en toetsen ook geen identiteit, relatierichting of historische juistheid. Een score van 31 uit 31 is dus geen garantie voor een foutloze graph. Dezelfde AI-assistent stelde de controles op en beoordeelde de uitkomsten.</p>
+  <h2 id="kosten">Wat kost het hele archief?</h2>
+  <p>Per collectie delen we de kosten van vijf geslaagde groepen door 50 en vermenigvuldigen dat met het werkelijke aantal beschreven records. De beeldbank weegt daardoor het zwaarst. De schatting geldt voor deze prompt in groepen van tien, zonder herkansingen, en omvat geen latere feitenextractie of koppeling van personen.</p>
+  <div class="overflow"><table id="costs" aria-label="Geraamde kosten per collectie"></table></div>
+  <h3>Verbruik tijdens de proef</h3>
+  <div class="overflow"><table id="tokens" aria-label="Aanroepen en tokens"></table></div>
+  <p>De proef kostte samen circa <strong>US$ 1,32</strong>. Twee Opus-antwoorden bereikten de grens van 1.700 uitvoertokens. Beide lukten bij een tweede poging met ruimte voor 3.000 tokens. Het proefbedrag en de tokentelling bevatten ook de afgebroken pogingen.</p>
+  <p class="note">Tarieven per miljoen invoer- en uitvoertokens in USD op de meetdatum. Voor <a href="https://developers.openai.com/api/docs/models/gpt-5.4">GPT-5.4</a> en <a href="https://developers.openai.com/api/docs/models/gpt-5.4-nano">nano</a> zijn de gerapporteerde tokens tegen standaardtarief gerekend, vóór eventuele credits of korting. Voor <a href="https://openrouter.ai/anthropic/claude-opus-5.6">Opus</a> en <a href="https://openrouter.ai/mistralai/mistral-small-3.2-24b-instruct">Mistral</a> gebruiken we de kosten uit de OpenRouter-responses. Tarieven en gemiddelde tekstlengte kunnen veranderen.</p>
+  <h2 id="opzet">Waarom 50 per collectie?</h2>
+  <p>De beeldbank bevat ruim 60% van de beschreven records. Met gelijke aantallen krijgen kleine collecties zoals artikelen en transcripties voldoende ruimte om hun eigen typen te laten zien. Per collectie verdeelden we de teksten in tien lengtegroepen en trokken we uit elke groep vijf records met een vaste toevalsreeks.</p>
+  <p>Bij een eenvoudige willekeurige trekking van 50 records is de kans om een type met 5% prevalentie minstens één keer tegen te komen ongeveer 92%. Bij een type van 1% is dat slechts 39%. Dit zijn rekenvoorbeelden voor het voorkomen in de tekst. De werkelijke kans hangt ook af van tekstlengte en modelgedrag.</p>
+  <p>Alle modellen kregen dezelfde geselecteerde publieke velden, dezelfde volgorde en <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/ontology/prompt.txt">dezelfde Nederlandstalige opdracht</a>. We beperkten de selectie tot ingevulde internetnummers van vier of vijf cijfers en lieten teksten met links of e-mailadressen weg. Bij bidprentjes gebruikten we alleen geboorte- en overlijdensvelden. De raming extrapoleert ook naar records buiten deze selectie.</p>
+  <p>De opdracht vroeg per bron maximaal zes labels per categorie. Dit werd in 55 lijsten overschreden door nano, 12 door Mistral, 2 door GPT-5.4 en 0 door Opus. We hebben de overschrijdingen meegeteld om te zien hoeveel varianten de modellen werkelijk produceren.</p>
+  <h2>Wat nemen we mee?</h2>
+  <p>Gebruik Opus voor een eerste indeling en toets GPT-5.4 op de historische akten. Houd vaste velden apart. Groepeer eerst synoniemen en leg vast welke typen echt nodig zijn voor onderzoeksvragen. Test die lijst daarna op 350 andere bronnen, met extra aandacht voor gemiste typen en onterechte toevoegingen.</p>
+  <h3>Voorstel voor een eerste compacte indeling</h3>
+  <p>Deze selectie is een ontwerpkeuze op basis van de resultaten. De vier modellen leverden hun voorstellen onafhankelijk aan.</p>
+  <ul>
+    <li><strong>Entiteiten.</strong> Persoon, familie, organisatie, locatie, perceel, bouwwerk, publicatie, afbeelding, voorwerp en gebeurtenis. Onder locatie vallen bijvoorbeeld plaats, wijk en straat.</li>
+    <li><strong>Gebeurtenissen.</strong> Geboorte, overlijden, huwelijk, verhuizing, oprichting, bouw, verbouwing, sloop, brand, eigendomsoverdracht en hypotheekvestiging. Koper en verkoper zijn rollen bij dezelfde overdracht.</li>
+    <li><strong>Relaties.</strong> Ouder van, gehuwd met, woont in, werkt voor, gevestigd in, gelegen in, grenst aan, deel van, gemaakt door, geschreven door en beeldt af.</li>
+  </ul>
+  <a href="./#experimenten">← Terug naar het onderzoekslogboek</a>
+</main>
+<script src="typen.js"></script>
+<script src="ontologie.js"></script>
+</body>
+</html>
