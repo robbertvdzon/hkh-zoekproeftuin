@@ -1,8 +1,10 @@
 # HKH-zoekproeftuin
 
+[Onderzoeksverslag](https://robbertvdzon.github.io/hkh-zoekproeftuin/) · [Experimenten](https://robbertvdzon.github.io/hkh-zoekproeftuin/#experimenten)
+
 We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De nieuwe Spring Modulith-app begint met één module. [DatabaseCatalog](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
 
-De [interactieve vergelijking](docs/index.html) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De nieuwe database begint leeg, met pgvector en de migratiehistorie. Er zijn nog geen zoekalgoritmes of modelaanroepen in de nieuwe app.
+De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/#module-3) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De nieuwe database begint leeg, met pgvector en de migratiehistorie. Er zijn nog geen zoekalgoritmes of modelaanroepen in de nieuwe app.
 
 ## Starten
 

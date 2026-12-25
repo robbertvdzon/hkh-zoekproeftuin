@@ -5,49 +5,140 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>HKH-zoekproeftuin · Robbert van der Zon</title>
-  <link rel="stylesheet" href="stijl.css">
+  <link rel="stylesheet" href="stijl.css?v=2">
 </head>
-<body>
+<body id="home">
 <header>
   <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
   <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
 </header>
+<nav aria-label="Onderzoeksverslag">
+  <a href="#home">Home</a>
+  <a href="#module-3">Module 3</a>
+  <a href="#brondata">Brondata</a>
+  <a href="#knowledge-graph">Knowledge graph</a>
+  <a href="#experimenten">Experimenten</a>
+  <a href="#architectuur">Architectuur</a>
+</nav>
 <main>
-  <small>Historische Kring Heemskerk</small>
-  <h1>HKH-<em>zoekproeftuin</em></h1>
-  <p class="lead">Welke zoekmethode vindt de juiste historische bronnen, ook als je andere woorden gebruikt dan de archivaris?</p>
-  <p>Ik heb vijf zoekmethoden vergeleken op 19.985 beschrijvingen uit de collectie van de Historische Kring Heemskerk. Hieronder kun je de uitkomsten van die proef verkennen. De zoekopdrachten zelf draaien lokaal.</p>
-  <section aria-labelledby="vergelijk">
-    <h2 id="vergelijk">Vergelijk de zoekmethoden</h2>
-    <p>Voor 45 van de 50 toetsvragen waren vooraf bronnen aangewezen. Bij de overige vijf was er onvoldoende bewijs voor een antwoord.</p>
-    <label for="maat">Meetwaarde</label>
-    <select id="maat">
-      <option>Bronnen in de top 10 · Recall@10</option>
-      <option>Rangschikking · nDCG@10</option>
-      <option>Eerste treffer goed</option>
-      <option>Gemiddelde zoektijd</option>
-      <option>Zoektijd · 95e percentiel</option>
-    </select>
-    <div aria-live="polite">
-      <p id="uitleg"></p>
-      <div id="grafiek"></div>
+  <div class="intro">
+    <small>Historische Kring Heemskerk · Onderzoeksverslag</small>
+    <h1>HKH-<em>zoekproeftuin</em></h1>
+    <p class="lead">Hoe vind je in het archief van Heemskerk een antwoord én de bron die het bewijst?</p>
+    <p>In module 3 vergeleek ik vijf zoekmethoden. Nu onderzoek ik hoe we personen, plaatsen en gebeurtenissen kunnen verbinden. Bij elke verbinding wil ik kunnen teruglezen waar die vandaan komt.</p>
+  </div>
+  <aside aria-label="Voortgang">
+    <small>Stand van de proeftuin</small>
+    <div>
+      <p>De nieuwe Spring Modulith-app kan de tabellen in een lege onderzoeksdatabase tonen. De zoekmethoden van module 3 blijven beschikbaar in de oude versie.</p>
+      <a href="#experimenten">Volgende proef · de brondata verkennen →</a>
     </div>
-    <noscript>De volledige tabel staat bij de <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/ARCHITECTUUR.md">meetresultaten</a>.</noscript>
+  </aside>
+
+  <section id="module-3">
+    <small>01 / Module 3</small>
+    <div>
+      <h2>Wat vond de zoekmachine?</h2>
+      <p>De eerste proef draaide op 19.985 beschrijvingen. Kies een meetwaarde om de resultaten van toen te vergelijken. De grafiek gebruikt opgeslagen metingen uit module 3.</p>
+      <div class="chart" aria-labelledby="vergelijk">
+        <h3 id="vergelijk">Vergelijk de zoekmethoden</h3>
+        <p>Voor 45 van de 50 toetsvragen waren vooraf bronnen aangewezen. Bij de overige vijf was er onvoldoende bewijs voor een antwoord.</p>
+        <label for="maat">Meetwaarde</label>
+        <select id="maat">
+          <option>Bronnen in de top 10 · Recall@10</option>
+          <option>Rangschikking · nDCG@10</option>
+          <option>Eerste treffer goed</option>
+          <option>Gemiddelde zoektijd</option>
+          <option>Zoektijd · 95e percentiel</option>
+        </select>
+        <div aria-live="polite">
+          <p id="uitleg"></p>
+          <div id="grafiek"></div>
+        </div>
+        <noscript>De volledige tabel staat bij de <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/module-3-baseline/ARCHITECTUUR.md">meetresultaten</a>.</noscript>
+      </div>
+      <h3>Wat valt op?</h3>
+      <p>Vectorzoeken vergelijkt de betekenis van de vraag met die van de beschrijvingen. Met de HNSW-index duurde dat gemiddeld <strong>46 milliseconden</strong>. De hybride aanpak die ook op kleine spellingverschillen zoekt, had gemiddeld 1.280 milliseconden nodig. Beide vonden ongeveer evenveel van de gezochte bronnen in de top tien.</p>
+      <p>Bij die kleine verschillen houd ik een slag om de arm. De lijst met verwachte bronnen is onvolledig en de toetsset is klein. Een verrassend goede vondst kan daardoor buiten de score vallen.</p>
+      <h3>Wat als de bron ontbreekt?</h3>
+      <p>Bij zes van de 45 vragen met bewijs zat er in de eerste vijf treffers geen enkele van de vooraf gekozen bronnen. Precies die vijf treffers kreeg het taalmodel te zien. Daarom wil ik eerst weten hoe ik betere bronnen kan vinden en pas daarna welk model er het beste antwoord mee schrijft.</p>
+      <p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/module-3-baseline/ARCHITECTUUR.md">Proefopzet en meetresultaten ↗</a> · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline">Code van module 3 ↗</a></p>
+    </div>
   </section>
-  <h2>Wat valt op?</h2>
-  <p>Vectorzoeken vergelijkt de betekenis van de vraag met die van de beschrijvingen. Met de HNSW-index duurde dat gemiddeld <strong>46 milliseconden</strong>. De hybride aanpak die ook op kleine spellingverschillen zoekt, had gemiddeld 1.280 milliseconden nodig. Beide vonden ongeveer evenveel van de gezochte bronnen in de top tien.</p>
-  <p>Bij die kleine verschillen houd ik een slag om de arm. De lijst met verwachte bronnen is onvolledig en de toetsset is klein. Een verrassend goede vondst kan daardoor buiten de score vallen.</p>
-  <h2>Wat als de bron ontbreekt?</h2>
-  <p>Bij zes van de 45 vragen met bewijs zat er in de eerste vijf treffers geen enkele van de vooraf gekozen bronnen. Precies die vijf treffers kreeg het taalmodel te zien. Daarom wil ik eerst weten hoe ik betere bronnen kan vinden en pas daarna welk model er het beste antwoord mee schrijft.</p>
-  <h2>Verder onderzoeken</h2>
-  <p>Helpt het om van een persoon via een gebeurtenis bij een ander artikel uit te komen? De eerste proef met zo’n netwerk van relaties besloeg 104 artikelen. Dat is te weinig om iets te zeggen over de hele collectie.</p>
-  <nav aria-label="Projectdocumentatie">
-    <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/ARCHITECTUUR.md">Alle meetresultaten en de proefopzet ↗</a>
-    <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/POC-OVERDRACHT.md">Open onderzoeksvragen ↗</a>
-    <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin#bouwen-en-controleren">Zelf de Kotlin-proeftuin draaien ↗</a>
-  </nav>
+
+  <section id="brondata">
+    <small>02 / Brondata</small>
+    <div>
+      <h2>Wat staat er in de collectie?</h2>
+      <p>De export van module 3 bevatte vooral catalogusteksten. Een beschrijving kan vertellen wie er op een foto staat. Voor een vraag over een opschrift op de gevel heb je misschien de foto zelf nodig.</p>
+      <figure>
+        <figcaption>24.290 records in de oorspronkelijke export</figcaption>
+        <div class="distribution" aria-hidden="true"></div>
+        <div class="legend"><span>19.985 met beschrijving</span><span>4.305 overgeslagen</span></div>
+      </figure>
+      <p>Van de beschrijvingen telden er 903 meer dan honderd woorden. Slechts zes waren langer dan vierhonderd woorden. Bij tien proefvragen leverde het opdelen van teksten in kortere fragmenten geen extra verwachte bronnen op.</p>
+      <a href="#proef-01">Hoe gaan we de bruikbaarheid van die teksten toetsen? →</a>
+    </div>
+  </section>
+
+  <section id="knowledge-graph">
+    <small>03 / Knowledge graph</small>
+    <div>
+      <h2>Van een zin naar een relatie</h2>
+      <p>Een knowledge graph legt vast hoe personen, plaatsen en gebeurtenissen met elkaar verbonden zijn. Welke verbanden mag je uit deze fictieve zin afleiden?</p>
+      <blockquote>“In 1923 opende Noor een bakkerij aan de Kerkweg.”</blockquote>
+      <p>Kies een bewering om de onderbouwing te bekijken.</p>
+      <details>
+        <summary>Noor → opende → een bakkerij</summary>
+        <p>De zin noemt de persoon en de handeling. Het jaar 1923 hoort bij de opening. We weten nog niet of deze Noor dezelfde persoon is als een naamgenoot in een ander artikel.</p>
+      </details>
+      <details>
+        <summary>De bakkerij → lag aan → de Kerkweg</summary>
+        <p>Het adresfragment ondersteunt de straatnaam bij de opening. Een huisnummer en de periode waarin de bakkerij daar bleef zijn onbekend.</p>
+      </details>
+      <details>
+        <summary>Noor → had als beroep → bakker</summary>
+        <p>Onvoldoende bewijs. Iemand kan een winkel openen zonder daar zelf het brood te bakken. Voor dit beroep hebben we een andere bron nodig.</p>
+      </details>
+      <h3>Hoe ver kwamen we in module 3?</h3>
+      <p>Uit 104 artikelen kwamen 888 entiteiten, 669 relaties en 676 bewijsstukken. Slechts 13 entiteiten kwamen in meerdere artikelen voor. Dat maakt het lastig om te meten of je via een relatie nieuwe bronnen vindt.</p>
+      <p>De lokale viewer toont per relatie de richting, onzekerheid en bewijsfragmenten. De oorspronkelijke gegevens blijven lokaal.</p>
+      <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin#de-bestaande-graph-verkennen">De lokale viewer gebruiken ↗</a>
+    </div>
+  </section>
+
+  <section id="experimenten">
+    <small>04 / Experimenten</small>
+    <div>
+      <h2>Onderzoekslogboek</h2>
+      <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-01">
+        <small>Proef 01 · Voorstel</small>
+        <h3>Welke vragen kan de catalogus zelf beantwoorden?</h3>
+        <p><strong>Hypothese.</strong> Een plaats en een jaartal zijn vaker rechtstreeks uit een beschrijving af te leiden dan een beroep of familieband.</p>
+        <p><strong>Opzet.</strong> Trek per collectie een steekproef. Laat twee lezers per kenmerk onafhankelijk het letterlijke bewijs aanwijzen. Leg ook vast waar het bewijs ontbreekt of de lezers van mening verschillen.</p>
+        <p><strong>Meetwaarde.</strong> Het aandeel beschrijvingen per kenmerk waarin beide lezers voldoende bewijs vinden. Rapporteer per collectie ook het aantal beoordeelde teksten.</p>
+        <p><strong>Status.</strong> Nog niet uitgevoerd. De eerste stap is vaststellen welke velden per collectie beschikbaar zijn.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="architectuur">
+    <small>05 / Architectuur</small>
+    <div>
+      <h2>Hoe volg je een query?</h2>
+      <p>De nieuwe Kotlin-app heeft één Spring Modulith-module, <code>inspection</code>. Het publieke contract beschrijft welke tabellen je terugkrijgt, in welke volgorde en wat er bij een databasefout gebeurt.</p>
+      <ol>
+        <li>Vraag lokaal <code>GET /api/inspection/tables</code> op. De app geeft de aanvraag een uniek nummer.</li>
+        <li><code>DatabaseCatalog.listTables()</code> leest via Spring JDBC de tabelnamen uit PostgreSQL. In de nieuwe database zie je na de eerste Flyway-migratie alleen <code>flyway_schema_history</code>.</li>
+        <li>Zoek de waarde van <code>X-Query-Id</code> uit de response op in het log. Je ziet de stappen, het aantal tabellen, de duur en bij DEBUG ook de SQL.</li>
+      </ol>
+      <p>De nieuwe app voert nog geen historische zoekopdrachten of modelaanroepen uit. De oude collectie en graph staan in een aparte database.</p>
+      <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt">Lees het contract ↗</a> · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin#starten">Start de app lokaal ↗</a>
+    </div>
+  </section>
 </main>
-<footer>Robbert van der Zon · HKH-zoekproeftuin</footer>
-<script src="vergelijk.js"></script>
+<footer>Robbert van der Zon · HKH-zoekproeftuin <a href="#home">Naar boven ↑</a></footer>
+<script src="vergelijk.js?v=2"></script>
 </body>
 </html>

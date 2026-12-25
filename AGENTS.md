@@ -27,3 +27,9 @@
 - Lever bij iedere nieuwe opslagvorm meteen een manier om alle gegevens te bekijken en te bevragen. Houd SQL-voorbeelden, lokale tools en de graphviewer bruikbaar bij schemawijzigingen. Toon bij relaties richting, bron, bewijs en onzekerheid. Een afgeleide bewering is geen oorspronkelijke bron.
 - Geef iedere query een ID dat terugkomt in de response en alle stappen. Log bewerking, doorlopen stappen, aantallen, duur en fouttype. Draag de context expliciet over bij parallel werk. Toon bij zoekexperimenten per methode de kandidaten, scores, selectie en redenen in een lokale inspectieweergave.
 - Log geen sleutels, persoonsgegevens, vrije zoektekst, broninhoud of ruwe modelberichten. Gebruik voor DEBUG alleen veilige SQL-sjablonen zonder ingevulde waarden. Maak volledige requests en responses waar toegestaan apart lokaal inspecteerbaar.
+
+## GitHub Pages bij ieder experiment
+
+- Werk bij elke nieuwe proef en bij elke uitkomst in dezelfde wijziging het onderzoekslogboek in `docs/index.html#experimenten` bij. Geef de proef een vast anker en vermeld status, vraag, hypothese, opzet en meetwaarden. Noteer na uitvoering ook datum, omvang, uitkomst, beperkingen, besluit en volgende stap. Leg ook mislukte proeven en uitblijvende verbeteringen vast.
+- Actualiseer de voortgang en de link op Home en de betrokken onderdelen Brondata, Knowledge graph of Architectuur. Houd de historische vergelijking van module 3 apart. Publiceer alleen veilige samenvattingen en fictieve voorbeelden.
+- Controleer navigatie, interacties en weergave op mobiel en desktop. Commit en push naar `main` (Pages publiceert `/docs`). Controleer na de publicatie het nieuwe experiment op https://robbertvdzon.github.io/hkh-zoekproeftuin/ en geef de directe link aan Robbert.

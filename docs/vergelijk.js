@@ -39,3 +39,17 @@ function teken() {
 }
 keuze.addEventListener('change', teken);
 teken();
+
+// Volg het hoofdstuk dat net onder de navigatie in beeld staat.
+const links = [...document.querySelectorAll('nav a')];
+function markeerHoofdstuk() {
+  const grens = document.querySelector('nav').offsetHeight + 50;
+  const actief = links.findLast(link => document.querySelector(link.hash).getBoundingClientRect().top <= grens);
+  const onderaan = window.innerHeight + window.scrollY >= document.body.scrollHeight - 1;
+  for (const link of links) {
+    if (link === (onderaan ? links.at(-1) : actief)) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', markeerHoofdstuk, {passive: true});
+markeerHoofdstuk();
