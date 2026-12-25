@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>HKH-zoekproeftuin · Robbert van der Zon</title>
-  <link rel="stylesheet" href="stijl.css?v=2">
+  <link rel="stylesheet" href="stijl.css?v=3">
 </head>
 <body id="home">
 <header>
@@ -30,8 +30,8 @@
   <aside aria-label="Voortgang">
     <small>Stand van de proeftuin</small>
     <div>
-      <p>De nieuwe Spring Modulith-app kan de tabellen in een lege onderzoeksdatabase tonen. De zoekmethoden van module 3 blijven beschikbaar in de oude versie.</p>
-      <a href="#experimenten">Volgende proef · de brondata verkennen →</a>
+      <p>De zeven collecties zijn ingelezen. In de lokale viewer staan 3.547 beweringen uit datumvelden en modelantwoorden. Bij 922 daarvan vraagt de automatische controle om nader onderzoek.</p>
+      <a href="#proef-03">Bekijk het effect van twee extractieprompts →</a>
     </div>
   </aside>
 
@@ -74,9 +74,26 @@
       <figure>
         <figcaption>24.290 records in de oorspronkelijke export</figcaption>
         <div class="distribution" aria-hidden="true"></div>
-        <div class="legend"><span>19.985 met beschrijving</span><span>4.305 overgeslagen</span></div>
+        <div class="legend"><span>19.985 met beschrijving</span><span>4.305 zonder bruikbare titel</span></div>
       </figure>
       <p>Van de beschrijvingen telden er 903 meer dan honderd woorden. Slechts zes waren langer dan vierhonderd woorden. Bij tien proefvragen leverde het opdelen van teksten in kortere fragmenten geen extra verwachte bronnen op.</p>
+      <p>Alle zeven bestanden hebben 35 kolommen. Dezelfde kolom kan per collectie iets anders betekenen. Kolom 8 bevat bijvoorbeeld de opnamedatum van een foto of de geboortedatum op een bidprentje. De import bewaart ook de 4.305 records die buiten de eerdere zoekproef vielen.</p>
+      <details>
+        <summary>Aantallen per collectie</summary>
+        <table>
+          <thead><tr><th>Collectie</th><th>Totaal</th><th>Beschreven</th></tr></thead>
+          <tbody>
+            <tr><td>Archief</td><td>1.816</td><td>1.794</td></tr>
+            <tr><td>Artikelen</td><td>525</td><td>522</td></tr>
+            <tr><td>Beeldbank</td><td>12.127</td><td>12.112</td></tr>
+            <tr><td>Bidprentjes</td><td>1.296</td><td>1.296</td></tr>
+            <tr><td>Bibliotheek</td><td>1.633</td><td>1.632</td></tr>
+            <tr><td>Objecten</td><td>1.696</td><td>1.473</td></tr>
+            <tr><td>Transcripties</td><td>5.197</td><td>1.156</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <p>Er zijn 19.362 verschillende leesteksten bij 19.985 beschreven records. Twee foto's kunnen dezelfde beschrijving hebben. We behouden daarom elk record met zijn eigen collectie en nummer.</p>
       <a href="#proef-01">Hoe gaan we de bruikbaarheid van die teksten toetsen? →</a>
     </div>
   </section>
@@ -101,7 +118,7 @@
         <p>Onvoldoende bewijs. Iemand kan een winkel openen zonder daar zelf het brood te bakken. Voor dit beroep hebben we een andere bron nodig.</p>
       </details>
       <h3>Hoe ver kwamen we in module 3?</h3>
-      <p>Uit 104 artikelen kwamen 888 entiteiten, 669 relaties en 676 bewijsstukken. Slechts 13 entiteiten kwamen in meerdere artikelen voor. Dat maakt het lastig om te meten of je via een relatie nieuwe bronnen vindt.</p>
+      <p>Uit 104 analyses (100 echte records en vier fictieve voorbeelden) kwamen 888 entiteiten, 669 relaties en 676 bewijsstukken. Slechts 13 entiteiten kwamen in meerdere artikelen voor. Dat maakt het lastig om te meten of je via een relatie nieuwe bronnen vindt.</p>
       <p>De lokale viewer toont per relatie de richting, onzekerheid en bewijsfragmenten. De oorspronkelijke gegevens blijven lokaal.</p>
       <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin#de-bestaande-graph-verkennen">De lokale viewer gebruiken ↗</a>
     </div>
@@ -112,13 +129,36 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-03">
+        <small>Proef 03 · 25 december 2026</small>
+        <h3>Helpt het om eerst een zin te kiezen?</h3>
+        <p>Een model kan een plausibele bewering doen terwijl het onderwerp in het citaat ontbreekt. Mijn hypothese was dat meer beweringen herleidbaar zouden zijn als het model eerst een bewijszin kiest en daaruit onderwerp en object overneemt.</p>
+        <p>Een lokaal model (Qwen 3.5 9B) las met beide prompts dezelfde twaalf artikelbeschrijvingen. We namen in exportvolgorde de eerste teksten van 180 tot 1.300 tekens. Elke prompt mocht maximaal drie relaties per tekst geven.</p>
+        <figure>
+          <figcaption>Voorstellen die de tekstcontrole doorstaan</figcaption>
+          <div class="result">Direct relaties zoeken<strong>5 van 9</strong><div class="track"><span style="width:55.56%"></span></div></div>
+          <div class="result">Eerst een bewijszin kiezen<strong>10 van 14</strong><div class="track"><span style="width:71.43%"></span></div></div>
+        </figure>
+        <p>De eerste prompt gaf beweringen bij drie artikelen, de tweede bij zes. Bij beide bleven vier voorstellen over om na te kijken. Samen gebruikten de lokale proeven 6.200 invoertokens en 2.585 uitvoertokens.</p>
+        <p><strong>Besluit.</strong> Gebruik de tweede prompt als kandidaat voor een vervolgproef. Deze kleine selectie meet alleen tekstuele herleidbaarheid. Laat op andere artikelen onafhankelijk beoordelen of richting, betekenis en onzekerheid kloppen en welke feiten gemist zijn.</p>
+        <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/main/resources/prompts">Vergelijk de prompts ↗</a>
+      </article>
+      <article id="proef-02">
+        <small>Proef 02 · 25 december 2026</small>
+        <h3>Kunnen we elke bewering terugvinden in de export?</h3>
+        <p>De verwachting was dat de oorspronkelijke velden voldoende zouden zijn om de vindplaats van iedere bewering te bewaren. Ik testte dit op datumvelden en op de eerder geaccepteerde beweringen van twee modellen.</p>
+        <p><strong>Bidprentjes.</strong> Van de 2.214 ingevulde geboorte- en overlijdensdatums op 1.296 records doorstonden er 2.202 de kalender- en levensduurcontrole. Tien waarden waren onvolledig of ongeldig. Eén combinatie van geboorte en overlijden vraagt controle van beide datums.</p>
+        <p><strong>Modelantwoorden.</strong> Alle 200 opgeslagen analyses pasten bij de tekstversie van de 100 echte bronnen. Van 1.310 voorstellen hadden er 1.182 een uniek letterlijk citaat binnen één veld. Bij 101 ontbrak zo’n citaat en 27 hadden meerdere vindplaatsen.</p>
+        <p><strong>Strengere controle.</strong> Ik controleerde ook op een volledige bewering en zocht onderwerp, object en eventueel jaartal in het citaat. Er bleven 408 voorstellen over. Ook een correcte parafrase kan bij deze controle afvallen. Een letterlijke overeenkomst kan nog steeds de verkeerde relatie beschrijven.</p>
+        <p><strong>Besluit.</strong> Bewaar twijfelgevallen met de reden voor controle en houd de beweringen per model apart. Eén gebeurtenis kan dus meermaals voorkomen. Pas na beoordeling komt een koppeling tussen personen uit verschillende bronnen in beeld.</p>
+      </article>
       <article id="proef-01">
         <small>Proef 01 · Voorstel</small>
         <h3>Welke vragen kan de catalogus zelf beantwoorden?</h3>
         <p><strong>Hypothese.</strong> Een plaats en een jaartal zijn vaker rechtstreeks uit een beschrijving af te leiden dan een beroep of familieband.</p>
         <p><strong>Opzet.</strong> Trek per collectie een steekproef. Laat twee lezers per kenmerk onafhankelijk het letterlijke bewijs aanwijzen. Leg ook vast waar het bewijs ontbreekt of de lezers van mening verschillen.</p>
         <p><strong>Meetwaarde.</strong> Het aandeel beschrijvingen per kenmerk waarin beide lezers voldoende bewijs vinden. Rapporteer per collectie ook het aantal beoordeelde teksten.</p>
-        <p><strong>Status.</strong> Nog niet uitgevoerd. De eerste stap is vaststellen welke velden per collectie beschikbaar zijn.</p>
+        <p><strong>Status.</strong> De velden zijn geïnventariseerd. De onafhankelijke beoordeling door twee lezers staat nog open.</p>
       </article>
     </div>
   </section>
@@ -127,13 +167,13 @@
     <small>05 / Architectuur</small>
     <div>
       <h2>Hoe volg je een query?</h2>
-      <p>De nieuwe Kotlin-app heeft één Spring Modulith-module, <code>inspection</code>. Het publieke contract beschrijft welke tabellen je terugkrijgt, in welke volgorde en wat er bij een databasefout gebeurt.</p>
+      <p>De Kotlin-app heeft drie Spring Modulith-modules. <code>source</code> leest de exports, <code>extraction</code> bewaart de beweringen en <code>inspection</code> toont de databasecatalogus. Het publieke contract beschrijft welke tabellen je terugkrijgt, in welke volgorde en wat er bij een databasefout gebeurt.</p>
       <ol>
         <li>Vraag lokaal <code>GET /api/inspection/tables</code> op. De app geeft de aanvraag een uniek nummer.</li>
-        <li><code>DatabaseCatalog.listTables()</code> leest via Spring JDBC de tabelnamen uit PostgreSQL. In de nieuwe database zie je na de eerste Flyway-migratie alleen <code>flyway_schema_history</code>.</li>
+        <li><code>DatabaseCatalog.listTables()</code> leest via Spring JDBC de tabelnamen uit PostgreSQL. Je ziet onder meer <code>source_record</code>, <code>extraction_run</code> en <code>claim</code>.</li>
         <li>Zoek de waarde van <code>X-Query-Id</code> uit de response op in het log. Je ziet de stappen, het aantal tabellen, de duur en bij DEBUG ook de SQL.</li>
       </ol>
-      <p>De nieuwe app voert nog geen historische zoekopdrachten of modelaanroepen uit. De oude collectie en graph staan in een aparte database.</p>
+      <p>In de lokale viewer kun je zoeken op bronnummer, relatie of tekst en filteren op model en controlestatus. Bij een unieke vindplaats toont de viewer het oorspronkelijke veld met het citaat gemarkeerd. De oude graph blijft apart.</p>
       <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt">Lees het contract ↗</a> · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin#starten">Start de app lokaal ↗</a>
     </div>
   </section>

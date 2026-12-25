@@ -1,0 +1,17 @@
+#!/bin/sh
+# Alleen de twee volledige vergelijkingsreeksen, zonder fictieve oefenrecords.
+set -eu
+cd "$(dirname "$0")/.."
+umask 077
+mkdir -p prive
+tmp=$(mktemp prive/analyses.XXXXXX)
+trap 'rm -f "$tmp"' EXIT
+tools/sql oud -Atq > "$tmp" <<'SQL'
+SELECT row_to_json(a)
+FROM proef.document_analyses a
+WHERE document_id LIKE '%/%' AND mode = 'COMBINED' AND prompt_version = 'v1'
+  AND model IN ('anthropic/claude-sonnet-5.6', 'mistralai/mistral-small-3.2-24b-instruct')
+ORDER BY document_id, model;
+SQL
+test -s "$tmp"
+mv "$tmp" prive/analyses.jsonl

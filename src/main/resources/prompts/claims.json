@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": ["facts"],
+  "properties": {
+    "facts": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["evidence", "subject", "relation", "objectValue", "year", "certainty"],
+        "properties": {
+          "evidence": {"type": "string"},
+          "subject": {"type": "string"},
+          "relation": {"type": "string"},
+          "objectValue": {"type": "string"},
+          "year": {"type": ["integer", "null"]},
+          "certainty": {"enum": ["certain", "uncertain", "approximate"]}
+        }
+      }
+    }
+  }
+}

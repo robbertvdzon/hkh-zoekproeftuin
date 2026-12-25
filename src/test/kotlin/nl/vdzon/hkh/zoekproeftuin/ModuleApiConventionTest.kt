@@ -13,7 +13,7 @@ class ModuleApiConventionTest {
 
     @Test
     fun `alleen interfaces en expliciete domeintypen zijn publiek binnen de modulith`() {
-        val domainTypes = setOf("inspection.DatabaseTable")
+        val domainTypes = setOf("inspection.DatabaseTable", "source.SourceRecord", "extraction.Claim")
         for (type in classes) {
             val path = type.packageName.removePrefix("$root.").split('.')
             if (path.size == 1) {

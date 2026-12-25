@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>HKH · Beweringen en bewijs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1080px;padding:4vw;background:#f8f6ef;color:#132d31;font:16px/1.5 system-ui}
+header,nav,article header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+small,label{font-size:.86rem;color:#00675e;font-weight:600}
+h1,h2{font:400 clamp(2.1rem,5vw,4rem)/1.1 Georgia;margin:.5em 0}
+h2{font-size:1.45rem;line-height:1.4}
+em,article[data-state=REVIEW] strong{color:#a03920}
+form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;border-block:1px solid #bdccc2;padding:1.2em 0}
+label{flex:1 1 175px}
+label:first-child{flex-grow:3}
+input,button,select{display:block;color:inherit;padding:.6em;border:1px solid #718c82;border-radius:4px;background:white;font:16px system-ui}
+input,select{width:100%;margin-top:5px;height:44px}
+button{color:white;background:#00675e;height:44px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+article{background:#fffefa;padding:1.3em;margin:1.2em 0;border-left:3px solid #00675e}
+article[data-state=REVIEW]{border-color:#b64022}
+blockquote{margin:.75em 0;padding-left:1em;border-left:2px solid #cbd5cd}
+summary,a{cursor:pointer;color:#00675e}
+mark{background:#fae3a9}
+p,article,small{overflow-wrap:anywhere}
+details p{white-space:pre-wrap}
+</style>
+<header><small>HKH / LOKALE PROEFTUIN</small><a href="/api/inspection/tables">Tabellen bekijken</a></header>
+<h1>Beweringen <em>en bewijs</em></h1>
+<p>Bekijk wat een bron vermeldt en wat een model daaruit afleidt. Een letterlijk citaat garandeert geen juiste interpretatie.</p>
+<form>
+  <label>Zoek in bewering, citaat of bronnummer<input type="search" name="text" maxlength="200" autocomplete="off"></label>
+  <label>Herkomst<select name="method">
+    <option value="">Alle methoden</option><option value="bidprent">Datumvelden</option>
+    <option value="claims-1">Qwen · prompt 1</option><option value="claims-2">Qwen · prompt 2</option>
+    <option value="anthropic">Sonnet · module 3</option><option value="mistralai">Mistral · module 3</option>
+  </select></label>
+  <label>Controle<select name="state">
+    <option value="">Alle statussen</option><option value="FIELD">Bronveld</option>
+    <option value="QUOTED">Letterlijk citaat</option><option value="REVIEW">Nakijken</option>
+  </select></label>
+  <button>Zoeken</button>
+</form>
+<p role="status"></p>
+<nav><button id="prev" disabled>← Vorige</button><button id="next" disabled>Volgende →</button></nav>
+<main></main>
+<script src="claims.js"></script>
+</html>

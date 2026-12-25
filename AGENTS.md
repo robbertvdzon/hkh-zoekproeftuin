@@ -5,7 +5,7 @@
 - Robbert bepaalt de onderzoeksvraag en beoordeelt het resultaat. Jij schrijft, test en documenteert de code. Leg in het Nederlands uit hoe een stap werkt en hoe Robbert die zelf kan onderzoeken.
 - Werk per experiment met een concrete vraag, hypothese, kleine proef en meetbare uitkomst. Maak aannames en beperkingen zichtbaar. Bouw alleen de modules die de huidige stap nodig heeft.
 - Commit afgerond werk altijd. Controleer eerst de diff en neem geen los werk van anderen mee. Bij wijzigingen aan GitHub Pages in `docs/` ook pushen naar de Pages-bron en de gepubliceerde pagina controleren. Push ander werk op verzoek.
-- De repository is openbaar. Houd bronmateriaal, lokale exports, prompts met echte gegevens, kasboeken, logs en secrets buiten Git en Pages. Wijzig geen productiegegevens. Externe dataverwerking en betaalde proeven vereisen passende toestemming en budget.
+- De repository is openbaar. Houd bronmateriaal, lokale exports, prompts met echte gegevens, kasboeken, logs en secrets buiten Git en Pages. Wijzig geen productiegegevens. Robbert heeft voor deze POC toestemming gegeven om openbare HKH-archiefteksten naar OpenAI en OpenRouter te sturen. Selecteer uitsluitend publieke tekstvelden. Houd beheervelden, interne opmerkingen en volledige ruwe exports lokaal. Bewaak het afgesproken budget, beperk de uitvoer, hergebruik eerdere antwoorden en rapporteer tokens en kosten. Start geen betaalde bulkproef zonder afgesproken limiet.
 
 ## Leesbaarheid is een oplevercriterium
 

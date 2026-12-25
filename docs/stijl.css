@@ -75,3 +75,7 @@ footer { border-top: 1px solid var(--line) }
   h1 { font-size: 9vw }
 }
 @media (max-width: 360px) { nav { position: static; display: flex } }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums }
+td, th { text-align: right; padding: .5em .15em; border-top: 1px solid var(--line) }
+td:first-child, th:first-child { text-align: left }
+article figure { padding: .8rem 0; margin: 1rem 0 }

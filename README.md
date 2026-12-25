@@ -2,9 +2,9 @@
 
 [Onderzoeksverslag](https://robbertvdzon.github.io/hkh-zoekproeftuin/) · [Experimenten](https://robbertvdzon.github.io/hkh-zoekproeftuin/#experimenten)
 
-We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De nieuwe Spring Modulith-app begint met één module. [DatabaseCatalog](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
+We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De Spring Modulith-app bevat bronimport, extractie en database-inspectie. [DatabaseCatalog](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
 
-De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/#module-3) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De nieuwe database begint leeg, met pgvector en de migratiehistorie. Er zijn nog geen zoekalgoritmes of modelaanroepen in de nieuwe app.
+De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/#module-3) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De oorspronkelijke graph blijft apart. De nieuwe app koppelt nog geen personen tussen bronnen.
 
 ## Starten
 
@@ -16,13 +16,13 @@ docker compose up -d --wait
 java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --logging.level.nl.vdzon.hkh.zoekproeftuin=DEBUG
 ```
 
-Open [de tabelcatalogus](http://127.0.0.1:8097/api/inspection/tables) of voer in een tweede terminal de volgende opdracht uit.
+Open [Beweringen en bewijs](http://localhost:8097/) voor de lokale viewer. De gegevens blijven op deze machine. Bekijk ook [de tabelcatalogus](http://127.0.0.1:8097/api/inspection/tables) of voer in een tweede terminal de volgende opdracht uit.
 
 ```sh
 curl -i http://127.0.0.1:8097/api/inspection/tables
 ```
 
-Bij de eerste start zie je `[{"schema":"public","name":"flyway_schema_history"}]`. Kopieer de waarde van de responseheader `X-Query-Id` en zoek die terug in het log.
+Na de migraties zie je de tabellen voor de bronrecords, analyses, beweringen en migratiehistorie. Kopieer de waarde van de responseheader `X-Query-Id` en zoek die terug in het log.
 
 ```sh
 grep -F 'query=PLAK-HIER-HET-ID' target/logs/zoekproeftuin.log
@@ -31,6 +31,42 @@ grep -F 'query=PLAK-HIER-HET-ID' target/logs/zoekproeftuin.log
 Volg de aanvraag van [filter](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt) via [controller](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/DatabaseController.kt) naar [SQL](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/PostgresDatabaseCatalog.kt). DEBUG toont ook de query. De laatste regel bevat de HTTP-status en totale duur in milliseconden. Maven clean verwijdert deze lokale logs.
 
 Stop met Ctrl+C en `docker compose stop`. Het volume blijft bewaard.
+
+## Bronnen en beweringen importeren
+
+De webapp start geen extractie. Voer na het bouwen in de projectmap de gewenste stappen uit. Gebruik de zeven oorspronkelijke Windows-1252-bestanden in een lokale map buiten Git. De bestandsnamen en kolommen staan in [ExportLayout](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/ExportLayout.kt).
+
+```sh
+# Alle records inlezen en de ingevulde geboorte- en overlijdensdatums beoordelen
+tools/import --archive=bronmateriaal
+
+# Optioneel, met de bestaande lokale module 3-container
+tools/cache-analyses
+tools/import --archive=bronmateriaal --analyses=prive/analyses.jsonl
+
+# Optioneel, met een draaiende Ollama en lokaal model qwen3.5:9b-q4_K_M
+tools/trial
+tools/sql nieuw < tools/quality.sql
+```
+
+[Archive](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/Archive.kt) bewaart de kopregel, de regel zonder regeleinde, het regelnummer en de leesversie. Het oorspronkelijke bestand blijft lokaal nodig. De combinatie van collectie en nummer identificeert de bron. De import accepteert één vaste momentopname en draait bij een afwijking de transactie terug.
+
+[ClaimExtractor](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/ClaimExtractor.kt) leest de twee datumvelden van bidprentjes. De oude modelanalyses worden alleen overgenomen bij een identieke teksthash. Eerder afgekeurde voorstellen blijven in het oorspronkelijke JSON-antwoord. De nieuwe lokale proef voert twee [prompts](src/main/resources/prompts) uit op veld 6 van de eerste twaalf geschikte artikelen, maximaal drie beweringen per antwoord. Wijzig bij aanpassingen ook de methodeversie. Een herhaling slaat bestaande lokale antwoorden over. Er is geen externe terugval.
+
+In de viewer zoek je op een bronnummer, tekst of relatie zoals `geboren_op`. Filter op model en status. Klap het veld open om de vindplaats te zien. Onderwerp en object zijn lokale vermeldingen. Gelijke namen worden niet samengevoegd. Verschillende methoden kunnen dezelfde bewering opleveren.
+
+| Status | Betekenis |
+|---|---|
+| FIELD | Volledig en kalendertechnisch geldig datumveld zonder gesignaleerd conflict in levensduur. |
+| QUOTED | Uniek citaat in één geselecteerd veld. Onderwerp en object komen als tekst in het citaat voor, net als het eventuele jaar. Dit toetst geen betekenis of historische juistheid. |
+| REVIEW | Controleer de reden. Ook een juiste parafrase kan hier terechtkomen. Zonder unieke vindplaats toont de viewer de leesversie. |
+
+De kolom en positie in het veld tellen vanaf nul. Voor de ruwe analyse van één bewering vervang je 1 door het nummer uit de viewer. Deze gegevens zijn privé.
+
+```sql
+SELECT r.method, r.version, r.response
+FROM extraction_run r JOIN claim c ON c.run_id = r.id WHERE c.id = 1;
+```
 
 ## Zelf SQL uitvoeren
 

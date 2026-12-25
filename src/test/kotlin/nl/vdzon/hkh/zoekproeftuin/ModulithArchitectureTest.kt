@@ -16,7 +16,7 @@ class ModulithArchitectureTest {
 
     @Test
     fun `alle modules hebben expliciet goedgekeurde afhankelijkheden`() {
-        val dependencies = mapOf("inspection" to emptySet<String>())
+        val dependencies = mapOf("inspection" to emptySet(), "source" to emptySet(), "extraction" to setOf("source"))
         assertEquals(dependencies.keys, modules.map { it.identifier.toString() }.toSet())
         dependencies.forEach { (name, expected) ->
             val metadata = Class.forName("${application.packageName}.$name.package-info")
