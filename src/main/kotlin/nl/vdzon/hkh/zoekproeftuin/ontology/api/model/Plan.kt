@@ -2,4 +2,11 @@ package nl.vdzon.hkh.zoekproeftuin.ontology.api.model
 
 import java.math.BigDecimal
 
-internal data class Plan(val budgetUsd: BigDecimal, val size: Int = 100, val interval: Int = 100, val replayIds: List<String>? = null)
+/** Zonder replayIds loten we een nieuwe reeks. De veldkeuze is onafhankelijk van de volgorde. */
+internal data class Plan(
+    val budgetUsd: BigDecimal,
+    val size: Int = 100,
+    val interval: Int = 100,
+    val replayIds: List<String>? = null,
+    val separateFields: Boolean = false
+)

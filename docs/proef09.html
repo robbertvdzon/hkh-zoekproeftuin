@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vaste velden en vrije tekst · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main {max-width:860px;margin:3rem auto}
+    [id] {scroll-margin-top:5rem}
+    .numbers {display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0}
+    .numbers div {border-top:2px solid var(--teal);padding:.8rem 0}
+    .numbers b {display:block;font:2.1rem Georgia,serif;margin-top:.3rem}
+    .numbers small {font-size:.72rem}
+    tbody tr:hover {background:#e6eee6}
+    th,td {padding:.6rem .5rem}
+    td:last-child {color:var(--teal);font-weight:650}
+    .tracks {display:grid;grid-template-columns:10rem 1fr 4rem;gap:.45rem 1rem;align-items:center;margin-top:1.3rem}
+    .tracks div {height:13px;background:#e6ece7}
+    .tracks span {display:block;height:100%;background:var(--teal)}
+    .tracks span.before {background:var(--rust)}
+    .tracks b {text-align:right;font-size:.9rem}
+    .note {font-size:.9rem}
+    .chart {padding:1.5rem 1.8rem}
+    .chart select {max-width:23rem}
+  </style>
+</head>
+<body>
+<header><a href="./#proef-09">← HKH-zoekproeftuin</a><a href="proef08.html">Vorige proef ↗</a></header>
+<nav aria-label="Onderdelen"><a href="#resultaat">Resultaat</a><a href="#velden">Veldcontroles</a><a href="#collecties">Per collectie</a><a href="#typen">Typen</a><a href="#kosten">Kosten</a><a href="#methode">Methode</a></nav>
+<main>
+  <small>Proef 09 · 25 december 2026 · 100 bronnen</small>
+  <h1 id="resultaat">Wat vertelt <em>het veld?</em></h1>
+  <p class="lead">Op alle veertien bidprentjes stond een overlijdensdatum. In de vorige proef herkende Terra geen enkel overlijden. Wat verandert er als de app de kolomnaam gebruikt?</p>
+  <div class="numbers">
+    <div><small>Controles · proef 08</small><b id="before"></b></div>
+    <div><small>Controles · proef 09</small><b id="after"></b></div>
+    <div><small>Zonder Terra</small><b id="local"></b></div>
+  </div>
+  <p>De veldregels vonden alle 14 overlijdens en alle 9 geboortedatums op de bidprentjes. Dat lukte zonder één modelaanvraag voor deze collectie. Bij de transcripties raakte juist informatie over de documentsoort uit beeld.</p>
+  <h2 id="velden">Waar zat de winst?</h2>
+  <p>We herhalen de zes controles uit <a href="proef08.html#controle">proef 08</a>. Een bron kan meerdere controles opleveren. De laatste drie kolommen tonen dezelfde proef, uitgesplitst naar herkomst. Een dubbele vondst telt in ‘Samen’ één keer.</p>
+  <table id="checks" aria-label="Verwachte typen per veld"></table>
+  <p><strong>Wat de score betekent.</strong> We hebben de regels geschreven met deze velden in gedachten. De score meet of de informatie uit de catalogus behouden blijft. Of de beschrijving historisch klopt en hoe vaak we iets ten onrechte herkennen, moet apart worden beoordeeld.</p>
+  <details>
+    <summary>Hoe ziet één bron eruit? Een fictief voorbeeld</summary>
+    <p>Een bidprentje vermeldt ‘Overleden op’ met de waarde ‘12-03-1900’ en ‘Overleden te’ met de waarde ‘Heemskerk’. De app controleert of de datum bestaat en bewaart de oorspronkelijke kolom bij de treffer Overlijden. Het tweede veld levert Plaats en de relatie Overleden in op.</p>
+    <p>De app stuurt dit bidprentje niet naar Terra. Een ongeldige datum zoals 31 februari slaat ze over. Een datum zonder duidelijke betekenis levert geen geboorte of overlijden op.</p>
+  </details>
+  <h2 id="collecties">Wat voegt de vrije tekst toe?</h2>
+  <p>Bekijk per collectie hoeveel bronnen ten minste één treffer hebben. Een bron met drie verschillende personen telt voor entiteiten één keer mee.</p>
+  <div class="chart">
+    <label>Collectie<select id="collection"></select></label>
+    <p id="subset" aria-live="polite"></p>
+    <div id="chart"></div>
+  </div>
+  <p id="origins"></p>
+
+  <h2 id="typen">Welke treffers bleven behouden?</h2>
+  <p>We vergelijken hier alleen de 105 gedeelde starttypen. De meeteenheid is één combinatie van een bron en een type. ‘Verdwenen’ vraagt nader onderzoek. De oude treffer kan onjuist zijn geweest of de nieuwe aanpak kan informatie hebben gemist.</p>
+  <table id="retention" aria-label="Vergelijking van bron en starttype"></table>
+  <h3>Wat verdween uit beeld?</h3>
+  <p>Bij 13 transcripties verdween het type Akte. In de eerste proef stond de gevonden term bij alle 13 buiten de vrije tekst die we nu doorgeven. De veldregels herkennen de transactie, maar leggen het type document nog niet vast. De typering Persoon daalde van 58 naar 32 bronnen. Bij auteurs kunnen we wel de rol herkennen zonder te weten of het een persoon of een organisatie is.</p>
+  <table id="examples" aria-label="Selectie van zes entiteittypen per bron"></table>
+  <p class="note">Deze zes voorbeelden zijn na inzage in de verschillen gekozen. Een type kan in de ene bron verdwijnen en in een andere bron voor het eerst verschijnen.</p>
+  <h3>Groei van de woordenlijst</h3>
+  <p>Astra beoordeelde de nieuwe voorstellen aan het einde van elke proef. De actieve aantallen zijn inclusief de starttypen. Een uitgebreidere lijst kan ook meer overlap bevatten.</p>
+  <table id="types" aria-label="Actieve typen na controle door Astra"></table>
+  <p id="review"></p>
+  <h2 id="kosten">Wat kosten dezelfde honderd bronnen?</h2>
+  <table id="usage" aria-label="Aanvragen, verbruik en kosten per model"></table>
+  <p id="cost"></p>
+  <p class="note">Gerekend met dezelfde standaardtarieven als bij proef 08, vóór kortingen en credits. De kosten per aanvraag veranderen doordat de lijst in de prompt groeit. De looptijd is inclusief wachttijd en bij proef 08 ook een herstart.</p>
+  <h2 id="methode">Hoe hebben we vergeleken?</h2>
+  <p>We controleerden voor alle honderd posities de bron-ID, kolomkop en oorspronkelijke regel. Beide proeven begonnen met dezelfde typen en gebruikten dezelfde modellen, Terra-instructie en controle na 100 bronnen. De groeiende lijsten en modelantwoorden kunnen per proef verschillen.</p>
+  <p>De eerste keer kreeg Terra de geselecteerde waarden zonder veldnamen. Nu kreeg Terra uitsluitend de titel en beschrijving, bij transcripties de titel en de toelichting op de ligging of lening. De verzonden tekst is per aanvraag vergeleken met die selectie.</p>
+  <details>
+    <summary>Welke velden verwerken we zelf?</summary>
+    <ul>
+      <li>Bidprentjes leveren geboorte- en overlijdensdatums en de bijbehorende plaatsen.</li>
+      <li>Auteur, uitgever, fotograaf en maker leveren het bijbehorende relatietype. Een auteursvermelding kan ook een redactie zijn.</li>
+      <li>Plaats en straatnaam leveren locatietypen. Een plaatsnaam alleen bewijst geen bewoning.</li>
+      <li>Bij transcripties herkennen we de expliciete aanduiding voor een koopakte en de termijnbrief met vermelding van hypotheek. We leiden geen koper of verkoper af uit de dubbelzinnige velden voor partijen.</li>
+    </ul>
+    <p>De overige vaste waarden, zoals materiaal en algemene datering, blijven beschikbaar in de oorspronkelijke bron. Ze leveren in deze proef geen eigen type op. De tellingen gaan over typen. Het koppelen van individuele personen en objecten volgt later.</p>
+  </details>
+  <article>
+    <h3>Volgende stap</h3>
+    <p>Behoud de veldregels. Voeg eerst het documenttype toe en controleer bij auteurs, makers en partijen of de bron een persoon of organisatie noemt. Toets daarna op nieuwe bronnen met vooraf handmatig vastgelegde verwachtingen. Controleer ook een selectie van de verdwenen treffers en foutieve toevoegingen vóór we het hele archief verwerken.</p>
+  </article>
+  <p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/FieldRules.kt">Veldregels in Kotlin</a> · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/ontology/compare_fields.py">Berekening</a> · <a href="./#proef-09">Terug naar het logboek</a></p>
+</main>
+<script src="uitkomst08.js"></script>
+<script src="uitkomst09.js"></script>
+<script src="proef09.js"></script>
+</body>
+</html>

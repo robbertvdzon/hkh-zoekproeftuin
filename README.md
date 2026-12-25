@@ -36,7 +36,7 @@ Stop met Ctrl+C en `docker compose stop`. Het volume blijft bewaard.
 
 Start één webapp. De oude opstartprofielen zijn vervangen door REST-calls.
 [proeftuin.http](proeftuin.http) bevat de verzoeken voor IntelliJ. Standaard luistert
-de app op 8097. Het HTTP-bestand wijst naar de proef op 8099. Pas @base aan voor de standaardpoort.
+de app op 8097. Het HTTP-bestand wijst naar proef 09 op 8100. Proef 08 draait op 8099. Pas @base aan voor de standaardpoort.
 De twee onderstaande shellscripts zijn kleine REST-clients en gebruiken HKH_PORT.
 
 De zeven Windows-1252-bestanden blijven buiten Git. [ExportLayout](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/ExportLayout.kt)
@@ -164,6 +164,51 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
 - De veldcontrole gebruikt de oude synoniemenlijst. Bij Terra komt in drie
   extra hypotheekakten de gebeurtenis hypotheekverstrekking voor. De primaire
   score blijft ongewijzigd. Controleer dit lokaal in de transcriptieantwoorden.
+
+## Proef 09 — vaste velden en vrije tekst
+
+[Vergelijk de uitkomsten](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef09.html).
+De [herhaling op 8100](http://127.0.0.1:8100/ontologie.html) gebruikt de aparte database
+`ontology_09`. De [eerste proef op 8099](http://127.0.0.1:8099/ontologie.html) gebruikt
+`proeftuin`. Kies Gebeurtenissen, zoek Overlijden en open Bronnen en bewijs.
+Bij een vast veld zie je de kolomnaam. Bij een modeltreffer kun je de aanvraag openen.
+
+1. De herhaling start met de 105 oorspronkelijke typen. In een nieuwe lokale database
+   maakt Flyway de tabellen. De 100 originele rijen uit source_record zijn lokaal gekopieerd
+   met de volgorde uit ontology_queue van proef 08. De eerdere modelantwoorden en voorstellen
+   zijn niet meegenomen. Voor het starten van deze tweede app gebruik je de volgende opdracht.
+
+   ```sh
+   java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --server.port=8100 \
+     --spring.datasource.url=jdbc:postgresql://127.0.0.1:54330/ontology_09
+   ```
+
+2. Gebruik [proeftuin.http](proeftuin.http) voor de REST-calls. Een lege proef accepteert
+   `POST /api/ontology/prepare`. Met `replayIds` krijgt de app een geordende lijst van
+   lokale bronsleutels. De lengte moet overeenkomen met `size`. Dubbele, ontbrekende en
+   niet-openbare bronnen worden geweigerd. Met `separateFields` op true verwerkt de app
+   vaste velden zelf. De oorspronkelijk uitgevoerde versie koppelde deze keuze aan replayIds.
+   De opties zijn nu onafhankelijk. Start alleen met een nieuw afgesproken budget.
+3. [PublicSourceReader](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/PublicSourceReader.kt)
+   splitst de toegestane kolommen. [FieldRules](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/FieldRules.kt)
+   koppelt eenduidige veldwaarden aan starttypen. Zonder vrije tekst volstaan lokale regels.
+   Anders bewaart de app de veldtreffers en modeltreffers in dezelfde transactie.
+4. De view ontology_evidence combineert beide kanalen. Een veldtreffer heeft een negatieve
+   view-ID, een veldnaam en geen call_id. De onderliggende tabel ontology_field_hit heeft
+   eigen positieve ID’s. Eén type telt per bron eenmaal, ook bij dubbel bewijs.
+
+Controleer de herhaling lokaal zonder extra modelkosten.
+
+```sh
+tools/sql proef09 -c "select field,count(*) from ontology_field_hit group by field"
+tools/sql proef09 -c "select source_id,field,evidence,call_id from ontology_evidence where field is not null limit 10"
+tools/sql proef09 -Atq <tools/ontology/audit_input.sql
+python3 tools/ontology/compare_fields.py >prive/o9/vergelijking.js
+```
+
+De meetcode vergelijkt de bronregels en posities, controleert de werkelijk verzonden tekst
+en gebruikt dezelfde zes controles als proef 08. Alleen aggregaten en vooraf gekozen
+generieke typen gaan na controle naar docs/uitkomst09.js.
 
 ## Proef 07 en 08 — de groeiende ontologie
 
