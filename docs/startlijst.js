@@ -14,7 +14,7 @@ const seed = [
 [13, 11, "Stad", "", "Plaats die de bron een stad noemt.", 3],
 [14, 10, "Wijk", "", "Benoemd deel van een plaats.", 10],
 [15, 10, "Perceel", "Grondperceel", "Afgebakend stuk grond.", 51],
-[16, 10, "Waterloop", "", "Stromend water of gegraven watergang.", 11],
+[16, 10, "Water", "", "Een herkenbaar water in het landschap, stilstaand of stromend.", 1],
 [17, 10, "Park", "", "Als park ingericht terrein.", 2],
 [18, 10, "Landgoed", "", "Benoemd terrein met bijbehorende bebouwing.", 1],
 [19, 10, "Rechtsgebied", "", "Gebied met een eigen juridische bevoegdheid.", 31],

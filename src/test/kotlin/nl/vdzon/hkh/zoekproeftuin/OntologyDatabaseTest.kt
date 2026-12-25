@@ -37,6 +37,9 @@ class OntologyDatabaseTest {
             status.setRollbackOnly()
             assertFalse(worker.setRunning(true))
             assertEquals(51,types.types().size)
+            val water = types.types().single { it.id==16L }
+            assertEquals("Water",water.name)
+            assertTrue(types.types().none { it.parent==water.id })
             for (n in 1..3) insertSource(n)
             db.update("update ontology_run set state='PAUSED',every_n=2,budget=1")
             assertTrue(worker.setRunning(true))
