@@ -165,6 +165,24 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
   extra hypotheekakten de gebeurtenis hypotheekverstrekking voor. De primaire
   score blijft ongewijzigd. Controleer dit lokaal in de transcriptieantwoorden.
 
+## Proef 10 — veldanalyse per collectie
+
+[Open de zeven tabbladen](https://robbertvdzon.github.io/hkh-zoekproeftuin/collecties.html).
+De analyse leest uitsluitend de oorspronkelijke lokale database met alle zeven collecties.
+Er zijn geen modelaanroepen of wijzigingen aan de extractie. Voer vanuit de projectmap uit met Python 3.11+.
+
+```sh
+python3 tools/ontology/collection_report.py > prive/velden.js
+diff -u docs/uitkomst10.js prive/velden.js
+```
+
+[De veldtelling](tools/ontology/collection_fields.sql) scheidt de vulling van alle rijen en de beschreven selectie.
+[De combinaties](tools/ontology/collection_pairs.sql) tellen beschreven rijen waarin alle gekozen velden zijn ingevuld.
+Het script controleert de export tegen [de beoordeelde kolomnamen](tools/ontology/field_names.json).
+Kolom 34 krijgt een vaste naam zonder exportstempel. Wijzigingen in de bronindeling vragen herbeoordeling.
+Controleer de tellingen en begeleidende teksten voor publicatie. [De voorstellen](docs/voorstellen10.js)
+gebruiken fictieve voorbeelden. Ze configureren geen model of import.
+
 ## Proef 09 — vaste velden en vrije tekst
 
 [Vergelijk de uitkomsten](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef09.html).
