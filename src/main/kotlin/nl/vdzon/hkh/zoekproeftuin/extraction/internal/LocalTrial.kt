@@ -3,25 +3,23 @@ package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 import nl.vdzon.hkh.zoekproeftuin.source.Archive
 import nl.vdzon.hkh.zoekproeftuin.source.SourceRecord
 import org.slf4j.LoggerFactory
-import org.springframework.boot.ApplicationArguments
-import org.springframework.boot.ApplicationRunner
-import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper
 
 /** Twee prompts op dezelfde twaalf beschrijvingen. Een onderbroken proef kan verder. */
 @Component
-@Profile("local-trial")
 internal class LocalTrial(
     private val archive: Archive,
     private val client: LlmClient,
     private val store: ClaimStore,
     private val json: ObjectMapper,
-) : ApplicationRunner {
+) {
     private val method = "ollama/" + LocalLlmClient.MODEL
     private val log = LoggerFactory.getLogger(javaClass)
 
-    override fun run(args: ApplicationArguments) {
+    @Synchronized
+    fun analyzeSample(): Int {
+        var analyzed = 0
         val records = archive.articleSample()
         check(records.isNotEmpty()) { "Importeer eerst de artikelen" }
         for (version in listOf("claims-1", "claims-2")) {
@@ -29,9 +27,11 @@ internal class LocalTrial(
             for ((index, record) in records.withIndex()) {
                 if (store.exists(record.id, method, version)) continue
                 val count = analyze(record, prompt, version)
+                analyzed++
                 log.info("proef={} volgnummer={} aantal={}", version, index + 1, count)
             }
         }
+        return analyzed
     }
 
     private fun analyze(record: SourceRecord, prompt: String, version: String): Int {

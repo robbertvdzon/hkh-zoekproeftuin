@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")/.."
-umask 077
-exec java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar \
-  --spring.main.web-application-type=none --spring.profiles.active=import "$@"
+cached=false
+case "${1:-}" in
+  --cached) cached=true ;;
+  "") ;;
+  *) echo 'Gebruik tools/import [--cached]. Stel HKH_ARCHIVE in bij de server.' >&2; exit 2 ;;
+esac
+exec curl -fsS -H 'X-HKH: local' -H 'Content-Type: application/json' \
+  -d "{\"includeCachedAnalyses\":$cached}" "http://127.0.0.1:${HKH_PORT:-8097}/api/extraction/import"

@@ -10,7 +10,7 @@ import java.time.Duration
 
 /** Prijzen in microdollars per token. Reserveer conservatief één token per UTF-8-byte plus verpakking. */
 internal enum class Model(val code: String, val input: Long, val output: Long, val limit: Int) {
-    TERRA("gpt-6.1-terra",1,5,1800),
+    TERRA("gpt-6.1-terra",1,5,3000),
     ASTRA("gpt-6.3-astra",8,40,12000);
 
     fun cost(inTokens: Int, outTokens: Int) = input * inTokens + output * outTokens

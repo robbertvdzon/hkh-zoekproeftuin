@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Drie lijsten in één aanvraag · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main {max-width:820px;margin:3rem auto}
+    [id] {scroll-margin-top:6rem}
+    .scroll {overflow:auto}
+    table {min-width:450px}
+    td:first-child, th:first-child {text-align:left}
+    thead th,tbody tr:last-child {color:var(--teal)}
+    #totals tr:last-child {font-weight:bold;background:#e6eee6}
+    #bars>div {display:grid;grid-template-columns:3em 1fr 3em;align-items:center;text-align:right;gap:1em;font-variant-numeric:tabular-nums}
+    #bars>div>div {background:#e6eee6}
+    #bars span {display:block;background:var(--teal);height:12px}
+    #bars {margin:1rem 0}
+    #bars>div:last-child span {background:var(--rust)}
+    @media(max-width:600px){nav{display:flex;gap:.45rem 1rem}table{font-size:.8rem}#coverage,#checks{min-width:315px}}
+  </style>
+</head>
+<body>
+<header><a href="./#proef-08">← HKH-zoekproeftuin</a><a href="startlijst.html">De startlijsten ↗</a></header>
+<nav aria-label="Onderdelen"><a href="#resultaat">Resultaat</a><a href="#groei">Groei</a><a href="#controle">Controle</a><a href="#kosten">Kosten</a><a href="#code">Code</a></nav>
+<main>
+  <small>Proef 08 · 25 december 2026</small>
+  <h1 id="resultaat">Eén bron, <em>drie lijsten</em></h1>
+  <p class="lead">Kan Terra tegelijk de soorten entiteiten, gebeurtenissen en relaties herkennen en de lijst tijdens het lezen aanvullen?</p>
+  <p>In 34 van de 100 bronnen vond Terra alle drie de categorieën. De lijsten groeiden van 105 naar 214 actieve typen. Toch miste Terra alle 14 verwachte overlijdens op bidprentjes. <strong>We verwerken daarom nog niet het hele archief.</strong></p>
+  <div class="scroll"><table id="totals" aria-label="Van startlijst naar beoordeelde typen"></table></div>
+  <p>We tellen elke combinatie van bron en type één keer. Een bron met drie personen telt dus één keer voor Persoon. De treffers meten herkenning van typen vóór de beoordeling. Ze vertellen ons nog niet welke personen familie van elkaar zijn.</p>
+  <h2 id="groei">Hoe snel groeiden de lijsten?</h2>
+  <p>Terra kreeg steeds de actuele lijsten, inclusief eerdere voorstellen. De grafiek toont de omvang na iedere tien bronnen, vóór de eindcontrole. De horizontale balken beginnen bij nul.</p>
+  <label>Toon het aantal typen<select id="series"><option value="all">Alle categorieën</option><option value="e">Entiteiten</option><option value="g">Gebeurtenissen</option><option value="r">Relaties</option></select></label>
+  <div id="bars" aria-label="Links het aantal verwerkte bronnen, rechts het aantal typen"></div>
+  <p>Links staat het aantal bronnen, rechts het aantal typen. De volgorde maakt uit. Een zeldzaam type kan historisch waardevol zijn.</p>
+  <h3>Wat veranderde bij de controle?</h3>
+  <p>Van de 131 voorgestelde typen bleef er voor 109 een eigen plek in de lijst. Astra accepteerde er 105 direct, verplaatste er twee en hernoemde er twee. Vier relaties gingen op in bestaande typen. Twaalf voorstellen, waaronder Hout en Metaal, werden eigenschappen. Zes typen wachten op beoordeling. Van twaalf voorgestelde zoekvarianten zijn er elf toegevoegd en bleef er één open.</p>
+  <h2 id="controle">Wat mist het model?</h2>
+  <p>De honderd nieuwe bronnen overlappen niet met de eerdere 350. We wisselden de zeven collecties af. Elke kolom telt de bronnen waarin Terra minstens één bruikbaar tekstfragment vond voor een entiteittype (E), gebeurtenistype (G) of relatietype (R).</p>
+  <div class="scroll"><table id="coverage" aria-label="Bronnen met een treffer per categorie"></table></div>
+  <p>Niet iedere bron bevat alle drie de soorten informatie. Daarom kijken we apart naar bronnen waar de catalogus al een aanwijzing geeft. Hoe vaak herkende Terra in dezelfde bron het verwachte type?</p>
+  <div class="scroll"><table id="checks" aria-label="Vergelijking met ingevulde velden"></table></div>
+  <p>Bij de 14 bidprentjes vond Terra geen enkele gebeurtenis. Ook bij 26 aanwijzingen voor auteurschap ontbrak de relatie Geschreven door. Deze zes controles zijn gericht gekozen en geven geen algemeen nauwkeurigheidspercentage. Zeven losse treffers vielen buiten de telling omdat het citaat (zes keer) of de term (één keer) de tekstcontrole niet doorstond.</p>
+  <article>
+    <h3>Waarom een datum zonder veldnaam lastig is</h3>
+    <p>Stel dat de bron alleen ‘12 maart 1900’ vermeldt. Een model kan daaruit niet opmaken of het om een geboorte of een overlijden gaat. Bij deze proef kreeg Terra de geselecteerde waarden zonder de bijbehorende kolomnamen. In <a href="generatie.html#kwaliteit">proef 06</a> stonden de veldnamen er wel bij. Ook de bronnen en de opdracht verschilden.</p>
+    <p>Mijn advies is om ingevulde velden rechtstreeks te verwerken en Terra de vrije tekst te laten lezen. Toets eerst op dezelfde bronnen wat dit oplevert. Astra beoordeelt nieuwe voorstellen en ziet gemiste treffers dus niet vanzelf.</p>
+  </article>
+  <h2 id="kosten">Wat kosten honderd bronnen?</h2>
+  <div class="scroll"><table id="costs" aria-label="Tokens en kosten per model"></table></div>
+  <p>Samen gebruikten de modellen 947.726 invoertokens en 35.677 uitvoertokens. Dat komt op US$ 1,42 van het budget van US$ 10. De proef duurde 9 minuten en 23 seconden, inclusief een herstart na 49 bronnen. Voor 19.985 beschreven records schatten we alleen al voor Terra ongeveer US$ 220 en 28,5 uur aan modeltijd. Daar komen de controles door Astra nog bij.</p>
+  <p>De berekening gebruikt <a href="https://developers.openai.com/api/docs/models">standaardtarieven van OpenAI</a> op de meetdatum, vóór kortingen en credits. De kosten per collectie zijn omgerekend naar het aantal beschreven records in die collectie. De raming houdt geen rekening met verdere groei van de prompt, herkansingen of veranderende tarieven.</p>
+  <h2 id="code">Volg een bron door de code</h2>
+  <ol>
+    <li>De startknop zet de wachtrij via REST op RUNNING. De controller geeft direct antwoord.</li>
+    <li>Spring kiest op de achtergrond één bron. De module source leest de openbare velden uit de lokale PostgreSQL-database.</li>
+    <li>De module ontology stuurt die tekst en de drie lijsten in één aanvraag naar Terra. Per treffer controleert de app of het citaat letterlijk in de bron staat en de term bevat.</li>
+    <li>De app bewaart de koppeling met de bron en telt unieke bronnen. Nieuwe typen gaan voorlopig mee naar de volgende aanvraag.</li>
+    <li>Na honderd bronnen krijgt Astra de typen en bewijsvoorbeelden bij de wijzigingen. De app controleert de besluiten en bewaart de vorige en nieuwe waarden.</li>
+  </ol>
+  <p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/proeftuin.http">Bekijk de REST-calls</a> · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/ontology/outcome.sql">Bekijk de meetquery</a></p>
+  <a href="./#proef-08">Terug naar het logboek ↑</a>
+</main>
+<script src="uitkomst08.js"></script>
+<script src="proef08.js"></script>
+</body>
+</html>

@@ -52,7 +52,7 @@ internal class Workflow(
     }
 
     /** De reservering wordt gecommit vóór de externe aanroep. Nooit automatisch opnieuw factureren. */
-    @Scheduled(fixedDelay = 1000)
+    @Scheduled(fixedDelay = 250)
     fun tick() {
         if (db.queryForObject("select state from ontology_run",String::class.java)!="RUNNING") return
         if (!client.ready()) {

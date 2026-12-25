@@ -7,6 +7,26 @@ import org.springframework.stereotype.Repository
 
 @Repository
 internal class PublicSourceReader(private val db: JdbcTemplate) : PublicSources {
+    override fun titles(ids: Set<String>): Map<String,String> {
+        if (ids.isEmpty()) return emptyMap()
+        val params = ids.joinToString(",") { "?" }
+        val sql = "select id,title from source_record where id in ($params)"
+        return db.query(sql,{ row,_ -> row.getString(1) to row.getString(2) },*ids.toTypedArray()).toMap()
+    }
+
+    override fun eligibleIds(excluded: Set<String>): Map<String,List<String>> {
+        val sql = "select id,collection,raw_line from source_record where described order by collection,line_number"
+        val result = linkedMapOf<String,MutableList<String>>()
+        db.query(sql, org.springframework.jdbc.core.RowCallbackHandler { row ->
+            val id = row.getString(1)
+            val collection = row.getString(2)
+            if (id !in excluded && publicText(collection,row.getString(3))!=null) {
+                result.getOrPut(collection) { mutableListOf() }.add(id)
+            }
+        })
+        return result
+    }
+
     override fun findPublicText(id: String): PublicSource? {
         val sql = "select collection,raw_line from source_record where id=? and described"
         return db.query(sql, { row, _ ->

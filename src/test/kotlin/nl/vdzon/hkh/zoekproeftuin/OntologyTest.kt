@@ -7,8 +7,17 @@ import org.junit.jupiter.api.Test
 
 class OntologyTest {
     @Test
+    fun `wachtrij trekt om en om en slaat lege collecties over`() {
+        val groups = mapOf("a" to listOf("a1","a2"), "b" to listOf("b1"), "c" to emptyList())
+        val ids = interleave(groups,5)
+        assertEquals(3,ids.distinct().size)
+        assertEquals("b1",ids[1])
+        assertEquals(ids.take(2),interleave(groups,2))
+    }
+
+    @Test
     fun `alleen letterlijk bewijs binnen een openbaar veld telt`() {
-        val hit = Hit(22,"kasteel","Het kasteel")
+        val hit = Hit(22,"kasteel","Het kasteel",kind="E")
         hit.verify("Het kasteel is oud")
         assertThrows(IllegalArgumentException::class.java) { hit.verify("Een ander kasteel") }
         assertThrows(IllegalArgumentException::class.java) { hit.copy(alias="slot").verify("Het kasteel") }

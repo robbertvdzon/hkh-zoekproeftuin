@@ -34,20 +34,31 @@ Stop met Ctrl+C en `docker compose stop`. Het volume blijft bewaard.
 
 ## Bronnen en beweringen importeren
 
-De webapp start geen extractie. Voer na het bouwen in de projectmap de gewenste stappen uit. Gebruik de zeven oorspronkelijke Windows-1252-bestanden in een lokale map buiten Git. De bestandsnamen en kolommen staan in [ExportLayout](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/ExportLayout.kt).
+Start één webapp. De oude opstartprofielen zijn vervangen door REST-calls.
+[proeftuin.http](proeftuin.http) bevat de verzoeken voor IntelliJ. Standaard luistert
+de app op 8097. Het HTTP-bestand wijst naar de proef op 8099. Pas @base aan voor de standaardpoort.
+De twee onderstaande shellscripts zijn kleine REST-clients en gebruiken HKH_PORT.
+
+De zeven Windows-1252-bestanden blijven buiten Git. [ExportLayout](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/ExportLayout.kt)
+beschrijft de kolommen. Stel bij het starten van de server HKH_ARCHIVE in als de map
+afwijkt van bronmateriaal. HKH_ANALYSES verwijst standaard naar prive/analyses.jsonl.
+De HTTP-client kan geen willekeurig bestand op de server aanwijzen.
 
 ```sh
-# Alle records inlezen en de ingevulde geboorte- en overlijdensdatums beoordelen
-tools/import --archive=bronmateriaal
+# POST /api/extraction/import
+tools/import
 
-# Optioneel, met de bestaande lokale module 3-container
+# Optioneel de huidige lokale momentopname van module 3 hergebruiken
 tools/cache-analyses
-tools/import --archive=bronmateriaal --analyses=prive/analyses.jsonl
+tools/import --cached
 
-# Optioneel, met een draaiende Ollama en lokaal model qwen3.5:9b-q4_K_M
+# POST /api/extraction/local-trial met lokale Ollama en qwen3.5:9b-q4_K_M
 tools/trial
 tools/sql nieuw < tools/quality.sql
 ```
+
+[ExtractionController](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/api/ExtractionController.kt)
+wacht bij import en de oude lokale proef tot de opdracht klaar is. De app blijft daarna draaien.
 
 [Archive](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/Archive.kt) bewaart de kopregel, de regel zonder regeleinde, het regelnummer en de leesversie. Het oorspronkelijke bestand blijft lokaal nodig. De combinatie van collectie en nummer identificeert de bron. De import accepteert één vaste momentopname en draait bij een afwijking de transactie terug.
 
@@ -154,11 +165,13 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
   extra hypotheekakten de gebeurtenis hypotheekverstrekking voor. De primaire
   score blijft ongewijzigd. Controleer dit lokaal in de transcriptieantwoorden.
 
-## Proef 07 — een groeiende lijst met entiteittypen
+## Proef 07 en 08 — de groeiende ontologie
+
+[Resultaten van de 100 bronnen](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef08.html) · 214 actieve typen na controle. De ontbrekende veldnamen vragen aandacht vóór een grotere proef.
 
 Bekijk [de conceptlijst](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html)
 of na het starten van de app [de lokale verwerking](http://127.0.0.1:8097/ontologie.html).
-De Flyway-migratie maakt 51 typen en vijf voorgestelde synoniemen aan.
+Flyway maakt 51 entiteittypen, 26 gebeurtenistypen en 28 relatietypen aan.
 Alle tellingen beginnen op nul. Nieuwe afspraken verwerken we in een volgende migratie
 met dezelfde ID’s en in de publieke lijst. De eerste versie van de app beheert één proef.
 
@@ -166,12 +179,12 @@ met dezelfde ID’s en in de publieke lijst. De eerste versie van de app beheert
 
 1. Beoordeel eerst de lijst en spreek het budget in USD af. Bij installatie is er geen
    wachtrij en kan de browser geen betaalde proef starten.
-2. Alleen na goedkeuring plant `python3 tools/ontology/prepare.py --approved --usd BEDRAG`
+2. Start één app met OPENAI_API_KEY in de omgeving. Alleen na goedkeuring plant `python3 tools/ontology/prepare.py --approved --usd BEDRAG`
    vanuit de projectroot de proef in. De lokale import en `prive/o4/sample.json`
    zijn nodig. Het script wisselt de zeven collecties af, sluit de eerdere 350 uit
    en zet de status op PAUSED. Met `--size` en `--interval` zijn omvang en
    controlefrequentie apart instelbaar. Beide zijn standaard 100.
-3. Start één app met OPENAI_API_KEY in de omgeving. Klik lokaal op Starten.
+3. Klik lokaal op Starten.
    Pauzeren laat een lopende aanvraag afronden. De wachtrij, het verbruik en de
    voortgang blijven in PostgreSQL. RUNNING gaat na een herstart door als er geen
    onbevestigde aanvraag is. De tijdschatting loopt achter bij een volgende controle.
@@ -189,6 +202,45 @@ met dezelfde ID’s en in de publieke lijst. De eerste versie van de app beheert
    Synoniemen vereisen een voorstel van Terra. REVIEW en CHECK vragen handmatige
    beoordeling via de besluitenlijst. Er is geen automatische correctie van oude bronnen.
 
+### De route van één bron door de code
+
+Het voorbeeldbestand [proeftuin.http](proeftuin.http) volgt de lokale REST API.
+Het proces van de echte proef begint bij de controller. De integratietest
+[OntologyDatabaseTest](src/test/kotlin/nl/vdzon/hkh/zoekproeftuin/OntologyDatabaseTest.kt)
+gebruikt een afzonderlijke database met fictieve berichten.
+
+1. [OntologyController](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/api/OntologyController.kt)
+   accepteert `POST /api/ontology/prepare`. [QueuePreparation](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/QueuePreparation.kt)
+   vraagt via de publieke interface [PublicSources](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/PublicSources.kt)
+   de geschikte bron-ID’s op. De eerste echte wachtrij van proef 08 werd al vóór de
+   REST-omzetting via het Python-script geloot. De Kotlin-loting gebruikt een andere
+   toevalsgenerator. De opgeslagen volgorde in ontology_queue is leidend.
+2. De startknop stuurt `POST /api/ontology/control` met `{"running":true}`.
+   [Workflow.setRunning](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Workflow.kt)
+   zet de status op RUNNING. De HTTP-call keert meteen terug. Met false pauzeer je.
+3. Spring roept `Workflow.tick()` steeds opnieuw aan. `plan()` haalt de volgende tekst
+   bij source op en reserveert de maximale kosten in ontology_call. Daarna pas
+   verstuurt [ModelClient](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/ModelClient.kt)
+   één bericht met tekst, types en de [Terra-opdracht](src/main/resources/prompts/terra.txt).
+   Het antwoord en de kosten worden vóór de inhoudelijke verwerking vastgelegd.
+4. [Classification.apply](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Classification.kt)
+   bewaart de bronkoppelingen in ontology_hit. Eén foutieve treffer gaat met zijn
+   volgnummer naar ontology_invalid. Het ontbreken van de hele lijst stopt de proef.
+   Het type Publicatie kan zowel een document (E) als een gebeurtenis (G) zijn.
+   Relaties (R) bewaren de leesrichting. Dit zijn typeringen per bron, geen koppelingen
+   tussen geïdentificeerde individuele personen of voorwerpen.
+5. [Review.apply](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Review.kt)
+   beoordeelt het [Astra-antwoord](src/main/resources/prompts/astra.txt) tegen de
+   toegestane wijzigingen. Een samenvoeging tussen categorieën mag nooit.
+   Ontbrekende of onveilige besluiten gaan naar handmatige controle.
+   [Inspection](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Inspection.kt)
+   levert het dashboard, de bronfragmenten en de besluiten met oude en nieuwe waarden.
+   De module ontology gebruikt alleen source. Spring Modulith controleert deze grens.
+
+De kostenanalyse en veldcontrole zijn offline te herhalen met
+`tools/sql nieuw -Atq < tools/ontology/outcome.sql`. Deze query retourneert
+alleen samenvattingen. De gepubliceerde resultaten zijn een vaste momentopname.
+
 ### Controle en herstel
 
 Open `tools/sql nieuw` voor de alleen-lezen lokale SQL-console. De lokale API
@@ -197,7 +249,7 @@ Het laatste adres bevat volledige berichten. Houd deze lokaal. Zoek het query_id
 van de modelaanvraag op in `target/logs/zoekproeftuin.log`.
 
 ```sql
-select id,parent,name,aliases,status,sources from ontology_counts order by id;
+select id,kind,parent,name,aliases,status,sources from ontology_counts order by id;
 select source_id,term,evidence,call_id from ontology_evidence where effective_id=23;
 select type_id,action,reason,before_value,after_value from ontology_change order by id;
 select id,query_id,status,model,tokens_in,tokens_out,cost,reserved from ontology_call;
@@ -227,8 +279,7 @@ HKH_TEST_DB=ontology_test_07 mvn clean verify
 De [entiteiten](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html#entiteiten),
 [gebeurtenissen](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html#gebeurtenissen)
 en [relaties](https://robbertvdzon.github.io/hkh-zoekproeftuin/startlijst.html#relaties)
-hebben ieder een eigen tabblad. De laatste twee zijn startlijsten voor latere proeven.
-De lokale verwerking blijft beperkt tot entiteittypen.
+hebben ieder een eigen tabblad. Terra ontvangt alle drie de lijsten in dezelfde aanvraag per bron.
 
 De selectie in `docs/gebeurtenissen.js` en `docs/relaties.js` gebruikt de
 inventarisatie en de indelingsvoorstellen uit proef 04–06. We behouden onderscheid

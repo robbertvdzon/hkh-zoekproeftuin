@@ -36,8 +36,8 @@ class OntologyDatabaseTest {
         tx.executeWithoutResult { status ->
             status.setRollbackOnly()
             assertFalse(worker.setRunning(true))
-            assertEquals(51,types.types().size)
-            val initial = types.types()
+            assertEquals(mapOf("E" to 51,"G" to 26,"R" to 28),types.types().groupingBy { it.kind }.eachCount())
+            val initial = types.types().filter { it.kind=="E" }
             val roots = initial.filter { it.parent==null }.map { it.id }.toSet()
             assertEquals(8,roots.size)
             assertTrue(initial.all { it.parent==null || it.parent in roots })
@@ -51,7 +51,7 @@ class OntologyDatabaseTest {
             worker.tick()
             assertEquals("PAUSED",worker.progress().state)
             db.update("update ontology_run set budget=2000000")
-            messages.add("""{"hits":[{"id":23,"term":"woning","quote":"woning"},{"id":null,"name":"Huis","definition":"Woning","parent":20,"term":"huis","quote":"huis"},{"id":22,"term":"burcht","alias":"burcht","quote":"burcht"}]}""")
+            messages.add("""{"hits":[{"kind":"E","id":23,"term":"woning","quote":"woning"},{"kind":"E","id":null,"name":"Huis","definition":"Woning","parent":20,"term":"huis","quote":"huis"},{"kind":"E","id":22,"term":"burcht","alias":"burcht","quote":"burcht"}]}""")
             messages.add("""{"hits":[]}""")
             assertTrue(worker.setRunning(true))
             worker.tick()
@@ -70,19 +70,20 @@ class OntologyDatabaseTest {
             worker.tick()
             assertEquals("DONE",worker.progress().state)
             assertEquals(400L,worker.progress().tokensIn)
-            assertEquals(2,Inspection(db,json).decisions().size)
+            assertTrue(Inspection(db,json,PublicSourceReader(db)).invalid().isEmpty())
+            assertEquals(2,Inspection(db,json,PublicSourceReader(db)).decisions().size)
         }
     }
 
     @Test
-    fun `ongeldig citaat bewaart verbruik maar rolt alle treffers terug`() {
+    fun `ontbrekende lijst bewaart verbruik maar rolt alle treffers terug`() {
         Flyway.configure().dataSource(source).load().migrate()
         try {
             tx.executeWithoutResult {
                 insertSource(1)
                 db.update("update ontology_run set state='RUNNING',budget=2000000")
             }
-            messages.add("""{"hits":[{"id":23,"term":"woning","quote":"woning"},{"id":1,"term":"onbekend","quote":"onbekend"}]}""")
+            messages.add("""{"geenHits":[]}""")
             worker.tick()
             assertEquals("ERROR",worker.progress().state)
             assertEquals(0,worker.progress().processed)
@@ -105,9 +106,9 @@ class OntologyDatabaseTest {
             insertSource(1, "Een voorhamer en een houten hamer.")
             db.update("update ontology_run set state='PAUSED',budget=2000000")
             messages.add("""{"hits":[
-                {"id":null,"name":"Hamer","parent":45,"definition":"Slaggereedschap",
+                {"kind":"E","id":null,"name":"Hamer","parent":45,"definition":"Slaggereedschap",
                  "term":"voorhamer","alias":"voorhamer","quote":"Een voorhamer"},
-                {"id":null,"name":"Hamer","parent":45,"definition":"Slaggereedschap",
+                {"kind":"E","id":null,"name":"Hamer","parent":45,"definition":"Slaggereedschap",
                  "term":"houten hamer","alias":"houten hamer","quote":"een houten hamer"}
             ]}""")
             assertTrue(worker.setRunning(true))
@@ -124,8 +125,57 @@ class OntologyDatabaseTest {
             assertEquals(hammer.id,accepted.id)
             assertEquals(1L,accepted.sources)
             assertEquals(setOf("voorhamer","houten hamer"),accepted.aliases.toSet())
-            val hits = Inspection(db,json).evidence(accepted.id)
+            val hits = Inspection(db,json,PublicSourceReader(db)).evidence(accepted.id)
+            assertEquals("test",hits.first().path("title").asString())
             assertEquals(accepted.aliases.toSet(),hits.map { it.path("term").asString() }.toSet())
+        }
+    }
+
+    @Test
+    fun `één antwoord voor drie categorieën met twee ongeldige treffers`() {
+        Flyway.configure().dataSource(source).load().migrate()
+        tx.executeWithoutResult { status ->
+            status.setRollbackOnly()
+            insertSource(1,"De publicatie vermeldt de publicatie van een boek. Anna is kind van Bert.")
+            val initial = types.types()
+            val document = initial.single { it.kind=="E" && it.name=="Publicatie" }.id
+            val event = initial.single { it.kind=="G" && it.name=="Publicatie" }.id
+            val relation = initial.single { it.kind=="R" && it.name=="Ouder van" }.id
+            messages.add("""{"hits":[
+                {"kind":"E","id":$document,"term":"publicatie","quote":"De publicatie"},
+                {"kind":"G","id":$event,"term":"publicatie","quote":"publicatie van een boek"},
+                {"kind":"R","id":$relation,"term":"kind van","quote":"Anna is kind van Bert."},
+                {"kind":"R","id":$event,"term":"boek","quote":"boek"},
+                {"kind":"E","id":1,"term":"Piet","quote":"Piet"}
+            ]}""")
+            db.update("update ontology_run set state='PAUSED',budget=2000000")
+            assertTrue(worker.setRunning(true))
+            worker.tick()
+            assertEquals(1,worker.progress().processed)
+            assertEquals(100L,worker.progress().tokensIn)
+            assertEquals(3L,types.types().sumOf { it.sources })
+            assertEquals(2,db.queryForObject("select count(*) from ontology_invalid",Int::class.java))
+            assertTrue(Inspection(db,json,PublicSourceReader(db)).evidence(relation).single().path("reversed").asBoolean())
+        }
+    }
+
+    @Test
+    fun `Astra kan een gebeurtenis niet met een entiteit samenvoegen`() {
+        Flyway.configure().dataSource(source).load().migrate()
+        tx.executeWithoutResult { status ->
+            status.setRollbackOnly()
+            insertSource(1,"De reis.")
+            messages.add("""{"hits":[{"kind":"G","id":null,"term":"reis","quote":"De reis.",
+                "name":"Reis","definition":"Verplaatsing naar elders."}]}""")
+            db.update("update ontology_run set state='PAUSED',budget=2000000")
+            assertTrue(worker.setRunning(true))
+            worker.tick()
+            val id = types.types().single { it.name=="Reis" }.id
+            messages.add("""{"decisions":[{"id":$id,"action":"MERGE","target":1,"reason":"test"}]}""")
+            worker.tick()
+            val change = Inspection(db,json,PublicSourceReader(db)).decisions().single()
+            assertEquals("REVIEW",change.path("action").asString())
+            assertEquals("REVIEW",change.path("after_value").path("status").asString())
         }
     }
 

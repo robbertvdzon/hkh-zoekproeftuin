@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id)
 const api = '/api/ontology'
-let snapshot, signature
-const eurodollar = value => 'US$ '+(value/1e6).toFixed(4).replace('.',',')
+let snapshot, signature, kind='E'
+const dollars = value => 'US$ '+(value/1e6).toFixed(4).replace('.',',')
 const labels = {DRAFT:'Concept · wacht op goedkeuring',RUNNING:'Bezig',PAUSED:'Gepauzeerd',ERROR:'Gestopt voor controle',DONE:'Afgerond'}
 function tag(name,text=''){
     const node=document.createElement(name)
@@ -34,18 +34,22 @@ function evidence(row,hits){
     if(!hits.length) row.append(tag('p','Nog geen bewijs.'))
     for(const h of hits) {
         row.append(tag('p',h.source_id+' · '+h.title),tag('blockquote',h.evidence),
+            tag('p',h.reversed?'Omgekeerde leesrichting':'Letterlijk aangetroffen term · '+h.term),
             request(h.call_id,'Bekijk '+h.term+' in aanvraag '+h.call_id))
     }
 }
 function branch(type,term,opened){
     const children=snapshot.types.filter(t=>t.parent===type.id).map(t=>branch(t,term,opened)).filter(Boolean)
     const aliases=type.aliases.join(', ')
-    if(!children.length && !(type.name+' '+aliases).toLowerCase().includes(term)) return null
+    const inverse=type.reverse_terms.join(', ')
+    if(!children.length && !(type.name+' '+aliases+' '+inverse).toLowerCase().includes(term)) return null
     const status=type.status==='ACTIVE'?'':' · '+type.status
     const row=details(type.name+' · '+type.sources+status)
     row.dataset.id=type.id
     row.open=!!term || opened.has(String(type.id))
     row.append(tag('p',type.definition))
+    if(type.direction) row.append(tag('p','Voorbeeldrichting · '+type.direction))
+    if(inverse) row.append(tag('p','Omgekeerd · '+inverse))
     if(aliases) row.append(tag('p','Ook bekend als '+aliases))
     if(type.merged_into) row.append(tag('p','Samengevoegd met type '+type.merged_into))
     row.append(expandable('Bronnen en bewijs','/types/'+type.id,evidence),...children)
@@ -54,7 +58,10 @@ function branch(type,term,opened){
 function tree(){
     const term=el('lookup').value.trim().toLowerCase()
     const opened=new Set([...document.querySelectorAll('#tree details[open]')].map(n=>n.dataset.id))
-    const roots=snapshot.types.filter(t=>!t.parent).map(t=>branch(t,term,opened)).filter(Boolean)
+    const selected=snapshot.types.filter(t=>t.kind===kind)
+    const active=selected.filter(t=>t.status==='ACTIVE')
+    el('summary').textContent=active.length+' actieve typen · '+active.filter(t=>t.sources>0).length+' met bewijs · '+(selected.length-active.length)+' overige voorstellen'
+    const roots=selected.filter(t=>!t.parent).map(t=>branch(t,term,opened)).filter(Boolean)
     el('tree').replaceChildren(...roots)
     if(!roots.length) el('tree').textContent='Geen typen gevonden.'
 }
@@ -85,7 +92,7 @@ function progress(p){
         'Controle na elke '+p.interval+' bronnen en aan het einde, alleen bij wijzigingen.')
     const eta=p.processed ? Math.ceil(p.elapsedMs*(p.planned-p.processed)/p.processed/60000)+' min' : 'Onbekend'
     const metrics=[['Bronnen',p.processed+' / '+p.planned],['Tokens in / uit',p.tokensIn+' / '+p.tokensOut],
-        ['Verbruik',eurodollar(p.spent)],['Budget',eurodollar(p.budget)],['Gereserveerd',eurodollar(p.reserved)],['Resterend bij huidig tempo',eta]]
+        ['Verbruik',dollars(p.spent)],['Budget',dollars(p.budget)],['Gereserveerd',dollars(p.reserved)],['Resterend bij huidig tempo',eta]]
     el('stats').replaceChildren(...metrics.map(([k,v])=>{
         const box=tag('article')
         box.append(tag('small',k),tag('div',v))
@@ -93,16 +100,19 @@ function progress(p){
     }))
 }
 function history(){
+    el('invalidCount').textContent=snapshot.invalid.length+' afgekeurde treffers'
+    el('invalid').replaceChildren(...snapshot.invalid.map(i=>request(i.call_id,
+        '#'+i.call_id+' · treffer '+i.item+' · '+i.reason)))
     el('changes').textContent=snapshot.decisions.length?'':'Nog geen besluiten.'
     for(const d of snapshot.decisions){
-        const row=details(d.before_value.name+' · '+d.action)
+        const row=details(d.before_value.kind+' · '+d.before_value.name+' · '+d.action)
         row.append(tag('p',d.reason),tag('pre',JSON.stringify({voor:d.before_value,na:d.after_value},null,2)),
             request(d.call_id,'Aanvraag '+d.call_id))
         el('changes').append(row)
     }
     el('calls').textContent=snapshot.calls.length?'':'Nog geen aanvragen.'
     for(const c of snapshot.calls) el('calls').append(request(c.id,
-        '#'+c.id+' · '+c.model+' · '+(c.source_id||'controle')+' · '+c.status+' · '+c.duration_ms+' ms · '+eurodollar(c.cost)))
+        '#'+c.id+' · '+c.model+' · '+(c.source_id||'controle')+' · '+c.status+' · '+c.duration_ms+' ms · '+dollars(c.cost)))
 }
 async function refresh(){
     try{
@@ -116,6 +126,15 @@ async function refresh(){
             signature=key
         }
     }catch{el('error').textContent='Kon de verwerking niet ophalen.'}
+}
+for(const button of document.querySelectorAll('#categories button')){
+    button.onclick=()=>{
+        kind=button.dataset.kind
+        for(const other of button.parentElement.children) other.setAttribute('aria-pressed',String(other===button))
+        el('lookup').value=''
+        el('lookup').placeholder={E:'Woonhuis',G:'Verkoop',R:'Kind van'}[kind]
+        tree()
+    }
 }
 el('lookup').oninput=tree
 el('run').onclick=async()=>{
