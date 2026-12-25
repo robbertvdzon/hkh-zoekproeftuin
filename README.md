@@ -107,3 +107,26 @@ Lees [de werkafspraken](AGENTS.md). De architectuurtests controleren de modulegr
 - `python3 tools/ontology/run.py --budget 5 --batches 35` is de betaalde opdracht van deze proef. Die gebruikt OpenAI en OpenRouter. Kopieer deze opdracht alleen met passend budget en na controle van velden, tarieven en modelnamen. Standaard wordt één groep getest. De lokale reservering telt ook lopende of onzekere pogingen mee. Voor de twee afgebroken groepen is eenmalig `--attempts 2 --output-limit 3000` toegevoegd.
 - `python3 tools/ontology/report.py` berekent de uitkomsten uit de opgeslagen responses zonder netwerk. Controleer `prive/o4/summary.json` op onbedoelde namen of brongegevens voordat je de gegevens als `const models` in `docs/typen.js` opneemt. De 31 verwachtingen staan in `checks.txt`. De synoniemenlijst in `report.py` is achteraf samengesteld.
 - Houd de steekproef, configuratie, controles en antwoorden van een meetronde bij elkaar. Kies voor een andere proef een eigen map. De gepubliceerde kosten zijn een extrapolatie voor type-inventarisatie, exclusief extractie van individuele beweringen.
+
+## Proef 05 — typen handmatig beoordelen
+
+Open [de vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/indeling.html#review).
+Begin met ‘Controle of onvolledig’. Zoek daarna op een voorgestelde naam om de
+samengevoegde labels te bekijken. Notities blijven lokaal in de browser. Download
+ze als JSON voordat je van apparaat wisselt. Er is geen automatische import.
+
+Met de lokale bestanden van proef 04 en de zes opgeslagen antwoorden in
+`prive/o5` maakt `python3 tools/ontology/compare.py` de vergelijking offline opnieuw.
+Controleer de groeicijfers en ontbrekende of dubbele toewijzingen in de uitvoer.
+Vergelijk daarna met `diff prive/o5/voorstellen.js docs/voorstellen.js`. Elke regel
+bevat categorie, oorspronkelijk label, aantal bronnen en beide lijsten met voorstellen.
+Een voorstel bevat categorie, hoofdtype, voorkeursnaam, omkering en motivatie.
+Controleer vóór publicatie dat alleen generieke termen en veilige toelichtingen overblijven.
+
+Alleen met afgesproken budget voert `python3 tools/ontology/cleanup.py --paid`
+ontbrekende aanvragen uit met PNF_ANTHROPIC_API_KEY en OPENAI_API_KEY. Per lijst
+en model wordt één bestand gereserveerd. Inspecteer daarin lokaal de prompt,
+het antwoord, de duur, tokens en kosten. Bij een onderbreking blijft de reservering
+staan om dubbele kosten te voorkomen. De eerste meting gebruikte 14.955 invoer-
+en 42.930 uitvoertokens voor naar schatting US$ 0,85. Het aantal typen volgt uit
+inhoudelijke beoordeling. Meet op nieuwe bronnen welke vragen onbeantwoord blijven.

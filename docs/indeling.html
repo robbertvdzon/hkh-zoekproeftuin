@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Van ruwe labels naar een ontologie · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main { max-width:900px; margin:3rem auto }
+    .filters,.controls { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center }
+    label { flex:1 1 190px }
+    input, select, button { box-sizing:border-box; width:100%; height:46px; color:var(--ink); background:white; padding:.55em; border:1px solid var(--teal); border-radius:5px; font:16px system-ui; display:block; margin-top:.4rem }
+    button {width:auto; color:white; background:var(--teal); cursor:pointer}
+    button:disabled {opacity:.5; cursor:default}
+    .controls {margin:.8rem 0}
+    .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+    .pair div {border-top:1px solid var(--line);padding-top:.7rem}
+    article {overflow-wrap:anywhere; margin:1em 0; padding:1.2em}
+    article p {margin:.3em 0 .65em}
+    article h3 {margin:.25em 0 .6em}
+    #review {scroll-margin-top:6rem}
+    .table {overflow:auto}
+    @media(max-width:600px){.pair{display:block}table{font-size:.82rem}nav{display:flex}}
+  </style>
+</head>
+<body>
+<header><a href="./#proef-05">← HKH-zoekproeftuin</a><a href="ontologie.html">Proef 04 ↗</a></header>
+<nav aria-label="Onderdelen"><a href="#groei">Groei van de lijst</a><a href="#verschillen">Verschillen</a><a href="#review">Zelf beoordelen</a></nav>
+<main>
+  <small>Proef 05 · 25 december 2026</small>
+  <h1>Wat hoort in de <em>kennisgraaf?</em></h1>
+  <p class="lead">Wanneer bedoelen twee labels hetzelfde? En wanneer verdwijnt bij het samenvoegen juist een belangrijk historisch verschil?</p>
+  <p>Opus stelde in de vorige proef 586 labels voor. Claude Opus 5.6 en GPT-5.4 kregen onafhankelijk dezelfde drie lijsten met labels en frequenties, zonder de bronteksten. Er was geen streefgetal. De vraag was of ze dezelfde ordening zouden kiezen.</p>
+  <a href="#review">Bekijk alle 586 voorstellen naast elkaar ↓</a>
+  <h2 id="groei">Hoeveel werk blijft er over?</h2>
+  <p>De eerste 350 bronnen leverden 207 entiteittypen op. Een persoon of een specifiek kasteel is een afzonderlijke entiteit. Het type <em>persoon</em> of <em>kasteel</em> hoeft maar één keer in de lijst.</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Bronnen</th><th>Entiteittypen</th><th>Gebeurtenistypen</th><th>Relatietypen</th></tr></thead>
+      <tbody>
+        <tr><td>70</td><td>71,2</td><td>45,8</td><td>75,6</td></tr>
+        <tr><td>140</td><td>112,9</td><td>79,5</td><td>120,5</td></tr>
+        <tr><td>210</td><td>147,8</td><td>109,2</td><td>157,2</td></tr>
+        <tr><td>280</td><td>178,8</td><td>135,8</td><td>189,4</td></tr>
+        <tr><td>350</td><td>207</td><td>160</td><td>219</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Elke ronde bevat tien bronnen uit elk van de zeven collecties. De tabel toont het gemiddelde over alle mogelijke volgordes van vijf rondes. De laatste ronde voegt nog gemiddeld 82 labels toe. Dat aantal daalt, maar uit deze steekproef kunnen we de eindomvang bij 19.985 bronnen nog niet betrouwbaar voorspellen.</p>
+  <h2 id="verschillen">Zes keuzes bij het ordenen</h2>
+  <ol>
+    <li>Groepeer synoniemen als <em>woont in</em> en <em>woonachtig in</em>.</li>
+    <li>Bewaar het verschil tussen een hoofdtype en een subtype, zoals bouwwerk en kasteel.</li>
+    <li>Bepaal of een begrip een eigenschap of rol is. Iemand kan burgemeester zijn gedurende een bepaalde periode.</li>
+    <li>Maak de leesrichting expliciet. Bij <em>kind van</em> naar <em>ouder van</em> wisselen de personen van plaats.</li>
+    <li>Geef aan waarom iets buiten de kennisgraaf mag blijven. Het oorspronkelijke label blijft zichtbaar.</li>
+    <li>Kies per groep een voorkeursnaam. Gebruik de handmatig beoordeelde versie als uitgangspunt voor nieuwe bronnen.</li>
+  </ol>
+  <h2>Hoeveel houden de modellen over?</h2>
+  <div class="table"><table>
+    <thead><tr><th>Voorstel</th><th>Opus 5.6</th><th>GPT-5.4</th></tr></thead>
+    <tbody>
+      <tr><td>Hoofdtypen voor entiteiten</td><td>12</td><td>73</td></tr>
+      <tr><td>Unieke namen voor entiteittypen</td><td>181</td><td>119</td></tr>
+      <tr><td>Unieke namen voor gebeurtenissen</td><td>124</td><td>138</td></tr>
+      <tr><td>Unieke namen voor relaties</td><td>143</td><td>156</td></tr>
+      <tr><td>Eigenschap of rol (toewijzingen)</td><td>8</td><td>0</td></tr>
+      <tr><td>Richting omkeren (toewijzingen)</td><td>18</td><td>15</td></tr>
+      <tr><td>Weglaten (toewijzingen)</td><td>2</td><td>6</td></tr>
+    </tbody>
+  </table></div>
+  <p>Opus deelt elk label precies één keer in. GPT-5.4 slaat 17 labels over en deelt er 7 dubbel in. Beide plaatsen <em>kasteel</em> onder <em>gebouw</em>. GPT-5.4 noemt een vakbond echter een stichting. Zo kan een kortere lijst betekenis verliezen.</p>
+  <p>Bij 94 labels is de indeling precies gelijk. Bij 398 verschilt de naam, het hoofdtype of de richting en bij 22 de categorie. De overige 72 vragen expliciet om controle of hebben een ontbrekend of dubbel voorstel. Dit meet overeenstemming, geen juistheid.</p>
+  <p>De zes aanvragen gebruikten 14.955 invoertokens en 42.930 uitvoertokens. De geschatte kosten zijn US$ 0,64 voor Opus en US$ 0,21 voor GPT-5.4. De indelingen zijn voorstellen. We toetsen de handmatige keuzes straks met concrete vragen over nieuwe bronnen.</p>
+  <h2 id="review">Zelf beoordelen</h2>
+  <p>Zoek op het oorspronkelijke label, de voorgestelde naam of het hoofdtype. ‘Gelijk’ betekent dat categorie, hoofdtype, naam en richting overeenkomen. Verschillende woorden kunnen alsnog hetzelfde betekenen.</p>
+  <div class="filters">
+    <label>Oorspronkelijke lijst<select id="type"><option value="">Alle typen</option><option value="E">Entiteiten</option><option value="G">Gebeurtenissen</option><option value="R">Relaties</option></select></label>
+    <label>Vergelijking<select id="action"><option value="">Alle voorstellen</option><option value="same">Gelijk</option><option value="category">Andere categorie</option><option value="label">Andere indeling of richting</option><option value="check">Controle of onvolledig</option><option value="inverse">Richting omkeren</option><option value="notes">Met eigen notitie</option></select></label>
+    <label>Zoeken<input id="term" type="search" placeholder="Bijvoorbeeld woning"></label>
+  </div>
+  <p>Notities blijven in deze browser op dit apparaat. Download een kopie om je keuzes te bewaren. De website en de database veranderen hierdoor niet.</p>
+  <div class="controls"><button id="download">Download notities</button><span id="saved"></span></div>
+  <div class="controls"><button id="prev">← Vorige</button><span id="count" aria-live="polite"></span><button id="next">Volgende →</button></div>
+  <div id="cards"></div>
+  <a href="#review">Terug naar de filters ↑</a>
+</main>
+<script src="voorstellen.js"></script>
+<script src="indeling.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Je ontwerpt een historisch kennisnetwerk voor Heemskerk naast semantisch zoeken. Orden de aangeleverde generieke labels uit één inventarisatie. Geen streefgetal, quota of gewenste omvang. Beslis op inhoud en nut voor zoeken, filteren, identificeren en verbinden. Frequentie is geen reden voor schrappen. Bewaar waardevolle zeldzame begrippen. Er zijn geen bronteksten: markeer echte ambiguïteit voor controle.
+1. Voeg synoniemen samen, bewaar verschillende betekenissen. Gebruik één canoniek label per groep.
+2. Geef entiteiten een hoofdtype en eventueel een subtype. Onderscheid bv. school als instelling en schoolgebouw. Beroepen en functies zijn rollen. Een gebeurtenis mag een eigen type hebben.
+3. Scheid eigenschappen en rollen van entiteiten. Bewaar een detail als eigenschap waar mogelijk.
+4. Bewaar één richting voor omkeerbare relaties. Markeer de omgekeerde bronlabels met een minteken vóór hun nummer (kind_van is de omkering van ouder_van). Verwissel geen verschillende rollen zoals koper en verkoper. Symmetrische relaties hoeven geen omkering.
+5. Zet een onbruikbaar label apart met inhoudelijke reden. Geen voorstel verdwijnt.
+6. Vorm een samenhangende, bruikbare ontologie. Gebruik Nederlandse, korte, enkelvoudige labels met underscores, geen codes of eigennamen.
+Antwoord als platte tekst, zonder kop of markdown. Per groep precies één regel:
+soort|hoofdtype|canoniek_label|nummers|korte inhoudelijke reden
+soort is E (entiteit), G (gebeurtenis), R (relatie), A (attribuut), F (rol), X (weglaten), ? (controle). Hoofdtype is bij E de bovenliggende klasse (gelijk aan canoniek_label als het zelf het hoofdtype is), bij G of R een thema en elders een passende rubriek. Nummers zijn uitsluitend door komma gescheiden gehele getallen, geen bereiken, elk aangeleverd nummer exact eenmaal. Gebruik een minteken alleen bij omgekeerde relaties. Geef voor elke groep een reden van hooguit acht woorden. Voorbeeld:
+R|familie|ouder_van|7,-11|Eén richting voor dezelfde familieband
