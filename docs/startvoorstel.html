@@ -8,60 +8,33 @@
   <style>
     main {margin:2rem auto 5rem}
     h1 {font-size:3.1rem}
-    .lead {max-width:855px}
-    .filters {display:flex;align-items:center;gap:1rem;margin:1.2rem 0}
-    input,select {font:inherit;background:#fffdf8;color:var(--ink);border:1px solid var(--teal);border-radius:4px;padding:.4rem .65rem}
-    input {flex:1}
+    nav a {padding:.35rem .8rem;border-radius:4px}
+    nav a[aria-current] {background:var(--teal);color:white;text-decoration:none}
     th,td {text-align:left;vertical-align:top;padding:.65rem}
-    th:first-child {width:23%}
-    th:last-child {width:26%}
+    th:first-child {width:27%}
     tbody tr:nth-child(odd) {background:#fffdf8}
-    td strong,td span {display:block}
-    td strong {color:var(--teal);font-size:1rem}
-    td span,.hint {font-size:.82rem;color:#486262}
-    td b {color:var(--rust);font-size:.8rem}
-    #focus {border-left:3px solid var(--rust);padding-left:1rem}
-    #total {margin-left:auto}
-    details {font-size:.9rem}
+    td strong {display:block;color:var(--teal);font-size:1rem}
+    td span {display:block;font-size:.85rem;color:#486262}
   </style>
 </head>
 <body>
-<header><a href="./#startvoorstel">← HKH-zoekproeftuin</a><a href="proef11.html#lijst">Vergelijk de oorspronkelijke tellingen ↗</a></header>
+<header><a href="./#startvoorstel">← HKH-zoekproeftuin</a></header>
 <main>
-  <small>Na proef 11 · Ter beoordeling</small>
   <h1>Voorstel voor de <em>startlijst</em></h1>
-  <p class="lead">Welke vragen willen we straks rechtstreeks aan de graph stellen? Elk type krijgt één plek in een platte lijst. Een voorhamer krijgt het type Hamer. Het woord voorhamer blijft in de beschrijving staan.</p>
-  <details>
-    <summary>Hoe zijn de 263 labels beoordeeld?</summary>
-    <p>Ik heb de 105 starttypen en 158 extra labels uit de drie proeven vergeleken. Ik behoud onderscheid als dat een andere historische vraag oplevert. Een zeldzame vindplaats kan dus belangrijker zijn dan een veelgenoemde objectsoort. Hamer is een toegevoegd voorbeeld.</p>
-    <p>Proef 08, 09 en 11 gebruikten dezelfde 100 bronnen. De aantallen per label tellen bronnen na controle. Een streepje betekent dat het label ontbrak, nul dat het geen treffer had. De aantallen kunnen overlappen. Ze zeggen niets over de juistheid van individuele feiten.</p>
-    <p>Onder ‘Ook zoeken op’ staan specifiekere woorden. Wie zoekt op voorhamer krijgt alle hamers te zien. Onder ‘Synoniemen’ staan woorden met dezelfde betekenis. Beide lijsten horen bij het type. Het voorwerp zelf krijgt geen extra veld. De wachtlijst blijft beschikbaar voor beoordeling en voor zoeken in de brontekst. Dit voorstel verandert de huidige verwerking nog niet.</p>
-  </details>
-  <nav aria-label="Startlijsten">
-    <a href="#entiteiten">Entiteiten</a><a href="#gebeurtenissen">Gebeurtenissen</a><a href="#relaties">Relaties</a>
-    <span id="total"></span>
+  <nav aria-label="Startlijst">
+    <a href="#entiteiten">Entiteiten</a>
+    <a href="#gebeurtenissen">Gebeurtenissen</a>
+    <a href="#relaties">Relaties</a>
   </nav>
-  <p id="focus"></p>
-  <div class="filters">
-    <input type="search" aria-label="Zoek in dit tabblad" placeholder="Zoek op type, zoekterm of omschrijving">
-    <select aria-label="Toon selectie">
-      <option value="active">Hele startlijst</option>
-      <option value="changed">Nieuw of aangepast</option>
-      <option value="later">Wachtlijst</option>
-      <option value="all">Inclusief wachtlijst</option>
-    </select>
-  </div>
-  <p class="hint" id="status" aria-live="polite"></p>
   <table>
-    <thead><tr><th>Type en keuze</th><th>Betekenis en zoektermen</th><th>Bronnen · 08 / 09 / 11</th></tr></thead>
+    <thead><tr><th>Type</th><th>Omschrijving en zoektermen</th></tr></thead>
     <tbody></tbody>
   </table>
 </main>
 <script src="startlijst.js"></script>
 <script src="gebeurtenissen.js"></script>
 <script src="relaties.js"></script>
-<script src="uitkomst11.js"></script>
-<script src="keuzes.js"></script>
-<script src="startvoorstel.js"></script>
+<script src="keuzes.js?v=2"></script>
+<script src="startvoorstel.js?v=2"></script>
 </body>
 </html>
