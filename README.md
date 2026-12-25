@@ -182,6 +182,10 @@ met dezelfde ID’s en in de publieke lijst. De eerste versie van de app beheert
 5. Bij wijzigingen ontvangt Astra na elk interval en na een restgroep de lijst,
    frequenties en één voorbeeld per nieuw type of alias. Alleen nieuwe typen kunnen
    worden hernoemd, verplaatst, samengevoegd, afgewezen of als eigenschap gemarkeerd.
+   Terra mag ook bij de eerste vermelding van een type een zoekvariant voorstellen.
+   Zo hoort voorhamer bij Hamer. De alias verwijst naar de groep, terwijl de
+   oorspronkelijke term in ontology_hit blijft staan. Astra beoordeelt het type
+   vóór de bijbehorende varianten. Alleen actieve typen krijgen een alias.
    Synoniemen vereisen een voorstel van Terra. REVIEW en CHECK vragen handmatige
    beoordeling via de besluitenlijst. Er is geen automatische correctie van oude bronnen.
 

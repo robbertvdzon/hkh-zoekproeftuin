@@ -16,11 +16,11 @@ internal data class Hit(
     fun verify(text: String) {
         require(term.isNotBlank() && term.length<=100 && term in quote)
         require(quote.length<=400 && '\n' !in quote && quote in text)
+        require(alias==null || (alias==term && validLabel(alias)))
         if (id==null) {
-            require(alias==null && validLabel(name) && !definition.isNullOrBlank() && definition.length<=240)
+            require(validLabel(name) && !definition.isNullOrBlank() && definition.length<=240)
         } else {
             require(name==null && parent==null && definition==null)
-            require(alias==null || (alias==term && validLabel(alias)))
         }
     }
 }
@@ -41,7 +41,6 @@ internal class Classification(private val db: JdbcTemplate, private val json: Ob
             hit.verify(requireNotNull(job.text))
             val id = resolve(job.id, hit, known)
             val alias = hit.alias?.takeUnless { known.owner(it)?.id==id }
-            if (alias!=null) require(known.any { it.id==id && it.status=="ACTIVE" })
             db.update("""
                 insert into ontology_hit(source_id,type_id,term,evidence,proposed_alias,call_id)
                 values (?,?,?,?,?,?) on conflict do nothing

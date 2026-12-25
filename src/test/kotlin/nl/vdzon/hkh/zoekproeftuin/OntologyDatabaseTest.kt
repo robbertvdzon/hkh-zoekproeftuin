@@ -92,9 +92,41 @@ class OntologyDatabaseTest {
         }
     }
 
-    private fun insertSource(n: Int) {
+    @Test
+    fun `twee zoekvarianten van een nieuw type tellen als één bron en behouden hun bewijs`() {
+        Flyway.configure().dataSource(source).load().migrate()
+        tx.executeWithoutResult { status ->
+            status.setRollbackOnly()
+            insertSource(1, "Een voorhamer en een houten hamer.")
+            db.update("update ontology_run set state='PAUSED',budget=2000000")
+            messages.add("""{"hits":[
+                {"id":null,"name":"Hamer","parent":45,"definition":"Slaggereedschap",
+                 "term":"voorhamer","alias":"voorhamer","quote":"Een voorhamer"},
+                {"id":null,"name":"Hamer","parent":45,"definition":"Slaggereedschap",
+                 "term":"houten hamer","alias":"houten hamer","quote":"een houten hamer"}
+            ]}""")
+            assertTrue(worker.setRunning(true))
+            worker.tick()
+            val hammer = types.types().single { it.name=="Hamer" }
+            assertTrue(hammer.aliases.isEmpty())
+            messages.add("""{"decisions":[
+                {"id":${hammer.id},"action":"ALIAS","name":"voorhamer","reason":"zoekvariant"},
+                {"id":${hammer.id},"action":"ACCEPT","reason":"herbruikbaar type"},
+                {"id":${hammer.id},"action":"ALIAS","name":"houten hamer","reason":"materiaalvariant"}
+            ]}""")
+            worker.tick()
+            val accepted = requireNotNull(types.types().owner("voorhamer"))
+            assertEquals(hammer.id,accepted.id)
+            assertEquals(1L,accepted.sources)
+            assertEquals(setOf("voorhamer","houten hamer"),accepted.aliases.toSet())
+            val hits = Inspection(db,json).evidence(accepted.id)
+            assertEquals(accepted.aliases.toSet(),hits.map { it.path("term").asString() }.toSet())
+        }
+    }
+
+    private fun insertSource(n: Int, text: String = "woning huis burcht") {
         val row = MutableList(26) { "" }
-        row[6]="woning huis burcht"
+        row[6]=text
         row[21]="1234"
         db.update("insert into source_record values (?,'artikelen',?,?,'',?,'test',true,'')",
             "test/$n",n.toString(),n+1,row.joinToString("\t"))
