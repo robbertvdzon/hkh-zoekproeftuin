@@ -6,5 +6,6 @@ internal data class QueuePlan(
     val budget: Long,
     val separateFields: Boolean = false,
     val collectionRules: Boolean = false,
-    val flatList: Boolean = false
+    val flatList: Boolean = false,
+    val batchReview: Boolean = false
 )

@@ -19,7 +19,7 @@ internal class Classification(private val repository: TypeRepository, private va
     fun types() = repository.types()
 
     /** Een fout in één treffer mag de andere categorieën niet wissen. Het antwoord blijft lokaal inspecteerbaar. */
-    fun apply(job: Job, content: String) {
+    fun apply(job: Job, content: String, offset: Int = 0) {
         val hits = json.readTree(content).path("hits")
         require(hits.isArray)
         val known = types()
@@ -28,9 +28,9 @@ internal class Classification(private val repository: TypeRepository, private va
                 val hit = json.treeToValue(node,Hit::class.java)
                 save(job,hit,known.filter { it.kind==hit.kind })
             } catch (e: tools.jackson.core.JacksonException) {
-                repository.invalid(job.id, index + 1, "schema")
+                repository.invalid(job.id, offset + index + 1, "schema")
             } catch (e: IllegalArgumentException) {
-                repository.invalid(job.id, index + 1, e.message?.takeIf { it.matches(Regex("[a-z]+")) } ?: "ongeldig")
+                repository.invalid(job.id, offset + index + 1, e.message?.takeIf { it.matches(Regex("[a-z]+")) } ?: "ongeldig")
             }
         }
     }

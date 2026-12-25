@@ -10,5 +10,6 @@ internal data class Plan(
     val replayIds: List<String>? = null,
     val separateFields: Boolean = false,
     val collectionRules: Boolean = false,
-    val flatList: Boolean = false
+    val flatList: Boolean = false,
+    val batchReview: Boolean = false
 )

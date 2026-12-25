@@ -14,8 +14,9 @@ internal class JdbcInspection(private val db: JdbcTemplate, private val json: Ob
     override fun decisions() = rows("select * from ontology_change order by id desc")
     override fun calls() = rows("""
         select c.id,c.model,c.status,c.query_id,c.position,c.duration_ms,c.cost,
-            case when model like '%terra' then q.source_id end source_id
-        from ontology_call c join ontology_queue q using(position) order by c.id desc
+            case when model like '%terra' and r.batch_review then 'Groep t/m positie ' || c.position
+                 when model like '%terra' then q.source_id end source_id
+        from ontology_call c join ontology_queue q using(position) cross join ontology_run r order by c.id desc
     """)
     override fun call(id: Long) = rows("select * from ontology_call where id=?",id)
     override fun evidence(id: Long): List<tools.jackson.databind.node.ObjectNode> {

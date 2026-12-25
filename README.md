@@ -165,6 +165,43 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
   extra hypotheekakten de gebeurtenis hypotheekverstrekking voor. De primaire
   score blijft ongewijzigd. Controleer dit lokaal in de transcriptieantwoorden.
 
+## Proef 13 — twintig teksten per aanroep
+
+[Vergelijking met proef 12](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef13.html) · [Lokale inspectie op 8103](http://127.0.0.1:8103/ontologie.html)
+
+De 350 bronnen, volgorde en startlijst zijn overgenomen uit proef 12. De REST-aanvraag
+in [proeftuin.http](proeftuin.http) kiest met `batchReview` voor groepen en één eindcontrole.
+`BatchProcessing.next` doorloopt de wachtrij tot twintig vrije teksten zijn gevonden.
+Bidprentjes houden hun positie, maar worden uitsluitend lokaal verwerkt. Terra ontvangt
+de collectie-instructies, de actuele lijst en per tekst een positie en collectienaam.
+De volgende groep ziet ook de voorlopige typen. Fable krijgt aan het eind de lijst en
+per voorstel een voorbeeld uit een openbare tekst. De veldwaarden blijven lokaal.
+
+`BatchProcessing.apply` controleert eerst of elke verzonden positie precies één keer
+terugkomt. Daarna controleert `Classification` elk citaat binnen de eigen brontekst.
+De database onderscheidt treffers op aanvraag, bron, type en term. Eén aanvraag
+kan dus meerdere bronnen onderbouwen. Bij een onvolledige groep stopt de verwerking
+zonder gedeeltelijke opslag van treffers. Het verbruik blijft geboekt.
+
+### Lokaal reproduceren
+
+1. Gebruik een aparte lege database ontology_13 en importeer dezelfde archiefversie als
+   bij proef 12. Start de jar met `--server.port=8103 --spring.datasource.url=jdbc:postgresql://127.0.0.1:54330/ontology_13`.
+   De applicatie leest OPENAI_API_KEY voor Terra en PNF_ANTHROPIC_API_KEY voor Fable.
+2. Schrijf de lokale aanvraag met de afgesproken limiet in dollars. Voor de oorspronkelijke
+   proef was dit maximaal US$ 10 voor beide aanbieders samen. Een herhaling vraagt een eigen limiet.
+
+   ```sh
+   mkdir -p prive/o13
+   tools/sql proef12 -Atq -v budget="$BUDGET_USD" <tools/ontology/plan13.sql >prive/o13/plan.json
+   ```
+
+3. Gebruik de REST-aanvragen onder Proef 13. Controleer na de voorbereiding de status PAUSED
+   en de 119 starttypen met nul bronnen. Pas de afzonderlijke startaanvraag activeert de betaalde verwerking.
+4. Via `tools/sql proef13` zijn dezelfde lokale views als bij proef 12 te inspecteren. De positie
+   bij een Terra-aanroep is de laatste positie van de groep. De JSON van de aanvraag bevat alle
+   meegestuurde posities. De eindcontrole heeft dezelfde eindpositie en een eigen aanvraag-ID.
+
 ## Proef 12 — groei van de platte startlijst
 
 [Lokale inspectie op 8102](http://127.0.0.1:8102/ontologie.html) · [Voorstel op Pages](https://robbertvdzon.github.io/hkh-zoekproeftuin/startvoorstel.html)

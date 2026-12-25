@@ -23,8 +23,12 @@ class OntologyDatabaseTest {
     private val types = Classification(JdbcTypeRepository(db), json)
     private val messages = mutableListOf<String>()
     private val client = object : ModelClient {
-        override fun ready() = true
-        override fun send(body: String): String {
+        override fun ready(batchReview: Boolean) = true
+        override fun send(model: Model, body: String): String {
+            if (model == Model.FABLE) return json.writeValueAsString(mapOf(
+                "stop_reason" to "end_turn", "usage" to mapOf("input_tokens" to 100,"output_tokens" to 50),
+                "content" to listOf(mapOf("type" to "text","text" to messages.removeFirst()))
+            ))
             val choice = mapOf("finish_reason" to "stop","message" to mapOf("content" to messages.removeFirst()))
             return json.writeValueAsString(mapOf("choices" to listOf(choice),
                 "usage" to mapOf("prompt_tokens" to 100,"completion_tokens" to 50)))
@@ -34,6 +38,53 @@ class OntologyDatabaseTest {
         JdbcRunRepository(db), JdbcCallRepository(db), PublicSourceReader(db), types,
         Review(JdbcReviewRepository(db), json, types), client, json, tx
     )
+
+    @Test
+    fun `twee bronnen met dezelfde term tellen apart en Fable controleert eenmaal aan het einde`() {
+        Flyway.configure().dataSource(source).load().migrate()
+        tx.executeWithoutResult { status ->
+            status.setRollbackOnly()
+            preparePair()
+            val hit = """{"kind":"E","id":null,"name":"Duiventil","term":"duiventil","quote":"duiventil","definition":"Verblijf voor duiven"}"""
+            messages.add("""{"results":[{"position":2,"hits":[$hit]},{"position":1,"hits":[$hit]}]}""")
+            worker.tick()
+            val type = types.types().single { it.name=="Duiventil" }
+            assertEquals(2L, type.sources)
+            assertEquals(2, worker.progress().processed)
+            messages.add("""{"decisions":[{"id":${type.id},"action":"ACCEPT","reason":"Herkenbaar gebouw"}]}""")
+            worker.tick()
+            worker.tick()
+            assertEquals("DONE", worker.progress().state)
+            assertEquals("ACTIVE", types.types().single { it.id==type.id }.status)
+            val calls = JdbcInspection(db,json,PublicSourceReader(db)).calls()
+            assertEquals(listOf(Model.FABLE.code,Model.TERRA.code), calls.map { it.path("model").asString() })
+        }
+    }
+
+    @Test
+    fun `dubbel bronnummer blokkeert de groep zonder deelresultaat of automatische herkansing`() {
+        Flyway.configure().dataSource(source).load().migrate()
+        tx.executeWithoutResult { status ->
+            status.setRollbackOnly()
+            preparePair()
+            messages.add("""{"results":[{"position":1,"hits":[]},{"position":1,"hits":[]}]}""")
+            worker.tick()
+            worker.tick()
+            assertEquals("ERROR",worker.progress().state)
+            assertEquals(0,worker.progress().processed)
+            assertEquals(350L,worker.progress().spent)
+        }
+    }
+
+    private fun preparePair() {
+        insertSource(1, "rode duiventil")
+        insertSource(2, "witte duiventil")
+        db.update("delete from ontology_queue")
+        val planner = QueuePreparation(JdbcRunRepository(db), PublicSourceReader(db), json)
+        assertTrue(planner.prepare(2, 2, 5000000, listOf("test/1","test/2"), false,
+            collectionRules = true, flatList = true, batchReview = true))
+        assertTrue(worker.setRunning(true))
+    }
 
     @Test
     fun `platte lijst koppelt veldnamen en zoektermen aan hetzelfde type en telt unieke bronnen`() {

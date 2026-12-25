@@ -18,8 +18,8 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
         if (plan.flatList) installFlatList()
         val positions = plan.sourceIds.mapIndexed { index, id -> arrayOf<Any>(index + 1, id) }
         db.batchUpdate("insert into ontology_queue(position,source_id) values (?,?)", positions)
-        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?,separate_fields=?,collection_rules=?,flat_list=?",
-            plan.interval, plan.budget, plan.separateFields, plan.collectionRules, plan.flatList)
+        db.update("update ontology_run set state='PAUSED',every_n=?,budget=?,separate_fields=?,collection_rules=?,flat_list=?,batch_review=?",
+            plan.interval, plan.budget, plan.separateFields, plan.collectionRules, plan.flatList, plan.batchReview)
     }
 
     /** Alleen binnen de vergrendelde voorbereiding van een lege proef. */
@@ -79,7 +79,7 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
     }
 
     override fun current(): Run = db.queryForObject("""
-        select state,every_n,budget,issue,reviewed,separate_fields,collection_rules,flat_list,
+        select state,every_n,budget,issue,reviewed,separate_fields,collection_rules,flat_list,batch_review,
           (select count(*) from ontology_queue where completed) as processed,
           (select count(*) from ontology_queue) as planned,
           spent,reserved,tokens_in,tokens_out,elapsed
@@ -102,6 +102,6 @@ internal class JdbcRunRepository(private val db: JdbcTemplate) : RunRepository {
             issue = row.getString("issue")
         )
         Run(progress, row.getInt("reviewed"), row.getBoolean("separate_fields"), row.getBoolean("collection_rules"),
-            row.getBoolean("flat_list"))
+            row.getBoolean("flat_list"), row.getBoolean("batch_review"))
     }!!
 }

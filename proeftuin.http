@@ -65,3 +65,27 @@ X-HKH: local
 Content-Type: application/json
 
 < ./prive/o12/plan.json
+
+### Proef 13 – vergelijk 20 vrije teksten per Terra-aanroep en één Fable-controle
+GET http://127.0.0.1:8103/api/ontology
+
+### Bereid voor op 8103 met de lokale volgorde uit proef 12
+POST http://127.0.0.1:8103/api/ontology/prepare
+X-HKH: local
+Content-Type: application/json
+
+< ./prive/o13/plan.json
+
+### Start de betaalde proef 13 alleen met afgesproken limiet
+POST http://127.0.0.1:8103/api/ontology/control
+X-HKH: local
+Content-Type: application/json
+
+{"running":true}
+
+### Pauzeer proef 13 na de huidige aanvraag
+POST http://127.0.0.1:8103/api/ontology/control
+X-HKH: local
+Content-Type: application/json
+
+{"running":false}

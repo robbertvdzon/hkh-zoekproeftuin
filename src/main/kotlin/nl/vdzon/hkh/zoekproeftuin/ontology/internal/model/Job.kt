@@ -7,7 +7,8 @@ internal data class Job(
     val request: Reservation,
     val source: PublicSource?,
     val evidence: List<FieldHit> = emptyList(),
-    val flatList: Boolean = false
+    val flatList: Boolean = false,
+    val batch: List<BatchSource> = emptyList()
 ) {
     val position = request.position
     val model = request.model

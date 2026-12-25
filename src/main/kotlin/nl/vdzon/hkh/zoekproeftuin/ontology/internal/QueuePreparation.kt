@@ -17,9 +17,10 @@ internal class QueuePreparation(
     @Transactional
     fun prepare(
         size: Int, interval: Int, microUsd: Long, replayIds: List<String>?, separateFields: Boolean,
-        collectionRules: Boolean, flatList: Boolean = false
+        collectionRules: Boolean, flatList: Boolean = false, batchReview: Boolean = false
     ): Boolean {
         require(size>0 && interval>0 && microUsd>0)
+        if (batchReview && (!collectionRules || !flatList || interval != size)) return false
         if (runs.lockState() != "DRAFT") return false
         val split = separateFields || collectionRules
         val ids = replayIds ?: interleave(sources.eligibleIds(previousSample()), size)
@@ -28,7 +29,7 @@ internal class QueuePreparation(
             if (ids.any { sources.findPublicText(it, split) == null }) return false
         }
         if (ids.size!=size) return false
-        runs.prepare(QueuePlan(ids, interval, microUsd, split, collectionRules, flatList))
+        runs.prepare(QueuePlan(ids, interval, microUsd, split, collectionRules, flatList, batchReview))
         LoggerFactory.getLogger(javaClass).info("stap=ingepland aantal={} interval={} microUsd={}",size,interval,microUsd)
         return true
     }
