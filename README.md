@@ -167,7 +167,13 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
 
 ## Proef 13 — twintig teksten per aanroep
 
-[Vergelijking met proef 12](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef13.html) · [Lokale inspectie op 8103](http://127.0.0.1:8103/ontologie.html)
+**Gestopt op 25 december 2026.** De app op 8103 is afgesloten na 140 bronnen,
+zes Terra-aanroepen en circa US$ 0,185. Geen Fable-controle of eindvergelijking.
+De lokale database ontology_13 bewaart de tussenstand. Niet automatisch hervatten.
+Onderzoek eerst gebruik via het abonnement en de beschikbaarheid van de volledige
+documenten per collectie. Gebruik de volledige brontekst waar die bestaat en markeer
+ontbrekende documenten expliciet. De catalogusbeschrijving is geen vervanging.
+De scripts voor de eindvergelijking zijn voorbereidend en vereisen een complete proef.
 
 De 350 bronnen, volgorde en startlijst zijn overgenomen uit proef 12. De REST-aanvraag
 in [proeftuin.http](proeftuin.http) kiest met `batchReview` voor groepen en één eindcontrole.
