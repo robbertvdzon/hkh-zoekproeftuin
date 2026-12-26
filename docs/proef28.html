@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 28 · Welke treffers helpen echt?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 28 · 26 december 2026 · Afgerond</small>
+<h1>Welke treffers <em>helpen echt?</em></h1>
+<p class="lead">De nieuwe rangschikking vindt gemiddeld 97,2% van de vooraf aangewezen bronnen per vraag. Toch helpen maar 66 van de 300 getoonde resultaten bij de vraag.</p>
+<p>Die twee cijfers gaan goed samen. Als er één goede bron is en die staat bovenaan, is de volledige referentielijst gevonden. De andere negen resultaten kunnen alsnog de plank misslaan.</p>
+<div class="chart">
+<label for="group">Vergelijk per vraagsoort</label>
+<select id="group">
+<option value="all">Alle 30 vragen</option><option value="club">Clubgeschiedenis</option>
+<option value="namen">Namen</option><option value="fout">Tikfouten</option>
+<option value="thema">Thema’s</option><option value="betekenis">Anders geformuleerd</option>
+</select>
+<table><thead><tr><th>Meetwaarde</th><th>Proef 27</th><th>Proef 28</th></tr></thead>
+<tbody id="scores" aria-live="polite"></tbody></table>
+<p id="scope"></p>
+</div>
+<h2>Hoeveel ruis zit ertussen?</h2>
+<p>Ik heb de twee top tienen naast elkaar gelegd. Dat leverde 342 unieke combinaties van een vraag en een document op. Voor het tweede oordeel heb ik de titels, metadata en relevante tekstpassages bekeken. Ik telde een treffer mee als de bron de vraag beantwoordt of concrete informatie over het gezochte onderwerp geeft. Een gedeelde voornaam of alleen de plaatsnaam was onvoldoende.</p>
+<p>Van de 300 posities in de nieuwe lijsten waren er 40 vooraf aangewezen en 26 aanvullend bruikbaar. De overige 234 kregen geen positief oordeel. De beoordeling is door één AI-assistent gedaan, met zicht op de resultaten en zonder onafhankelijke controle. Het gaat om vindbaarheid en bruikbaarheid, niet om historische juistheid.</p>
+<h2>Waar bleven de vijf gemiste bronnen?</h2>
+<p>Mijn vermoeden was dat overeenstemming tussen veel zoekmethoden soms meer telde dan een zeer sterke individuele treffer. Drie bronnen kwamen inderdaad terug door alleen de posities anders te wegen. Een streepje betekent buiten de eerste 50 of afwezig.</p>
+<table>
+<thead><tr><th>Bron bij de vraag</th><th>Exact</th><th>Fuzzy</th><th>Graph</th><th>Vector</th><th>Oud</th><th>Nieuw</th></tr></thead>
+<tbody>
+<tr><td>Foto A</td><td>7</td><td>3</td><td>–</td><td>3</td><td>20</td><td>5</td></tr>
+<tr><td>Foto B</td><td>8</td><td>1</td><td>–</td><td>1</td><td>19</td><td>3</td></tr>
+<tr><td>Artikel</td><td>1</td><td>5</td><td>–</td><td>22</td><td>14</td><td>6</td></tr>
+<tr><td>Sportlocatie</td><td>40</td><td>36</td><td>12</td><td>34</td><td>16</td><td>26</td></tr>
+<tr><td>Oorlogsthema</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Nieuwe uitvaller</td><td>31</td><td>26</td><td>5</td><td>28</td><td>10</td><td>18</td></tr>
+</tbody></table>
+<p>Voor een vroegere sportlocatie staan alle losse routes te laag. Een andere locatie zakte door de nieuwe weging uit de top tien. Bij de themavraag beschrijft de bron een gebeurtenis uit de gevraagde periode zonder de gangbare naam van die periode. Geen enkele route leverde die kandidaat. Anders sorteren kan dat niet oplossen.</p>
+<h2>Wat ontbreekt in de graph?</h2>
+<p>203 van de 250 documenten hebben minstens één bevestigde knoop. 177 hebben een verbinding. De zoekroute vergelijkt woorden met knoopnamen en beschrijvingen van verbindingen. Hij volgt nog geen paden langs meerdere knopen.</p>
+<ul>
+<li>15 van de 43 verwachte vraag-bronparen staan in de eerste tien van de graph.</li>
+<li>6 staan op plek 11 tot en met 50.</li>
+<li>13 hebben een bevestigde knoop, maar ontbreken in de eerste 50. Daaronder vallen ook vragen met tikfouten.</li>
+<li>9 hebben geen bevestigde knoop voor het document.</li>
+</ul>
+<p>Bij beide foto’s staan de feiten in de database. Eén deelnemer per foto kreeg de zekerheid ‘middel’. Daardoor nam de graph geen van de bijbehorende beweringen over. De eisen voor bevestiging blijven gelijk. De foto’s blijven via tekst en vectoren vindbaar.</p>
+<h2>Waarom deze gewichten?</h2>
+<p>Elke methode geeft een bron <code>gewicht / (k + positie)</code> punten. Bij een lagere k weegt een eerste plek zwaarder ten opzichte van een twintigste plek. Ik heb alternatieven doorgerekend met de opgeslagen ranglijsten van <a href="proef27.html">proef 27</a>.</p>
+<table>
+<thead><tr><th>Variant</th><th>k</th><th>Vectorgewicht</th><th>Recall@10</th><th>Op één</th></tr></thead>
+<tbody>
+<tr><td>Oud</td><td>60</td><td>1</td><td>94,7%</td><td>20</td></tr>
+<tr><td>Vector dubbel</td><td>60</td><td>2</td><td>93,1%</td><td>19</td></tr>
+<tr><td>Alleen k lager</td><td>5</td><td>1</td><td>97,2%</td><td>20</td></tr>
+<tr><td>Zonder graph</td><td>5</td><td>1,5</td><td>96,4%</td><td>22</td></tr>
+<tr><td>Sterke nadruk op de top</td><td>1</td><td>2</td><td>97,2%</td><td>22</td></tr>
+<tr><td>Gekozen</td><td>5</td><td>1,5</td><td>97,2%</td><td>21</td></tr>
+</tbody></table>
+<p>Ik koos voor een brede selectie. De laatste variant gaf in mijn beoordeling 66 bruikbare posities tegenover 64 bij de sterkste nadruk op de top. De andere drie routes houden elk gewicht 1. Bij een fictieve zoekvraag krijgt een bron op plek één bij vector dus 0,25 punt. Plek vijf bij exact levert daar nog 0,10 punt bij.</p>
+<p>Daarna heb ik de 30 vragen opnieuw via de lokale REST-interface gesteld. Alle vier de losse ranglijsten bleven gelijk. De mediane tijd voor de hele aanroep was 513 ms tegenover 511 ms. Eén meting per vraag na opwarmen zegt weinig over zo’n klein tijdverschil.</p>
+<h2>Volgende stap</h2>
+<p>Dezelfde vragen zijn gebruikt voor afstelling en controle. De winst kan dus specifiek zijn voor deze selectie. Ik zou de gewichten nu vastzetten en op nieuwe vragen toetsen wanneer de zoekmachine beter minder dan tien bronnen kan tonen. Neem ook vragen op waarvoor het archief geen antwoord bevat.</p>
+</div>
+<footer><a href="zoeken.html">Zoeken in HKH</a><a href="code.html#search">Bekijk de zoekmodule</a></footer>
+</main>
+<script src="meting28.js"></script>
+<script src="proef28.js"></script>
+</body></html>

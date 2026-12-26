@@ -1,0 +1,6 @@
+table { border-collapse:collapse; width:100%; font-size:.91rem; font-variant-numeric:tabular-nums }
+td,th { text-align:right; padding:.6rem .4rem; border-bottom:1px solid var(--line) }
+td:first-child,th:first-child { text-align:left }
+td:last-child { color:var(--teal); font-weight:700 }
+.chart select { margin-bottom:1rem }
+.chart p { font-size:.85rem; margin-bottom:0 }

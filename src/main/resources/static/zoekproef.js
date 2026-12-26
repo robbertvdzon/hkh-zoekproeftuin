@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id)
 const input = document.querySelector('input')
 const labels = {combined:'Gecombineerd',exact:'Exact',fuzzy:'Fuzzy',graph:'Graph',vector:'Vector'}
 const help = {
-  combined:'Elke route geeft 1 / (60 + positie) punten per bron. Onder de passage zie je de bijdragen.',
+  combined:'Punten per bron = gewicht / (5 + positie). Vector weegt 1,5 en de andere routes 1. Een score is geen zekerheid.',
   exact:'Eén punt per gevonden zoekwoord met een kleine bonus voor herhaling.',
   fuzzy:'Som van woordgelijkenissen vanaf 0,48. De genoemde termen zijn je zoekwoorden.',
   graph:'Twee punten voor een woord in een knoopnaam of één in een verbinding. Elk woord telt eenmaal.',

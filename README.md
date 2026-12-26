@@ -444,3 +444,16 @@ Zoek op het log-ID uit het scherm om de tijden en aantallen per route te zien.
 De combinatie telt posities uit maximaal 50 treffers per route. Bij een storing
 zie je welke route ontbreekt. Er is geen betaalde terugvalroute.
 De [vergelijking](docs/proef27.html) bevat alleen geaggregeerde cijfers.
+
+### Proef 28 · Gewogen rangschikking
+
+Dezelfde zoekroute geeft vanaf proef 28 elke unieke bron per methode
+`gewicht / (5 + positie)` punten. De eerste positie is 1. Vector weegt 1,5 en
+de andere routes elk 1. Bekijk de bijdragen onder de passage in de zoekproef
+of in `rankings[0].hits[].contributions` van de REST-response.
+De gewichten staan in `search/internal/Fusion.kt`.
+
+Voor de [vergelijking](docs/proef28.html) blijven de 43 vooraf gekozen
+vraag-bronparen apart van de inhoudelijke beoordeling. Open lokaal
+`prive/p28/rapport.html` voor de oude en nieuwe posities en doorklikbare
+bronnen. Dit bestand bevat archiefgegevens en staat buiten Git.

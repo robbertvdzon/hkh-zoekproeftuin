@@ -12,7 +12,22 @@ class SearchTest {
         val hits = fuse(listOf(Ranking("exact", listOf(a,a,b)), Ranking("graph", listOf(b)),
             Ranking("vector", listOf(a), issue = "offline")))
         assertEquals(listOf(2L,1L), hits.map { it.documentId })
-        assertEquals(1.0/62 + 1.0/61, hits.first().score)
+        assertEquals(1.0/7 + 1.0/6, hits.first().score)
+    }
+
+    @Test fun `een hoge vectorpositie wint van vier lage posities zonder graph als voorwaarde`() {
+        val target = Hit(1, 0.8, "")
+        val weak = Hit(2, 0.1, "")
+        fun route(method: String, base: Long): Ranking {
+            val others = (1..15).map { Hit(base + it, 1.0, "") }
+            return Ranking(method, others + weak)
+        }
+        val vector = Ranking("vector", listOf(target) + route("vector", 100).hits)
+        val hits = fuse(listOf(vector, route("exact", 200), route("graph", 300), route("fuzzy", 400)))
+        assertEquals(1L, hits.first().documentId)
+        assertEquals(0.25, hits.first().contributions.single().points)
+        assertEquals(50, hits.size)
+        assertTrue(hits.any { it.documentId == 2L })
     }
 
     @Test fun `een herhaalde verbinding telt maar eenmaal`() {

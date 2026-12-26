@@ -7,6 +7,9 @@ interface Search {
     /**
      * Eén tot 200 tekens, bijvoorbeeld 'VV20 kampioen'. Per route maximaal 50 unieke bronnen.
      * Een uitgevallen route krijgt een melding en telt niet mee. Nul treffers geeft een lege lijst.
+     * Gewogen Reciprocal Rank Fusion vanaf positie 1. Elke route geeft gewicht / (5 + positie).
+     * Vector heeft gewicht 1,5, de overige routes 1. Een eerste vectorpositie geeft dus 0,25 punt.
+     * De score geeft de rangorde aan en is geen kans dat het document de vraag beantwoordt.
      * Bij gelijke scores komt het laagste document-ID eerst. Er wordt niets opgeslagen.
      */
     fun search(query: SearchQuery): SearchResult
