@@ -23,7 +23,7 @@
 </nav>
 
 <main>
-<div class="opening"><small>Ontwerp 04 · ter bespreking · fictieve gegevens</small>
+<div class="opening"><small>Ontwerp 05 · ter bespreking · fictieve gegevens</small>
 <h1>Van bron tot <em>bewijs</em></h1>
 <p>Mijn voorstel is één PostgreSQL-database met vijf schema’s. Elke module beheert haar eigen tabellen. De database bewaakt de verwijzingen tussen schema’s. In Kotlin vragen modules gegevens op via elkaars publieke interfaces.</p>
 <p>Alleen een ontwerp. <a href="databases.html">Bekijk de huidige database →</a></p></div>
@@ -140,19 +140,19 @@
 </a>
 </g>
 </g>
-<!-- mention -->
+<!-- entity -->
 <g id="node7" class="node">
-<title>mention</title>
-<g id="a_node7"><a href="#mention" xlink:title="extraction.mention">
+<title>entity</title>
+<g id="a_node7"><a href="#entity" xlink:title="extraction.entity">
 <path fill="#314e85" stroke="#314e85" d="M325.27,-270C325.27,-270 266.43,-270 266.43,-270 260.43,-270 254.43,-264 254.43,-258 254.43,-258 254.43,-246 254.43,-246 254.43,-240 260.43,-234 266.43,-234 266.43,-234 325.27,-234 325.27,-234 331.27,-234 337.27,-240 337.27,-246 337.27,-246 337.27,-258 337.27,-258 337.27,-264 331.27,-270 325.27,-270"/>
-<text xml:space="preserve" text-anchor="middle" x="295.85" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">mention</text>
+<text xml:space="preserve" text-anchor="middle" x="295.85" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">entity</text>
 </a>
 </g>
 </g>
-<!-- mention&#45;&gt;type -->
+<!-- entity&#45;&gt;type -->
 <g id="edge5" class="edge">
-<title>mention&#45;&gt;type</title>
-<g id="a_edge5"><a xlink:title="mention.type_id → type.id">
+<title>entity&#45;&gt;type</title>
+<g id="a_edge5"><a xlink:title="entity.type_id → type.id">
 <path fill="none" stroke="#314e85" stroke-width="1.45" d="M306.74,-270.25C313.02,-280.18 321.02,-292.85 327.99,-303.88"/>
 <polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="325.69,-304.96 331.66,-309.7 329.95,-302.27 325.69,-304.96"/>
 </a>
@@ -185,10 +185,10 @@
 </a>
 </g>
 </g>
-<!-- participant&#45;&gt;mention -->
+<!-- participant&#45;&gt;entity -->
 <g id="edge8" class="edge">
-<title>participant&#45;&gt;mention</title>
-<g id="a_edge8"><a xlink:title="participant.mention_id → mention.id">
+<title>participant&#45;&gt;entity</title>
+<g id="a_edge8"><a xlink:title="participant.entity_id → entity.id">
 <path fill="none" stroke="#314e85" stroke-width="1.45" d="M331.41,-192.25C325.46,-202.09 317.88,-214.61 311.25,-225.56"/>
 <polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="309.12,-224.22 307.54,-231.68 313.43,-226.83 309.12,-224.22"/>
 </a>
@@ -311,10 +311,10 @@
 </a>
 </g>
 </g>
-<!-- match&#45;&gt;mention -->
+<!-- match&#45;&gt;entity -->
 <g id="edge15" class="edge">
-<title>match&#45;&gt;mention</title>
-<g id="a_edge15"><a xlink:title="match.mention_id → mention.id">
+<title>match&#45;&gt;entity</title>
+<g id="a_edge15"><a xlink:title="match.entity_id → entity.id">
 <path fill="none" stroke="#a03d25" stroke-width="1.45" d="M247.15,-192.25C255.54,-202.38 266.3,-215.35 275.56,-226.52"/>
 <polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="273.46,-227.94 279.99,-231.87 277.34,-224.72 273.46,-227.94"/>
 </a>
@@ -400,7 +400,7 @@
 
 </div>
 <div class="walk"><h2>Volg één voorbeeld</h2>
-<p>Het fictieve artikel <a href="#document-11">Het eerste veld</a> krijgt later OCR. <a href="#document-12">Document 12 (versie 2)</a> bevat nu de volledige tekst. <a href="#run-41">Lezing 41</a> levert een <a href="#summary-51">samenvatting en gecomprimeerde tekst</a> en onder meer <a href="#claim-72">bewering 72</a> over de opening van een clubhuis. Via <a href="#evidence-112">bewijs 112</a> en <a href="#passage-102">passage 102</a> kun je terug naar het <a href="#document-12-ocr">originele OCR-veld</a>.</p>
+<p>Het fictieve artikel <a href="#document-11">Het eerste veld van VV Zeewind</a> krijgt later OCR. <a href="#document-12">Document 12 (versie 2)</a> bevat nu de volledige tekst. <a href="#run-41">Lezing 41</a> levert een <a href="#summary-51">samenvatting en gecomprimeerde tekst</a> en onder meer <a href="#claim-72">bewering 72</a> over de opening van een clubhuis. Via <a href="#evidence-112">bewijs 112</a> en <a href="#passage-102">passage 102</a> kun je terug naar het <a href="#document-12-ocr">originele OCR-veld</a>.</p>
 <p>Een tweede Jan de Wit wordt pas in 1960 geboren. Bekijk de <a href="#match-145">afgewezen koppeling</a>. Ook binnen één artikel is een gelijke naam hooguit een aanwijzing. De <a href="#edge">graph</a> laat alleen de bevestigde koppelingen zien.</p>
 <p><strong>Leestip</strong> · Elke rij is één record. Klik op een onderstreepte waarde om de bijbehorende rij te markeren. Gebruik de terugknop om terug te keren. Een streepje betekent NULL. Brede tabellen kun je horizontaal schuiven.</p></div>
 <div class="group" id="source" style="--accent:#00675e"><small>source · Bronnen</small><h2>Wat stond er precies in de export?</h2>
@@ -529,7 +529,7 @@
 <td id="document-11-id">11</td>
 <td id="document-11-record_id"><a href="#record-1">1</a></td>
 <td id="document-11-version">1</td>
-<td id="document-11-title">Het eerste veld</td>
+<td id="document-11-title">Het eerste veld van VV Zeewind</td>
 <td id="document-11-description" class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td>
 <td id="document-11-ocr" class="long">—</td>
 <td id="document-11-author">L. Vos</td>
@@ -633,7 +633,7 @@
 <td id="document-12-id">12</td>
 <td id="document-12-record_id"><a href="#record-1">1</a></td>
 <td id="document-12-version">2</td>
-<td id="document-12-title">Het eerste veld</td>
+<td id="document-12-title">Het eerste veld van VV Zeewind</td>
 <td id="document-12-description" class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td>
 <td id="document-12-ocr" class="long">Op 3 mei 1911 opende Jan de Wit het clubhuis. De sleutel hing aan een klomp.</td>
 <td id="document-12-author">L. Vos</td>
@@ -1658,19 +1658,19 @@
 </a>
 </g>
 </g>
-<!-- mention -->
+<!-- entity -->
 <g id="shared-node4" class="node">
-<title>mention</title>
-<g id="shared-a_node4"><a href="#mention" xlink:title="extraction.mention">
+<title>entity</title>
+<g id="shared-a_node4"><a href="#entity" xlink:title="extraction.entity">
 <path fill="#314e85" stroke="#314e85" d="M290.48,-336C290.48,-336 231.63,-336 231.63,-336 225.63,-336 219.63,-330 219.63,-324 219.63,-324 219.63,-312 219.63,-312 219.63,-306 225.63,-300 231.63,-300 231.63,-300 290.48,-300 290.48,-300 296.48,-300 302.48,-306 302.48,-312 302.48,-312 302.48,-324 302.48,-324 302.48,-330 296.48,-336 290.48,-336"/>
-<text xml:space="preserve" text-anchor="middle" x="261.06" y="-313.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">mention</text>
+<text xml:space="preserve" text-anchor="middle" x="261.06" y="-313.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">entity</text>
 </a>
 </g>
 </g>
-<!-- document&#45;&gt;mention -->
+<!-- document&#45;&gt;entity -->
 <g id="shared-edge3" class="edge">
-<title>document&#45;&gt;mention</title>
-<g id="shared-a_edge3"><a xlink:title="mention.document_id → document.id">
+<title>document&#45;&gt;entity</title>
+<g id="shared-a_edge3"><a xlink:title="entity.document_id → document.id">
 <path fill="none" stroke="#00675e" stroke-width="1.45" d="M86.53,-216.1C134.4,-245.63 211.19,-293 211.19,-293 211.19,-293 216.7,-295.82 224.03,-299.57"/>
 <polygon fill="#00675e" stroke="#00675e" stroke-width="1.45" points="88.14,-214.13 80.69,-212.49 85.5,-218.42 88.14,-214.13"/>
 </a>
@@ -1802,10 +1802,10 @@
 </a>
 </g>
 </g>
-<!-- mention&#45;&gt;run -->
+<!-- entity&#45;&gt;run -->
 <g id="shared-edge4" class="edge">
-<title>mention&#45;&gt;run</title>
-<g id="shared-a_edge4"><a xlink:title="mention.(run_id, document_id) → run.(id, document_id)">
+<title>entity&#45;&gt;run</title>
+<g id="shared-a_edge4"><a xlink:title="entity.(run_id, document_id) → run.(id, document_id)">
 <path fill="none" stroke="#314e85" stroke-width="1.45" d="M298.09,-299.57C305.41,-295.82 310.93,-293 310.93,-293 310.93,-293 376.89,-246.22 418.58,-216.65"/>
 <polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="419.86,-218.83 424.27,-212.61 416.94,-214.72 419.86,-218.83"/>
 </a>
@@ -1884,35 +1884,35 @@
 <tr id="summary-51"><td>51</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td class="long">VV Zeewind en de opening van het clubhuis.</td><td class="long">1910 · Jan de Wit lid van VV Zeewind.<br>3 mei 1911 · Jan de Wit opent clubhuis. Sleutel aan een klomp.</td></tr>
 <tr id="summary-52"><td>52</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td class="long">Een nieuw clublid en een bal per boot.</td><td class="long">Jan de Wit (geb. 1960) wordt in 1980 lid van VV Zeewind. Bal per roeiboot.</td></tr>
 </tbody></table></div></article>
-<article id="mention"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.mention</h3>
-<p>Eén vermelding per vindplaats. Twee identieke namen blijven apart totdat er voldoende aanwijzingen voor een koppeling zijn. De versie moet overeenkomen met die van de lezing. Posities tellen vanaf nul in UTF-16, het einde telt niet mee.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="mention"><table aria-label="extraction.mention"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">name<span></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>
+<article id="entity"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.entity</h3>
+<p>Eén rij per herkende entiteit binnen een lezing. <code>mention_count</code> telt de vermeldingen die we aan die entiteit toeschrijven. VV Zeewind komt in de titel en de beschrijving voor en krijgt dus één rij met telling 2. Bij twijfel houden we naamgenoten apart. De relevante vindplaatsen staan bij de <a href="#passage">bewijsfragmenten</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="entity"><table aria-label="extraction.entity"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">name<span></span></th><th scope="col">mention_count<span></span></th></tr></thead>
 <tbody>
-<tr id="mention-61"><td>61</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#document-12-description">description</a></td><td>0</td><td>10</td></tr>
-<tr id="mention-62"><td>62</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#document-12-description">description</a></td><td>31</td><td>41</td></tr>
-<tr id="mention-63"><td>63</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#document-12-ocr">ocr</a></td><td>21</td><td>31</td></tr>
-<tr id="mention-64"><td>64</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-E157">E157</a></td><td>clubhuis</td><td><a href="#document-12-ocr">ocr</a></td><td>36</td><td>44</td></tr>
-<tr id="mention-65"><td>65</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#document-13-ocr">ocr</a></td><td>0</td><td>10</td></tr>
-<tr id="mention-66"><td>66</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#document-13-ocr">ocr</a></td><td>50</td><td>60</td></tr>
+<tr id="entity-61"><td>61</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td>1</td></tr>
+<tr id="entity-62"><td>62</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td>2</td></tr>
+<tr id="entity-63"><td>63</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td>1</td></tr>
+<tr id="entity-64"><td>64</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-E157">E157</a></td><td>clubhuis</td><td>1</td></tr>
+<tr id="entity-65"><td>65</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td>1</td></tr>
+<tr id="entity-66"><td>66</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td>1</td></tr>
 </tbody></table></div></article>
 <article id="claim"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.claim</h3>
-<p>Eén bewering. Een gebeurtenis krijgt een G-code, een relatie een R-code. Een losse waarde kan in een extra literal-kolom. De datumgrenzen beschrijven precisie, geen duur. Bewaar ook ontkenning, voornemen en overlevering. De zekerheid van het model staat los van de inhoudelijke controle.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="claim"><table aria-label="extraction.claim"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">wording<span></span></th><th scope="col">time_text<span></span></th><th scope="col">earliest<span></span></th><th scope="col">latest<span></span></th><th scope="col">modality<span></span></th><th scope="col">confidence<span></span></th></tr></thead>
+<p>Eén bewering. Een gebeurtenis krijgt een G-code, een relatie een R-code. In <code>time_text</code> staat de tijdsaanduiding uit de bron. Laat dit veld leeg als de datering ontbreekt. Lees in het citaat of iemand al <a href="#passage-101">lid was</a> of toen <a href="#passage-103">lid werd</a>. Bewaar ook ontkenning, voornemen en overlevering. De zekerheid van het model staat los van de inhoudelijke controle.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="claim"><table aria-label="extraction.claim"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">time_text<span></span></th><th scope="col">modality<span></span></th><th scope="col">confidence<span></span></th></tr></thead>
 <tbody>
-<tr id="claim-71"><td>71</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-R025">R025</a></td><td>was lid van</td><td>in 1910</td><td>1910-01-01</td><td>1910-12-31</td><td>gesteld</td><td>hoog</td></tr>
-<tr id="claim-72"><td>72</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-G152">G152</a></td><td>opende</td><td>3 mei 1911</td><td>1911-05-03</td><td>1911-05-03</td><td>gesteld</td><td>hoog</td></tr>
-<tr id="claim-73"><td>73</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-R025">R025</a></td><td>werd lid van</td><td>in 1980</td><td>1980-01-01</td><td>1980-12-31</td><td>gesteld</td><td>hoog</td></tr>
+<tr id="claim-71"><td>71</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-R025">R025</a></td><td>in 1910</td><td>gesteld</td><td>hoog</td></tr>
+<tr id="claim-72"><td>72</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-G152">G152</a></td><td>3 mei 1911</td><td>gesteld</td><td>hoog</td></tr>
+<tr id="claim-73"><td>73</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-R025">R025</a></td><td>in 1980</td><td>gesteld</td><td>hoog</td></tr>
 </tbody></table></div></article>
 <article id="participant"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.participant</h3>
-<p>Elke deelnemer heeft een rol. Relaties hebben een richting. Bij een gebeurtenis kunnen ook getuigen, een plaats en meerdere betrokkenen horen. Alle vermeldingen moeten bij dezelfde lezing horen als de bewering.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="participant"><table aria-label="extraction.participant"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">claim_id<span><a href="#claim">↗ claim.id</a></span></th><th scope="col">role<span></span></th><th scope="col">mention_id<span><a href="#mention">↗ mention.id</a></span></th></tr></thead>
+<p>Elke deelnemer heeft een rol. Relaties hebben een richting. Bij een gebeurtenis kunnen ook getuigen, een plaats en meerdere betrokkenen horen. Alle betrokken entiteiten moeten bij dezelfde lezing horen als de bewering.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="participant"><table aria-label="extraction.participant"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">claim_id<span><a href="#claim">↗ claim.id</a></span></th><th scope="col">role<span></span></th><th scope="col">entity_id<span><a href="#entity">↗ entity.id</a></span></th></tr></thead>
 <tbody>
-<tr id="participant-81"><td>81</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-71">71</a></td><td>lid</td><td><a href="#mention-61">61</a></td></tr>
-<tr id="participant-82"><td>82</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-71">71</a></td><td>vereniging</td><td><a href="#mention-62">62</a></td></tr>
-<tr id="participant-83"><td>83</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-72">72</a></td><td>opener</td><td><a href="#mention-63">63</a></td></tr>
-<tr id="participant-84"><td>84</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-72">72</a></td><td>gebouw</td><td><a href="#mention-64">64</a></td></tr>
-<tr id="participant-85"><td>85</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#claim-73">73</a></td><td>lid</td><td><a href="#mention-65">65</a></td></tr>
-<tr id="participant-86"><td>86</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#claim-73">73</a></td><td>vereniging</td><td><a href="#mention-66">66</a></td></tr>
+<tr id="participant-81"><td>81</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-71">71</a></td><td>lid</td><td><a href="#entity-61">61</a></td></tr>
+<tr id="participant-82"><td>82</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-71">71</a></td><td>vereniging</td><td><a href="#entity-62">62</a></td></tr>
+<tr id="participant-83"><td>83</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-72">72</a></td><td>opener</td><td><a href="#entity-63">63</a></td></tr>
+<tr id="participant-84"><td>84</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-72">72</a></td><td>gebouw</td><td><a href="#entity-64">64</a></td></tr>
+<tr id="participant-85"><td>85</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#claim-73">73</a></td><td>lid</td><td><a href="#entity-65">65</a></td></tr>
+<tr id="participant-86"><td>86</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#claim-73">73</a></td><td>vereniging</td><td><a href="#entity-66">66</a></td></tr>
 </tbody></table></div></article>
 <article id="anecdote"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.anecdote</h3>
 <p>Een opmerkelijk detail mag zelfstandig bestaan. Koppel het eventueel aan een bewering uit dezelfde lezing. Bij de zoekvraag bepalen we of het iets nieuws toevoegt. Bewaar geen vaste verrassingsscore.</p>
@@ -1923,7 +1923,7 @@
 <tr id="anecdote-93"><td>93</td><td><a href="#document-14">14</a></td><td><a href="#run-43">43</a></td><td>—</td><td>Sleutel op de foto</td><td class="long">Het bijschrift noemt de klomp bij de opening.</td></tr>
 </tbody></table></div></article>
 <article id="passage"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.passage</h3>
-<p>Eén letterlijk fragment binnen één kolom van één versie. De tekst vóór en na het fragment blijft via dat veld beschikbaar. Controleer bij opslag dat de selectie exact overeenkomt met het citaat.</p>
+<p>Eén letterlijk fragment binnen één kolom van één versie. Posities tellen vanaf nul in UTF-16. Het einde telt niet mee. Controleer bij opslag dat de selectie exact overeenkomt met het citaat.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="passage"><table aria-label="extraction.passage"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th><th scope="col">quote<span></span></th></tr></thead>
 <tbody>
 <tr id="passage-101"><td>101</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#document-12-description">description</a></td><td>0</td><td>42</td><td class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td></tr>
@@ -1964,16 +1964,16 @@
 <tr id="node-134"><td>134</td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td>Geboren in 1960</td></tr>
 </tbody></table></div></article>
 <article id="match"><a class="up" href="#kaart">↑ Overzicht</a><h3>graph.match</h3>
-<p>Bewaar positieve én negatieve beslissingen met beoordelaar en tijdstip. Hoogstens één actuele bevestiging per vermelding. Gebruik een kandidaat pas na bevestiging. Een afgewezen koppeling voorkomt dat een volgende ronde dezelfde fout maakt.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="match"><table aria-label="graph.match"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">mention_id<span><a href="#mention">↗ mention.id</a></span></th><th scope="col">node_id<span><a href="#node">↗ node.id</a></span></th><th scope="col">decision<span></span></th><th scope="col">reason<span></span></th></tr></thead>
+<p>Bewaar positieve én negatieve beslissingen met beoordelaar en tijdstip. Hoogstens één actuele bevestiging per lokale entiteit. Gebruik een kandidaat pas na bevestiging. Een afgewezen koppeling voorkomt dat een volgende ronde dezelfde fout maakt.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="match"><table aria-label="graph.match"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">entity_id<span><a href="#entity">↗ entity.id</a></span></th><th scope="col">node_id<span><a href="#node">↗ node.id</a></span></th><th scope="col">decision<span></span></th><th scope="col">reason<span></span></th></tr></thead>
 <tbody>
-<tr id="match-141"><td>141</td><td><a href="#mention-61">61</a></td><td><a href="#node-131">131</a></td><td>bevestigd</td><td>Lid in 1910</td></tr>
-<tr id="match-142"><td>142</td><td><a href="#mention-62">62</a></td><td><a href="#node-132">132</a></td><td>bevestigd</td><td>Volledige clubnaam</td></tr>
-<tr id="match-143"><td>143</td><td><a href="#mention-63">63</a></td><td><a href="#node-131">131</a></td><td>kandidaat</td><td class="long">Zelfde artikel, alleen de naam komt overeen</td></tr>
-<tr id="match-144"><td>144</td><td><a href="#mention-64">64</a></td><td><a href="#node-133">133</a></td><td>bevestigd</td><td>Gebouw bij opening</td></tr>
-<tr id="match-145"><td>145</td><td><a href="#mention-65">65</a></td><td><a href="#node-131">131</a></td><td>afgewezen</td><td>Geboren na 1910</td></tr>
-<tr id="match-146"><td>146</td><td><a href="#mention-65">65</a></td><td><a href="#node-134">134</a></td><td>bevestigd</td><td>Geboortejaar 1960</td></tr>
-<tr id="match-147"><td>147</td><td><a href="#mention-66">66</a></td><td><a href="#node-132">132</a></td><td>bevestigd</td><td>Club in jubileumartikel</td></tr>
+<tr id="match-141"><td>141</td><td><a href="#entity-61">61</a></td><td><a href="#node-131">131</a></td><td>bevestigd</td><td>Lid in 1910</td></tr>
+<tr id="match-142"><td>142</td><td><a href="#entity-62">62</a></td><td><a href="#node-132">132</a></td><td>bevestigd</td><td>Volledige clubnaam</td></tr>
+<tr id="match-143"><td>143</td><td><a href="#entity-63">63</a></td><td><a href="#node-131">131</a></td><td>kandidaat</td><td class="long">Zelfde artikel, alleen de naam komt overeen</td></tr>
+<tr id="match-144"><td>144</td><td><a href="#entity-64">64</a></td><td><a href="#node-133">133</a></td><td>bevestigd</td><td>Gebouw bij opening</td></tr>
+<tr id="match-145"><td>145</td><td><a href="#entity-65">65</a></td><td><a href="#node-131">131</a></td><td>afgewezen</td><td>Geboren na 1910</td></tr>
+<tr id="match-146"><td>146</td><td><a href="#entity-65">65</a></td><td><a href="#node-134">134</a></td><td>bevestigd</td><td>Geboortejaar 1960</td></tr>
+<tr id="match-147"><td>147</td><td><a href="#entity-66">66</a></td><td><a href="#node-132">132</a></td><td>bevestigd</td><td>Club in jubileumartikel</td></tr>
 </tbody></table></div></article>
 <article id="edge"><a class="up" href="#kaart">↑ Overzicht</a><h3>graph.edge</h3>
 <p>Afgeleide tabel, opnieuw op te bouwen uit geaccepteerde beweringen en bevestigde koppelingen. Gebruik de publieke modulecontracten voor de invoer. De pijl heeft een eigen ID. Houd de combinatie van bewering, richting en knopen uniek. Opening 72 ontbreekt zolang de opener onzeker is. Bij meer dan twee deelnemers blijven alle rollen via de bewering beschikbaar.</p>
