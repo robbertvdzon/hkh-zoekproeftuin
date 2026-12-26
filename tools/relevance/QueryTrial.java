@@ -15,7 +15,7 @@ import tools.jackson.databind.JsonNode;
 
 /** Offline uitvoering van B op de bewaarde plannen, graphcodes en vraagvectoren van proef 42. */
 class QueryTrial extends TrialSearch {
-    static final Path trial = Path.of("prive/p42");
+    static final Path trial = Path.of(System.getProperty("hkh.query.folder","prive/p42"));
     final JsonNode nodes = json.readTree(trial.resolve("nodes.json").toFile());
     final JsonNode links = json.readTree(trial.resolve("links.json").toFile());
     final Map<Long,List<GraphEvidence>> graph;
@@ -51,7 +51,6 @@ class QueryTrial extends TrialSearch {
         return rows.stream().map(h -> hit(h.getDocumentId(),h.getScore(),h.getMatches(),"")).toList();
     }
 
-    // maxBy in rankGraph voert de selector voor een enkele rij niet uit.
     // Test de woorden rechtstreeks, zonder de bestaande rangorde van A aan te passen.
     static boolean matches(GraphEvidence row,List<String> terms) {
         if (!Collections.disjoint(WordsKt.words(row.getLabel()),terms)) return true;

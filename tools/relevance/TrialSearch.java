@@ -14,7 +14,8 @@ import tools.jackson.databind.ObjectMapper;
 
 /** Offline herhaling van proef 39 met bewaarde OpenRouter-vectoren. Geen modelaanroepen. */
 class TrialSearch implements VectorIndex {
-    static final Path folder = Path.of("prive/p39");
+    static final Path folder = Path.of(System.getProperty("hkh.search.folder","prive/p39"));
+    static final int documents = Integer.getInteger("hkh.search.documents",250);
     static final ObjectMapper json = new ObjectMapper();
     record Passage(long id, String text, double[] vector) {}
     final List<Passage> passages = new ArrayList<>();
@@ -22,14 +23,15 @@ class TrialSearch implements VectorIndex {
 
     TrialSearch(List<String> questions) throws Exception {
         var chunks = json.readTree(folder.resolve("chunks.json").toFile());
-        for (int i = 0; i < chunks.size(); i += 24) {
+        for (int i = 0; i < chunks.size(); i = passages.size()) {
             var vectors = vectors("c" + i);
+            if (vectors.length == 0) throw new IllegalStateException("Lege batch");
             for (int j = 0; j < vectors.length; j++) {
                 var chunk = chunks.get(i+j);
                 passages.add(new Passage(chunk.get(0).asLong(), chunk.get(1).asString(), unit(vectors[j])));
             }
         }
-        if (passages.size()!=chunks.size() || passages.stream().map(Passage::id).distinct().count()!=250)
+        if (passages.size()!=chunks.size() || passages.stream().map(Passage::id).distinct().count()!=documents)
             throw new IllegalStateException("Onvolledige proefindex");
         for (int i = 0; i < questions.size(); i++)
             queries.put(questions.get(i), unit(vectors("q" + i)[0]));
@@ -47,7 +49,7 @@ class TrialSearch implements VectorIndex {
         return values;
     }
 
-    public IndexState status() { return new IndexState(250,250,"baai/bge-m3",false); }
+    public IndexState status() { return new IndexState(documents,documents,"baai/bge-m3",false); }
     public IndexState build() { throw new UnsupportedOperationException(); }
 
     public List<VectorHit> search(String query) {
