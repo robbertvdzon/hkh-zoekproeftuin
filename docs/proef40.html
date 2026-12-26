@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 40 · Citaten bij bronselectie</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 40 · 26 december 2026 · Bronselectie</small>
+<h1>Helpt het om een <em>citaat</em> te vragen?</h1>
+<p class="lead">Met de nieuwe instructie koos Gemini opnieuw 76 van de 80 verwachte bronnen. Het aantal onterechte extra treffers daalde van 19 naar 14.</p>
+<p>Ik verwachtte dat de vraag om bewijs verkeerde treffers zou voorkomen. Dat lukte deels. Strikt controleren of elk citaat letterlijk in de tekst staat, kostte vervolgens vier verwachte bronnen en verwijderde nog maar één verkeerde treffer.</p>
+</div>
+<div class="chart">
+<h2>Welke extra bronnen zijn bruikbaar?</h2>
+<p>Dezelfde 315 kandidaten bij 100 vragen, telkens het bestaande filter aangevuld met de eerste drie vectorresultaten. Elke rij laat zien welke documenten Gemini als direct bruikbaar aanmerkte.</p>
+<table><thead><tr><th>Stap</th><th>Verwacht</th><th>Goed alternatief</th><th>Alleen achtergrond</th><th>Onterecht</th></tr></thead><tbody id="audit"></tbody></table>
+<p>De laatste drie kolommen verdelen de extra treffers volgens mijn inhoudelijke controle. De zeven goede alternatieven blijven bij elke stap behouden. Geen van de 20 controlevragen kreeg een directe treffer.</p>
+</div>
+<div class="intro">
+<h2>Wanneer gaat het mis?</h2>
+<p>Bij een vraag over een kunstwerk koos Gemini opnieuw een verkoopakte. De namen uit de vraag stonden letterlijk in de akte, maar verwezen naar personen bij de verkoop. De citaatcontrole liet deze fout door.</p>
+<p>Het omgekeerde kwam ook voor. Bij een bruikbare bron nam Gemini de zoekwoorden zelf op als een van de citaten. De andere passage stond wel in de tekst. Een harde eis dat elk citaat klopt, verwijderde de hele bron.</p>
+<p>De nieuwe instructie haalde 7 van de 19 eerdere fouten weg en introduceerde er 2. Van die twee nieuwe fouten viel er één af bij de letterlijke controle.</p>
+</div>
+<div class="chart">
+<h2>Vergelijk per vraagsoort en voorselectie</h2>
+<label for="group">Vraagsoort</label>
+<select id="group">
+<option value="all">Alle 100 vragen</option>
+<option value="naam">Namen en onderwerpen</option>
+<option value="fout">Spelfouten</option>
+<option value="feit">Concrete feiten</option>
+<option value="vrij">Vrij geformuleerd</option>
+<option value="leeg">Geen antwoord verwacht</option>
+</select>
+<label for="strategy">Voorselectie</label>
+<select id="strategy">
+<option value="union">Filter + vector top 3</option>
+<option value="filter">Huidig filter</option>
+<option value="top3">Combinatie top 3</option>
+<option value="vector3">Vector top 3</option>
+</select>
+<p id="scope" aria-live="polite"></p>
+<table><thead><tr><th>Stap</th><th>Verwacht</th><th>Extra direct</th><th>Fout bij controle</th><th>Mediaan</th><th>Gemini</th></tr></thead><tbody id="scores"></tbody></table>
+<p>Extra direct telt alle geselecteerde documenten buiten de referenties. Alleen voor de voorselectie bovenaan deze pagina zijn alle extra treffers inhoudelijk beoordeeld. De mediaan omvat de bewaarde zoektijd, de vraagvector en de opgetelde beoordelingstijden per vraag. Het is een schatting. De controles achteraf vragen geen extra modelaanroepen.</p>
+</div>
+<div class="intro">
+<h2>Hoe lees je de vier stappen?</h2>
+<ol>
+<li><a href="proef39.html">Proef 39</a> vroeg Gemini alleen om een oordeel.</li>
+<li>Proef 40 vroeg daarnaast om de gezochte kenmerken samen te controleren en voor elke directe treffer of achtergrondbron één tot drie citaten te geven. Dit is het oordeel vóór technische controle.</li>
+<li>De letterlijke controle accepteerde een selectie alleen als alle citaten exact in de meegegeven <code>compressed_text</code> stonden. Van 123 directe oordelen over alle voorselecties samen vielen er 7 af.</li>
+<li>Als extra controle testte ik ook de vormeisen van maximaal drie citaten en samen maximaal 450 tekens. Zo is zichtbaar hoeveel bronnen alleen door die grenzen afvallen.</li>
+</ol>
+<h2>Wat hebben we gemeten?</h2>
+<p>Dezelfde 100 vragen, 250 documenten en 434 unieke vraag-bronparen als in proef 39. De ranglijsten en de vier voorselecties lagen vast. Gemini 2.5 Flash Lite kreeg via OpenRouter per keer één vraag en één uitgebreide tekst. Het kreeg geen eerdere scores of referenties. De vergelijking gebruikt één meting per variant. De instructie veranderde op twee punten en modeluitkomsten kunnen variëren. We kunnen de winst dus niet volledig aan het citeren toeschrijven.</p>
+<p>Ik hergebruikte de beoordelingen van de 42 extra treffers uit proef 39 en bekeek de twee nieuwe treffers afzonderlijk. Dit was een controle door dezelfde AI-assistent, zonder onafhankelijke menselijke beoordeling. Een vindplaats in de uitgebreide tekst helpt bij de selectie. Voor een historisch antwoord moet de oorspronkelijke bron nog worden gelezen.</p>
+<p>De 439 aanroepen omvatten vijf herkansingen. OpenRouter rapporteerde 595.998 invoertokens, 17.425 uitvoertokens en US$ 0,06613 voor 438 aanroepen. Bij één mislukte aanroep ontbrak het verbruik. Inclusief de conservatieve reservering daarvoor komt de raming op US$ 0,06730. Er zijn geen nieuwe vectoren gemaakt.</p>
+<h2>Volgende stap</h2>
+<p>Geef de passages vooraf nummers en laat Gemini de relevante nummers kiezen. Zo kunnen we de tekst zelf ophalen zonder overschrijffouten. Controleer daarna of de passage echt de gevraagde gebeurtenis of relatie beschrijft. De zoekapp is ongewijzigd.</p>
+</div>
+<footer><a href="index.html#proef-40">Terug naar de proeven</a></footer>
+</main>
+<script src="meting40.js"></script>
+<script src="proef40.js"></script>
+</body></html>

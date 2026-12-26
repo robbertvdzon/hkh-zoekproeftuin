@@ -543,3 +543,25 @@ Open `prive/p39/rapport.html` voor de vastgelegde ranglijsten, scores,
 redenen, beoordeelde teksten en herbeoordeling van extra treffers.
 De openbare totalen staan in `docs/meting39.js`. De kosten van een ongeldig
 antwoord tellen mee bij het opnieuw beoordeelde paar.
+
+### Proef 40 · Citaten bij bronselectie
+
+[Vergelijk de resultaten met proef 39](docs/proef40.html). De 434 paren
+gebruiken dezelfde vraag, uitgebreide tekst en Gemini 2.5 Flash Lite via
+OpenRouter. De instructie uit `tools/relevance/prompt.txt` kreeg de aanvulling
+`tools/relevance/evidence40.txt`. De uitvoerlimiet ging naar 384 tokens.
+Iedere voorselectie gebruikt dezelfde beoordeling voor een gedeeld paar.
+
+Met de bewaarde metingen van proef 39, `prive/p26/docs.json`, de antwoorden
+in `prive/p40/calls` en de twee lokale bestanden `review` herbereken je de
+totalen zonder modelaanroepen. De ruwe oordelen, citaten, eerdere scores en
+uitgebreide teksten staan per vraag in `prive/p40/rapport.html`.
+
+```sh
+python3 -B -m unittest discover -s tools/relevance
+python3 -B tools/relevance/quality40.py
+```
+
+De technische controle vergelijkt letterlijke tekst, inclusief interpunctie.
+Bekijk de inhoudelijke beoordeling apart. Een citaat uit de uitgebreide
+tekst bewijst geen historische uitspraak.
