@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector)
 const api = '/api/inspection/data'
-const colors = { source: '#00675e', ontology: '#785419', graph: '#a03d25', summary: '#913660' }
+const colors = { vector: '#695188', source: '#00675e', ontology: '#785419', graph: '#a03d25', summary: '#913660' }
 let tables, state, active
 
 function element(tag, text) {

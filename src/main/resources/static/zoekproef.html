@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>HKH · Zoekproef</title>
+<link rel="stylesheet" href="proeftuin.css">
+<link rel="stylesheet" href="zoekproef.css">
+<header>
+  <a href="proeftuin.html"><strong>HKH / Lokale proeftuin</strong></a>
+  <nav><a href="lezingen.html">Bronnen en feiten</a><a href="graph25.html">Knowledge graph</a><a href="tabellen.html">Tabellen</a></nav>
+</header>
+<main>
+<h1>Zoeken in het archief</h1>
+<form><input type="search" aria-label="Zoekvraag" placeholder="Zoek een naam, plaats of gebeurtenis…" maxlength="200" required autofocus><button>Zoek in alle bronnen</button></form>
+<p><span id="index"></span> <button class="light" hidden id="build">Index aanvullen</button></p>
+<p role="status" id="status">Stel een vraag om de vier zoekmethoden te vergelijken.</p>
+<p role="alert" id="issue"></p>
+<nav id="methods" aria-label="Zoekmethoden"></nav>
+<p id="info"></p>
+<section id="results"></section>
+<button id="more" hidden>Toon meer bronnen</button>
+</main>
+<script src="zoekproef.js"></script>
+</html>

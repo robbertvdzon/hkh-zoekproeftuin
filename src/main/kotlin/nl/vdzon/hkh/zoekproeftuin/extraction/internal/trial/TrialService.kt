@@ -15,7 +15,8 @@ import java.util.concurrent.atomic.AtomicInteger
 @Profile("trial")
 internal class TrialService(
     private val sources: TrialSources, private val db: TrialRepository, private val reader: DocumentReader
-) : TrialFacts {
+): TrialFacts, nl.vdzon.hkh.zoekproeftuin.extraction.ReadingIndex {
+    override fun findings(ids: List<Long>) = db.search("", ids, Int.MAX_VALUE)
     private val log = LoggerFactory.getLogger(javaClass)
     private val collections = listOf("archief","artikelen","beeldbank","bidprent","library","objecten","transcripties")
     @Volatile private var running = false

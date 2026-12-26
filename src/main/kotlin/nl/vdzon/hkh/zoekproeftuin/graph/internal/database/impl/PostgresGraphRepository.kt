@@ -11,6 +11,18 @@ import java.sql.ResultSet
 @Repository
 @Profile("trial")
 internal class PostgresGraphRepository(private val db: JdbcTemplate) : GraphRepository {
+    override fun evidence() = db.query("""
+        select m.document_id,n.id,n.label,m.claim_id,null::text
+        from graph.match m join graph.node n on n.id=m.node_id
+        where m.active and m.decision='bevestigd'
+        union all
+        select c.document_id,n.id,n.label,c.claim_id,c.description
+        from graph.connection c join graph.node n on n.id in (c.from_node,c.to_node)
+        order by 1,4,2
+    """) { row, _ ->
+        GraphEvidence(row.getLong(1), row.getLong(2), row.getString(3), row.getLong(4), row.getString(5))
+    }
+
     override fun lock() {
         db.execute("lock table graph.match in share row exclusive mode")
     }

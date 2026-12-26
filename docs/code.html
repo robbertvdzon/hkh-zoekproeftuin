@@ -24,14 +24,14 @@
 <main>
   <div class="heading">
     <small>Kotlin · Spring Modulith</small>
-    <h1>De code <em>in tien modules</em></h1>
+    <h1>De code <em>in twaalf modules</em></h1>
     <p>Een pijl wijst naar de module waarvan de aanroeper de interface of modeltypen gebruikt.
     Kies een blok voor de methoden, de verantwoordelijkheden en de Kotlin-code.</p>
     <a href="#processen">Import, extractie, graph en zoeken ↓</a><br>
     <a href="#ontwerp">Drie modelmodules en eigen databasebeheer per module ↓</a>
   </div>
   <figure>
-    <svg viewBox="0 0 1014 459" role="group" aria-labelledby="titel">
+    <svg viewBox="0 0 1040 615" role="group" aria-labelledby="titel">
       <title id="titel">Toegestane moduleafhankelijkheden</title>
       <defs><marker id="punt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z"/></marker></defs>
       <path class="pijl" d="M120 185V110" marker-end="url(#punt)"/>
@@ -49,6 +49,22 @@
       <path class="pijl" d="M450 275L600 355" marker-end="url(#punt)"/>
       <path class="pijl" d="M220 197L250 172V8H891V20" marker-end="url(#punt)"/>
       <path class="pijl" d="M420 185V119H780V90H791" marker-end="url(#punt)"/>
+      <path class="pijl" d="M734 545H888V445" marker-end="url(#punt)"/>
+      <path class="pijl" d="M534 556H6V234H20" marker-end="url(#punt)"/>
+      <path class="pijl" d="M570 505V479H250V304L282 275" marker-end="url(#punt)"/>
+      <path class="pijl" d="M682 505V468H760V312H814V275" marker-end="url(#punt)"/>
+      <path class="pijl" d="M891 355V275" marker-end="url(#punt)"/>
+      <path class="pijl" d="M991 400H1020V65H991" marker-end="url(#punt)"/>
+      <a href="#vector" transform="translate(791 355)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">vector</text>
+        <text x="12" y="64" class="api">VectorIndex</text>
+      </a>
+      <a href="#search" transform="translate(534 505)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">search</text>
+        <text x="12" y="64" class="api">Search</text>
+      </a>
       <a href="#graph" transform="translate(20 185)">
         <rect width="200" height="90" rx="9"/>
         <text x="12" y="36" class="module">graph</text>
@@ -100,12 +116,12 @@
         <text x="12" y="64" class="api">OpenAi</text>
       </a>
     </svg>
-    <figcaption>Toegestane afhankelijkheden in Spring Modulith. Proef 25 gebruikt Codex. De route via archive hoort bij het oude profiel. De vijf eigenaren bieden hun tabellen via inspection aan.</figcaption>
+    <figcaption>Toegestane afhankelijkheden in Spring Modulith. Proef 25 gebruikt Codex. De route via archive hoort bij het oude profiel. De zes eigenaren bieden hun tabellen via inspection aan.</figcaption>
   </figure>
   <div id="processen">
     <small>Architectuur · gegevensstromen</small>
     <h2>Van bron naar zoekresultaat</h2>
-    <p>De pijlen volgen de gegevens. In proef 25 start iedere stap via REST. De vijf schema’s staan in één aparte proefdatabase.</p>
+    <p>De pijlen volgen de gegevens. In proef 27 start iedere stap via REST. De zes schema’s staan in één aparte proefdatabase.</p>
     <div class="steps" aria-label="Kies een proces">
       <button type="button" aria-controls="stap1" aria-pressed="true">01 &nbsp;Bron importeren</button>
       <button type="button" aria-controls="stap2" aria-pressed="false">02 &nbsp;Feiten en samenvatting</button>
@@ -115,10 +131,18 @@
 <figure id="stap1"><h3>POST /api/trial/sources/import</h3><div class="lane"><a href="#source"><small>source</small><b>TrialSourceController</b>Eén bron of de hele selectie.</a><a href="#source"><small>source</small><b>zcbs-proeftuin</b>Lees export, updates en beschikbare OCR.</a><a href="#source"><small>source</small><b>TrialDocumentRepository</b>Vergelijk metadata en OCR met de huidige versie.</a><a href="#source"><small>source</small><b>record en document</b>Bewaar identiteit, versie, kolommen en originele regel.</a></div><figcaption>Latere OCR krijgt een nieuwe versie. Ongewijzigde inhoud houdt dezelfde sleutel.</figcaption></figure>
 <figure id="stap2"><h3>POST /api/trial/readings</h3><div class="lane"><a href="#source"><small>source</small><b>TrialSources</b>Lees alle vrijgegeven velden en de hele OCR.</a><a href="#extraction"><small>extraction</small><b>DocumentReader</b>Voeg de typen van ontology toe en controleer de citaten na de lezing.</a><a href="#codex"><small>codex</small><b>Codex.complete</b>Eén document per opdracht via de ChatGPT-login.</a><a href="#summary"><small>summary</small><b>Digests</b>Sla beide teksten samen met de extractie in één transactie op.</a></div><figcaption>Zeven parallelle lezers. Elke lezer begint bij één collectie. Daarna helpt hij bij de langste resterende wachtrij. Bij uitval van Codex pauzeert de proef.</figcaption></figure>
 <figure id="stap3"><h3>POST /api/trial/graph/rebuild</h3><div class="lane"><a href="#extraction"><small>extraction</small><b>TrialFacts</b>Lever bruikbare beweringen uit de actuele lezingen.</a><a href="#graph"><small>graph</small><b>TrialProjection</b>Begin met afzonderlijke identiteiten.</a><a href="#graph"><small>graph</small><b>match</b>Bewaar beslissingen en zet naamgenoten klaar voor beoordeling.</a><a href="#graph"><small>graph</small><b>connection</b>Verbind twee deelnemers via de bewering.</a></div><figcaption>Controleer een voorgestelde koppeling in de graphviewer. De originele lokale entiteiten blijven bewaard.</figcaption></figure>
-<figure id="stap4"><h3>GET /api/trial/…</h3><div class="lane"><a href="#source"><small>source</small><b>sources</b>Doorzoek openbare velden en OCR.</a><a href="#extraction"><small>extraction</small><b>readings/search</b>Zoek in beweringen, anekdotes en deelnemers.</a><a href="#summary"><small>summary</small><b>Digests.search</b>Zoek ook in beide teksten van de gekozen lezing.</a><a href="#graph"><small>graph</small><b>graph</b>Kies een knoop en lees de onderliggende bronnen.</a></div><figcaption>De zoekactie negeert hoofdletters en herkent varianten als VV20 en VV ’20. Lees voor een artikel altijd de bronnen zelf.</figcaption></figure>
+<figure id="stap4"><h3>POST /api/trial/search</h3><div class="lane"><a href="#search"><small>search</small><b>SearchQuery</b>Start vier routes tegelijk.</a><a href="#source"><small>source · graph · vector</small><b>Ranglijsten</b>Exact, fuzzy, graph en vector.</a><a href="#search"><small>search</small><b>RRF</b>Tel de punten per bron op.</a><a href="#extraction"><small>extraction · source</small><b>Teruglezen</b>Haal feiten, anekdotes en brontekst op.</a></div></figure>
   </div>
   <script src="processen.js"></script>
   <p class="route"><a href="proef25.html">Proef 25</a> · <a href="databases.html#trial">Actuele tabellen</a>. Hieronder staan ook de contracten van het eerdere profiel op poort 8097.</p>
+<section id="search"><div><small>Module</small><h2>search</h2><a href="#home">↑ Diagram</a></div><div>
+<h3>Vier routes, één zoekvraag</h3>
+<p><code>Search.search(SearchQuery)</code> levert de vier ranglijsten en de combinatie. De module heeft geen eigen tabellen. TextIndex zoekt exact en fuzzy. GraphIndex levert bevestigde knopen en verbindingen. VectorIndex zoekt passages. Elke route heeft een eigen looptijd en foutmelding.</p>
+<p>Elke actuele bron krijgt per route punten op basis van haar positie. TrialSources en ReadingIndex leveren de details voor de resultaten. <a href="proef27.html">Bekijk de meting</a>.</p></div></section>
+<section id="vector"><div><small>Module</small><h2>vector</h2><a href="#home">↑ Diagram</a></div><div>
+<h3>Betekenis van passages vergelijken</h3>
+<p><code>VectorIndex.status()</code> telt actuele documenten. <code>build()</code> start via POST /api/trial/vector. De module leest openbare velden via TrialSources en knipt ze in overlappende passages van maximaal 1.100 tekens. Ollama zet ze lokaal om met BGE-M3. Per document worden alle passages en vectoren in één transactie opgeslagen.</p>
+<p><code>search(query)</code> levert per document de beste passage op cosinusgelijkenis. De eerste 50 gaan naar search. Inspection toont de <a href="databases.html#trial-vector">twee vectortabellen</a>.</p></div></section>
 <section id="summary"><div><small>Module</small><h2>summary</h2><a href="#home">↑ Diagram</a></div><div><h3>Samenvattingen</h3>
 <p><code>Digests.save</code> bewaart de korte samenvatting en de ingekorte brontekst onder één eigen run. Een vorige lezing blijft bewaard. <code>find</code> haalt de gekozen teksten op voor één document. <code>search</code> zoekt in beide teksten van actuele documenten. Gebruik de treffers voor bronselectie.</p></div></section>
 <section id="archive"><div><small>Module</small><h2>archive</h2><a href="databases.html#archive">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Feiten en bewijs</h3>
@@ -249,7 +273,7 @@
     <pre class="tree">interface PublicSources {
     fun search(query: SourceQuery): List&lt;SourceHit&gt;
 }</pre>
-    <p>PostgreSQL gebruikt een eigen schema per eigenaar. De graph leest via <code>archive</code>. De modelmodules hebben geen opslag. Een vectorindex is nog niet gebouwd.</p>
+    <p>PostgreSQL gebruikt een eigen schema per eigenaar. De graph leest via <code>archive</code>. De modelmodules hebben geen opslag. De lokale proef gebruikt pgvector voor de semantische index.</p>
     <a href="databases.html">Bekijk alle databaseschema’s →</a>
   </div>
 </section>

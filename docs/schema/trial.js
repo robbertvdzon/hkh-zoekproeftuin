@@ -22,6 +22,9 @@ Object.assign(relaties, {
   "trial-summary": [
     "summary_summary (run_id, document_id) → summary_run (id, document_id)"
   ],
+  "trial-vector": [
+    "vector_embedding (chunk_id) → vector_chunk (id)"
+  ],
   "trial-all": [
     "extraction_anecdote (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
     "extraction_anecdote (document_id) → source_document (id)",
@@ -52,6 +55,8 @@ Object.assign(relaties, {
     "source_document (record_id) → source_record (id)",
     "summary_run (document_id) → source_document (id)",
     "summary_summary (document_id) → source_document (id)",
-    "summary_summary (run_id, document_id) → summary_run (id, document_id)"
+    "summary_summary (run_id, document_id) → summary_run (id, document_id)",
+    "vector_chunk (document_id) → source_document (id)",
+    "vector_embedding (chunk_id) → vector_chunk (id)"
   ]
 })

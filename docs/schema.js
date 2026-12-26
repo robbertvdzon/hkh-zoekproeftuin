@@ -1,4 +1,5 @@
 const uitleg = {
+  "trial-vector": ["vector · Passages", "Chunk bewaart de tekst en volgorde per document. Embedding koppelt de 1024 waarden van BGE-M3 aan één passage."],
   "trial-all": ["Alle schema’s", "Elke pijl volgt een foreign key. Open de SVG voor het volledige overzicht op ware grootte."],
   "trial-source": ["source · Bronnen", "Een record houdt hetzelfde collectienummer. Een wijziging in metadata of OCR krijgt een nieuw document."],
   "trial-summary": ["summary · Twee teksten", "Elke gekozen run levert een korte samenvatting en een uitgebreide, ingekorte tekst voor bronselectie."],
@@ -29,7 +30,7 @@ function selectDiagram() {
   })
   document.querySelector("#schema h2").textContent = title
   document.querySelector("#info").textContent = description
-  image.src = "schema/" + name + ".svg?v=20"
+  image.src = "schema/" + name + ".svg?v=27"
   image.alt = "Tabellen en kolommen van " + title
   document.querySelector("#open").href = image.src
   scale(false)

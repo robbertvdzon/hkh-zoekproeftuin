@@ -3,7 +3,7 @@ package nl.vdzon.hkh.zoekproeftuin.graph.internal.database
 import nl.vdzon.hkh.zoekproeftuin.graph.internal.database.model.*
 import nl.vdzon.hkh.zoekproeftuin.graph.model.*
 
-internal interface GraphRepository {
+internal interface GraphRepository : nl.vdzon.hkh.zoekproeftuin.graph.GraphIndex {
     /** Serialiseer schrijvers tot het einde van de transactie. Lezers zien de vorige complete graph. */
     fun lock()
 

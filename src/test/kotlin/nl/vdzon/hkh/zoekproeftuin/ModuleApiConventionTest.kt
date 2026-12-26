@@ -15,6 +15,7 @@ class ModuleApiConventionTest {
     @Test
     fun `alleen interfaces en expliciete domeintypen zijn publiek binnen de modulith`() {
         val domainTypes = setOf(
+            "vector.model.VectorHit", "vector.model.IndexState", "source.model.TextHit", "graph.model.GraphEvidence", "search.model.SearchQuery", "search.model.SearchResult", "search.model.Ranking", "search.model.Hit", "search.model.Contribution", "search.model.DocumentInfo",
             "source.model.TrialDocument", "summary.model.Digest", "summary.model.DigestInput",
             "extraction.model.GraphFact", "extraction.model.GraphParticipant", "extraction.model.ReadingHit",
             "graph.model.RelatedSource","graph.model.GraphQuery","graph.model.GraphNode","graph.model.GraphView","graph.model.GraphBuild",
@@ -54,7 +55,7 @@ class ModuleApiConventionTest {
 
     @Test
     fun `alle opslageigenaren hebben een publiek zoekcontract en houden JDBC intern`() {
-        val owners = setOf("source", "archive", "ontology", "extraction", "inspection", "summary")
+        val owners = setOf("vector", "graph", "source", "archive", "ontology", "extraction", "inspection", "summary")
         for (owner in owners) {
             assertTrue(classes.any { type ->
                 type.packageName == "$root.$owner" && type.isInterface &&

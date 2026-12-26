@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 27 · Vier zoekmethoden combineren</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 27 · 26 december 2026</small>
+<h1>Welke bronnen komen <em>bovenaan?</em></h1>
+<p class="lead">Bij alle 30 vragen vond de combinatie minstens één verwachte bron in de eerste tien. Voor de eerste plek won vectorzoeken met 24 treffers tegenover 20.</p>
+<p>Ik wilde weten of een combinatie meer relevante bronnen vindt dan elke zoekmethode apart. Daarom heb ik vooraf per vraag één of meer bronnen aangewezen in dezelfde 250 documenten als bij <a href="proef26.html">proef 26</a>. Samen zijn dat 43 combinaties van een vraag en een bron.</p>
+</div>
+<div class="intro">
+<h2>Vergelijk de resultaten</h2>
+<label for="group">Soort vraag</label>
+<select id="group">
+<option value="all">Alle vragen (30)</option><option value="club">Clubgeschiedenis (6)</option>
+<option value="namen">Namen (6)</option><option value="fout">Tikfouten (6)</option>
+<option value="thema">Thema’s (6)</option><option value="betekenis">Anders geformuleerd (6)</option>
+</select>
+<label for="metric">Meetwaarde</label>
+<select id="metric">
+<option value="recall">Gemiddeld gevonden aandeel · Recall@10</option>
+<option value="top">Verwachte bron op plek één</option>
+<option value="mrr">Positie van de eerste treffer · MRR@10</option>
+<option value="miss">Vragen zonder verwachte bron in de top 10</option>
+<option value="missing">Gemiste bronnen in de top 10</option>
+<option value="ms">Mediane tijd per route</option>
+</select>
+<p id="explain"></p>
+<div id="bars" aria-live="polite"></div>
+<h2>Breed zoeken of snel raak?</h2>
+<p>De combinatie vond gemiddeld <b>94,7%</b> van de vooraf gekozen bronnen per vraag. Er ontbraken vijf van de 43 verwachte vraag-bronparen. Een vraag met vier verwachte bronnen telt in het gemiddelde even zwaar als een vraag met één bron.</p>
+<p>Bij tikfouten steeg het gevonden aandeel van 27,8% voor exacte woorden naar 88,9% voor fuzzy en 100% voor de combinatie. Bij clubgeschiedenis scoorden exacte woorden en vectoren allebei iets hoger dan de combinatie. Zes vragen per groep geven alleen een eerste indruk.</p>
+<p>Wie meteen één bron wil openen, heeft in deze proef het vaakst succes met vectorzoeken. Voor een bredere selectie zou ik de combinatie gebruiken. De graph doorzoekt een kleinere selectie van bevestigde koppelingen. Hij miste bij 17 vragen alle verwachte bronnen in de top 10.</p>
+<h2>Hoe ontstaat de ranglijst?</h2>
+<p>De vier routes draaien gelijktijdig. Elke route levert maximaal 50 verschillende documenten. De combinatie gebruikt Reciprocal Rank Fusion. Een bron op plek twee krijgt 1/62 punt. Staat diezelfde bron bij een andere methode op plek vijf, dan komt daar 1/65 bij. Elke methode telt één keer per bron mee.</p>
+<ul>
+<li><b>Exact</b> telt de gevonden zoekwoorden in openbare metadata en volledige tekst, inclusief OCR waar aanwezig. Herhaling geeft een kleine bonus.</li>
+<li><b>Fuzzy</b> telt per zoekwoord de beste overeenkomst met een woord of woordgroep vanaf 0,48 via PostgreSQL pg_trgm.</li>
+<li><b>Graph</b> geeft twee punten voor een zoekwoord in een knoopnaam of één in de beschrijving van een verbinding.</li>
+<li><b>Vector</b> vergelijkt de hele vraag met 904 overlappende passages via lokaal BGE-M3 en pgvector. De beste passage bepaalt de score van de bron.</li>
+</ul>
+<h2>Wat zegt deze proef nog niet?</h2>
+<p>De referenties zijn handmatig gekozen en kunnen onvolledig zijn. De selectie bevat relatief veel clubgeschiedenis. Alle vragen hebben een bekende bron. Of de zoekdienst ook goed omgaat met vragen zonder antwoord vraagt een aparte proef.</p>
+<p>Na één opwarmvraag duurde een volledige lokale REST-aanroep mediaan 511 ms, inclusief ophalen van de brondetails. Er is één meting per vraag. Voor deze zoekproef zijn geen nieuwe feiten geëxtraheerd of artikelen geschreven. De lokale modelaanroepen kostten geen API-tegoed.</p>
+<p>De vragen, verwijzingen en passages blijven lokaal. De scores meten bronselectie. Een historisch antwoord vraagt altijd controle in de originele tekst.</p>
+</div>
+<footer><a href="code.html#search">Bekijk de zoekmodule</a><a href="databases.html#trial-vector">Bekijk de vectortabellen</a></footer>
+</main>
+<script src="meting27.js"></script>
+<script src="proef27.js"></script>
+</body></html>

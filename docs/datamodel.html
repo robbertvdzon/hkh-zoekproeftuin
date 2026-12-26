@@ -26,7 +26,7 @@
 <div class="opening"><small>Ontwerp 11 · fictieve voorbeeldgegevens</small>
 <h1>Van bron tot <em>bewijs</em></h1>
 <p>Mijn voorstel is één PostgreSQL-database met zes schema’s. Elke module beheert haar eigen tabellen. De database bewaakt de verwijzingen tussen schema’s. In Kotlin vragen modules gegevens op via elkaars publieke interfaces.</p>
-<p><strong>In proef 25 zijn vijf schema’s geïmplementeerd. Vector volgt later. De tabellen hieronder tonen het ontwerp.</strong> <a href="#behoud">Wat blijft er van de eerdere extracties over?</a> · <a href="proef23.html">Eerste toets van ontwerp 10</a> · <a href="databases.html">Bekijk de huidige database →</a></p></div>
+<p><strong>Sinds proef 27 zijn alle zes schema’s aanwezig. Bekijk de <a href="databases.html">actuele tabellen</a> voor de implementatie. De tabellen hieronder tonen het ontwerp.</strong> <a href="#behoud">Wat blijft er van de eerdere extracties over?</a> · <a href="proef23.html">Eerste toets van ontwerp 10</a> · <a href="databases.html">Bekijk de huidige database →</a></p></div>
 <div id="kaart">
 <h2>Hoe hangen de tabellen samen?</h2>
 <p>Kies een tabel voor de voorbeeldrecords. Pijlen wijzen naar de tabel met de bijbehorende sleutel. De vier feitentabellen delen dezelfde verwijzingen naar document en run. Die staan in een <a href="#extraction">aparte tekening bij de feiten</a>.</p>
@@ -1707,7 +1707,7 @@ op 3 mei 1911.</span></div><div class="quote" data-start="72" data-end="105"><a 
 <tr id="connection-152"><td>152</td><td><a href="#claim-73">73</a></td><td><a href="#type-R025">R025</a></td><td><a href="#node-134">134</a></td><td><a href="#node-132">132</a></td></tr>
 </tbody></table></div></article>
 </div>
-<div class="group" id="vector" style="--accent:#695188"><small>vector · Vector</small><h2>Hoe vinden we later een passage terug?</h2>
+<div class="group" id="vector" style="--accent:#695188"><small>vector · Vector</small><h2>Hoe vinden we een passage terug?</h2>
 <article id="chunk"><a class="up" href="#kaart">↑ Overzicht</a><h3>vector.chunk</h3>
 <p>Een zoekfragment wijst naar de oorspronkelijke tekst. Ook een bron zonder feiten kan zo gevonden worden. Gebruik alleen vrijgegeven velden. De tekst is uit de posities terug te lezen.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="chunk"><table aria-label="vector.chunk"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>

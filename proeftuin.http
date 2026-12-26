@@ -114,3 +114,17 @@ GET http://127.0.0.1:8598/api/trial/readings/document/1
 
 ### Andere bronnen via de graph
 GET http://127.0.0.1:8598/api/trial/graph/related/1
+
+### Lokale proef 27. Controleer eerst hoeveel actuele documenten al een vector hebben.
+GET http://127.0.0.1:8598/api/trial/vector
+
+### Alleen ontbrekende documenten via lokale Ollama
+POST http://127.0.0.1:8598/api/trial/vector
+X-HKH: local
+
+### Vergelijk de vier routes en de combinatie
+POST http://127.0.0.1:8598/api/trial/search
+Content-Type: application/json
+X-HKH: local
+
+{"text":"Wanneer opende VV Zeewind het clubhuis?"}

@@ -30,7 +30,7 @@ def postgres(database, trial=False):
     if trial:
         sql = sql.replace("c.relname, c.relkind", "n.nspname||'_'||c.relname, c.relkind")
         sql = sql.replace("t.relname,", "(SELECT nspname FROM pg_namespace WHERE oid=t.relnamespace)||'_'||t.relname,")
-        sql = sql.replace("'archive'", "'graph','summary'").replace("IN ('r','v')", "= 'r'")
+        sql = sql.replace("'archive'", "'graph','summary','vector'").replace("IN ('r','v')", "= 'r'")
     cmd = ["docker", "compose", "exec", "-T", "database", "psql", "-XAt",
            "-U", "proeftuin", "-d", database, "-v", "ON_ERROR_STOP=1", "-c", sql]
     rows = subprocess.check_output(cmd, text=True).splitlines()
@@ -39,8 +39,8 @@ def postgres(database, trial=False):
         owner, name, kind, columns, keys, views = json.loads(row)
         result[name] = (owner, kind, columns, keys or [], views or [])
     if trial:
-        if len(result) != 14 or "summary_run" not in result:
-            raise ValueError("Verwacht de 14 proeftabellen vanaf V5")
+        if len(result) != 16 or "summary_run" not in result:
+            raise ValueError("Verwacht de 16 proeftabellen vanaf V7")
         return result
     if {r[0] for r in result.values()} != OWNERS or "article_reading" not in result:
         raise ValueError("Gebruik een database met alle modules vanaf Flyway V20")
@@ -71,7 +71,7 @@ def box(name, table, trial=False):
     title = name
     if name.startswith(owner + "_") and trial:
         title = name[len(owner)+1:]
-        color = {"graph":"#a03d25","summary":"#913660","extraction":"#314e85","ontology":"#785419"}.get(owner,color)
+        color = {"vector":"#695188","graph":"#a03d25","summary":"#913660","extraction":"#314e85","ontology":"#785419"}.get(owner,color)
     label = "VIEW" if kind == "v" else owner
     rows = [f'<TR><TD COLSPAN="3" BGCOLOR="{color}"><FONT COLOR="white"><B>{title}</B> - {label}</FONT></TD></TR>']
     for i, (field, datatype, required) in enumerate(columns, 1):

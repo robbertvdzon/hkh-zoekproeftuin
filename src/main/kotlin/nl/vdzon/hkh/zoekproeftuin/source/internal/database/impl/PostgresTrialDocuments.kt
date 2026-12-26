@@ -77,7 +77,7 @@ internal class PostgresTrialDocuments(private val db: JdbcTemplate) : TrialDocum
         ORDER BY r.collection, r.number LIMIT 100 OFFSET ?
     """, reader, query, offset)
 
-    private companion object {
+    companion object {
         val publicText = "concat_ws(' ', " + TrialColumns.publicNames.joinToString { "d.$it" } + ")"
         // Een letter aan het einde van een veld mag geen clubnaam vormen met het volgende veld.
         val searchText = "concat_ws(chr(31), " + TrialColumns.publicNames.joinToString { "d.$it" } + ")"
