@@ -17,10 +17,10 @@ def merge(a,b):
     return sorted(scores,key=lambda d:(-scores[d],d))[:50]
 
 
-def queries():
-    for row in load_search():
+def queries(folder=FOLDER, search_folder=TRIAL):
+    for row in load_search(search_folder):
         n = row['id']+1
-        data = read(FOLDER/f'b{n}.json')
+        data = read(folder/f'b{n}.json')
         a = row['ranks']
         b = {r['method']:[hit['documentId'] for hit in r['hits']] for r in data['rankings']}
         c = {m:merge(a[m],b[m]) for m in METHODS}

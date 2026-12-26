@@ -25,12 +25,12 @@ def ranks_without(routes, skip):
     return sorted(points, key=lambda doc: (-points[doc], doc))[:50]
 
 
-def load_search():
-    lines = (TRIAL/'questions').read_text().splitlines()
+def load_search(folder=TRIAL):
+    lines = (folder/'questions').read_text().splitlines()
     assert len(lines) == 100
     for i, line in enumerate(lines):
         group, question, target = line.split('|')
-        record = read(TRIAL/f'result{i}.json')
+        record = read(folder/f'result{i}.json')
         assert not any(route['issue'] for route in record['rankings'])
         ranks = {route['method']: [hit['documentId'] for hit in route['hits']] for route in record['rankings']}
         assert ranks_without(ranks, None) == ranks['combined']
@@ -38,7 +38,7 @@ def load_search():
         choices['vector3'] = ranks['vector'][:3]
         choices['union'] = list(dict.fromkeys(choices['filter'] + choices['vector3']))
         yield dict(id=i, group=group, question=question, target=int(target) if target else None,
-                   ranks=ranks, choices=choices, ms=record['durationMs'], vector=read(TRIAL/f'q{i}.json'))
+                   ranks=ranks, choices=choices, ms=record['durationMs'], vector=read(folder/f'q{i}.json'))
 
 
 def add_labels(row):
