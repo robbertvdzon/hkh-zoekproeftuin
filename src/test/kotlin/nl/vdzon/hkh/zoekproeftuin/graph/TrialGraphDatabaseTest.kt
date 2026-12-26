@@ -1,0 +1,79 @@
+package nl.vdzon.hkh.zoekproeftuin.graph
+
+import nl.vdzon.hkh.zoekproeftuin.extraction.TrialFacts
+import nl.vdzon.hkh.zoekproeftuin.extraction.model.*
+import nl.vdzon.hkh.zoekproeftuin.graph.internal.TrialGraphService
+import nl.vdzon.hkh.zoekproeftuin.graph.internal.database.impl.PostgresGraphRepository
+import nl.vdzon.hkh.zoekproeftuin.graph.model.*
+import org.flywaydb.core.Flyway
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable
+import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.datasource.DataSourceTransactionManager
+import org.springframework.jdbc.datasource.DriverManagerDataSource
+import org.springframework.transaction.support.TransactionTemplate
+
+/** Alleen op de lege, aparte hkh_trial_graph_test database. Alle toegevoegde gegevens rollen terug. */
+@EnabledIfEnvironmentVariable(named = "HKH_TRIAL_GRAPH_TEST", matches = "true")
+class TrialGraphDatabaseTest {
+    private val data = DriverManagerDataSource(
+        "jdbc:postgresql://127.0.0.1:54330/hkh_trial_graph_test", "proeftuin", "local-only"
+    )
+    private val db = JdbcTemplate(data)
+    private val source = object : TrialFacts {
+        var facts = (1L..3L).map { id ->
+            GraphFact(id, id, "R025", "Lid van de vereniging", listOf(
+                GraphParticipant(id, "E358", "Noor", "lid"),
+                GraphParticipant(id + 10, "E511", "VV ’20", "vereniging")
+            ))
+        }
+
+        override fun graphInput() = facts
+        override fun search(query: String) = emptyList<ReadingHit>()
+    }
+
+    @Test
+    fun `beoordelingen overleven een herbouw en verouderde bronnen verdwijnen uit de projectie`() {
+        Flyway.configure().locations("classpath:trial").dataSource(data).load().migrate()
+        TransactionTemplate(DataSourceTransactionManager(data)).executeWithoutResult { tx ->
+            tx.setRollbackOnly()
+            fixtures()
+            val graph = TrialGraphService(source, PostgresGraphRepository(db))
+            assertEquals(GraphBuild(6, 3, 4), graph.rebuild())
+            assertEquals(3, graph.search(GraphQuery("VV20")).size)
+            val same = graph.explore(2)!!.candidates.single()
+            val other = graph.explore(3)!!.candidates.single()
+            graph.decide(same.id, GraphDecision("bevestigd", "Zelfde geboortedatum en adres"))
+            graph.decide(other.id, GraphDecision("afgewezen", "Tegenstrijdige geboortedata"))
+            assertNull(graph.decide(same.id, GraphDecision("bevestigd", "Vervallen")))
+            assertEquals(GraphBuild(5, 3, 2), graph.rebuild())
+            assertEquals(2, graph.explore(1)!!.sources.size)
+            assertEquals(2, graph.explore(1)!!.links.size)
+            assertTrue(graph.explore(3)!!.candidates.isEmpty())
+            source.facts = source.facts.take(2)
+            assertEquals(GraphBuild(3, 2, 1), graph.rebuild())
+            assertNull(graph.explore(3))
+            source.facts = emptyList()
+            assertEquals(GraphBuild(0, 0, 0), graph.rebuild())
+        }
+    }
+
+    private fun fixtures() {
+        db.execute("""
+            insert into source.record(id,collection,number) select i,'test',i::text from generate_series(1,3) i;
+            insert into source.document(id,record_id,version,origin,metadata_hash,raw_header,raw_line)
+                select id,id,1,'test','test','test','test' from source.record;
+            insert into extraction.run(id,document_id,method,model,prompt_version,catalog_version,status,input_snapshot)
+                overriding system value select id,id,'test','test','test','test','gekozen','{}' from source.record;
+            insert into extraction.entity(id,document_id,run_id,type_id,name,confidence,proof_status,passages,source_key)
+                overriding system value
+                select id+delta,id,id,code,label,'hoog','volledig','[]',code from source.record
+                cross join (values(0,'E358','Noor'),(10,'E511','VV ’20')) v(delta,code,label);
+            insert into extraction.claim(id,document_id,run_id,type_id,description,modality,confidence,passages,
+                                         kind,proof_status,source_key,status)
+                overriding system value select id,id,id,'R025','Lid','gesteld','hoog','[]','relatie',
+                                              'volledig','f1','aanvaard' from source.record
+        """)
+    }
+}

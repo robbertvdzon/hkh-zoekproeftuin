@@ -1,0 +1,24 @@
+package nl.vdzon.hkh.zoekproeftuin.graph.internal.database
+
+import nl.vdzon.hkh.zoekproeftuin.graph.internal.database.model.*
+import nl.vdzon.hkh.zoekproeftuin.graph.model.*
+
+internal interface GraphRepository {
+    /** Serialiseer schrijvers tot het einde van de transactie. Lezers zien de vorige complete graph. */
+    fun lock()
+
+    /** Activeer alleen de huidige entiteiten, met behoud van eerdere handmatige beoordelingen. */
+    fun refresh(identities: List<LocalIdentity>)
+
+    /** Eén bevestigde knoop per actuele entiteit. */
+    fun assignments(): Map<Long, Long>
+
+    /** Vervang de afgeleide verbindingen en lever totalen over de hele graph. */
+    fun replaceConnections(rows: List<ConnectionRow>): GraphBuild
+
+    /** Leg een keuze vast voor een nog open kandidaat. False als de kandidaat niet actueel is. */
+    fun decide(matchId: Long, decision: GraphDecision): Boolean
+
+    fun search(query: GraphQuery): List<GraphNode>
+    fun explore(nodeId: Long): GraphView?
+}

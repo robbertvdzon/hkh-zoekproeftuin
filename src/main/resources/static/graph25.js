@@ -1,0 +1,206 @@
+const $ = selector => document.querySelector(selector)
+const api = '/api/trial/graph'
+const size = 12
+const perPage = 6
+let names = {}
+let request
+let message = ''
+
+function make(tag, text) {
+  const item = document.createElement(tag)
+  item.textContent = text
+  return item
+}
+
+function link(text, href) {
+  const a = make('a', text)
+  a.href = href
+  return a
+}
+
+function record(table, id, key = 'id') {
+  return link(table + ' ' + id, '/tabellen.html#' + new URLSearchParams({ table, field: key, value: id }))
+}
+
+function address(changes) {
+  const params = new URLSearchParams(location.hash.slice(1))
+  for (const [k,v] of Object.entries(changes)) params.set(k, v)
+  return '#' + params
+}
+
+function nodeUrl(id) {
+  return address({ node: id })
+}
+
+async function get(path, options) {
+  const response = await fetch(api + path, options)
+  if (response.status === 404) throw Error('Deze knoop is niet meer actief. Kies een zoekresultaat.')
+  if (response.status === 409) throw Error('Deze kandidaat is intussen vervallen. Vernieuw de pagina.')
+  if (!response.ok) throw Error('De aanvraag is mislukt. Controleer het lokale log.')
+  return response.json()
+}
+
+function errorMessage(e) {
+  if (e.name !== 'AbortError') $('[role=status]').textContent = e.message
+}
+
+async function update(path, decision) {
+  const options = { method: 'POST' }
+  if (decision) {
+    options.headers = { 'Content-Type': 'application/json' }
+    options.body = JSON.stringify(decision)
+  }
+  $('#build').disabled = true
+  $('[role=status]').textContent = 'Graph wordt opgebouwd…'
+  try {
+    const result = await get(path, options)
+    message = result.nodes + ' knopen · ' + result.connections + ' verbindingen · ' + result.candidates + ' kandidaten'
+    history.replaceState(null, '', address({ node: '', offset: 0 }))
+    await load()
+  } catch (e) {
+    errorMessage(e)
+  } finally {
+    $('#build').disabled = false
+  }
+}
+
+function review(candidate) {
+  const card = make('article', '')
+  card.append(make('p', candidate.reason), record('extraction.entity', candidate.entityId),
+    link('Lokale knoop ' + candidate.entityId, nodeUrl(candidate.entityId)),
+    link('Voorgestelde knoop ' + candidate.target.id, nodeUrl(candidate.target.id)))
+  const form = make('form', '')
+  form.className = 'controls'
+  const input = document.createElement('input')
+  input.placeholder = 'Waarom hoort deze vermelding wel of niet bij de knoop?'
+  input.required = true
+  input.onkeydown = event => {
+    if (event.key === 'Enter') event.preventDefault()
+  }
+  input.maxLength = 500
+  input.pattern = '.*\\S.*'
+  const reject = make('button', 'Afwijzen')
+  const confirmMatch = make('button', 'Bevestigen')
+  form.append(input, reject, confirmMatch)
+  form.onsubmit = async event => {
+    event.preventDefault()
+    if (!event.submitter || $('#build').disabled) return
+    const decision = event.submitter === confirmMatch ? 'bevestigd' : 'afgewezen'
+    await update('/matches/' + candidate.id, { decision, reason: input.value.trim() })
+  }
+  card.append(form)
+  return card
+}
+
+function svg(tag, attributes, text = '') {
+  const item = document.createElementNS('http://www.w3.org/2000/svg', tag)
+  for (const [key, value] of Object.entries(attributes)) item.setAttribute(key, value)
+  item.textContent = text
+  return item
+}
+
+function box(node, x, y, focus) {
+  const item = svg(focus ? 'g' : 'a', focus ? {} : {href: nodeUrl(node.id)})
+  const title = node.label + ' · ' + (names[node.typeId] || node.typeId) + ' #' + node.id
+  item.append(svg('title', {}, title))
+  item.append(svg('rect', { x, y:y-34, width:246, height:68, rx:8, fill:focus?'#00675e':'#f1f6ef', stroke:'#00675e' }))
+  const attrs = { x:x+123, 'text-anchor':'middle', fill:focus?'white':'#132d31' }
+  const lines = [node.label, (names[node.typeId] || node.typeId) + ' #' + node.id]
+  lines.forEach((text, i) => item.append(svg('text', { ...attrs, y:y-4+i*23 }, text.length>23 ? text.slice(0,22)+'…' : text)))
+  return item
+}
+
+function draw(node, links) {
+  const canvas = $('svg')
+  const height = Math.max(100, 92 * links.length)
+  canvas.setAttribute('viewBox', '0 0 820 ' + height)
+  const arrow = svg('marker', {id:'arrow', viewBox:'0 0 10 10', refX:10, refY:5, markerWidth:6, markerHeight:6, orient:'auto-start-reverse'})
+  arrow.append(svg('path', {d:'M0 0 L10 5 L0 10 Z', fill:'#a03d25'}))
+  canvas.replaceChildren(arrow)
+  links.forEach((edge,i) => {
+    const outgoing = edge.origin.id === node.id
+    const y = 46 + 92*i
+    const line = svg('path', {d:'M248 ' + height/2 + ' C300 ' + height/2 + ' 302 ' + y + ' 348 ' + y + ' H572', fill:'none',stroke:'#a03d25','stroke-width':2})
+    if (edge.directed) line.setAttribute(outgoing?'marker-end':'marker-start','url(#arrow)')
+    const label = names[edge.typeId] || edge.typeId
+    canvas.append(line, svg('text', {x:460,y:y-8,fill:'#a03d25','text-anchor':'middle'}, label.length>21?edge.typeId:label),
+      box(outgoing?edge.destination:edge.origin,572,y,false))
+  })
+  canvas.append(box(node,2,height/2,true))
+}
+
+function evidence(edge) {
+  const card = make('article','')
+  const relation = names[edge.typeId] || edge.typeId
+  const arrow = edge.directed ? ' → ' : ' — '
+  card.append(make('strong',edge.origin.label + arrow + relation + arrow + edge.destination.label),
+    make('p', edge.description), record('extraction.claim', edge.claimId),
+    record('source.document', edge.documentId), record('extraction.participant', edge.claimId, 'claim_id'))
+  return card
+}
+
+function showPage(view, start) {
+  const links = view.links.slice(start, start + perPage)
+  draw(view.node, links)
+  $('#proof').replaceChildren(...links.map(evidence))
+  $('#count').textContent = links.length
+    ? (start+1)+'–'+(start+links.length)+' van '+view.links.length+'. Klik op een buur. Een lijn zonder pijl geeft geen richting aan.'
+    : 'Geen verbinding met een tweede knoop. Bekijk de beweringen via de bronverwijzingen.'
+  $('#pager').hidden = view.links.length <= perPage
+  $('#earlier').disabled = start === 0
+  $('#later').disabled = start + perPage >= view.links.length
+  $('#earlier').onclick = () => showPage(view,start-perPage)
+  $('#later').onclick = () => showPage(view,start+perPage)
+}
+
+function render(view) {
+  $('#detail').hidden = false
+  $('h2').textContent = view.node.label + ' · #' + view.node.id
+  $('#sources').replaceChildren()
+  for (const source of view.sources) {
+    const line = make('p', '')
+    line.append(record('source.document',source.documentId),' · ',record('extraction.entity',source.entityId),
+      ' · ',record('extraction.claim',source.claimId),' · ', record('extraction.participant',source.entityId,'entity_id'),
+      make('small',source.reason))
+    $('#sources').append(line)
+  }
+  showPage(view, 0)
+  $('#review').hidden = !view.candidates.length
+  $('#candidates').replaceChildren(...view.candidates.map(review))
+}
+
+async function load() {
+  request?.abort()
+  request = new AbortController()
+  const options = {signal:request.signal}
+  const params = new URLSearchParams(location.hash.slice(1))
+  const q = params.get('q') || ''
+  const offset = Math.max(0, parseInt(params.get('offset')) || 0)
+  $('#q').value = q
+  $('#detail').hidden = true
+  $('[role=status]').textContent = message
+  message = ''
+  const results = await get('?' + new URLSearchParams({q,offset,limit:size+1}), options)
+  const focus = Number(params.get('node')) || results[0]?.id
+  $('#results').replaceChildren()
+  for (const node of results.slice(0,size)) {
+    const entry = link(node.label,nodeUrl(node.id))
+    entry.append(make('small',(names[node.typeId] || node.typeId) + ' · #' + node.id))
+    if (node.id === focus) entry.setAttribute('aria-current','true')
+    $('#results').append(entry)
+  }
+  if (!results.length) $('#results').textContent = 'Geen resultaten. Controleer de zoekterm of bouw de graph opnieuw op.'
+  $('#prev').disabled = !offset
+  $('#next').disabled = results.length <= size
+  $('#prev').onclick = () => { location.hash = address({offset:Math.max(0,offset-size),node:''}) }
+  $('#next').onclick = () => { location.hash = address({offset:offset+size,node:''}) }
+  if (focus) render(await get('/nodes/'+focus,options))
+}
+
+$('#build').onclick = () => update('/rebuild')
+$('#search').onsubmit = event => {
+  event.preventDefault()
+  location.hash = address({q:$('#q').value.trim(),offset:0,node:''})
+}
+window.addEventListener('hashchange', () => load().catch(errorMessage))
+get('/types').then(types => { names = types; return load() }).catch(errorMessage)

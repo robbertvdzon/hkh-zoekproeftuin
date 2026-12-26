@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Verbanden verkennen · HKH</title>
+<link rel="stylesheet" href="graph25.css">
+<header>
+  <a href="/proeftuin.html">← Proeftuin</a>
+  <strong>HKH / KNOWLEDGE GRAPH</strong>
+  <a href="/tabellen.html#table=graph.connection">Verbindingen in tabel</a>
+  <button id="build">Graph opnieuw opbouwen</button>
+</header>
+<h1>Verbanden verkennen</h1>
+<p>Voorlopige aanwijzingen uit de laatste handmatige opbouw. Controleer altijd de oorspronkelijke tekst.</p>
+<p role="status"></p>
+<main>
+  <aside>
+    <form id="search"><label for="q">Naam of deel van een naam</label>
+      <div><input id="q" type="search" maxlength="200" placeholder="Bijvoorbeeld ADO ’20"><button>Zoek</button></div>
+    </form>
+    <nav id="results" aria-label="Zoekresultaten"></nav>
+    <footer><button id="prev">Vorige</button><button id="next">Volgende</button></footer>
+  </aside>
+  <section id="detail" hidden>
+    <h2></h2>
+    <div id="sources"></div>
+    <h3>Verbindingen</h3>
+    <p id="count"></p>
+    <svg aria-label="Navigeer naar een buur door op de naam te klikken" role="group"></svg>
+    <footer id="pager"><button id="earlier">Vorige verbindingen</button><button id="later">Volgende verbindingen</button></footer>
+    <div id="proof"></div>
+    <h3 id="review">Mogelijk dezelfde identiteit</h3>
+    <div id="candidates"></div>
+  </section>
+</main>
+<script src="graph25.js"></script>
+</html>
