@@ -546,3 +546,13 @@ sqlite3 -readonly prive/p18/archief.sqlite "select key,subject,predicate,object,
 ```
 
 De tekenposities gelden voor `sources.source` en tellen Unicode-codepunten vanaf nul, exclusief de eindpositie. `sources.header` verklaart de velden. De mappen bij `runs.original`, `selection` en `review` bevatten de invoer en modeluitvoer. Houd daarom de privéwerkmap bij elkaar. De onbewerkte gegevens en lokale hulpmiddelen staan buiten Git.
+
+### Voortgang per collectie
+
+De lokale verwerking van proef 18 gebruikt maximaal zeven gelijktijdige Terra-lezers, één per collectie. Ieder heeft een eigen werkvoorraad en kan doorgaan als een andere collectie een lang artikel verwerkt. De lezers delen hetzelfde abonnement. Bij een herstart blijven opgeslagen bronnen en voorstellen die op beoordeling door Astra wachten buiten de werkvoorraad.
+
+Deze query toont per collectie het aantal opgeslagen bronnen en hoeveel er nog ontbreken, inclusief de bronnen die op een beoordeling wachten. Een opgeslagen bron kan ook een gemotiveerde onthouding bevatten.
+
+```sh
+sqlite3 -readonly prive/p18/archief.sqlite "select collection, count(r.key) as opgeslagen, count(*)-count(r.key) as open, max(r.stamp) as laatste_opslag from sources left join runs r using(key) group by collection order by collection"
+```
