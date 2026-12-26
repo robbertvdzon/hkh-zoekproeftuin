@@ -6,6 +6,18 @@ We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en hist
 
 De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/#module-3) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De oorspronkelijke graph blijft apart. De nieuwe app koppelt nog geen personen tussen bronnen.
 
+## Praktijkvraag en bewijzen
+
+[De geschiedenis van ADO’20](ARTIKELEN.md) is de vaste praktijkvraag voor bronselectie en artikelgeneratie. We willen zowel overzichtsbronnen als losse, verrassende details terugvinden.
+
+[Proef 17](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef17.html) is een eenmalige proef buiten de app. Op de onderzoeksmachine staat de lokale viewer in `prive/p17/feiten.html`. Kies de lezing en de bron, bekijk de bewijsfragmenten en open de oorspronkelijke invoer. De bestanden bevatten brongegevens en blijven buiten Git. De app op poort 8097 gebruikt deze bestanden nog niet.
+
+De lokale `feiten.jsonl` bevat één zelfstandig record per bron met beide lezingen. In `feiten.sqlite` bevat `source.json` het volledige record. De view `evidence_view` geeft één rij per koppeling van bewering en bewijs. Tel bij meerdere fragmenten de afzonderlijke beweringen via hun unieke ID.
+
+```sh
+sqlite3 -readonly prive/p17/feiten.sqlite "select collection, support, count(distinct id) from evidence_view where round=2 group by collection, support"
+```
+
 ## Starten
 
 Gebruik JDK 21, Maven en Docker Compose. De tests werken zonder draaiende database.

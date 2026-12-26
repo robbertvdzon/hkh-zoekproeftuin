@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Van bewering naar bewijs · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main {max-width:980px;margin:2.5rem auto 5rem}
+    h1 {font-size:3rem}
+    h2 {font-size:1.9rem}
+    p {max-width:800px}
+    th,td {padding:.6rem}
+    tr>:first-child {text-align:left}
+    tbody tr:nth-child(odd) {background:#fffdf8}
+    strong {color:var(--teal)}
+  </style>
+</head>
+<body>
+<header><a href="index.html">HKH-zoekproeftuin</a><a href="index.html#proef-17">Onderzoekslogboek ↗</a></header>
+<main>
+  <small>Proef 17 · 26 december 2026 · Twee lezingen van 14 bronnen</small>
+  <h1>Hoe zeker is een historisch feit?</h1>
+  <p class="lead">Bij de tweede lezing gaf Terra alle 69 beweringen een hoge zekerheid. Bij controle kregen er 11 een middelmatige en 2 een lage beoordeling. Alle citaten waren wel letterlijk terug te vinden.</p>
+  <p>Bij de eerste lezing kreeg verwoesting tijdens een conflict twee keer het type <em>Sloop</em>. Dat veronderstelt te veel over hoe het gebouw verdween. Met expliciete instructies om de precieze betekenis van het type te controleren verdwenen beide toekenningen. Een wél beschreven sloop bleef staan.</p>
+  <h2>Wat veranderde bij de tweede lezing?</h2>
+  <table>
+    <thead><tr><th>Wat is geteld?</th><th>Eerste lezing</th><th>Herhaling</th></tr></thead>
+    <tbody>
+      <tr><td>Relaties</td><td>34</td><td>38</td></tr>
+      <tr><td>Gebeurtenissen</td><td>26</td><td>28</td></tr>
+      <tr><td>Losse objectbeschrijvingen</td><td>3</td><td>3</td></tr>
+      <tr><td>Beweringen in totaal</td><td>63</td><td>69</td></tr>
+      <tr><td>Door Terra als hoog beoordeeld</td><td>58</td><td>69</td></tr>
+      <tr><td>Koppelingen met bewijsfragmenten</td><td>131</td><td>129</td></tr>
+      <tr><td>Verschillende fragmenten binnen hun bron</td><td>83</td><td>80</td></tr>
+    </tbody>
+  </table>
+  <p>Meerdere fragmenten kunnen één bewering ondersteunen. Hetzelfde citaat kan bij meer beweringen horen. Ook kunnen een gebeurtenis en een relatie dezelfde historische informatie bevatten. Meer regels betekenen dus niet automatisch meer kennis.</p>
+  <h2>Waar bleef twijfel bestaan?</h2>
+  <p>In de tweede lezing toetste ik de koppeling tussen bewering en bewijs. Soms werd een gebouw als exacte vindplaats opgevoerd terwijl het vooral een herkenningspunt was. Een rusthuis kreeg zonder voldoende onderbouwing het specifiekere type verpleeghuis.</p>
+  <table>
+    <thead><tr><th>Twee bronnen per collectie</th><th>Relaties</th><th>Gebeurtenissen</th><th>Losse objecten</th><th>Bijgesteld</th></tr></thead>
+    <tbody>
+      <tr><td>Bidprentjes</td><td>3</td><td>4</td><td>0</td><td>0</td></tr>
+      <tr><td>Beeldbank</td><td>6</td><td>2</td><td>0</td><td>1</td></tr>
+      <tr><td>Objecten</td><td>0</td><td>0</td><td>3</td><td>0</td></tr>
+      <tr><td>Bibliotheek</td><td>3</td><td>2</td><td>0</td><td>0</td></tr>
+      <tr><td>Artikelen</td><td>15</td><td>19</td><td>0</td><td>9</td></tr>
+      <tr><td>Archief</td><td>6</td><td>0</td><td>0</td><td>3</td></tr>
+      <tr><td>Transcripties</td><td>5</td><td>1</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <p><strong>56 hoog, 11 middel, 2 laag.</strong> Dit oordeel gaat over de steun in de aangehaalde bron. De historische juistheid is niet onafhankelijk vastgesteld. Een hoge score is geen publicatiebesluit. De controle is door AI uitgevoerd.</p>
+  <h2>Wanneer keek Astra mee?</h2>
+  <p>Terra werkte met de 580 typen uit <a href="proef16.html">proef 16</a>, 31 gebeurtenissen en 33 relaties. In beide lezingen kwam hetzelfde nieuwe type uit één bron. Astra accepteerde <em>Kaasschaaf</em> vanwege het verschil in functie met de schaaf voor houtbewerking. We hergebruikten die beslissing bij de herhaling. Er was geen afwijzing. De route waarbij Astra na een afwijzing de hele bron opnieuw verwerkt, is dus nog niet getest.</p>
+  <p>Een controle op nieuwe typen alleen had de verkeerde interpretaties bij bekende typen gemist. Daarom willen we ook controleren of een citaat het gekozen type, de betrokkenen, de datum en de plaats samen ondersteunt.</p>
+  <h2>Wat bewaren we voor later?</h2>
+  <details open><summary>Van bewering terug naar de bron</summary>
+    <p>De lokale export bevat per bron de collectie, het bronnummer, de versie, de beschikbare metadata en tekst. Elk bewijsfragment heeft een letterlijk citaat, omliggende tekst en tekenposities binnen die invoer. Bij catalogusvelden bewaren we het veldnummer en label.</p>
+    <p>Per lezing blijven de modeluitvoer, instructies, typenlijst, deelnemers, relatie of gebeurtenis, datering, zekerheid met reden en latere beoordeling apart beschikbaar. De twee lezingen zijn lokaal ingelezen in SQLite. Alle 260 bewijsverwijzingen leverden op de opgeslagen posities exact het juiste fragment op. De bronrecords konden ongewijzigd worden teruggelezen.</p>
+  </details>
+  <details><summary>Wat kan deze proef nog niet aantonen?</summary>
+    <p>De 14 bronnen zijn gericht gekozen, waaronder lange artikelen en eerdere typevoorstellen. We lazen alle beschikbare openbare metadata en de zes beschikbare documentteksten integraal. Originele scans en foto's zijn niet visueel beoordeeld. OCR en de bronlevering kunnen hiaten bevatten. Pagina's, datums en identiteiten kunnen nog onzeker zijn.</p>
+    <p>De instructie is aangepast op basis van de eerste resultaten. We weten nog niet of de verbetering zich herhaalt bij andere bronnen of hoeveel relevante feiten ontbreken. De Codex-subagents gebruikten het abonnement. Er waren geen afzonderlijke API-kosten. Het tokenverbruik per bron is onbekend.</p>
+  </details>
+  <h2>Van feiten naar een artikel</h2>
+  <p>Een geschiedenis van ADO’20 vraagt om bronnen die de grote lijn vertellen en om een bron met één verrassend detail. Herhalingen van hetzelfde feit mogen een bron geen extra gewicht geven. In de <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/ARTIKELEN.md">praktijkvraag over ADO’20</a> staat hoe we die selectie later willen toetsen.</p>
+</main>
+</body>
+</html>

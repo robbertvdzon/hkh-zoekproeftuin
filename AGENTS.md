@@ -24,6 +24,10 @@
 - Declareer per module expliciete `allowedDependencies` in `src/main/java/.../package-info.java`, zonder wildcards. Werk de verwachte modules en toegestane domeintypen bij in `ModulithArchitectureTest` en `ModuleApiConventionTest`. Bewaak ook de werkelijk gecompileerde metadata.
 - Voeg tests toe voor gedrag en foutgevallen. Voer `mvn clean verify` uit en controleer database- en UI-wijzigingen ook met een lokale proef. Behoud de tag `module-3-baseline` als referentie.
 
+## Historische artikelen
+
+Lees bij wijzigingen aan feitextractie, bewijsopslag, bronselectie en artikelgeneratie de [praktijkvraag over ADO’20](ARTIKELEN.md). Bewaar de mogelijkheid om naast bronnen met veel verschillende feiten ook een bron met één verrassend, goed onderbouwd detail te selecteren.
+
 ## Onderzoek en logging
 
 - Lever bij iedere nieuwe opslagvorm meteen een manier om alle gegevens te bekijken en te bevragen. Houd SQL-voorbeelden, lokale tools en de graphviewer bruikbaar bij schemawijzigingen. Toon bij relaties richting, bron, bewijs en onzekerheid. Een afgeleide bewering is geen oorspronkelijke bron.
