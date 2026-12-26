@@ -48,7 +48,7 @@ function showPhase(key) {
   showProposals()
 }
 
-for (const [key,label] of [['proef','Steekproef'],['rest','Overige bronnen']]) {
+for (const [key,label] of [['proef','Steekproef'],['rest','Vervolggroep']]) {
   if (!proef16[key]) continue
   const button = document.createElement('button')
   button.textContent = label + ' · ' + number(proef16[key].total)
@@ -60,8 +60,8 @@ const hits = proef16.proef.groups.reduce((sum,row) => sum + row[6],0)
 element('anchors').textContent = 'In 70 proefbronnen koos ik per bron één verwacht type. Terra vond dat ' +
   hits + ' keer terug. In de beeldbank ontbraken bijvoorbeeld Weg, Woning en Bos.'
 element('follow').textContent = proef16.rest
-  ? 'De overige 23.404 bronnen zijn apart geteld. Hieronder vallen ook lege of summier beschreven records. De percentages van beide rondes zijn daardoor niet rechtstreeks vergelijkbaar.'
-  : 'De controle van de overige 23.404 bronnen loopt. De cijfers hierboven gaan alleen over de steekproef.'
+  ? 'We zijn na 4.195 extra bronnen gestopt om feitextractie te testen. Het vervolg bevat alle resterende bidprentjes en objecten, 600 bibliotheekrecords, 100 artikelen en 700 transcripties. Ook summiere records tellen mee. De twee groepen zijn daardoor niet rechtstreeks vergelijkbaar.'
+  : ''
 element('status').onchange = showProposals
 element('query').oninput = showProposals
 showPhase(phase)
