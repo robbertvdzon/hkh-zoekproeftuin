@@ -1,5 +1,6 @@
 const {cols, rows} = inventaris;
 const collection = document.querySelector('#collection');
+const search = document.querySelector('#search');
 const buttons = document.querySelectorAll('[data-kind]');
 const format = value => value.toLocaleString('nl-NL');
 const sum = values => values.reduce((total, value) => total + value, 0);
@@ -17,13 +18,22 @@ function showTypes() {
   const results = document.querySelector('#results');
   results.replaceChildren();
   const matches = [];
-  for (const [category, name, aliases, counts, known] of rows) {
+  const query = search.value.trim().toLowerCase();
+  for (const [category, name, aliases, counts, known, inverse] of rows) {
     if (category !== kind) continue;
+    if (![name, ...aliases, ...inverse].some(term => term.toLowerCase().includes(query))) continue;
     const count = index < 0 ? sum(counts) : counts[index];
-    if (count) matches.push([name, aliases.join(', ') || '—', known ? 'Startlijst' : 'Voorstel', count]);
+    if (count) matches.push([name, aliases.join(', ') || '—', known ? 'Startlijst' : 'Voorstel', count, inverse]);
   }
   matches.sort((a, b) => b[3] - a[3] || a[0].localeCompare(b[0], 'nl'));
-  for (const match of matches) appendRow(results, match);
+  for (const match of matches) {
+    appendRow(results, match.slice(0, 4));
+    if (match[4].length) {
+      const note = document.createElement('span');
+      note.textContent = 'Omgekeerd · ' + match[4].join(', ');
+      results.lastElementChild.cells[1].append(note);
+    }
+  }
   const proposals = matches.filter(row => row[2] === 'Voorstel').length;
   document.querySelector('#summary').textContent = `${matches.length} typen · ${proposals} nieuwe voorstellen`;
 }
@@ -38,9 +48,11 @@ document.querySelector('#progress').textContent =
   `${format(reviewed)} van ${format(total)} records bekeken · ${rows.length} verschillende typen`;
 for (const button of buttons) {
   button.onclick = () => {
+    search.value = '';
     for (const tab of buttons) tab.setAttribute('aria-pressed', String(tab === button));
     showTypes();
   };
 }
 collection.onchange = showTypes;
+search.oninput = showTypes;
 showTypes();

@@ -15,6 +15,8 @@
     button[aria-pressed=true] {color:white;background:var(--teal)}
     .filters {display:flex;gap:.45em;align-items:center}
     label {margin-left:auto}
+    #search {width:100%;margin-top:1rem;padding:.65rem;box-sizing:border-box;font:inherit;border:1px solid var(--teal)}
+    #results span {display:block;color:var(--teal);font-size:.85rem}
     th,td {padding:.6em}
     tbody tr:nth-child(odd) {background:#fffdf8}
     #typen :is(td,th):nth-child(2) {text-align:left;width:43%}
@@ -40,9 +42,10 @@
     <label for="collection">Collectie</label>
     <select id="collection"><option value="-1">Alle beoordeelde bronnen</option></select>
   </div>
+  <input type="search" id="search" aria-label="Zoek binnen dit tabblad" placeholder="Zoek binnen dit tabblad op type of zoekterm">
   <p id="summary" aria-live="polite"></p>
   <table><thead><tr><th>Type</th><th>Ook zoeken op</th><th>Herkomst</th><th>Bronnen ↓</th></tr></thead><tbody id="results"></tbody></table>
-  <p>De zoektermen helpen bij het terugvinden van varianten. De kolom ‘Herkomst’ vergelijkt de naam met de <a href="startvoorstel.html">119 typen van de startlijst</a>. Een nieuw voorstel vraagt nog beoordeling.</p>
+  <p>Zoektermen omvatten ook specifiekere varianten. Bij relaties geeft ‘Omgekeerd’ aan dat de twee partijen van plaats wisselen. De kolom ‘Herkomst’ vergelijkt de naam met de <a href="startvoorstel.html">119 typen van de startlijst</a>. Een nieuw voorstel vraagt nog beoordeling.</p>
   <h2 id="dekking">Bronnen per collectie</h2>
   <table><thead><tr><th>Collectie</th><th>Totaal</th><th>Waarvan extra</th><th>Met documenttekst</th><th>Pdf zonder tekst</th><th>Bekeken</th><th>Met type</th></tr></thead><tbody id="coverage"></tbody></table>
   <p>De export telt 24.290 records. De aanvullende catalogus bevat 114 extra nummers. Ook lege records blijven in het totaal staan. ‘Bekeken’ telt de records van afgeronde groepen, inclusief lege records. De documentkolommen beschrijven wat beschikbaar is, ook in collecties die nog aan de beurt komen.</p>
