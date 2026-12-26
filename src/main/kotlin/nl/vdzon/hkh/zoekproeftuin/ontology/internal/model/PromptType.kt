@@ -1,6 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal.model
 
 import com.fasterxml.jackson.annotation.JsonInclude
+import nl.vdzon.hkh.zoekproeftuin.ontology.model.ArchiveType
 
 /** Alleen de betekenis en herkenning van een type zijn nodig voor de platte lijst. */
 @JsonInclude(JsonInclude.Include.NON_EMPTY)

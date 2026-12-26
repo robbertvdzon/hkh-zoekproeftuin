@@ -15,6 +15,11 @@ class ModuleApiConventionTest {
     @Test
     fun `alleen interfaces en expliciete domeintypen zijn publiek binnen de modulith`() {
         val domainTypes = setOf(
+            "source.model.SourceQuery", "source.model.SourceContext", "source.model.SourceHit",
+            "extraction.model.ClaimQuery", "extraction.model.Finding", "ontology.model.ArchiveType",
+            "ontology.model.TypeQuery", "extraction.model.PreviewQuery", "extraction.model.Route",
+            "extraction.model.Preview", "codex.model.CodexAnswer", "openai.model.OpenAiAnswer",
+            "openrouter.model.OpenRouterAnswer",
             "archive.model.DocumentEntry", "archive.model.RelatedDocument",
             "archive.model.Inventory", "archive.model.SyncResult", "archive.model.Search",
             "archive.model.Fact", "archive.model.Passage", "archive.model.Document",
@@ -33,11 +38,27 @@ class ModuleApiConventionTest {
     @Test
     fun `repositories hebben een eigen contract en dataklassen staan in model`() {
         classes.filter { it.isAnnotatedWith(Repository::class.java) }.forEach { type ->
-            assertTrue(type.rawInterfaces.any { it.packageName.startsWith(root + ".") }, type.name)
+            assertTrue(type.packageName.endsWith(".internal.database.impl"), type.name)
+            val contracts = type.packageName.removeSuffix(".impl")
+            assertTrue(type.rawInterfaces.any { it.packageName == contracts }, type.name)
         }
         classes.filter { type -> type.methods.any { it.name == "copy" } }.forEach { type ->
             assertTrue(type.packageName.endsWith(".model"), type.name)
         }
+    }
+
+    @Test
+    fun `alle opslageigenaren hebben een publiek zoekcontract en houden JDBC intern`() {
+        val owners = setOf("source", "archive", "ontology", "extraction")
+        for (owner in owners) {
+            assertTrue(classes.any { type ->
+                type.packageName == "$root.$owner" && type.isInterface &&
+                    type.methods.any { it.name == "search" && it.rawParameterTypes.size == 1 }
+            }, owner)
+        }
+        classes.filter { type ->
+            type.directDependenciesFromSelf.any { it.targetClass.packageName.startsWith("org.springframework.jdbc") }
+        }.forEach { assertTrue(it.packageName.endsWith(".internal.database.impl"), it.name) }
     }
 
     @Test

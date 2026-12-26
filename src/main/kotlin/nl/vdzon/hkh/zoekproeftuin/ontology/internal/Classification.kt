@@ -1,9 +1,10 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
-import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.ArchiveType
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.database.TypeRepository
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.FieldHit
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Hit
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Job
-import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.FieldHit
+import nl.vdzon.hkh.zoekproeftuin.ontology.model.ArchiveType
 import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper
 

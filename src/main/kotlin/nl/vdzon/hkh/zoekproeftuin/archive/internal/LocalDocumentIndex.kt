@@ -1,6 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.archive.internal
 
 import nl.vdzon.hkh.zoekproeftuin.archive.DocumentIndex
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.DocumentRepository
 import nl.vdzon.hkh.zoekproeftuin.archive.model.Search
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service

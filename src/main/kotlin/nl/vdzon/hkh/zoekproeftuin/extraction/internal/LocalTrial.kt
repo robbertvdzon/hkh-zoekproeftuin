@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.ClaimStore
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.Proposal
 import nl.vdzon.hkh.zoekproeftuin.source.Archive
 import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord

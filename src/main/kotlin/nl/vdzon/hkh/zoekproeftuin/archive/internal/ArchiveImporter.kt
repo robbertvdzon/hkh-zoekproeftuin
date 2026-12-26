@@ -1,10 +1,13 @@
 package nl.vdzon.hkh.zoekproeftuin.archive.internal
 
-import nl.vdzon.hkh.zoekproeftuin.archive.internal.model.Snapshot
+import java.util.concurrent.locks.ReentrantLock
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.ImportRepository
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.SnapshotReader
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.SnapshotRepository
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.model.Snapshot
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import org.springframework.transaction.support.TransactionTemplate
-import java.util.concurrent.locks.ReentrantLock
 
 @Service
 internal class ArchiveImporter(

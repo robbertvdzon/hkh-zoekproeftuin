@@ -1,0 +1,12 @@
+.tabs, .legend {display:flex;align-items:center;gap:14px}
+.tabs a, #zoom {padding:.42em .9em;border-radius:6px;border:1px solid var(--teal);color:var(--teal);background:transparent;font:600 16px system-ui;text-decoration:none;cursor:pointer}
+.tabs a[aria-current],.tabs a:hover,#zoom:hover {color:white;background:var(--teal)}
+#schema h2 {margin-top:1em;font-size:1.75rem}
+#info {max-width:920px}
+.legend {font-size:15px;margin:16px 0}
+.legend span {margin-right:auto}
+.legend b {color:var(--rust)}
+.canvas {overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px;background:#fffdf8}
+.canvas img {display:block;margin:auto;max-width:100%}
+.canvas .large {max-width:none;min-width:135%}
+#schema li {font:15px/1.9 ui-monospace,monospace}

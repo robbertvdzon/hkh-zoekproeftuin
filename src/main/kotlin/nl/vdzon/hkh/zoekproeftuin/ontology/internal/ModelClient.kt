@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
+import nl.vdzon.hkh.zoekproeftuin.openai.OpenAi
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
@@ -42,24 +43,19 @@ internal interface ModelClient {
 }
 
 @Component
-internal class ProviderClient : ModelClient {
+internal class ProviderClient(private val openAi: OpenAi) : ModelClient {
     private val http = HttpClient.newHttpClient()
-    private val key = System.getenv("OPENAI_API_KEY")
     private val anthropic = System.getenv("PNF_ANTHROPIC_API_KEY")
 
     override fun ready(batchReview: Boolean) =
-        !key.isNullOrBlank() && (!batchReview || !anthropic.isNullOrBlank())
+        openAi.configured() && (!batchReview || !anthropic.isNullOrBlank())
 
     override fun send(model: Model, body: String): String {
-        val provider = if (model == Model.FABLE) {
-            HttpRequest.newBuilder(URI.create("https://api.anthropic.com/v1/messages"))
-                .header("x-api-key", requireNotNull(anthropic))
-                .header("anthropic-version", "2023-06-01")
-        } else {
-            HttpRequest.newBuilder(URI.create("https://api.openai.com/v1/chat/completions"))
-                .header("Authorization","Bearer $key")
-        }
-        val request = provider.header("Content-Type","application/json")
+        if (model != Model.FABLE) return openAi.submit(body)
+        val request = HttpRequest.newBuilder(URI.create("https://api.anthropic.com/v1/messages"))
+            .header("x-api-key", requireNotNull(anthropic))
+            .header("anthropic-version", "2023-06-01")
+            .header("Content-Type","application/json")
             .timeout(Duration.ofMinutes(9))
             .POST(HttpRequest.BodyPublishers.ofString(body)).build()
         val result = http.send(request,HttpResponse.BodyHandlers.ofString())

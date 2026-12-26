@@ -1,10 +1,11 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology.internal
 
-import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.ArchiveType
+import nl.vdzon.hkh.zoekproeftuin.ontology.internal.database.ReviewRepository
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Decision
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Job
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Proposal
 import nl.vdzon.hkh.zoekproeftuin.ontology.internal.model.Verdicts
+import nl.vdzon.hkh.zoekproeftuin.ontology.model.ArchiveType
 import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper
 

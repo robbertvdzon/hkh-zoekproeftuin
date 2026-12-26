@@ -6,6 +6,50 @@ We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en hist
 
 De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/#module-3) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De oorspronkelijke graph blijft apart. De nieuwe app koppelt nog geen personen tussen bronnen.
 
+## Modules en databases
+
+[Zoeken op de huidige site en in de POC](docs/zoeken.html) · [Negen modules](docs/code.html) · [Databaseschema’s](docs/databases.html)
+
+Flyway V14–V17 verplaatst de bestaande tabellen en views naar vier eigen schema’s.
+Stop oude applicatieversies op dezelfde database vóór de eerste start. Die versies
+verwachten de tabellen nog in public. Maak vooraf een lokale back-up. De migratie
+verwerkt geen nieuwe bronnen. Gebruik `tools/sql nieuw` of kwalificeer tabellen
+met hun schema. De oude experimentdatabases blijven onafhankelijk.
+
+| Eigenaar | Publiek zoekcontract | Resultaat |
+| --- | --- | --- |
+| source | PublicSources.search(SourceQuery) | Bronsleutel en titel |
+| extraction | Claims.search(ClaimQuery) | Beweringen uit eerdere proeven met hun lokale context |
+| ontology | Types.search(TypeQuery) | Actieve en voorlopige typen, inclusief aliassen |
+| archive | FactArchive.search(Search) | Feiten met vindplaats uit de SQLite-import |
+
+De graph gebruikt de views van archive via FactArchive. Inspection leest alleen de
+catalogus. Elke eigenaar heeft zijn eigen `internal.database` met contracten,
+`impl` voor JDBC en indien nodig `model` voor opslagtypen.
+
+Genereer na een schemawijziging de diagrammen uit de gemigreerde lokale
+Compose-database en de SQLite-invoer van proef 18. De generator leest alleen structuur.
+
+```sh
+npm install --ignore-scripts --prefix prive/schema @viz-js/viz@3.32.0
+NODE_PATH="$PWD/prive/schema/node_modules" python3 tools/schema.py proeftuin
+```
+
+### Eén openbare catalogustekst proberen
+
+Start de app expliciet met `--hkh.preview.enabled=true`. Stuur naar
+`POST /api/extraction/preview` een JSON-object met `sourceId`, `model` en
+`route`. Gebruik `CODEX` met een model uit je ChatGPT-login. Bij pauze geeft de
+app HTTP 503. Er volgt geen automatische herhaling. De routes `OPENAI` en
+`OPENROUTER` vragen daarnaast `--hkh.preview.paid=true` en respectievelijk
+`OPENAI_API_KEY` of `OPENROUTER_TOKEN`. Die instelling geldt alleen voor deze preview.
+
+De preview controleert maximaal drie voorstellen in de samengestelde openbare
+tekst (veld 0), rapporteert tokens indien beschikbaar en bewaart niets.
+Dit is geen import van volledige documenten met OCR. De oude typenproef gebruikt
+de directe OpenAI-route met haar bestaande budgetbewaking. De losse historische
+Python-proeven in tools blijven buiten de Spring-app.
+
 ## Praktijkvraag en bewijzen
 
 De knowledge graph helpt bij een snel, voorlopig antwoord en bij het vinden van bronnen. Definitieve antwoorden en artikelen baseren we op de oorspronkelijke bronnen, met een vindplaats per historische uitspraak.
@@ -42,7 +86,7 @@ Na de migraties zie je de tabellen voor de bronrecords, analyses, beweringen en 
 grep -F 'query=PLAK-HIER-HET-ID' target/logs/zoekproeftuin.log
 ```
 
-Volg de aanvraag van [filter](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt) via [controller](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/DatabaseController.kt) naar [SQL](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/PostgresDatabaseCatalog.kt). DEBUG toont ook de query. De laatste regel bevat de HTTP-status en totale duur in milliseconden. Maven clean verwijdert deze lokale logs.
+Volg de aanvraag van [filter](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt) via [controller](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/DatabaseController.kt) naar [SQL](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/database/impl/PostgresDatabaseCatalog.kt). DEBUG toont ook de query. De laatste regel bevat de HTTP-status en totale duur in milliseconden. Maven clean verwijdert deze lokale logs.
 
 Stop met Ctrl+C en `docker compose stop`. Het volume blijft bewaard.
 
@@ -90,7 +134,7 @@ De kolom en positie in het veld tellen vanaf nul. Voor de ruwe analyse van één
 
 ```sql
 SELECT r.method, r.version, r.response
-FROM extraction_run r JOIN claim c ON c.run_id = r.id WHERE c.id = 1;
+FROM extraction.extraction_run r JOIN extraction.claim c ON c.run_id = r.id WHERE c.id = 1;
 ```
 
 ## Zelf SQL uitvoeren
@@ -128,7 +172,7 @@ join archive_evidence p on p.document=e.document and p.owner='f'||e.idx
 order by e.document,e.idx,p.seq limit 20;
 ```
 
-Met de lokale Compose-database voert `HKH_ARCHIVE_TEST=true mvn clean verify` ook de integratietest uit. Die gebruikt fictieve gegevens in een tijdelijk schema en draait de transactie terug.
+Met de lokale Compose-database voert `HKH_ARCHIVE_TEST=true mvn clean verify` ook de integratietest uit. Die gebruikt fictieve gegevens in de afzonderlijke testdatabase hkh_modules_test en draait de transactie terug.
 
 ## De bestaande graph verkennen
 
@@ -305,7 +349,7 @@ dat vóór de controle bij een bestaand type werd gevonden. Daarom tonen we beid
 1. [CollectionExtractor](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/collections/CollectionExtractor.kt)
    kiest op collectienaam één van zeven implementaties. Iedere implementatie beschrijft de regels
    voor die collectie. Bekijk bijvoorbeeld de [transcripties](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/collections/TranscriptieExtractor.kt).
-2. [PublicSourceReader](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/PublicSourceReader.kt)
+2. [PostgresSourceRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresSourceRepository.kt)
    levert de vrije tekst en de vaste velden apart aan. De aanvullende velden voor de zeven regels
    staan in localFields. De titel en omschrijving vormen samen het enige tekstveld voor Terra.
 3. [Metadata](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/collections/Metadata.kt)
@@ -389,7 +433,7 @@ Bij een vast veld zie je de kolomnaam. Bij een modeltreffer kun je de aanvraag o
    niet-openbare bronnen worden geweigerd. Met `separateFields` op true verwerkt de app
    vaste velden zelf. De oorspronkelijk uitgevoerde versie koppelde deze keuze aan replayIds.
    De opties zijn nu onafhankelijk. Start alleen met een nieuw afgesproken budget.
-3. [PublicSourceReader](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/PublicSourceReader.kt)
+3. [PostgresSourceRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresSourceRepository.kt)
    splitst de toegestane kolommen. [FieldRules](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/FieldRules.kt)
    koppelt eenduidige veldwaarden aan starttypen. Zonder vrije tekst volstaan lokale regels.
    Anders bewaart de app de veldtreffers en modeltreffers in dezelfde transactie.
@@ -478,7 +522,7 @@ gebruikt een afzonderlijke database met fictieve berichten.
    beoordeelt het [Astra-antwoord](src/main/resources/prompts/astra.txt) tegen de
    toegestane wijzigingen. Een samenvoeging tussen categorieën mag nooit.
    Ontbrekende of onveilige besluiten gaan naar handmatige controle.
-   [Inspection](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Inspection.kt)
+   [Inspection](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/database/Inspection.kt)
    levert het dashboard, de bronfragmenten en de besluiten met oude en nieuwe waarden.
    De module ontology gebruikt alleen source. Spring Modulith controleert deze grens.
 
@@ -515,9 +559,9 @@ Begin bij [Workflow.plan](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/in
 Daar zie je wanneer de proef wacht, voorstellen laat beoordelen, stopt of de volgende bron leest.
 De links hieronder openen de interfaces. Elke methode beschrijft één lees- of schrijfbewerking.
 De SQL staat in het bijbehorende bestand met het voorvoegsel Jdbc, bijvoorbeeld
-[JdbcRunRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/JdbcRunRepository.kt).
+[JdbcRunRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/database/impl/JdbcRunRepository.kt).
 
-De dataklassen staan per module in drie pakketten. Kijk voor het proces in
+Opslagtypen staan in `internal.database.model`. Kijk voor het proces in
 [internal.model](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/model),
 voor REST-berichten in [api.model](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/api/model)
 en voor het publieke contract in [model](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/model).
@@ -525,10 +569,10 @@ De module source deelt PublicSource en SourceRecord via de expliciete Modulith-i
 
 | Repository | Verantwoordelijkheid | Dataklassen |
 | --- | --- | --- |
-| [RunRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/RunRepository.kt) | Wachtrij, voortgang, controlemoment en budget | QueuePlan, Run, OntologyProgress |
-| [CallRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/CallRepository.kt) | Aanvraag, reservering, antwoord en kosten | Reservation, Usage |
-| [TypeRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/TypeRepository.kt) | Typen, treffers en bewijs | ArchiveType, Hit |
-| [ReviewRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/ReviewRepository.kt) | Voorstellen en vastgelegde wijzigingen | Proposal, Decision |
+| [RunRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/database/RunRepository.kt) | Wachtrij, voortgang, controlemoment en budget | QueuePlan, Run, OntologyProgress |
+| [CallRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/database/CallRepository.kt) | Aanvraag, reservering, antwoord en kosten | Reservation, Usage |
+| [TypeRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/database/TypeRepository.kt) | Typen, treffers en bewijs | ArchiveType, Hit |
+| [ReviewRepository](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/database/ReviewRepository.kt) | Voorstellen en vastgelegde wijzigingen | Proposal, Decision |
 
 De leesweergave voor de lokale viewer staat in Inspection. Alleen de module source leest de archieftekst.
 Een voorbeeld met vijf bronnen en een controle na elke drie staat in [RunTest](src/test/kotlin/nl/vdzon/hkh/zoekproeftuin/RunTest.kt).
@@ -539,8 +583,8 @@ De integratietest draait uitsluitend in een aparte lokale testdatabase met ficti
 bronnen en modelantwoorden. Maak die database eenmalig en voer daarna de tests uit.
 
 ```sh
-docker compose exec -T database createdb -U proeftuin ontology_test_07
-HKH_TEST_DB=ontology_test_07 mvn clean verify
+docker compose exec -T database createdb -U proeftuin hkh_modules_test
+HKH_TEST_DB=hkh_modules_test HKH_ARCHIVE_TEST=true mvn clean verify
 ```
 
 ### Drie startlijsten

@@ -1,8 +1,15 @@
 package nl.vdzon.hkh.zoekproeftuin.source
 
-import nl.vdzon.hkh.zoekproeftuin.source.model.PublicSource
+import nl.vdzon.hkh.zoekproeftuin.source.model.*
 
 interface PublicSources {
+    /** Letterlijk in sleutel en tekst, optioneel exacte collectie. Op ID vanaf offset 0,
+     * maximaal 1–100 resultaten, zonder score. Lege tekst vindt alle beschreven bronnen. */
+    fun search(query: SourceQuery): List<SourceHit>
+
+    /** Lokale bewijsvelden op ID. Onbekende bronnen ontbreken. Alleen voor lokale weergave. */
+    fun contexts(ids: Set<String>): Map<String, SourceContext>
+
     /** Lokale titels, geïndexeerd op bronsleutel. Ontbrekende sleutels worden overgeslagen.
      * Alleen voor het tonen van bewijs, nooit toegevoegd aan de modelinvoer.
      */

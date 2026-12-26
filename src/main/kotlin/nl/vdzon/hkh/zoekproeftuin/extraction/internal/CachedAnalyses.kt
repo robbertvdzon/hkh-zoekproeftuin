@@ -4,6 +4,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.security.MessageDigest
 import java.util.HexFormat
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.ClaimStore
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.Proposal
 import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
 import org.springframework.stereotype.Component

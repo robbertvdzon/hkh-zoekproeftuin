@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zoeken · HKH-zoekproeftuin</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="code.css?v=2">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="startvoorstel.html">Startlijst</a>
+  <a href="code.html">Code</a>
+  <span aria-current="page">Zoeken</span>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="heading">
+<small>HKH · publiekswebsite · 26 december 2026</small>
+<h1>Van vraag tot <em>artikel</em></h1>
+<p class="lead">Kunnen we de geschiedenis van ADO ’20 vertellen zonder vooraf elk artikel samen te vatten?</p>
+<p>Mijn voorstel is om de bestaande samenvattingen te bewaren en de eerste proef met de graph zonder nieuwe samenvattingen te doen. Meet daarna welke relevante bronnen en bijzondere details we missen.</p>
+<a href="#meting">Tijd tot antwoord</a> · <a href="#huidig">Huidige route</a> · <a href="#voorstel">Nieuwe route</a>
+</div>
+<section id="meting"><small>01 · Gemeten</small><div>
+<h3>Wanneer zie je iets?</h3>
+<p>De server heeft doorgaans snel een eerste zin. Het artikel en de broncontrole kosten het grootste deel van de tijd. De balken tonen de mediane tijd sinds de start. De vijf tijden zijn dus niet optelbaar.</p>
+<div class="chart">
+<small>Mediaan · minimum tot maximum</small>
+<div class="result"><span>Eerste 20 tekens</span><span><b>3,3 s</b> · 2,1–8,7 s</span><div class="track"><span style="width:4.370860927152317%"></span></div></div>
+<div class="result"><span>Kort antwoord klaar</span><span><b>3,4 s</b> · 2,2–8,8 s</span><div class="track"><span style="width:4.503311258278146%"></span></div></div>
+<div class="result"><span>Eerste geaccepteerde vondst</span><span><b>5,2 s</b> · 2,5–20,8 s</span><div class="track"><span style="width:6.887417218543046%"></span></div></div>
+<div class="result"><span>Conceptartikel klaar</span><span><b>60,9 s</b> · 45,3–74,3 s</span><div class="track"><span style="width:80.66225165562913%"></span></div></div>
+<div class="result"><span>Opdracht afgerond</span><span><b>75,5 s</b> · 49,8–88,3 s</span><div class="track"><span style="width:100.0%"></span></div></div>
+</div>
+<p>Tien geslaagde eerste OpenRouter-vragen van 26 november t/m 25 december 2026, zonder simulaties of benchmarks. Dit is een kleine steekproef. De eerste vier tijden komen uit de onderzoeksstatistieken van de server. De laatste loopt van aanmaak tot voltooiing, inclusief eventuele wachttijd en controles. Het verschil tussen de laatste twee balken is geen afzonderlijke meting van de factcheck.</p>
+<p>De afzonderlijke broncontrole duurde mediaan <b>10,1 seconden</b> bij tien vragen. Bij vijf vragen volgde een correctiecontrole van mediaan <b>6,3 seconden</b>.</p>
+<p>De eerste 20 tekens zijn een meetpunt in de korte modelreactie. We hebben de tijd tot het eerste HTTP-antwoord en de eerste weergave in de browser niet gemeten.</p>
+</div></section>
+<section id="huidig"><small>02 · Huidige HKH</small><div>
+<h3>Wat gebeurt er na de zoekvraag?</h3>
+<p>De publiekswebsite gebruikt voor AI-onderzoek de OpenRouter-route. Gewoon door de collectie zoeken is een aparte functie. Onderstaande stappen volgen een nieuwe vraag. Bij verdieping neemt de server de eerdere bronnen mee en slaat hij de korte reactie over.</p>
+<dl>
+<dt>1 · Zoek in zeven collecties</dt>
+<dd>De server haalt termen uit de vraag. Voor sommige woorden zijn uitbreidingen ingebouwd, bijvoorbeeld ‘bezetting’ bij ‘oorlog’. PostgreSQL vergelijkt trefwoorden ook bij spellingsverschil en zoekt met de Nederlandse tekstindex in metadata en documenttekst. Jaartallen krijgen een eigen zoekopdracht. Per term telt de beste overeenkomst. De eerste ronde levert maximaal 125 kandidaten op.</dd>
+<dt>2 · Geef alvast één zin en lees tegelijk verder</dt>
+<dd>Het snelle model krijgt maximaal 16 stukken met per stuk een geselecteerd tekstfragment van hoogstens 1.100 tekens. De opdracht vraagt om één zin van maximaal 22 woorden met bronnummer. Een andere lezer begint direct met vier stukken en maximaal 5.400 tekens documenttekst per stuk. Het korte antwoord wacht dus niet op de controle van het artikel.</dd>
+<dt>3 · Verbreed de selectie</dt>
+<dd>Een model bekijkt per ronde maximaal 36 nieuwe kandidaten en stelt extra termen en te behouden bronnen voor. Vervolgrondes leveren elk maximaal 85 kandidaten. De server ontdubbelt de selectie, begrenst die op 300 en verdeelt de tekst over lezers. De beschikbare invoerruimte bepaalt welke passages daadwerkelijk meegaan.</dd>
+<dt>4 · Controleer citaten tijdens het lezen</dt>
+<dd>Een lezer levert een bronnummer, een zin en een citaat. De server controleert of het citaat van 12–350 tekens voorkomt in de meegegeven tekst of beschrijving, na normalisatie van witruimte en zonder onderscheid in hoofdletters. Hij verwijdert doublures en bewaart maximaal 16 vondsten per lezer. Een letterlijk citaat bewijst nog niet dat de interpretatie klopt.</dd>
+<dt>5 · Schrijf en controleer het artikel</dt>
+<dd>De schrijver krijgt de vondsten met passages en fotokandidaten. De server controleert bronverwijzingen en foto’s. Een afzonderlijke modelaanroep vergelijkt het concept met de aangehaalde stukken. Een volgende controle beoordeelt concrete correctievoorstellen. Alleen goedgekeurde wijzigingen komen in aanmerking. Bij een mislukte correctiecontrole blijft het concept staan met een waarschuwing. Ook een gecontroleerd artikel kan fouten bevatten.</dd>
+</dl>
+<h4>Hoe komen updates op het scherm?</h4>
+<p>Het model stuurt brokjes tekst naar de server. De server bewaart tussentijdse versies, doorgaans met minstens 300 ms ertussen. Een fasewisseling of de eerste vondst, korte tekst of artikeltekst kan direct door. Tijdens het onderzoek plant de website 350 ms na iedere update een nieuw verzoek. Bij een fout probeert ze het na 3 seconden opnieuw. De presentatie van verzamelde vondsten wisselt iedere 500 ms. Dat is een schermtempo, geen nieuwe modelaanroep per feit.</p>
+<p>De bezoeker ziet dus een groeiend concept via herhaalde HTTP-verzoeken. De eindversie kan na controle afwijken.</p>
+</div></section>
+<section id="samenvattingen"><small>03 · Samenvattingen</small><div>
+<h3>Waar helpen ze nu?</h3>
+<p>Alle 523 artikelen hebben een korte samenvatting. Bij 20 daarvan ontbreekt een bruikbare beschrijving. Juist daar kan de korte samenvatting de beschrijving vervangen. Dat is circa 3,8% van de artikelen. Hoe vaak die stukken werkelijk in een antwoord terechtkomen, weten we hiermee nog niet.</p>
+<dl>
+<dt>Trefwoorden en volledige tekst</dt><dd>De artikelkaart levert ook trefwoorden. Die doen mee aan de eerste zoekronde. De samenvatting zelf is geen apart zoekveld in deze rangschikking. De tekstindex bevat metadata en uitgelezen documenttekst.</dd>
+<dt>Korte samenvatting · summary</dt><dd>Bij een lege beschrijving gebruikt de actieve route de samenvatting in het bronpakket, tot 1.250 tekens en voor vervolgplanning nog korter. Een citaat kan daardoor letterlijk in een afgeleide tekst staan. Voor de POC willen we elk bewijs terug kunnen vinden in het origineel.</dd>
+<dt>Langere samenvatting · digest</dt><dd>433 artikelen hebben ook een samenvatting per onderwerp. De eerdere onderzoeksroute kan daar passende alinea’s uit selecteren en de korte samenvatting meewegen. De actieve OpenRouter-route laadt dit langere veld niet.</dd>
+</dl>
+</div></section>
+<section id="voorstel"><small>04 · Voorstel POC</small><div>
+<h3>Eerst vinden, dan terug naar de bron</h3>
+<p>De POC kan al feiten, bewijs, documenten en verbanden opzoeken. De gecombineerde zoekdienst, vectorindex en automatische artikelschrijver hieronder zijn een voorstel.</p>
+<ol>
+<li><b>Bij import.</b> Bewaar per versie de volledige bron, metadata en beschikbare OCR. Lees voor extractie het hele document. Koppel ieder feit en elke anekdote aan vindplaats, citaat, zekerheid en bronversie. Herzie de afgeleide gegevens bij nieuwe OCR of gewijzigde tekst.</li>
+<li><b>Bij de vraag.</b> Zoek parallel in namen en relaties van de graph, letterlijk in de bronnen en straks semantisch in tekstpassages. Toon snel een voorlopige vondst met doorklikbaar bewijs. Bij twijfel over naamgenoten blijven de kandidaten apart.</li>
+<li><b>Voor een artikel.</b> Geef bronnen met veel verschillende, goed onderbouwde feiten over ADO ’20 voorrang. Reserveer ook ruimte voor een unieke anekdote en voor bronnen die elkaar tegenspreken. Spreid over tijdvakken. Tel herhaalde versies van één verhaal niet als onafhankelijke bevestigingen.</li>
+<li><b>Bij het schrijven.</b> Haal de geselecteerde originele stukken op. Geef de schrijver relevante passages met context en toegang tot de volledige tekst. Laat het model bronverwijzingen toevoegen en onderscheid overlevering van vastgestelde feiten. Controleer iedere bewering tegen de originele passage, inclusief naam, datum, ontkenning en onzekerheid.</li>
+<li><b>Op het scherm.</b> Behoud het snelle antwoord, de leesbare tussenstappen en de zichtbare broncontrole. Markeer concept en gecontroleerde versie apart.</li>
+</ol>
+<h4>Hoe beslissen we over samenvattingen?</h4>
+<p>Vergelijk dezelfde vragen en dezelfde bronnen met en zonder samenvattingen, bij gelijke trefwoorden en gelijk tekstbudget. Neem ook artikelen zonder beschrijving en lange artikelen met een klein relevant detail mee. Meet juiste bronnen in de top tien, ontbrekende feiten, unieke anekdotes, ongedekte beweringen, tijd tot eerste zichtbaar bewijs en kosten. Maak pas nieuwe samenvattingen als ze aantoonbaar helpen.</p>
+</div></section>
+<section><small>Controlepad</small><div>
+<p>HKH-versie <code>157ba05</code> · <code>KeywordSearch.kt</code>, <code>ResearchDocuments.kt</code>, <code>QuickSources.kt</code>, <code>router/Archive.kt</code>, <code>Research.kt</code>, <code>Facts.kt</code>, <code>ModelCall.kt</code>, <code>OpenRouterSearch.kt</code> en <code>website/assets/archive.js</code>. Alleen geaggregeerde metingen zijn opgenomen.</p>
+<a href="code.html">Naar de modules van de POC →</a></div></section>
+</main></body></html>

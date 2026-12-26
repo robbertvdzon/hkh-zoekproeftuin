@@ -24,14 +24,14 @@
 - Declareer per module expliciete `allowedDependencies` in `src/main/java/.../package-info.java`, zonder wildcards. Werk de verwachte modules en toegestane domeintypen bij in `ModulithArchitectureTest` en `ModuleApiConventionTest`. Bewaak ook de werkelijk gecompileerde metadata.
 - Voeg tests toe voor gedrag en foutgevallen. Voer `mvn clean verify` uit en controleer database- en UI-wijzigingen ook met een lokale proef. Behoud de tag `module-3-baseline` als referentie.
 
-## Afgesproken modulegrenzen voor de herstructurering
+## Modulegrenzen
 
 - Houd de drie aanroeproutes apart. `openrouter` verzorgt alle aanroepen via OpenRouter, ook voor een OpenAI-model. `openai` verzorgt alle directe OpenAI-API-aanroepen, ook embeddings. `codex` verzorgt de lokale Codex CLI met ChatGPT-login via het abonnement. Elke route heeft een kleine publieke Kotlin-interface en een interne implementatie. Alleen de betreffende module kent de aanroeptechniek, authenticatie, providerfouten en verbruiksgegevens.
 - De aanroepende module bepaalt de taak, prompt en inhoudelijke validatie. Selecteer de route expliciet. Begin de initiële verwerking via `codex`. Bij ontbrekende abonnementslogin of bereikte limiet pauzeren. Geen automatische overstap naar een betaalde API, aankoop van credits of reset.
 - Elke module met opslag is eigenaar van haar eigen tabellen, views, migraties en lees- en schrijfoperaties. Gebruik bij een gedeelde PostgreSQL-database een eigen schema per eigenaar. Geen rechtstreekse queries, joins of repository-aanroepen over modulegrenzen. Laat de eigenaar resultaten via haar publieke interface leveren. De technische catalogus van `inspection` leest alleen structuurgegevens.
 - Bied per module met opslag een publieke `search(query)` aan in een interface in de moduleroot. Gebruik eigen query- en resultaattypen in `model`. Documenteer filters, sortering, paginering, eventuele scores en het gedrag bij nul treffers. Ook een gecombineerde zoekdienst gaat uitsluitend via die contracten.
 - Gebruik binnen zo'n module `internal.database` voor de repository-interfaces, `internal.database.impl` voor afzonderlijke implementaties met SQL en `internal.database.model` voor eventuele opslagtypen. Exporteer geen van deze packages als NamedInterface. De publieke zoekfunctie delegeert aan de eigen repository. Maak geen database uitsluitend om een externe dienst te kunnen aanroepen.
-- Toets bij de implementatie de grenzen in de Modulith- en conventietests. Houd de actuele code en het ontwerp op de codepagina herkenbaar gescheiden tot de omzetting klaar is.
+- Toets bij de implementatie de grenzen in de Modulith- en conventietests. Werk bij een schemawijziging de diagrammen op docs/databases.html bij via tools/schema.py. Houd de actuele code en voorstellen herkenbaar gescheiden.
 
 ## Historische antwoorden en artikelen
 

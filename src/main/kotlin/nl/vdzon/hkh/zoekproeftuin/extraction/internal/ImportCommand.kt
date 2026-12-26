@@ -2,6 +2,7 @@ package nl.vdzon.hkh.zoekproeftuin.extraction.internal
 
 import java.nio.file.Path
 import nl.vdzon.hkh.zoekproeftuin.extraction.ClaimExtractor
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.ClaimStore
 import nl.vdzon.hkh.zoekproeftuin.source.Archive
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component

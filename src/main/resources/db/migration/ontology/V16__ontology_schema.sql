@@ -1,0 +1,12 @@
+CREATE SCHEMA ontology;
+ALTER TABLE public.ontology_run SET SCHEMA ontology;
+ALTER TABLE public.ontology_queue SET SCHEMA ontology;
+ALTER TABLE public.ontology_call SET SCHEMA ontology;
+ALTER TABLE public.ontology_type SET SCHEMA ontology;
+ALTER TABLE public.ontology_hit SET SCHEMA ontology;
+ALTER TABLE public.ontology_change SET SCHEMA ontology;
+ALTER TABLE public.ontology_invalid SET SCHEMA ontology;
+ALTER TABLE public.ontology_field_hit SET SCHEMA ontology;
+ALTER TABLE public.ontology_growth SET SCHEMA ontology;
+ALTER VIEW public.ontology_counts SET SCHEMA ontology;
+ALTER VIEW public.ontology_evidence SET SCHEMA ontology;

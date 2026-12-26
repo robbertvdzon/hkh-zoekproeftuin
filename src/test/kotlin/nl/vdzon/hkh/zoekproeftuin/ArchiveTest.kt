@@ -1,8 +1,16 @@
 package nl.vdzon.hkh.zoekproeftuin
 
+import java.nio.file.Path
+import java.sql.DriverManager
 import nl.vdzon.hkh.zoekproeftuin.archive.FactArchive
 import nl.vdzon.hkh.zoekproeftuin.archive.internal.*
-import nl.vdzon.hkh.zoekproeftuin.archive.internal.model.*
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.ImportRepository
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.SnapshotRepository
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.impl.PostgresArchiveRepository
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.impl.PostgresDocumentRepository
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.impl.PostgresImportRepository
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.impl.SqliteSnapshotRepository
+import nl.vdzon.hkh.zoekproeftuin.archive.internal.database.model.*
 import nl.vdzon.hkh.zoekproeftuin.archive.model.*
 import nl.vdzon.hkh.zoekproeftuin.graph.internal.SourceGraph
 import org.junit.jupiter.api.Assertions.*
@@ -10,15 +18,10 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable
 import org.junit.jupiter.api.io.TempDir
 import org.mockito.Mockito
-import org.springframework.core.io.ClassPathResource
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.jdbc.datasource.DataSourceTransactionManager
 import org.springframework.jdbc.datasource.DriverManagerDataSource
-import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator
 import org.springframework.transaction.support.TransactionTemplate
-import java.nio.file.Path
-import java.sql.DriverManager
-import java.util.UUID
 
 class ArchiveTest {
     @Test
@@ -59,18 +62,12 @@ class ArchiveTest {
     fun `authentieke opslagroute behoudt naamgenoten en vervangt alleen gewijzigde bronnen`(@TempDir dir: Path) {
         val file = dir.resolve("test.sqlite")
         createSources(file)
-        val data = DriverManagerDataSource("jdbc:postgresql://127.0.0.1:54330/proeftuin","proeftuin","local-only")
+        val data = DriverManagerDataSource("jdbc:postgresql://127.0.0.1:54330/hkh_modules_test","proeftuin","local-only")
+        org.flywaydb.core.Flyway.configure().dataSource(data).load().migrate()
         val tx = TransactionTemplate(DataSourceTransactionManager(data))
         val db = JdbcTemplate(data)
         tx.executeWithoutResult { status ->
             status.setRollbackOnly()
-            val schema = "test_" + UUID.randomUUID().toString().replace("-", "")
-            db.execute("create schema $schema")
-            db.execute("set local search_path to $schema")
-            ResourceDatabasePopulator(
-                ClassPathResource("db/migration/V12__archive_graph.sql"),
-                ClassPathResource("db/migration/V13__document_index.sql")
-            ).execute(data)
             val importer = ArchiveImporter(SqliteSnapshotRepository(file.toString()), PostgresImportRepository(db), tx)
             val archive = LocalArchive(PostgresArchiveRepository(db), importer)
             assertEquals(2, archive.sync().changed)

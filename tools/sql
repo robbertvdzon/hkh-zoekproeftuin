@@ -15,5 +15,5 @@ case "$database" in
   oud) container=hkh-zoekproeftuin-db; user=zoekproeftuin; db=hkh_zoekproeftuin ;;
   *) echo "Gebruik: tools/sql [nieuw|proef09|proef11|proef12|proef13|oud] [psql-opties]" >&2; exit 2 ;;
 esac
-exec docker exec "$tty" -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=15000' \
+exec docker exec "$tty" -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=15000 -c search_path=public,source,extraction,ontology,archive' \
   "$container" psql -X -v ON_ERROR_STOP=1 -U "$user" -d "$db" "$@"

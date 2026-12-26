@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Databases · HKH-zoekproeftuin</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="code.css?v=2">
+  <link rel="stylesheet" href="schema.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="startvoorstel.html">Startlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <span aria-current="page">Databases</span>
+</nav>
+<main>
+<div class="heading">
+<small>Spring Modulith · Flyway V17</small>
+<h1>Waar staan <em>de gegevens?</em></h1>
+<p>De proeftuin gebruikt één PostgreSQL-database met vier schema’s. SQLite levert de eerder gelezen bronnen aan. De graph bestaat uit views op het feitenarchief. De vectorindex moet nog worden gebouwd.</p>
+</div>
+<div class="tabs" aria-label="Kies een diagram">
+<a href="#archive">Feiten en bewijs</a><a href="#graph">Graph</a><a href="#source">Bronnen</a>
+<a href="#extraction">Extractie</a><a href="#ontology">Typen</a><a href="#sqlite">SQLite-invoer</a>
+</div>
+<div id="schema">
+<h2></h2>
+<p id="info"></p>
+<div class="legend"><span><b>PK</b> primaire sleutel · <b>FK</b> verwijzing · <b>*</b> expliciet verplicht</span>
+<button id="zoom">Vergroten</button><a id="open" target="_blank" rel="noopener">Open SVG ↗</a></div>
+<div class="canvas"><img alt=""></div>
+<p class="legend">Een pijl wijst naar de tabel met de bijbehorende sleutel. Een stippellijn wijst van een view naar de gegevens die ze leest. Samengestelde sleutels staan hieronder voluit.</p>
+<details open><summary>Alle verbindingen</summary><ul></ul></details>
+</div>
+<footer><a href="code.html">Naar de module-interfaces</a><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/schema.py">Diagrammen genereren ↗</a></footer>
+</main>
+<script src="schema/links.js"></script>
+<script src="schema.js"></script>
+</body></html>
