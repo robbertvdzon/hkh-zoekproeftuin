@@ -58,7 +58,7 @@ internal class TrialService(
     fun start(): Progress {
         if (running) return progress()
         val done = db.completed(DocumentReader.VERSION)
-        val pending = collections.map { sources.current(it).filterNot(done::contains) }
+        val pending = ReadingQueue(collections.map { sources.current(it).filterNot(done::contains) })
         running = true
         failed.set(0)
         issue = null
@@ -67,8 +67,8 @@ internal class TrialService(
         Thread.startVirtualThread {
             try {
                 Executors.newVirtualThreadPerTaskExecutor().use { executor ->
-                    pending.forEach { ids ->
-                        executor.execute { MDC.putCloseable("queryId", trace).use { process(ids) } }
+                    collections.indices.forEach { worker ->
+                        executor.execute { MDC.putCloseable("queryId", trace).use { process(pending, worker) } }
                     }
                 }
             } finally {
@@ -78,9 +78,9 @@ internal class TrialService(
         return progress()
     }
 
-    private fun process(ids: List<Long>) {
-        for (id in ids) {
-            if (pause) return
+    private fun process(queue: ReadingQueue, preferred: Int) {
+        while (!pause) {
+            val id = queue.next(preferred) ?: return
             try {
                 val error = reader.read(requireNotNull(sources.find(id))) ?: continue
                 failed.incrementAndGet()
