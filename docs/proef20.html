@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vindt de graph de juiste bronnen? · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main {max-width:980px;margin:2.5rem auto 5rem}
+    h1 {font-size:3rem}
+    h2 {font-size:1.9rem}
+    p {max-width:820px}
+    th,td {padding:.6rem;text-align:left;vertical-align:top}
+    tbody tr:nth-child(odd) {background:#fffdf8}
+    strong {color:var(--teal)}
+  </style>
+</head>
+<body>
+<header><a href="index.html">HKH-zoekproeftuin</a><a href="index.html#proef-20">Onderzoekslogboek ↗</a></header>
+<main>
+  <small>Proef 20 · 26 december 2026 · Verkennende meting</small>
+  <h1>Vindt de graph de juiste bronnen?</h1>
+  <p class="lead">Voor een artikel over ADO’20 wil je zowel een overzicht als een onverwachte anekdote vinden. Hoe ver kom je met de naam van de vereniging?</p>
+  <p>We verwachtten dat een herkende vereniging ook naar relevante feiten zou leiden. We testten beide zoekroutes op dezelfde lokale import van 1.347 bronnen en vergeleken de resultaten met de oorspronkelijke passages.</p>
+  <h2>De spelling bepaalt welke bronnen je ziet</h2>
+  <table>
+    <thead><tr><th>Zoekterm</th><th>Bronnen via feiten en citaten</th><th>Bronnen via knopen</th></tr></thead>
+    <tbody>
+      <tr><td>ado20</td><td>0</td><td>0</td></tr>
+      <tr><td>ADO 20</td><td>0</td><td>0</td></tr>
+      <tr><td>ADO’20</td><td>0</td><td>0</td></tr>
+      <tr><td>ADO'20</td><td>3</td><td>3</td></tr>
+      <tr><td>ADO '20</td><td>2</td><td>2</td></tr>
+      <tr><td>ADO 1920</td><td>3</td><td>2</td></tr>
+      <tr><td>ADO</td><td>18</td><td>18</td></tr>
+    </tbody>
+  </table>
+  <p>De zoekroutes vinden letterlijke deelteksten. De korte zoekterm past ook in andere woorden. De aantallen tellen unieke bronnen per rij en overlappen tussen rijen.</p>
+  <h2>Van de club naar het bewijs</h2>
+  <p>Voor een afzonderlijke SQL-proef selecteerden we alleen verenigingen. We negeerden spaties, leestekens en hoofdletters en zochten naar ADO, ADO20 en ADO1920. Zo vonden we <strong>13 kandidaatbronnen</strong>. Of elke vermelding over dezelfde club gaat, moet blijken uit de context.</p>
+  <ul>
+    <li>In <strong>7 van de 13</strong> bronnen had de verenigingsknoop een verbinding. De zes losse knopen bleven ook na drie stappen zonder buren.</li>
+    <li>In <strong>5 extra bronnen</strong> deelden de vereniging en een bewering een bewijsfragment. Je kunt die feiten als leestip tonen. Eén bron had alleen de vermelding als ingang.</li>
+  </ul>
+  <details>
+    <summary>Waarom een gedeeld fragment geen relatie bewijst</summary>
+    <blockquote>Op het veld van club A staat nu de school van wijk B.</blockquote>
+    <p>In dit fictieve voorbeeld staan de club en de school in dezelfde zin. Dat maakt de school een mogelijke ingang voor onderzoek naar het veld. Hieruit volgt geen eigendomsrelatie tussen club en school.</p>
+  </details>
+  <h2>Hoeveel entiteiten staan los?</h2>
+  <table>
+    <thead><tr><th>Collectie</th><th>Entiteiten</th><th>Zonder verbinding</th></tr></thead>
+    <tbody>
+      <tr><td>Archief</td><td>1.350</td><td>313</td></tr>
+      <tr><td>Artikelen</td><td>3.659</td><td>932</td></tr>
+      <tr><td>Beeldbank</td><td>1.725</td><td>241</td></tr>
+      <tr><td>Bidprentjes</td><td>1.106</td><td>33</td></tr>
+      <tr><td>Bibliotheek</td><td>1.170</td><td>67</td></tr>
+      <tr><td>Objecten</td><td>884</td><td>98</td></tr>
+      <tr><td>Transcripties</td><td>1.599</td><td>381</td></tr>
+    </tbody>
+    <tfoot><tr><th>Totaal</th><th>11.493</th><th>2.065</th></tr></tfoot>
+  </table>
+  <p>Een losse naam kan een nuttige vermelding zijn. Het percentage meet de bereikbaarheid in de graph. De collecties zijn nog in verwerking en de selectie is niet willekeurig.</p>
+  <h2>Wat de database bewaart</h2>
+  <p>Alle 15.132 beweringen hebben bewijs. De 53.345 fragmenten bij beweringen en entiteiten kwamen exact overeen met de tekstposities. Toch kan een model een datum aan de verkeerde gebeurtenis koppelen. Van de 7.049 vrije kenmerken kwamen 502 van de 801 verschillende labels maar één keer voor. Dat maakt gericht filteren lastig.</p>
+  <p>Drie groepen pijlen hadden dezelfde deelnemers, relatie, waarde en datering. Bij controle bleken er inhoudelijke verschillen in het bewijs te staan, zoals twee verschillende giften. Automatisch samenvoegen zou details kunnen wissen.</p>
+  <h2>Volgende stap</h2>
+  <p>Test eerst spellingvarianten en toon bij een losse knoop ook de vermelding en feiten uit hetzelfde fragment. Beoordeel vervolgens per vraag of de gevonden bronnen bruikbaar zijn. Deze proef meet geen algemene nauwkeurigheid of volledigheid.</p>
+  <a href="index.html#proef-20">Terug naar het onderzoekslogboek →</a>
+</main>
+</body>
+</html>

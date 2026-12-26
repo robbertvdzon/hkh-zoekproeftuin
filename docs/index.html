@@ -30,8 +30,8 @@
   <aside aria-label="Voortgang">
     <small>Stand van de proeftuin</small>
     <div>
-      <p>De eerste 1.052 bronnen zijn lokaal doorzoekbaar. Vanuit elke verbinding in de graph kun je het bijbehorende bewijs opzoeken. De archiefverwerking loopt door.</p>
-      <a href="proef19.html">Bekijk de eerste import →</a>
+      <p>De spelling van ADO’20 bepaalt welke bronnen je terugvindt. Bij zes van de dertien kandidaatbronnen staat de vereniging los in de graph.</p>
+      <a href="proef20.html">Bekijk de zoekproef →</a>
     </div>
   </aside>
 
@@ -70,6 +70,7 @@
     <small>02 / Brondata</small>
     <div>
       <h2>Wat staat er in de collectie?</h2>
+      <p><a href="proef20.html">Proef 20 · Hoeveel namen zijn per collectie verbonden met een feit?</a></p>
       <p><a href="proef19.html">Proef 19</a> controleert bij het inlezen van alle zeven collecties of ieder citaat op de opgegeven plek staat.</p>
       <p><a href="proef18.html">Proef 18</a> koppelt iedere vermelding aan een genummerd fragment in de volledige beschikbare bron.</p>
       <p><a href="proef17.html">Proef 17</a> laat zien hoe een bewering terugleidt naar een veld of tekstfragment.</p>
@@ -111,6 +112,7 @@
     <small>03 / Knowledge graph</small>
     <div>
       <h2>Van een zin naar een relatie</h2>
+      <p><a href="proef20.html">Proef 20 · Welke bronnen mis je als je alleen de pijlen volgt?</a></p>
       <p>In <a href="proef19.html">de lokale graphviewer</a> kun je tot drie stappen volgen binnen één bron. Klik op een relatie voor het citaat en de volledige beschikbare tekst.</p>
       <p>Een knowledge graph legt vast hoe personen, plaatsen en gebeurtenissen met elkaar verbonden zijn. Welke verbanden mag je uit deze fictieve zin afleiden?</p>
       <blockquote>“In 1923 opende Noor een bakkerij aan de Kerkweg.”</blockquote>
@@ -151,6 +153,13 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-20">
+        <small>Proef 20 · 26 december 2026 · Verkennende meting afgerond</small>
+        <h3>Leidt een verenigingsnaam naar de juiste bronnen?</h3>
+        <p>We verwachtten dat de graph vanaf de club naar relevante feiten zou leiden. We vergeleken zeven schrijfwijzen in beide zoekroutes op 1.347 geïmporteerde bronnen.</p>
+        <p>Een aparte zoekproef met naamvarianten vond 13 kandidaatbronnen. Bij zeven was er een directe verbinding en bij vijf andere een gedeeld fragment. We willen zulke passages als leestip testen. Het gaat om één club in een deel van het archief.</p>
+        <a href="proef20.html">Bekijk de zoekresultaten en de controle per collectie →</a>
+      </article>
       <article id="proef-19">
         <small>Proef 19 · 26 december 2026 · Technische controle afgerond</small>
         <h3>Kun je vanuit elke verbinding terug naar het bewijs?</h3>
@@ -320,6 +329,7 @@
     <small>05 / Architectuur</small>
     <div>
       <h2>Hoe volg je een query?</h2>
+      <p><a href="proef20.html">Proef 20 · Vergelijk zoeken in feiten en zoeken via knopen.</a></p>
       <p>De Kotlin-app heeft zes Spring Modulith-modules. In <a href="proef19.html">proef 19</a> leest <code>archive</code> feiten en bewijs in en volgt <code>graph</code> verbindingen binnen een bron. <code>source</code> leest de exports, <code>extraction</code> bewaart de beweringen, <code>ontology</code> beheert de typen en het bewijs per bron en <code>inspection</code> toont de databasecatalogus. Het publieke contract beschrijft welke tabellen je terugkrijgt, in welke volgorde en wat er bij een databasefout gebeurt.</p>
       <ol>
         <li>Vraag lokaal <code>GET /api/inspection/tables</code> op. De app geeft de aanvraag een uniek nummer.</li>
