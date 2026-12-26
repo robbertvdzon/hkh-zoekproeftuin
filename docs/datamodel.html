@@ -23,7 +23,7 @@
 </nav>
 
 <main>
-<div class="opening"><small>Ontwerp 09 · ter bespreking · fictieve gegevens</small>
+<div class="opening"><small>Ontwerp 10 · ter bespreking · fictieve gegevens</small>
 <h1>Van bron tot <em>bewijs</em></h1>
 <p>Mijn voorstel is één PostgreSQL-database met zes schema’s. Elke module beheert haar eigen tabellen. De database bewaakt de verwijzingen tussen schema’s. In Kotlin vragen modules gegevens op via elkaars publieke interfaces.</p>
 <p>Alleen een ontwerp. <a href="databases.html">Bekijk de huidige database →</a></p></div>
@@ -66,9 +66,10 @@
 <path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M358 318H390Q399 318 399 309V294Q399 285 408 285H440"><title>entity.type_id → type.id</title></path>
 <path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M154 297V265Q154 256 163 256H274Q284 243 294 256H440"><title>claim.type_id → type.id</title></path>
 <path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M442 390H317Q308 390 308 381V341"><title>match.entity_id → entity.id</title></path>
-<path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M442 460H60Q51 460 51 451V341"><title>edge.claim_id → claim.id</title></path>
+<path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M442 470H60Q51 470 51 461V341"><title>connection.claim_id → claim.id</title></path>
+<path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M442 449H418Q409 449 409 440V400Q396 390 409 380V335Q409 326 418 326H470Q479 326 479 317V293"><title>connection.type_id → type.id</title></path>
 <path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M590 390H789"><title>match.node_id → node.id</title></path>
-<path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M590 460H856Q865 460 865 451V413"><title>edge.from_node en edge.to_node → node.id</title></path>
+<path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M590 460H856Q865 460 865 451V413"><title>connection.from_node en connection.to_node → node.id</title></path>
 <path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M865 369V331Q865 322 856 322H562Q553 322 553 313V293"><title>node.type_id → type.id</title></path>
 <a href="#run" aria-label="extraction.run"><rect x="26" y="53" width="148" height="42" rx="8" fill="#314e85"/><text x="100" y="80" fill="white" text-anchor="middle">run</text></a>
 <a href="#entity" aria-label="extraction.entity"><rect x="210" y="297" width="148" height="42" rx="8" fill="#314e85"/><text x="284" y="324" fill="white" text-anchor="middle">entity</text></a>
@@ -84,7 +85,7 @@
 <a href="#type" aria-label="ontology.type"><rect x="442" y="249" width="148" height="42" rx="8" fill="#785419"/><text x="516" y="276" fill="white" text-anchor="middle">type</text></a>
 <a href="#alias" aria-label="ontology.alias"><rect x="791" y="249" width="148" height="42" rx="8" fill="#785419"/><text x="865" y="276" fill="white" text-anchor="middle">alias</text></a>
 <a href="#match" aria-label="graph.match"><rect x="442" y="369" width="148" height="42" rx="8" fill="#a03d25"/><text x="516" y="396" fill="white" text-anchor="middle">match</text></a>
-<a href="#edge" aria-label="graph.edge"><rect x="442" y="439" width="148" height="42" rx="8" fill="#a03d25"/><text x="516" y="466" fill="white" text-anchor="middle">edge</text></a>
+<a href="#connection" aria-label="graph.connection"><rect x="442" y="439" width="148" height="42" rx="8" fill="#a03d25"/><text x="516" y="466" fill="white" text-anchor="middle">connection</text></a>
 <a href="#node" aria-label="graph.node"><rect x="791" y="369" width="148" height="42" rx="8" fill="#a03d25"/><text x="865" y="396" fill="white" text-anchor="middle">node</text></a>
 </svg>
 
@@ -95,7 +96,7 @@
 </div>
 <div class="walk"><h2>Volg één voorbeeld</h2>
 <p>Het fictieve artikel <a href="#document-11">Het eerste veld van VV Zeewind</a> krijgt later OCR. <a href="#document-12">Document 12 (versie 2)</a> bevat nu de volledige tekst. <a href="#summary-run-21">Run 21</a> maakt de <a href="#summary-51">samenvatting en gecomprimeerde tekst</a>. <a href="#run-41">Run 41</a> leest hetzelfde document voor de feiten en vindt onder meer <a href="#claim-72">bewering 72</a> over de opening van een clubhuis. Twee citaten in die rij verwijzen terug naar het <a href="#document-12-ocr">originele OCR-veld</a>.</p>
-<p>Een tweede Jan de Wit wordt pas in 1960 geboren. Bekijk de <a href="#match-145">afgewezen koppeling</a>. Ook binnen één artikel is een gelijke naam hooguit een aanwijzing. De <a href="#edge">graph</a> laat alleen de bevestigde koppelingen zien.</p>
+<p>Een tweede Jan de Wit wordt pas in 1960 geboren. Bekijk de <a href="#match-145">afgewezen koppeling</a>. Ook binnen één artikel is een gelijke naam hooguit een aanwijzing. De <a href="#connection">graph</a> laat alleen de bevestigde koppelingen zien.</p>
 <p><strong>Leestip</strong> · Elke rij is één record. Klik op een onderstreepte waarde om de bijbehorende rij te markeren. Gebruik de terugknop om terug te keren. Een streepje betekent NULL. Brede tabellen kun je horizontaal schuiven.</p></div>
 <div class="group" id="source" style="--accent:#00675e"><small>source · Bronnen</small><h2>Wat stond er precies in de export?</h2>
 <article id="record"><a class="up" href="#kaart">↑ Overzicht</a><h3>source.record</h3>
@@ -1648,13 +1649,13 @@ op 3 mei 1911.</span></div><div class="quote" data-start="72" data-end="105"><a 
 </div>
 <div class="group" id="graph" style="--accent:#a03d25"><small>graph · Graph</small><h2>Welke vermeldingen horen bij elkaar?</h2>
 <article id="node"><a class="up" href="#kaart">↑ Overzicht</a><h3>graph.node</h3>
-<p>Een kandidaat-identiteit, met een eigen ID. Een naam is geen sleutel. Behoud bevestigde koppelingen bij het opnieuw afleiden van de graph.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="node"><table aria-label="graph.node"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">label<span></span></th><th scope="col">context<span></span></th></tr></thead>
+<p>Elke identiteit krijgt een eigen ID. Zo kunnen <a href="#node-131">131</a> en <a href="#node-134">134</a> allebei Jan de Wit heten. De gekoppelde beweringen laten zien wat we over elk van hen weten. Behoud bevestigde koppelingen bij het opnieuw afleiden van de graph.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="node"><table aria-label="graph.node"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">label<span></span></th></tr></thead>
 <tbody>
-<tr id="node-131"><td>131</td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td>Al lid in 1910</td></tr>
-<tr id="node-132"><td>132</td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td>Voetbalclub</td></tr>
-<tr id="node-133"><td>133</td><td><a href="#type-E157">E157</a></td><td>Clubhuis</td><td>Geopend in 1911</td></tr>
-<tr id="node-134"><td>134</td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td>Geboren in 1960</td></tr>
+<tr id="node-131"><td>131</td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td></tr>
+<tr id="node-132"><td>132</td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td></tr>
+<tr id="node-133"><td>133</td><td><a href="#type-E157">E157</a></td><td>Clubhuis</td></tr>
+<tr id="node-134"><td>134</td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td></tr>
 </tbody></table></div></article>
 <article id="match"><a class="up" href="#kaart">↑ Overzicht</a><h3>graph.match</h3>
 <p>Bewaar positieve én negatieve beslissingen met beoordelaar en tijdstip. Hoogstens één actuele bevestiging per lokale entiteit. Gebruik een kandidaat pas na bevestiging. Een afgewezen koppeling voorkomt dat een volgende ronde dezelfde fout maakt.</p>
@@ -1668,12 +1669,13 @@ op 3 mei 1911.</span></div><div class="quote" data-start="72" data-end="105"><a 
 <tr id="match-146"><td>146</td><td><a href="#entity-65">65</a></td><td><a href="#node-134">134</a></td><td>bevestigd</td><td>Geboortejaar 1960</td></tr>
 <tr id="match-147"><td>147</td><td><a href="#entity-66">66</a></td><td><a href="#node-132">132</a></td><td>bevestigd</td><td>Club in jubileumartikel</td></tr>
 </tbody></table></div></article>
-<article id="edge"><a class="up" href="#kaart">↑ Overzicht</a><h3>graph.edge</h3>
-<p>Afgeleide tabel, opnieuw op te bouwen uit geaccepteerde beweringen en bevestigde koppelingen. Gebruik de publieke modulecontracten voor de invoer. De pijl heeft een eigen ID. Houd de combinatie van bewering, richting en knopen uniek. Opening 72 ontbreekt zolang de opener onzeker is. Bij meer dan twee deelnemers blijven alle rollen via de bewering beschikbaar.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="edge"><table aria-label="graph.edge"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">claim_id<span><a href="#claim">↗ claim.id</a></span></th><th scope="col">from_node<span><a href="#node">↗ node.id</a></span></th><th scope="col">to_node<span><a href="#node">↗ node.id</a></span></th></tr></thead>
+<article id="connection"><a class="up" href="#kaart">↑ Overzicht</a><h3>graph.connection</h3>
+<p>Elke verbinding loopt van <code>from_node</code> naar <code>to_node</code>. Verbinding 151 koppelt Jan de Wit aan VV Zeewind. Het type <a href="#type-R025">R025</a> betekent ‘Lid van’. Via <a href="#claim-71">bewering 71</a> vind je de datum en het citaat.</p>
+<p>Bij het opbouwen van de graph nemen we <code>type_id</code> over van de geaccepteerde bewering. Zo kun je direct op type zoeken. Gebruik alleen bevestigde koppelingen. Houd de combinatie van bewering, richting en knopen uniek. Opening 72 ontbreekt zolang de opener onzeker is. Bij meer dan twee deelnemers blijven alle rollen via de bewering beschikbaar.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="connection"><table aria-label="graph.connection"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">claim_id<span><a href="#claim">↗ claim.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">from_node<span><a href="#node">↗ node.id</a></span></th><th scope="col">to_node<span><a href="#node">↗ node.id</a></span></th></tr></thead>
 <tbody>
-<tr id="edge-151"><td>151</td><td><a href="#claim-71">71</a></td><td><a href="#node-131">131</a></td><td><a href="#node-132">132</a></td></tr>
-<tr id="edge-152"><td>152</td><td><a href="#claim-73">73</a></td><td><a href="#node-134">134</a></td><td><a href="#node-132">132</a></td></tr>
+<tr id="connection-151"><td>151</td><td><a href="#claim-71">71</a></td><td><a href="#type-R025">R025</a></td><td><a href="#node-131">131</a></td><td><a href="#node-132">132</a></td></tr>
+<tr id="connection-152"><td>152</td><td><a href="#claim-73">73</a></td><td><a href="#type-R025">R025</a></td><td><a href="#node-134">134</a></td><td><a href="#node-132">132</a></td></tr>
 </tbody></table></div></article>
 </div>
 <div class="group" id="vector" style="--accent:#695188"><small>vector · Vector</small><h2>Hoe vinden we een passage terug?</h2>
