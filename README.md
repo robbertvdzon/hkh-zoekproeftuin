@@ -18,6 +18,8 @@ met hun schema. De oude experimentdatabases blijven onafhankelijk.
 
 | Eigenaar | Publiek zoekcontract | Resultaat |
 | --- | --- | --- |
+| source | ZcbsSources.search(SourceQuery) | Actuele bronnen met metadata en OCR doorzoeken |
+| extraction | ArticleReadings.search(String) | Artikelsamenvattingen met proefbeweringen |
 | source | PublicSources.search(SourceQuery) | Bronsleutel en titel |
 | extraction | Claims.search(ClaimQuery) | Beweringen uit eerdere proeven met hun lokale context |
 | ontology | Ontology.search(TypeQuery) | Entiteiten, gebeurtenissen en relaties met zoektermen |
@@ -34,6 +36,51 @@ Compose-database en de SQLite-invoer van proef 18. De generator leest alleen str
 npm install --ignore-scripts --prefix prive/schema @viz-js/viz@3.32.0
 NODE_PATH="$PWD/prive/schema/node_modules" python3 tools/schema.py proeftuin
 ```
+
+### Handmatig één bron importeren · proef 22
+
+Open [de vier processen](docs/code.html#processen) of volg in de code
+[SampleController](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/api/SampleController.kt).
+Gebruik een eigen lokale database en de map `zcbs-archief` (instelbaar met
+`--hkh.zcbs=...`). Start bijvoorbeeld na het aanmaken van de lege testdatabase met
+
+```sh
+docker compose exec -T database createdb -U proeftuin hkh_one_test
+mvn clean package
+java -jar target/*.jar --server.port=8398 --spring.datasource.url=jdbc:postgresql://127.0.0.1:54330/hkh_one_test --hkh.article.enabled=true
+```
+
+Ga naar [de lokale proef](http://127.0.0.1:8398/proef.html) of gebruik
+[proeftuin.http](proeftuin.http). Vul het exacte nummer in. Er draait geen scheduler.
+De lokale routes vereisen `X-HKH: local`. Houd de app op loopback vanwege de beheervelden.
+
+1. `POST /api/extraction/sample` met bijvoorbeeld `{"collection":"artikelen","number":"00007"}`
+   leest de overeenkomstige rij uit de collectie-export en eventuele updates.txt.
+   Veld 34 (jjmmdd-uu:mm) bepaalt de laatste wijziging. Bij gelijke tijd wint de laatste update.
+   V19 bewaart de kop en de hele rij (Windows-1252) en optionele ocr/00007.txt (UTF-8, anders Windows-1252).
+   Bij gewijzigde inhoud komt er een nieuwe versie. Een onbekend nummer geeft 404.
+   Oudere metadata of verdwenen OCR geeft 409. Eerdere versies blijven intact.
+2. De lokale regels lezen enkele vaste velden en markeren periodes in OCR voor controle.
+   Met de expliciete opstartoptie hierboven en een ChatGPT-login leest Terra openbare artikelen
+   met OCR in één CLI-aanroep. Alleen velden 5–8 en de volledige OCR gaan mee.
+   Zonder publicatiemarkering of bij een e-mailadres of webadres blijft de bron lokaal.
+   Gebruik `"analyze":false` voor alleen lokale verwerking. Bij uitval blijft de bron bewaard.
+   Herhaal een onvoltooide lezing handmatig. Er is geen betaalde terugvalroute.
+3. V20 bewaart per gelezen versie de samenvatting, maximaal drie proefbeweringen, bewijsposities,
+   model, hashes en verbruik. Een opgeslagen lezing blijft behouden bij een promptwijziging.
+   Een nieuwe versie met identieke openbare invoer, model en instructies kan de eerdere lezing hergebruiken.
+   Controleer naamgenoten, tijd en strekking aan de hand van de originele passages.
+   De voorstellen blijven buiten de graph van proef 18.
+4. Gebruik `GET /api/extraction/sample/{version}` voor teruglezen zonder model,
+   `GET /api/sources/versions/{version}` voor alle oorspronkelijke velden en OCR,
+   `GET /api/sources/versions?q=plein` voor de laatste versies en
+   `GET /api/extraction/sample/articles?q=plein` voor samenvattingen inclusief historie.
+   Controleer de tabellen in PostgreSQL met bijvoorbeeld
+   `SELECT id, collection, number, length(ocr_text) FROM source.zcbs_version` en
+   `SELECT version_id, model, length(summary), reused_from FROM extraction.article_reading`.
+
+De integratietests gebruiken een afzonderlijke database `hkh_modules_test` en fictieve invoer.
+Draai ze met `HKH_ARCHIVE_TEST=true mvn clean verify`. De tests gebruiken een nagebootst model.
 
 ### Eén openbare catalogustekst proberen
 

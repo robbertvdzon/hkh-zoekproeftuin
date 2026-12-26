@@ -57,3 +57,28 @@ GET {{archive}}/api/archive/documents/{{document}}/facts
 
 ### Andere bronnen met overeenkomende knopen
 GET {{archive}}/api/graph/related?document={{document}}&limit=10
+
+### Proef 22. Kies een bestaande sleutel. Zet analyze op false om alleen lokaal te lezen.
+@sample = http://127.0.0.1:8398
+@version = 1
+POST {{sample}}/api/extraction/sample
+X-HKH: local
+Content-Type: application/json
+
+{"collection":"artikelen","number":"00007","analyze":true}
+
+### Bestaande lezing en lokale regels
+GET {{sample}}/api/extraction/sample/{{version}}
+X-HKH: local
+
+### Alle velden en OCR
+GET {{sample}}/api/sources/versions/{{version}}
+X-HKH: local
+
+### Zoek in actuele bronversies
+GET {{sample}}/api/sources/versions?q=plein&collection=artikelen
+X-HKH: local
+
+### Zoek in alle samenvattingen
+GET {{sample}}/api/extraction/sample/articles?q=plein
+X-HKH: local

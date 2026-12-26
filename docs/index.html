@@ -30,6 +30,7 @@
   <aside aria-label="Voortgang">
     <small>Stand van de proeftuin</small>
     <div>
+      <p><a href="#proef-22">Proef 22 · Eén artikel importeren met OCR en samenvatting →</a></p>
       <p>De verwerking is gepauzeerd bij 2.078 bronnen. Een proef met veertien bronnen leverde acht anekdotes op en minder losse beweringen dan de eerdere lezing.</p>
       <p><a href="typenlijst.html">De gezamenlijke typenlijst voor extractie en graph →</a></p>
       <p><a href="zoeken.html">Hoe zoekt de huidige HKH-site en wat willen we veranderen?</a></p>
@@ -72,6 +73,7 @@
     <small>02 / Brondata</small>
     <div>
       <h2>Wat staat er in de collectie?</h2>
+      <p>De nieuwe map bevat 24.648 unieke bronsleutels en 7.635 bijpassende OCR-bestanden. De <a href="#proef-22">handmatige import</a> staat los van de eerdere momentopname.</p>
       <p><a href="proef21.html">Proef 21</a> vergelijkt de dekking van enkele onderwerpen in de eerste 2.078 bronnen met die in het hele archief.</p>
       <p><a href="proef20.html">Proef 20 · Hoeveel namen zijn per collectie verbonden met een feit?</a></p>
       <p><a href="proef19.html">Proef 19</a> controleert bij het inlezen van alle zeven collecties of ieder citaat op de opgegeven plek staat.</p>
@@ -158,6 +160,15 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-22">
+        <small>Proef 22 · 26 december 2026 · Eén artikel getest</small>
+        <h3>Kunnen we één artikel inclusief OCR importeren en de lezing hergebruiken?</h3>
+        <p>We verwachten dat een tweede import van dezelfde inhoud geen nieuwe modelaanroep nodig heeft. We vergeleken de opgeslagen kopregel, rij en volledige OCR met de bestanden en herhaalden de aanvraag.</p>
+        <p>Alle 35 velden en 9.313 OCR-tekens kwamen ongewijzigd terug. Terra leverde via Codex een samenvatting van 263 tekens en drie voorstellen met elk een uniek letterlijk citaat. De modelstap rapporteerde 23.687 invoertokens en 433 uitvoertokens. De aanvraag duurde 13,6 seconden, de herhaling 13 milliseconden met dezelfde versie en zonder modelaanroep.</p>
+        <p>Een naam verwees naar verschillende personen. De samenvatting koppelde een jaartal stelliger aan een gebeurtenis dan de passage toeliet. We hebben de instructie aangescherpt. Het effect is nog niet gemeten. De proef zegt niets over de gemiddelde kwaliteit.</p>
+        <p>Bewaar de lezing voor selectie en houd de voorstellen buiten de graph. Controleer vervolgens naamgenoten en tijdsaanduidingen in meer artikelen. Vergelijk bronselectie met en zonder samenvatting.</p>
+        <a href="code.html#processen">Volg de vier processen →</a>
+      </article>
       <article id="nulmeting-zoeken">
         <small>Nulmeting · 26 december 2026 · Huidige HKH-site</small>
         <h3>Hoe snel verschijnt een antwoord en waar helpen samenvattingen?</h3>
@@ -347,6 +358,7 @@
     <small>05 / Architectuur</small>
     <div>
       <h2>Hoe volg je een query?</h2>
+      <p><a href="code.html#processen">Volg import, extractie, graph en zoeken →</a></p>
       <p><a href="code.html">Bekijk de negen modules en hun interfaces →</a></p>
       <p><a href="databases.html">Bekijk de tabellen, sleutels en relaties per schema →</a></p>
       <p>Zo volg je een aanvraag voor de tabelcatalogus door de app.</p>

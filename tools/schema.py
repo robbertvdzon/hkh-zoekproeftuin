@@ -34,8 +34,8 @@ def postgres(database):
     for row in rows:
         owner, name, kind, columns, keys, views = json.loads(row)
         result[name] = (owner, kind, columns, keys or [], views or [])
-    if {r[0] for r in result.values()} != OWNERS:
-        raise ValueError("Gebruik een database met alle modules vanaf Flyway V18")
+    if {r[0] for r in result.values()} != OWNERS or "article_reading" not in result:
+        raise ValueError("Gebruik een database met alle modules vanaf Flyway V20")
     return result
 
 
@@ -117,7 +117,7 @@ if __name__ == "__main__":
     for owner in sorted(OWNERS):
         names = {name for name, table in pg.items() if table[0] == owner}
         if owner == "extraction":
-            names.add("source_record")
+            names.update(("source_record", "zcbs_version"))
         if owner == "archive":
             groups["graph"] = diagram("graph", pg, names - {"archive_evidence"}, views=True)
             names = {name for name in names if pg[name][1] == "r"}

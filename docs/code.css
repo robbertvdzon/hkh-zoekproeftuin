@@ -20,3 +20,21 @@ dd {margin:.3rem 0 .7rem}
 dl {border-left:3px solid var(--line);padding-left:1rem}
 .tree {padding:1rem;background:#fffdf8;border-left:3px solid var(--teal);font:15px/1.7 ui-monospace,monospace;overflow:auto}
 #ontwerp h3:not(:first-child) {margin-top:2rem}
+#processen {scroll-margin-top:5rem;margin:3rem 0;border-top:1px solid var(--line);padding-top:2rem}
+#processen h2 {margin-top:.3em}
+#processen h3 {font:600 16px ui-monospace,monospace;margin:0 0 20px}
+.steps,.lane {display:grid;grid-template-columns:repeat(4,1fr)}
+.steps {gap:6px;margin-top:1.6rem}
+.steps button {font:600 15px system-ui;color:var(--teal);background:none;border:1px solid var(--line);border-radius:6px;padding:14px 0;cursor:pointer}
+.steps button:hover {border-color:var(--teal)}
+.steps [aria-pressed=true] {background:var(--teal);color:white}
+#processen figure {padding:24px;margin-top:10px}
+.lane {gap:32px}
+.lane a {position:relative;padding:14px;background:#eff5ef;border:1px solid #b5cfc4;border-radius:6px;text-decoration:none;color:var(--ink);font:15px/1.5 system-ui;min-width:0}
+.lane a:hover {border-color:var(--rust)}
+.lane small {font-size:11px}
+.lane b {display:block;margin:10px 0;font:600 16px ui-monospace,monospace;overflow-wrap:anywhere}
+.lane a:last-child {background:#faf0e4;border-color:#e1c8b3}
+#processen figure:not(#stap4) .lane a+a:before {content:"→";color:var(--rust);position:absolute;left:-30px;top:calc(50% - 21px);font-size:26px}
+#stap4 .lane a {background:#eff5ef;border-top:3px solid var(--teal)}
+#processen figcaption {padding:20px 0 0;max-width:100ch}

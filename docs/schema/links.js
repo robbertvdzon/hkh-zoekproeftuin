@@ -15,6 +15,8 @@ const relaties = {
     "archive_fact (document, target) → archive_entity (document, local_id)"
   ],
   "extraction": [
+    "article_reading (reused_from) → article_reading (version_id)",
+    "article_reading (version_id) → zcbs_version (id)",
     "claim (run_id) → extraction_run (id)",
     "extraction_run (source_id) → source_record (id)"
   ],

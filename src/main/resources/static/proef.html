@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Eén bron · HKH</title>
+<style>
+body{max-width:1220px;margin:36px auto;padding:0 24px;font:16px/1.5 system-ui;color:#132d31;background:#f8f6ef}
+h1,h2{font:normal 42px Georgia}h2{font-size:26px;margin:0 0 14px}
+a,small,summary{color:#00675e;font-weight:600;cursor:pointer}
+form,header{display:flex;align-items:center;gap:16px}header{justify-content:space-between}
+input,select,button{padding:9px;border:1px solid #00675e;background:white;border-radius:4px;font:inherit}
+button{color:white;background:#00675e;cursor:pointer}button:disabled{opacity:.6}
+main:not([hidden]){display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+section{min-width:0;max-height:68vh;overflow:auto;background:#fffdf9;padding:22px;overflow-wrap:anywhere}
+article{border-top:1px solid #cbd5cd;padding:16px 0}
+blockquote{border-left:3px solid #cbd5cd;padding-left:14px;margin:12px 0}
+pre{white-space:pre-wrap;font:17px/1.65 Georgia}
+strong{color:#a03920}mark{background:#ffdf92}
+</style>
+<header><small>HKH / LOKALE PROEF</small><a href="/">Beweringen en bewijs</a></header>
+<h1>Eén bron importeren</h1>
+<form>
+<select aria-label="Collectie"><option>artikelen</option><option>archief</option><option>beeldbank</option><option>bidprent</option><option>library</option><option>objecten</option><option>transcripties</option></select>
+<input name="number" aria-label="Bronnummer" placeholder="Bronnummer" pattern="[0-9]{1,32}" required>
+<label><input type="checkbox" checked> Openbaar artikel met OCR laten lezen via Codex</label>
+<button>Importeer één bron</button>
+</form>
+<p role="status">Gebruik het exacte nummer inclusief voorloopnullen. Andere collecties gebruiken alleen lokale regels.</p>
+<main hidden><section id="result"></section><section id="source"></section></main>
+<script src="proef.js"></script>
+</html>
