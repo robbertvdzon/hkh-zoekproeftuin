@@ -120,6 +120,27 @@ docker compose up -d --wait
 java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --logging.level.nl.vdzon.hkh.zoekproeftuin=DEBUG
 ```
 
+### Lokale tabelweergave van ontwerp 11
+
+Open [Tabellen bekijken](http://127.0.0.1:8097/tabellen.html) in een nieuw gestarte app.
+Kies een tabel en filter exact op een ID of verwijzende sleutel, bijvoorbeeld
+`extraction.claim` met `type_id` gelijk aan `G078`. Klik op een vreemde sleutel voor
+de gekoppelde rij of op het eigen ID voor verwijzingen vanuit andere tabellen.
+De URL onthoudt het filter, de paginagrootte en de pagina.
+
+Deze weergave gebruikt een alleen-lezen kopie van de aparte onderzoeksdatabase
+van proef 23. De inhoud wordt handmatig vernieuwd. Voer vanuit de projectmap
+`python3 tools/inspect_snapshot.py review23_82046` uit met de naam van de lokale
+proefdatabase in de Docker Compose-service database. Het script controleert de
+verwijzingen en vervangt daarna pas `prive/inspectie.sqlite`. Het vereist ook de
+controletabellen van die proef. Zonder kopie toont de pagina een melding.
+De applicatie leest uitsluitend deze kopie, los van de actieve PostgreSQL-catalogus.
+Houd de app op loopback en de kopie buiten Git. De 14 beschikbare tabellen
+bevatten historische gegevens en proefverbindingen, geen vectorindex.
+Ontbrekende gegevens blijven leeg. De oude toelichting staat in `reason`.
+
+### Catalogus van de actieve database
+
 Open [Beweringen en bewijs](http://localhost:8097/) voor de lokale viewer. De gegevens blijven op deze machine. Bekijk ook [de tabelcatalogus](http://127.0.0.1:8097/api/inspection/tables) of voer in een tweede terminal de volgende opdracht uit.
 
 ```sh

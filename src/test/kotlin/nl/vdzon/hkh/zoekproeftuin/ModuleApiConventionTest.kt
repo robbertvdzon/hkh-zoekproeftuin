@@ -24,7 +24,8 @@ class ModuleApiConventionTest {
             "archive.model.Inventory", "archive.model.SyncResult", "archive.model.Search",
             "archive.model.Fact", "archive.model.Passage", "archive.model.Document",
             "archive.model.Node", "archive.model.Edge", "graph.model.Neighborhood",
-            "inspection.model.DatabaseTable", "source.model.SourceRecord", "extraction.model.Claim", "ontology.model.TypeKind", "source.model.PublicSource")
+            "inspection.model.Snapshot", "inspection.model.SnapshotTable", "inspection.model.TablePage",
+            "inspection.model.PageQuery", "inspection.model.DatabaseTable", "source.model.SourceRecord", "extraction.model.Claim", "ontology.model.TypeKind", "source.model.PublicSource")
         for (type in classes) {
             val path = type.packageName.removePrefix("$root.").split('.')
             if (path.size == 1 || path[1] == "model") {
@@ -49,7 +50,7 @@ class ModuleApiConventionTest {
 
     @Test
     fun `alle opslageigenaren hebben een publiek zoekcontract en houden JDBC intern`() {
-        val owners = setOf("source", "archive", "ontology", "extraction")
+        val owners = setOf("source", "archive", "ontology", "extraction", "inspection")
         for (owner in owners) {
             assertTrue(classes.any { type ->
                 type.packageName == "$root.$owner" && type.isInterface &&

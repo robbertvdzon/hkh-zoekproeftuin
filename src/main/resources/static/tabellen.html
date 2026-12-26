@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Tabellen · HKH</title>
+<link rel="stylesheet" href="tabellen.css">
+<header><a href="/">← Proeftuin</a><strong>HKH / TABELLEN</strong><span id="stamp"></span></header>
+<main>
+<h1>Gegevens per tabel</h1>
+<p>Ontwerp 11 · Alleen lezen. De graph toont proefverbindingen uit proef 23. Lege velden zijn met een streepje weergegeven.</p>
+<form hidden>
+<label>Tabel<select id="table"></select></label>
+<label>Filter op<select id="field"></select></label>
+<label>Exacte waarde<input id="value" maxlength="100" placeholder="ID of typecode" autocomplete="off"></label>
+<button>Filteren</button><button type="button" class="light" id="clear">Wissen</button>
+</form>
+<article hidden>
+<div class="bar"><h2></h2><span id="range" role="status"></span>
+<label>Rijen <select id="size"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label>
+<button id="prev" class="light">← Vorige</button><button id="next" class="light">Volgende →</button></div>
+<p>Klik op een sleutel om de rij te openen. Via het eigen ID vind je alle tabellen die naar deze rij verwijzen.</p>
+<nav id="links"></nav>
+<div class="scroll" tabindex="0"><table><thead></thead><tbody></tbody></table></div>
+</article>
+<p role="alert"></p>
+<dialog><form method="dialog"><strong></strong><button>Sluiten</button></form><pre></pre></dialog>
+</main>
+<script src="tabellen.js"></script>
+</html>

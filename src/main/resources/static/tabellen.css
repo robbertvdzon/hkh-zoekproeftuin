@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0 auto;width:95%;background:#f8f6ef;color:#132d31;font:16px/1.5 system-ui;--accent:#314e85}
+header,.bar,nav,form{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #cbd5cd;padding:16px 0;font-size:14px}
+header span,#range{margin-left:auto}
+h1{font:400 2.3rem Georgia;margin:24px 0 0}
+p{margin:6px 0 15px}
+a{color:#00675e;text-underline-offset:3px}
+form{align-items:flex-end;margin-bottom:20px}
+label{color:#00675e;font-size:14px;font-weight:650}
+input,button,select{font:16px system-ui;background:white;border:1px solid #829d95;border-radius:4px;padding:8px 12px;color:inherit}
+form :is(input,select){display:block;margin-top:3px;height:40px}
+button{color:white;background:#00675e;cursor:pointer;height:40px}
+button.light{background:white;color:#00675e}
+button:disabled{opacity:.45;cursor:default}
+button:hover:enabled{outline:2px solid #849d96}
+article{border:1px solid #cbd5cd;border-radius:9px;padding:18px;background:#fffdf8}
+h2{font:600 1.45rem monospace;color:var(--accent);margin:0}
+article p{font-size:.92rem}
+nav:not(:empty){margin:12px 0 16px}
+.scroll{overflow:auto;max-height:62vh;border:1px solid #cbd5cd}
+table{width:100%;border-spacing:0;font-size:15px}
+td,th{background:white;vertical-align:top;text-align:left;padding:9px 13px;border:solid #d5ded8;border-width:0 1px 1px 0;white-space:nowrap}
+tr:nth-child(even) td{background:#f3f4ef}
+tr:hover td{background:#e2eee7}
+td:first-child,th:first-child{position:sticky;left:0;z-index:1;font-weight:650}
+th{position:sticky;top:0;z-index:2;background:var(--accent);color:white;font:600 15px monospace}
+th:first-child{z-index:3}
+th small{display:block;font:13px system-ui;margin-top:4px}
+td div{white-space:pre-wrap;overflow-wrap:anywhere;min-width:215px;max-width:330px}
+td button{font-size:13px;height:auto;padding:3px 8px;margin-top:4px}
+dialog{width:min(980px,90%);border:1px solid #829d95;border-radius:6px}
+dialog form{justify-content:space-between}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;max-height:66vh;overflow:auto}
+[role=alert]{color:#a03d25}
+[hidden]{display:none}
