@@ -3,7 +3,23 @@ package nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.*
+
 class EvidenceTest {
+    @Test fun onlyValidCodesAndCompleteAttributesPass() {
+        val evidence = Evidence(mapOf("title" to "Jan is bakker"))
+        val person = NamedEntity("p", "E358", "Jan", listOf("Jan"))
+        val job = Assertion("@beroep", "Jan is bakker", mapOf("p" to "persoon"), listOf("Jan is bakker"), "bakker")
+        fun check(fact: Assertion) = evidence.check(
+            Reading(1, "Jan", "Jan is bakker", listOf(person), listOf(fact)), mapOf("E358" to "E358"))
+        check(job)
+        check(job.copy(type = "Beroepskeuze"))
+        for (invalid in listOf(job.copy(value = " "), job.copy(type = "E358"), job.copy(type = "G999"),
+            job.copy(quotes = emptyList()))) {
+            assertThrows(IllegalArgumentException::class.java) { check(invalid) }
+        }
+    }
+
     @Test fun splitNameUsesTwoRealFields() {
         val fields = mapOf("first_names" to "Jan", "surname" to "de Wit", "title" to "Jan in beeld")
         val proof = Evidence(fields).checkQuotes(listOf("Jan de Wit"))

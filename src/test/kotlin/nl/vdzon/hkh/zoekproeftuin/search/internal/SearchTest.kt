@@ -32,6 +32,7 @@ class SearchTest {
 
     @Test fun `een herhaalde verbinding telt maar eenmaal`() {
         val row = GraphEvidence(1, 2, "VV ’20", 3, "Club werd kampioen")
+        assertEquals(3.0, rankGraph(listOf(row), words("Wie werd kampioen bij VV20?")).single().score)
         assertEquals(3.0, rankGraph(listOf(row,row), words("Wie werd kampioen bij VV20?")).single().score)
         assertTrue(rankGraph(listOf(row), listOf("onbekend")).isEmpty())
     }

@@ -7,10 +7,10 @@ import nl.vdzon.hkh.zoekproeftuin.search.model.Hit
 internal fun rankGraph(rows: List<GraphEvidence>, terms: List<String>): List<Hit> =
     rows.groupBy { it.documentId }.mapNotNull { (id, group) ->
         val weights = mutableMapOf<String,Int>()
-        val best = group.maxBy { row ->
+        val scored = group.map { row ->
             val names = words(row.label)
             val facts = words(row.description.orEmpty())
-            terms.sumOf { term ->
+            row to terms.sumOf { term ->
                 val score = when (term) {
                     in names -> 2
                     in facts -> 1
@@ -20,6 +20,7 @@ internal fun rankGraph(rows: List<GraphEvidence>, terms: List<String>): List<Hit
                 score.toDouble()
             }
         }
+        val best = scored.maxBy { it.second }.first
         if (weights.isEmpty()) null else Hit(id, weights.values.sum().toDouble(),
             "Knoop ${best.label} · " + weights.entries.joinToString { "${it.key} +${it.value}" },
             passage = best.description.orEmpty(), nodeId = best.nodeId)

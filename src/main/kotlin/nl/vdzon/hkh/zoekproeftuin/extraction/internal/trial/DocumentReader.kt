@@ -22,7 +22,7 @@ internal class DocumentReader(
 ) {
     private val log = LoggerFactory.getLogger(javaClass)
     private val model = "gpt-6.1-terra"
-    companion object { const val VERSION = "trial25-2" }
+    companion object { const val VERSION = "trial43-1" }
     private val types by lazy { ontology.entityTypes() + ontology.relationTypes() + ontology.eventTypes() }
     private val codes by lazy { types.associate { it.id to it.id } }
     private val instructions by lazy {

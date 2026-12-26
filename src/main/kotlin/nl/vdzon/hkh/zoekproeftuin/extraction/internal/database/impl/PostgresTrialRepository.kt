@@ -15,8 +15,8 @@ import tools.jackson.databind.ObjectMapper
 @Repository
 @Profile("trial")
 internal class PostgresTrialRepository(private val db: JdbcTemplate, private val json: ObjectMapper) : TrialRepository {
-    override fun completed(prompt: String) = db.queryForList(
-        "select document_id from extraction.run where status='gekozen' and prompt_version=?", Long::class.java, prompt
+    override fun completed() = db.queryForList(
+        "select document_id from extraction.run where status='gekozen'", Long::class.java
     ).toSet()
 
     override fun record(attempt: Attempt, checked: CheckedReading?) {

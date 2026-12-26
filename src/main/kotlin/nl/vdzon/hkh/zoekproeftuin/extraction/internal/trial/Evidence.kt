@@ -17,8 +17,22 @@ internal class Evidence(private val fields: Map<String,String>) {
             require(it.roles.isNotEmpty() && keys.containsAll(it.roles.keys))
             require(it.text.isNotBlank() && it.type.isNotBlank() && it.roles.values.none(String::isBlank))
         }
+        reading.entities.forEach { validateType(it.type, types, "E") }
+        reading.claims.forEach {
+            validateType(it.type, types, "GR")
+            if (it.type.startsWith("@")) require(it.type.drop(1).isNotBlank() && !it.value.isNullOrBlank())
+            require(it.quotes.any(String::isNotBlank))
+        }
         val quotes = reading.entities.map { it.quotes } + reading.claims.map { it.quotes } + reading.stories.map { it.quotes }
         return CheckedReading(reading, quotes.distinct().associateWith(::checkQuotes), types)
+    }
+
+    // Een nieuw tekstlabel blijft een voorstel. Een code moet in de juiste lijst staan.
+    private fun validateType(type: String, types: Map<String, String>, allowed: String) {
+        require(type == type.trim())
+        if (type in types) require(type.first() in allowed)
+        else require(!type.matches(Regex("[a-zA-Z]+[0-9]+")))
+        if (allowed == "E") require(!type.startsWith("@") && type != "Gaat over")
     }
 
     fun checkQuotes(quotes: List<String>): Proof {

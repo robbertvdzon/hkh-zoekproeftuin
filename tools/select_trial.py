@@ -69,15 +69,28 @@ def write_rows(path, header, lines, numbers):
                 target.write(line)
 
 
+def complete_collection(name, rows, existing, target):
+    """Behoud de oude selectie en vul deze tot een tiende van de collectie aan."""
+    selected = {row for row in existing if row[0] == name}
+    if len(selected) > target:
+        raise ValueError(f"{name} bevat al meer dan tien procent")
+    return itertools.islice((row for row in rows if row not in selected), target - len(selected))
+
+
 def select(count, source, target):
     manifest = target / "selectie.json"
     if target.exists() and not manifest.is_file():
         raise ValueError("Onbekende doelmap, bestaande bestanden blijven ongemoeid")
     existing = [tuple(row) for row in json.loads(manifest.read_text())] if manifest.exists() else []
-    if len(existing) > count:
-        raise ValueError("Selectie verkleinen zou eerder gekozen bronnen verwijderen")
     exports = {name: read_exports(source / name) for name in COLLECTIONS}
     lists = [candidates(source / name, export[3]) for name, export in exports.items()]
+    if count == "10%":
+        targets = {name: (len(data[3]) + 5) // 10 for name, data in exports.items()}
+        count = sum(targets.values())
+        lists = [complete_collection(name, rows, existing, targets[name])
+                 for name, rows in zip(COLLECTIONS, lists)]
+    if len(existing) > count:
+        raise ValueError("Selectie verkleinen zou eerder gekozen bronnen verwijderen")
     ordered = (key for group in itertools.zip_longest(*lists) for key in group if key)
     chosen = list(dict.fromkeys(itertools.chain(existing, ordered)))[:count]
     if len(chosen) != count or any(number not in exports[name][3] for name, number in chosen):
@@ -100,5 +113,6 @@ def select(count, source, target):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("count", type=int, choices=[7, 250, 750, 2500])
-    select(parser.parse_args().count, ROOT / "zcbs-archief", ROOT / "zcbs-proeftuin")
+    parser.add_argument("count", choices=["7", "250", "750", "2500", "10%"])
+    size = parser.parse_args().count
+    select(int(size) if size.isdigit() else size, ROOT / "zcbs-archief", ROOT / "zcbs-proeftuin")

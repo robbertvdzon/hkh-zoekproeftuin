@@ -38,7 +38,7 @@ internal class TrialService(
     override fun graphInput() = db.graph(sources.currentIds().toSet())
 
     fun progress(): Progress {
-        val done = db.completed(DocumentReader.VERSION)
+        val done = db.completed()
         val byCollection = collections.associateWith {
             val ids = sources.current(it)
             CollectionStatus(ids.count(done::contains), ids.size)
@@ -58,7 +58,7 @@ internal class TrialService(
     @Synchronized
     fun start(): Progress {
         if (running) return progress()
-        val done = db.completed(DocumentReader.VERSION)
+        val done = db.completed()
         val pending = ReadingQueue(collections.map { sources.current(it).filterNot(done::contains) })
         running = true
         failed.set(0)
