@@ -65,3 +65,8 @@ tbody tr:target td {background:#ffe5ac}
 #document td:has(.fragment) {white-space:pre-line}
 #claim :is(th,td),#anecdote :is(th,td) {padding:9px}
 #anecdote td:nth-child(5) {white-space:normal}
+#claim-views:not([hidden]) {display:flex;align-items:center;gap:1rem;margin:1rem 0}
+#claim-view {width:auto;margin:0;background:white;letter-spacing:normal;text-transform:none}
+#claim [hidden] {display:none}
+#claim td.long {min-width:215px}
+#behoud {scroll-margin-top:5rem}

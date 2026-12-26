@@ -50,3 +50,24 @@ window.addEventListener('hashchange', revealDocument)
 panel.querySelector('.filters').hidden = false
 showCollection()
 revealDocument()
+
+// De drie weergaven gebruiken dezelfde rijen en dezelfde verwijzingen.
+const claims = document.querySelector('#claim table')
+const claimView = document.querySelector('#claim-view')
+const claimColumns = {
+  main: ['id', 'document_id', 'run_id', 'type_id', 'description', 'time_text', 'kind', 'original_type', 'value_text', 'date'],
+  proof: ['id', 'document_id', 'run_id', 'description', 'modality', 'confidence', 'passages', 'proof_status', 'reason', 'status']
+}
+
+function showClaimColumns() {
+  const visible = claimColumns[claimView.value]
+  for (const header of claims.tHead.rows[0].cells) {
+    const hidden = visible && !visible.includes(header.firstChild.data)
+    for (const row of claims.rows) row.cells[header.cellIndex].hidden = Boolean(hidden)
+  }
+  claims.parentElement.scrollLeft = 0
+}
+
+claimView.addEventListener('change', showClaimColumns)
+document.querySelector('#claim-views').hidden = false
+showClaimColumns()
