@@ -46,6 +46,10 @@ const reviewed = sum(cols.map(column => column[5]));
 const total = sum(cols.map(column => column[1]));
 document.querySelector('#progress').textContent =
   `${format(reviewed)} van ${format(total)} records bekeken · ${rows.length} verschillende typen`;
+const singletons = rows.filter(row => sum(row[3]) === 1).length;
+const linked = sum(cols.map(column => column[6]));
+document.querySelector('#spread').textContent =
+  `Bij ${format(linked)} records is minstens één type genoteerd. ${singletons} typen zijn elk in één record genoteerd. Die bespreken we eerst. Een zeldzaam type kan juist nuttig zijn voor een gerichte zoekvraag.`;
 for (const button of buttons) {
   button.onclick = () => {
     search.value = '';
