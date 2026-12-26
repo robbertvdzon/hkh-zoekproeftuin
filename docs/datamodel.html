@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Voorstel datamodel · HKH-zoekproeftuin</title>
   <link rel="stylesheet" href="stijl.css?v=6">
-  <link rel="stylesheet" href="datamodel.css?v=6">
+  <link rel="stylesheet" href="datamodel.css?v=8">
 </head>
 <body id="home">
 <header>
@@ -23,15 +23,15 @@
 </nav>
 
 <main>
-<div class="opening"><small>Ontwerp 07 · ter bespreking · fictieve gegevens</small>
+<div class="opening"><small>Ontwerp 08 · ter bespreking · fictieve gegevens</small>
 <h1>Van bron tot <em>bewijs</em></h1>
 <p>Mijn voorstel is één PostgreSQL-database met zes schema’s. Elke module beheert haar eigen tabellen. De database bewaakt de verwijzingen tussen schema’s. In Kotlin vragen modules gegevens op via elkaars publieke interfaces.</p>
 <p>Alleen een ontwerp. <a href="databases.html">Bekijk de huidige database →</a></p></div>
 <div id="kaart">
 <h2>Hoe hangen de tabellen samen?</h2>
 <p>Kies een tabel voor de voorbeeldrecords. Pijlen wijzen naar de tabel met de bijbehorende sleutel. De vier feitentabellen delen dezelfde verwijzingen naar document en run. Die staan in een <a href="#extraction">aparte tekening bij de feiten</a>.</p>
-<svg class="model" role="group" aria-labelledby="model-title" viewBox="0 0 1118 496">
-<title id="model-title">16 tabellen in zes schema’s. Kies een tabel voor de voorbeeldrecords.</title>
+<svg class="model" role="group" aria-label="16 tabellen in zes schema’s" viewBox="0 0 1118 496">
+
 <defs>
 <marker id="arrow-extraction" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#314e85" d="M0 0L8 4 0 8Z"/></marker>
 <marker id="arrow-source" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#00675e" d="M0 0L8 4 0 8Z"/></marker>
@@ -60,32 +60,32 @@
 <path class="link" marker-end="url(#arrow-vector)" stroke="#695188" d="M1020 95V119"><title>embedding.chunk_id → chunk.id</title></path>
 <path class="link" marker-end="url(#arrow-vector)" stroke="#695188" d="M1020 163V188Q1020 197 1011 197H525Q516 197 516 188V165"><title>chunk.document_id → document.id</title></path>
 <path class="link" marker-end="url(#arrow-ontology)" stroke="#785419" d="M791 270H592"><title>alias.type_id → type.id</title></path>
-<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M100 329V279Q100 270 109 270H208"><title>participant.entity_id → entity.id</title></path>
-<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M174 350H225Q234 350 234 359V407"><title>participant.claim_id → claim.id</title></path>
-<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M174 430H208"><title>anecdote.claim_id → claim.id</title></path>
-<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M358 270H440"><title>entity.type_id → type.id</title></path>
-<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M311 409V374Q311 365 318 359L427 295Q436 289 444 288"><title>claim.type_id → type.id</title></path>
-<path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M442 390H363Q354 390 354 381V345Q365 333 354 322V313Q354 304 345 302L324 293"><title>match.entity_id → entity.id</title></path>
-<path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M442 460H412Q403 460 403 451V439Q403 430 394 430H360"><title>edge.claim_id → claim.id</title></path>
+<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M233 201V220Q233 229 242 229H275Q284 229 284 238V295"><title>participant.entity_id → entity.id</title></path>
+<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M151 201V220Q151 229 142 229H109Q100 229 100 238V295"><title>participant.claim_id → claim.id</title></path>
+<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M151 403V380Q151 371 142 371H109Q100 371 100 362V341"><title>anecdote.claim_id → claim.id</title></path>
+<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M358 318H390Q399 318 399 309V294Q399 285 408 285H440"><title>entity.type_id → type.id</title></path>
+<path class="link" marker-end="url(#arrow-extraction)" stroke="#314e85" d="M154 297V265Q154 256 163 256H274Q284 243 294 256H440"><title>claim.type_id → type.id</title></path>
+<path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M442 390H317Q308 390 308 381V341"><title>match.entity_id → entity.id</title></path>
+<path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M442 460H60Q51 460 51 451V341"><title>edge.claim_id → claim.id</title></path>
 <path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M590 390H789"><title>match.node_id → node.id</title></path>
 <path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M590 460H856Q865 460 865 451V413"><title>edge.from_node en edge.to_node → node.id</title></path>
 <path class="link" marker-end="url(#arrow-graph)" stroke="#a03d25" d="M865 369V331Q865 322 856 322H562Q553 322 553 313V293"><title>node.type_id → type.id</title></path>
-<a href="#run" aria-label="extraction.run"><title>extraction.run</title><rect x="26" y="53" width="148" height="42" rx="8" fill="#314e85"/><text x="100" y="80" fill="white" text-anchor="middle">run</text></a>
-<a href="#entity" aria-label="extraction.entity"><title>extraction.entity</title><rect x="210" y="249" width="148" height="42" rx="8" fill="#314e85"/><text x="284" y="276" fill="white" text-anchor="middle">entity</text></a>
-<a href="#participant" aria-label="extraction.participant"><title>extraction.participant</title><rect x="26" y="329" width="148" height="42" rx="8" fill="#314e85"/><text x="100" y="356" fill="white" text-anchor="middle">participant</text></a>
-<a href="#claim" aria-label="extraction.claim"><title>extraction.claim</title><rect x="210" y="409" width="148" height="42" rx="8" fill="#314e85"/><text x="284" y="436" fill="white" text-anchor="middle">claim</text></a>
-<a href="#anecdote" aria-label="extraction.anecdote"><title>extraction.anecdote</title><rect x="26" y="409" width="148" height="42" rx="8" fill="#314e85"/><text x="100" y="436" fill="white" text-anchor="middle">anecdote</text></a>
-<a href="#record" aria-label="source.record"><title>source.record</title><rect x="442" y="53" width="148" height="42" rx="8" fill="#00675e"/><text x="516" y="80" fill="white" text-anchor="middle">record</text></a>
-<a href="#document" aria-label="source.document"><title>source.document</title><rect x="442" y="121" width="148" height="42" rx="8" fill="#00675e"/><text x="516" y="148" fill="white" text-anchor="middle">document</text></a>
-<a href="#summary-run" aria-label="summary.run"><title>summary.run</title><rect x="700" y="53" width="148" height="42" rx="8" fill="#9b3568"/><text x="774" y="80" fill="white" text-anchor="middle">run</text></a>
-<a href="#summary" aria-label="summary.summary"><title>summary.summary</title><rect x="700" y="121" width="148" height="42" rx="8" fill="#9b3568"/><text x="774" y="148" fill="white" text-anchor="middle">summary</text></a>
-<a href="#embedding" aria-label="vector.embedding"><title>vector.embedding</title><rect x="946" y="53" width="148" height="42" rx="8" fill="#695188"/><text x="1020" y="80" fill="white" text-anchor="middle">embedding</text></a>
-<a href="#chunk" aria-label="vector.chunk"><title>vector.chunk</title><rect x="946" y="121" width="148" height="42" rx="8" fill="#695188"/><text x="1020" y="148" fill="white" text-anchor="middle">chunk</text></a>
-<a href="#type" aria-label="ontology.type"><title>ontology.type</title><rect x="442" y="249" width="148" height="42" rx="8" fill="#785419"/><text x="516" y="276" fill="white" text-anchor="middle">type</text></a>
-<a href="#alias" aria-label="ontology.alias"><title>ontology.alias</title><rect x="791" y="249" width="148" height="42" rx="8" fill="#785419"/><text x="865" y="276" fill="white" text-anchor="middle">alias</text></a>
-<a href="#match" aria-label="graph.match"><title>graph.match</title><rect x="442" y="369" width="148" height="42" rx="8" fill="#a03d25"/><text x="516" y="396" fill="white" text-anchor="middle">match</text></a>
-<a href="#edge" aria-label="graph.edge"><title>graph.edge</title><rect x="442" y="439" width="148" height="42" rx="8" fill="#a03d25"/><text x="516" y="466" fill="white" text-anchor="middle">edge</text></a>
-<a href="#node" aria-label="graph.node"><title>graph.node</title><rect x="791" y="369" width="148" height="42" rx="8" fill="#a03d25"/><text x="865" y="396" fill="white" text-anchor="middle">node</text></a>
+<a href="#run" aria-label="extraction.run"><rect x="26" y="53" width="148" height="42" rx="8" fill="#314e85"/><text x="100" y="80" fill="white" text-anchor="middle">run</text></a>
+<a href="#entity" aria-label="extraction.entity"><rect x="210" y="297" width="148" height="42" rx="8" fill="#314e85"/><text x="284" y="324" fill="white" text-anchor="middle">entity</text></a>
+<a href="#participant" aria-label="extraction.participant"><rect x="118" y="159" width="148" height="42" rx="8" fill="#314e85"/><text x="192" y="186" fill="white" text-anchor="middle">participant</text></a>
+<a href="#claim" aria-label="extraction.claim"><rect x="26" y="297" width="148" height="42" rx="8" fill="#314e85"/><text x="100" y="324" fill="white" text-anchor="middle">claim</text></a>
+<a href="#anecdote" aria-label="extraction.anecdote"><rect x="118" y="403" width="148" height="42" rx="8" fill="#314e85"/><text x="192" y="430" fill="white" text-anchor="middle">anecdote</text></a>
+<a href="#record" aria-label="source.record"><rect x="442" y="53" width="148" height="42" rx="8" fill="#00675e"/><text x="516" y="80" fill="white" text-anchor="middle">record</text></a>
+<a href="#document" aria-label="source.document"><rect x="442" y="121" width="148" height="42" rx="8" fill="#00675e"/><text x="516" y="148" fill="white" text-anchor="middle">document</text></a>
+<a href="#summary-run" aria-label="summary.run"><rect x="700" y="53" width="148" height="42" rx="8" fill="#9b3568"/><text x="774" y="80" fill="white" text-anchor="middle">run</text></a>
+<a href="#summary" aria-label="summary.summary"><rect x="700" y="121" width="148" height="42" rx="8" fill="#9b3568"/><text x="774" y="148" fill="white" text-anchor="middle">summary</text></a>
+<a href="#embedding" aria-label="vector.embedding"><rect x="946" y="53" width="148" height="42" rx="8" fill="#695188"/><text x="1020" y="80" fill="white" text-anchor="middle">embedding</text></a>
+<a href="#chunk" aria-label="vector.chunk"><rect x="946" y="121" width="148" height="42" rx="8" fill="#695188"/><text x="1020" y="148" fill="white" text-anchor="middle">chunk</text></a>
+<a href="#type" aria-label="ontology.type"><rect x="442" y="249" width="148" height="42" rx="8" fill="#785419"/><text x="516" y="276" fill="white" text-anchor="middle">type</text></a>
+<a href="#alias" aria-label="ontology.alias"><rect x="791" y="249" width="148" height="42" rx="8" fill="#785419"/><text x="865" y="276" fill="white" text-anchor="middle">alias</text></a>
+<a href="#match" aria-label="graph.match"><rect x="442" y="369" width="148" height="42" rx="8" fill="#a03d25"/><text x="516" y="396" fill="white" text-anchor="middle">match</text></a>
+<a href="#edge" aria-label="graph.edge"><rect x="442" y="439" width="148" height="42" rx="8" fill="#a03d25"/><text x="516" y="466" fill="white" text-anchor="middle">edge</text></a>
+<a href="#node" aria-label="graph.node"><rect x="791" y="369" width="148" height="42" rx="8" fill="#a03d25"/><text x="865" y="396" fill="white" text-anchor="middle">node</text></a>
 </svg>
 
 
@@ -328,12 +328,12 @@
 <td id="document-12-record_id"><a href="#record-1">1</a></td>
 <td id="document-12-version">2</td>
 <td id="document-12-title">Het eerste veld van VV Zeewind</td>
-<td id="document-12-description" class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td>
-<td id="document-12-ocr" class="long">De opening van het clubhuis vond plaats
-op 3 mei 1911.
+<td id="document-12-description" class="long"><span class="fragment" id="document-12-description-0-42">Jan de Wit was in 1910 lid van VV Zeewind.</span></td>
+<td id="document-12-ocr" class="long"><span class="fragment" id="document-12-ocr-0-54">De opening van het clubhuis vond plaats
+op 3 mei 1911.</span>
 De zaal zat vol.
-Jan de Wit verrichtte de opening.
-De sleutel hing aan een klomp.</td>
+<span class="fragment" id="document-12-ocr-72-105">Jan de Wit verrichtte de opening.</span>
+<span class="fragment" id="document-12-ocr-106-136">De sleutel hing aan een klomp.</span></td>
 <td id="document-12-author">L. Vos</td>
 <td id="document-12-publication_year">1935</td>
 <td id="document-12-photographer">—</td>
@@ -437,7 +437,7 @@ De sleutel hing aan een klomp.</td>
 <td id="document-13-version">1</td>
 <td id="document-13-title">Het jubileum</td>
 <td id="document-13-description" class="long">—</td>
-<td id="document-13-ocr" class="long">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind. De bal kwam per roeiboot.</td>
+<td id="document-13-ocr" class="long"><span class="fragment" id="document-13-ocr-0-61">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind.</span> <span class="fragment" id="document-13-ocr-62-87">De bal kwam per roeiboot.</span></td>
 <td id="document-13-author">A. Vis</td>
 <td id="document-13-publication_year">2005</td>
 <td id="document-13-photographer">—</td>
@@ -540,7 +540,7 @@ De sleutel hing aan een klomp.</td>
 <td id="document-14-record_id"><a href="#record-3">3</a></td>
 <td id="document-14-version">1</td>
 <td id="document-14-title">Het clubhuis</td>
-<td id="document-14-description" class="long">Bij de opening in 1911 hing de sleutel aan een klomp.</td>
+<td id="document-14-description" class="long"><span class="fragment" id="document-14-description-0-53">Bij de opening in 1911 hing de sleutel aan een klomp.</span></td>
 <td id="document-14-ocr" class="long">—</td>
 <td id="document-14-author">—</td>
 <td id="document-14-publication_year">—</td>
@@ -1498,13 +1498,13 @@ De sleutel hing aan een klomp.</td>
 <tr id="entity-66"><td>66</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td>1</td><td>hoog</td></tr>
 </tbody></table></div></article>
 <article id="claim"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.claim</h3>
-<p>Eén bewering. Een gebeurtenis krijgt een G-code, een relatie een R-code. In <code>time_text</code> staat de tijdsaanduiding uit de bron. Laat dit veld leeg als de datering ontbreekt. De citaten bij 71 en 73 laten zien of iemand al lid was of toen lid werd. Bewaar ook ontkenning, voornemen en overlevering. De zekerheid van het model staat los van de inhoudelijke controle.</p>
+<p>Eén bewering. Een gebeurtenis krijgt een G-code, een relatie een R-code. In <code>time_text</code> staat de tijdsaanduiding uit de bron. Laat dit veld leeg als de datering ontbreekt. De citaten bij 71 en 73 laten zien of iemand al lid was of toen lid werd. Bewaar ook ontkenning, voornemen en overlevering. De zekerheid van het model staat los van de inhoudelijke controle. Klik op een regelnummer om het citaat in het bronveld te markeren.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="claim"><table aria-label="extraction.claim"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">time_text<span></span></th><th scope="col">modality<span></span></th><th scope="col">confidence<span></span></th><th scope="col">passages<span>0 of meer</span></th></tr></thead>
 <tbody>
-<tr id="claim-71"><td>71</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-R025">R025</a></td><td>in 1910</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="42"><a href="#document-12-description">description · regel 1</a><br><span>Jan de Wit was in 1910 lid van VV Zeewind.</span></div></td></tr>
-<tr id="claim-72"><td>72</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-G152">G152</a></td><td>3 mei 1911</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="54"><a href="#document-12-ocr">ocr · regels 1–2</a><br><span>De opening van het clubhuis vond plaats
-op 3 mei 1911.</span></div><div class="quote" data-start="72" data-end="105"><a href="#document-12-ocr">ocr · regel 4</a><br><span>Jan de Wit verrichtte de opening.</span></div></td></tr>
-<tr id="claim-73"><td>73</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-R025">R025</a></td><td>in 1980</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="61"><a href="#document-13-ocr">ocr · regel 1</a><br><span>Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind.</span></div></td></tr>
+<tr id="claim-71"><td>71</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-R025">R025</a></td><td>in 1910</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="42"><a href="#document-12-description-0-42">description · regel 1</a><br><span>Jan de Wit was in 1910 lid van VV Zeewind.</span></div></td></tr>
+<tr id="claim-72"><td>72</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-G152">G152</a></td><td>3 mei 1911</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="54"><a href="#document-12-ocr-0-54">ocr · regels 1–2</a><br><span>De opening van het clubhuis vond plaats
+op 3 mei 1911.</span></div><div class="quote" data-start="72" data-end="105"><a href="#document-12-ocr-72-105">ocr · regel 4</a><br><span>Jan de Wit verrichtte de opening.</span></div></td></tr>
+<tr id="claim-73"><td>73</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-R025">R025</a></td><td>in 1980</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="61"><a href="#document-13-ocr-0-61">ocr · regel 1</a><br><span>Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind.</span></div></td></tr>
 </tbody></table></div><h4>Hoe lees je de vindplaatsen?</h4>
 <p>Bij bewering 72 staan de datum en het gebouw op regel 1–2. De naam van de opener staat op regel 4. We bewaren beide passages apart in één lijst in de kolom <code>passages</code> (JSONB). Zo blijft zichtbaar welke zinnen samen de bewering ondersteunen.</p>
 <p>Elk fragment bevat <code>column_name</code>, <code>start</code>, <code>end</code> en <code>quote</code>. De posities tellen vanaf nul in UTF-16 binnen het oorspronkelijke veld van dit document. Het einde telt niet mee. Controleer of het geselecteerde fragment exact gelijk is aan het citaat. De regelnummers volgen uit de regeleinden in dit veld, vanaf regel 1. De breedte van het scherm heeft daar geen invloed op.</p>
@@ -1521,12 +1521,12 @@ op 3 mei 1911.</span></div><div class="quote" data-start="72" data-end="105"><a 
 <tr id="participant-86"><td>86</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#claim-73">73</a></td><td>vereniging</td><td><a href="#entity-66">66</a></td></tr>
 </tbody></table></div></article>
 <article id="anecdote"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.anecdote</h3>
-<p>Een opmerkelijk detail mag zelfstandig bestaan. Koppel het eventueel aan een bewering uit dezelfde lezing. Bij de zoekvraag bepalen we of het iets nieuws toevoegt. Bewaar geen vaste verrassingsscore.</p>
+<p>Een opmerkelijk detail mag zelfstandig bestaan. Koppel het eventueel aan een bewering uit dezelfde lezing. Bij de zoekvraag bepalen we of het iets nieuws toevoegt. Net als bij een claim verwijst elk citaat naar de betreffende regels in het oorspronkelijke bronveld. Klik op het regelnummer om de tekst te bekijken.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="anecdote"><table aria-label="extraction.anecdote"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">claim_id<span><a href="#claim">↗ claim.id</a></span></th><th scope="col">title<span></span></th><th scope="col">detail<span></span></th><th scope="col">confidence<span></span></th><th scope="col">passages<span>0 of meer</span></th></tr></thead>
 <tbody>
-<tr id="anecdote-91"><td>91</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-72">72</a></td><td>Sleutel aan een klomp</td><td class="long">Het verhaal noemt een sleutel aan een klomp.</td><td>hoog</td><td class="long"><div class="quote" data-start="106" data-end="136"><a href="#document-12-ocr">ocr · regel 5</a><br><span>De sleutel hing aan een klomp.</span></div></td></tr>
-<tr id="anecdote-92"><td>92</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td>—</td><td>Bal per boot</td><td class="long">De bal kwam per roeiboot.</td><td>hoog</td><td class="long"><div class="quote" data-start="62" data-end="87"><a href="#document-13-ocr">ocr · regel 1</a><br><span>De bal kwam per roeiboot.</span></div></td></tr>
-<tr id="anecdote-93"><td>93</td><td><a href="#document-14">14</a></td><td><a href="#run-43">43</a></td><td>—</td><td>Sleutel op de foto</td><td class="long">Het bijschrift noemt de klomp bij de opening.</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="53"><a href="#document-14-description">description · regel 1</a><br><span>Bij de opening in 1911 hing de sleutel aan een klomp.</span></div></td></tr>
+<tr id="anecdote-91"><td>91</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-72">72</a></td><td>Sleutel aan een klomp</td><td class="long">Het verhaal noemt een sleutel aan een klomp.</td><td>hoog</td><td class="long"><div class="quote" data-start="106" data-end="136"><a href="#document-12-ocr-106-136">ocr · regel 5</a><br><span>De sleutel hing aan een klomp.</span></div></td></tr>
+<tr id="anecdote-92"><td>92</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td>—</td><td>Bal per boot</td><td class="long">De bal kwam per roeiboot.</td><td>hoog</td><td class="long"><div class="quote" data-start="62" data-end="87"><a href="#document-13-ocr-62-87">ocr · regel 1</a><br><span>De bal kwam per roeiboot.</span></div></td></tr>
+<tr id="anecdote-93"><td>93</td><td><a href="#document-14">14</a></td><td><a href="#run-43">43</a></td><td>—</td><td>Sleutel op de foto</td><td class="long">Het bijschrift noemt de klomp bij de opening.</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="53"><a href="#document-14-description-0-53">description · regel 1</a><br><span>Bij de opening in 1911 hing de sleutel aan een klomp.</span></div></td></tr>
 </tbody></table></div></article>
 </div>
 <div class="group" id="graph" style="--accent:#a03d25"><small>graph · Graph</small><h2>Welke vermeldingen horen bij elkaar?</h2>
@@ -1588,5 +1588,5 @@ op 3 mei 1911.</span></div><div class="quote" data-start="72" data-end="105"><a 
 <p>Voor een volledig artikel moeten we later ook vastleggen welke bronnen elkaars tekst overnemen en welke beweringen uit verschillende bronnen over dezelfde gebeurtenis gaan. Anders tellen tien kopieën als tien onafhankelijke bevestigingen. Voorlopig tellen we binnen één lezing unieke beweringen en tonen we anekdotes apart.</p>
 <p>De oude experimenten blijven als referentie beschikbaar. Dit voorstel bevat geen migratie. De tabellen tonen de belangrijkste kolommen, met ingekorte hashes en vectoren. De typen en codes volgen de <a href="typenlijst.html">bestaande lijst</a>. De verhalen, namen, nummers en meetwaarden zijn verzonnen.</p></div>
 <footer><a href="#kaart">↑ Terug naar de tekening</a><a href="databases.html">Huidig schema →</a></footer>
-</main><script src="datamodel.js"></script>
+</main><script src="datamodel.js?v=8"></script>
 </body></html>

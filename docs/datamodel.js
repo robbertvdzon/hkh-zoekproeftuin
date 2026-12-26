@@ -39,7 +39,7 @@ function revealDocument() {
     collection.value = ''
     showCollection()
   }
-  jump.value = String(target.cellIndex ?? 0)
+  jump.value = String(target.closest("td")?.cellIndex ?? 0)
   selectColumn(Number(jump.value))
   target.scrollIntoView({block: 'center', inline: 'nearest'})
 }
