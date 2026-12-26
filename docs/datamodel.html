@@ -1301,12 +1301,13 @@ De sleutel hing aan een klomp.</td>
 <div class="group" id="ontology" style="--accent:#785419"><small>ontology · Typen</small><h2>Welke begrippen herkennen we?</h2>
 <article id="type"><a class="up" href="#kaart">↑ Overzicht</a><h3>ontology.type</h3>
 <p>Eén platte lijst met de bestaande codes. E is een entiteit, G een gebeurtenis en R een relatie. De categorie bepaalt waar de code mag worden gebruikt. Codes blijven stabiel. Bewaar de definitie en herkomst van de typenlijst.</p>
+<p><code>direction</code> geeft bij een relatie de leesrichting aan. Bij R025 lees je van het lid naar de vereniging. Andersom vind je de leden van die vereniging. De richting helpt het model en legt geen harde beperking op aan de deelnemers. Een leeg veld betekent dat er geen richting is vastgelegd. Bij een gebeurtenis zoals een opening beschrijven de <a href="#participant">rollen van de deelnemers</a> wie wat deed.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="type"><table aria-label="ontology.type"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">kind<span></span></th><th scope="col">name<span></span></th><th scope="col">direction<span></span></th></tr></thead>
 <tbody>
 <tr id="type-E358"><td>E358</td><td>E</td><td>Persoon</td><td>—</td></tr>
 <tr id="type-E511"><td>E511</td><td>E</td><td>Vereniging</td><td>—</td></tr>
 <tr id="type-E157"><td>E157</td><td>E</td><td>Gebouw</td><td>—</td></tr>
-<tr id="type-R025"><td>R025</td><td>R</td><td>Lid van</td><td>Persoon → Organisatie</td></tr>
+<tr id="type-R025"><td>R025</td><td>R</td><td>Lid van</td><td>Persoon → Vereniging</td></tr>
 <tr id="type-G152"><td>G152</td><td>G</td><td>Opening</td><td>—</td></tr>
 </tbody></table></div></article>
 <article id="alias"><a class="up" href="#kaart">↑ Overzicht</a><h3>ontology.alias</h3>
