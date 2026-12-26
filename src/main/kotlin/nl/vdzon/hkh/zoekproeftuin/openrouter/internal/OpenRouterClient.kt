@@ -2,6 +2,7 @@ package nl.vdzon.hkh.zoekproeftuin.openrouter.internal
 
 import nl.vdzon.hkh.zoekproeftuin.openrouter.OpenRouter
 import nl.vdzon.hkh.zoekproeftuin.openrouter.model.OpenRouterAnswer
+import nl.vdzon.hkh.zoekproeftuin.openrouter.model.OpenRouterVectors
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
@@ -39,6 +40,32 @@ internal class OpenRouterClient(
         return OpenRouterAnswer(
             choice.path("message").path("content").asString(),
             usage.get("prompt_tokens")?.asLong(), usage.get("completion_tokens")?.asLong(),
+            usage.get("cost")?.takeIf { it.isNumber }?.decimalValue()
+        )
+    }
+
+    override fun embed(model: String, texts: List<String>): OpenRouterVectors {
+        require(texts.isNotEmpty() && texts.none { it.isBlank() })
+        val request = mapOf("model" to model, "input" to texts, "encoding_format" to "float")
+        val response = post("embeddings", json.writeValueAsString(request))
+        return decodeVectors(response, texts.size)
+    }
+
+    internal fun decodeVectors(body: String, count: Int): OpenRouterVectors {
+        val response = json.readTree(body)
+        val rows = response.path("data").toList().sortedBy { it.path("index").asInt(-1) }
+        check(rows.size == count && count > 0)
+        val vectors = rows.mapIndexed { index, row ->
+            check(row.path("index").asInt(-1) == index && row.path("embedding").isArray)
+            row.path("embedding").toList().map {
+                check(it.isNumber && it.asDouble().isFinite())
+                it.asDouble()
+            }
+        }
+        check(vectors.first().isNotEmpty() && vectors.all { it.size == vectors.first().size })
+        val usage = response.path("usage")
+        return OpenRouterVectors(
+            vectors, usage.get("prompt_tokens")?.asLong(),
             usage.get("cost")?.takeIf { it.isNumber }?.decimalValue()
         )
     }

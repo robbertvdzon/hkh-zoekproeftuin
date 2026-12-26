@@ -25,6 +25,7 @@ class ModuleApiConventionTest {
             "ontology.model.TypeQuery", "extraction.model.PreviewQuery", "extraction.model.Route",
             "extraction.model.Preview", "codex.model.CodexAnswer", "openai.model.OpenAiAnswer",
             "openrouter.model.OpenRouterAnswer",
+            "openrouter.model.OpenRouterVectors",
             "archive.model.DocumentEntry", "archive.model.RelatedDocument",
             "archive.model.Inventory", "archive.model.SyncResult", "archive.model.Search",
             "archive.model.Fact", "archive.model.Passage", "archive.model.Document",

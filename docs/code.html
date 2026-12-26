@@ -253,7 +253,7 @@
     <dl>
       <dt id="codex" style="scroll-margin-top:6rem"><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/codex/Codex.kt">Codex.kt ↗</a></dt><dd>Start de lokale CLI met ChatGPT-login en leest het gestructureerde antwoord terug.</dd>
       <dt id="openai" style="scroll-margin-top:6rem"><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/openai/OpenAi.kt">OpenAi.kt ↗</a></dt><dd>Verzorgt directe API-aanroepen naar OpenAI, inclusief eventuele embeddings voor de vectorindex.</dd>
-      <dt id="openrouter" style="scroll-margin-top:6rem"><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/openrouter/OpenRouter.kt">OpenRouter.kt ↗</a></dt><dd>Verzorgt alle aanvragen via OpenRouter. Ook als je via OpenRouter een model van OpenAI kiest, gaat de aanvraag hierheen.</dd>
+      <dt id="openrouter" style="scroll-margin-top:6rem"><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/openrouter/OpenRouter.kt">OpenRouter.kt ↗</a></dt><dd>Verzorgt alle aanvragen via OpenRouter. <code>embed</code> levert vectoren in invoervolgorde met tokens en kosten. <a href="proef39.html">Proef 39</a> gebruikt die vectoren in een aparte proefindex. Ook als je via OpenRouter een model van OpenAI kiest, gaat de aanvraag hierheen.</dd>
     </dl>
     <p>De aanroeper bepaalt de prompt en controleert de inhoud. De gekozen module handelt de verbinding, authenticatie, foutafhandeling en rapportage van verbruik af.</p>
     <h3>Waar vind je de databasequeries?</h3>

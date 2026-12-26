@@ -514,3 +514,32 @@ Voor de opgeslagen resultaten geeft `python3 -B tools/relevance/openrouter_repor
 de openbare totalen in `docs/meting37.js`. Deze stap doet geen modelaanroepen.
 De scriptinvoer en het rapport per bron in `prive/p37/rapport.html` blijven lokaal.
 De kosten komen uit `usage.cost` van OpenRouter. Ontbrekende kosten blijven onbekend.
+
+### Proef 39 · Honderd zoekvragen
+
+De [kwaliteitsmeting](docs/proef39.html) gebruikt de bestaande SearchService
+met een tijdelijke VectorIndex. De opgeslagen vraagvectoren en alle 904
+openbare fragmenten gebruiken hetzelfde model via OpenRouter. De gewone
+zoekapp en de vectorindex in PostgreSQL blijven ongewijzigd.
+
+De offline controle hieronder vereist de oorspronkelijke proefdatabase
+op poort 54330 en de afgeschermde bestanden in `prive/p39`. De invoer bestaat
+uit `questions` (groep, vraag, referentie gescheiden met |), `chunks.json`
+(document-ID en fragment), vectoren per 24 fragmenten en per vraag
+(`c0.json`, `c24.json`, … en `q0.json`, …) en Gemini-oordelen in `m0`.
+Controleer de volgorde met de oorspronkelijke bestanden. De herhaling
+gebruikt de bewaarde modelantwoorden en meet de lokale zoektijden opnieuw.
+
+```sh
+(cd prive/p39 && shasum -c frozen)
+mvn -q compile dependency:build-classpath -Dmdep.outputFile=prive/p39/classpath
+cp39="target/classes:$(cat prive/p39/classpath):prive/p39"
+javac -proc:none -cp "$cp39" -d prive/p39 tools/relevance/TrialSearch.java
+java -cp "$cp39" TrialSearch
+python3 -B tools/relevance/quality39.py
+```
+
+Open `prive/p39/rapport.html` voor de vastgelegde ranglijsten, scores,
+redenen, beoordeelde teksten en herbeoordeling van extra treffers.
+De openbare totalen staan in `docs/meting39.js`. De kosten van een ongeldig
+antwoord tellen mee bij het opnieuw beoordeelde paar.

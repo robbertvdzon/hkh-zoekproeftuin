@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 39 · Honderd zoekvragen</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 39 · 26 december 2026 · Zoekkwaliteit</small>
+<h1>Waar raken we een goede bron <em>kwijt?</em></h1>
+<p class="lead">Bij 79 van de 80 vragen met een bekende bron staat die bron in de gecombineerde top tien. Het bestaande filter geeft er 69 door aan Gemini.</p>
+<p>Ik verwachtte dat de combinatie ook bovenaan de beste resultaten zou geven. De vectorroute zet de verwachte bron 69 keer op de eerste plaats. De combinatie doet dat 49 keer. Vooral bij vrij geformuleerde vragen is het verschil groot, met 15 tegenover 6 van de 20.</p>
+</div>
+<div class="chart">
+<label for="group">Bekijk een groep vragen</label>
+<select id="group">
+<option value="all">Alle 100 vragen</option>
+<option value="naam">Namen en onderwerpen</option>
+<option value="fout">Spelfouten</option>
+<option value="feit">Concrete feiten</option>
+<option value="vrij">Vrij geformuleerd</option>
+<option value="leeg">Geen antwoord verwacht</option>
+</select>
+<p id="scope" aria-live="polite"></p>
+<div id="ranking">
+<h2>1. Staat de bron tussen de treffers?</h2>
+<table><thead><tr><th>Zoekroute</th><th>Op 1</th><th>Top 3</th><th>Top 10</th><th>Top 10 zonder route</th></tr></thead><tbody id="routes"></tbody></table>
+<p>De laatste kolom laat zien hoeveel verwachte bronnen de combinatie in de top tien houdt als we die ene route weglaten. Iedere overgebleven route behoudt haar gewicht.</p>
+</div>
+<h2>2. Welke bronnen kiest Gemini?</h2>
+<table><thead><tr><th>Voorselectie</th><th>Doorgegeven</th><th>Direct</th><th>Achtergrond</th><th>Extra direct</th><th>Fout bij controle</th></tr></thead><tbody id="selection"></tbody></table>
+<p>Doorgegeven, direct en achtergrond tellen de vooraf gekozen referenties. Extra direct telt alle andere direct geselecteerde documenten. Daar kunnen ook goede alternatieven tussen zitten. De laatste kolom telt controlevragen met minstens één directe treffer.</p>
+<h2>3. Hoeveel tijd en geld kost de selectie?</h2>
+<table><thead><tr><th>Voorselectie</th><th>Beoordelingen</th><th>Gemini</th><th>Mediaan</th><th>95e percentiel</th></tr></thead><tbody id="timing"></tbody></table>
+<p>De tijd is een schatting per vraag. We tellen de gemeten tijden voor de vraagvector, het zoeken en de opeenvolgende beoordelingen bij elkaar op. Bij 95% van de vragen blijft die som onder of op de waarde in de laatste kolom. De kosten per variant vallen deels samen doordat we dezelfde beoordeling hergebruiken.</p>
+</div>
+<div class="intro">
+<h2>Acht extra antwoorden, ook meer ruis</h2>
+<p>Met de eerste drie vectorresultaten erbij selecteert Gemini 76 van de 80 verwachte bronnen direct, tegenover 68 met het huidige filter. Bij vrije formuleringen stijgt dat van 11 naar 17 op 20. Bij de twintig controlevragen selecteert geen van de vier varianten een directe bron.</p>
+<p>Toch is de selectie soms te ruim. Ik heb de 42 extra directe treffers van de ruimste variant afzonderlijk nagelezen in de uitgebreide teksten. Mijn tweede beoordeling levert 7 bruikbare alternatieven op, 16 bronnen die hoogstens achtergrond geven en 19 onterechte treffers. Dit is een beoordeling door dezelfde AI-assistent die de vragen opstelde. Een onafhankelijke menselijke controle ontbreekt.</p>
+<p>Een fictief voorbeeld laat het probleem zien. Bij een vraag naar een beeld van twee figuren kan een akte met twee gelijknamige personen hoog scoren. De namen kloppen, maar het gezochte kunstwerk komt er niet in voor. Andersom kunnen twee foto’s van dezelfde wedstrijd allebei bruikbaar zijn.</p>
+<h2>Hoe verliep de proef?</h2>
+<p>De proef gebruikt 250 documenten uit zeven collecties. De 100 vragen zijn vooraf vastgelegd. Voor 80 vragen koos ik op basis van de bronbeschrijvingen telkens één verwachte bron. Een document kan bij verschillende vragen terugkomen. De andere 20 gaan over informatie die we hier niet verwachten. Sommige zijn opzettelijk onwaarschijnlijk. De onderwerpen overlappen met eerdere proeven. Dit is geen willekeurige steekproef van bezoekersvragen.</p>
+<p>De bestaande zoekcode gebruikte de oorspronkelijke vraag zonder AI-vraaganalyse. OpenRouter maakte met BGE-M3 vectoren voor 904 openbare fragmenten en 100 vragen. De proef berekende de cosinusgelijkenis in het geheugen. De bestaande database-index bleef intact. Gemini 2.5 Flash Lite zag per beoordeling alleen de vraag en de uitgebreide tekst van één kandidaat, zoals in <a href="proef37.html">proef 37</a>.</p>
+<p>Het filter en de gecombineerde top drie waren de eerste vergelijking. Na het bekijken van de zoekranglijsten voegde ik de vector-top drie en de vereniging met het filter toe. Die laatste twee uitkomsten vragen daarom om een nieuwe, onafhankelijke toets.</p>
+<p>De 434 unieke beoordelingen vergden 435 aanroepen door één ongeldig JSON-antwoord. Gemini gebruikte inclusief herhaling 512.145 invoertokens en 2.807 uitvoertokens voor US$ 0,05234. De vectoren kostten US$ 0,00220 voor 219.915 tokens. Samen kostte de proef US$ 0,05454. Vier vragen konden tegelijk worden beoordeeld. De getoonde tijden zijn geen metingen van een volledige browseraanvraag.</p>
+<h2>Volgende stap</h2>
+<p>Laat het model bij naamovereenkomsten aanwijzen welke passage de gezochte combinatie van persoon, plaats, tijd of gebeurtenis ondersteunt. Controleer of dat de 19 verkeerde treffers terugdringt zonder de goede alternatieven te verliezen. De zoekapp is nog ongewijzigd.</p>
+</div>
+<footer><a href="index.html#proef-39">Terug naar de proeven</a></footer>
+</main>
+<script src="meting39.js"></script>
+<script src="proef39.js"></script>
+</body></html>
