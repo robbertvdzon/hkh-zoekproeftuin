@@ -47,3 +47,6 @@ tbody tr:target td {background:#ffe5ac}
 #document th.selected {background:#9e3a23}
 #document td.selected {background:#fceacc}
 #document td:target {background:#ffe5ac}
+#extraction details {border-top:1px solid var(--line);padding:.6rem 0}
+#extraction summary {color:var(--accent);cursor:pointer;font-weight:600}
+#sleutels svg {max-width:670px}
