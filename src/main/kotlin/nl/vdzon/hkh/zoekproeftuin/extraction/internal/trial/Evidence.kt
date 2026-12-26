@@ -20,6 +20,7 @@ internal class Evidence(private val fields: Map<String,String>) {
         reading.entities.forEach { validateType(it.type, types, "E") }
         reading.claims.forEach {
             validateType(it.type, types, "GR")
+            require(!it.type.equals("kenmerk", ignoreCase = true))
             if (it.type.startsWith("@")) require(it.type.drop(1).isNotBlank() && !it.value.isNullOrBlank())
             require(it.quotes.any(String::isNotBlank))
         }

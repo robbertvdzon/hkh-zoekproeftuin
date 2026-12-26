@@ -15,7 +15,7 @@ class EvidenceTest {
         check(job)
         check(job.copy(type = "Beroepskeuze"))
         for (invalid in listOf(job.copy(value = " "), job.copy(type = "E358"), job.copy(type = "G999"),
-            job.copy(quotes = emptyList()))) {
+            job.copy(type = "Kenmerk"), job.copy(quotes = emptyList()))) {
             assertThrows(IllegalArgumentException::class.java) { check(invalid) }
         }
     }
