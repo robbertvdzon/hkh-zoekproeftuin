@@ -6,7 +6,8 @@ data class SearchResult(
     val terms: List<String>,
     val rankings: List<Ranking>,
     val documents: Map<Long, DocumentInfo>,
-    val durationMs: Long
+    val durationMs: Long,
+    val selectedIds: List<Long>?
 )
 
 data class Ranking(

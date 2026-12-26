@@ -29,8 +29,10 @@ internal class SearchService(
         val routes = parallelSearch(query.text, terms)
         val rankings = details.current(routes)
         val combined = measure("combined") { fuse(rankings) }
+        val selected = shortlist(combined, rankings, terms.size)
+        log.info("stap=selectie kandidaten={} gekozen={}", combined.hits.take(10).size, selected?.size)
         val documents = details.describe(rankings, terms)
-        return SearchResult(terms, listOf(combined) + rankings, documents, start.elapsedNow().inWholeMilliseconds)
+        return SearchResult(terms, listOf(combined) + rankings, documents, start.elapsedNow().inWholeMilliseconds, selected)
     }
 
     private fun parallelSearch(query: String, terms: List<String>): List<Ranking> {

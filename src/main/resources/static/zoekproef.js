@@ -70,23 +70,39 @@ function show(selected,limit=10) {
   count = limit
   $('methods').replaceChildren()
   for (const route of data.rankings) {
-    const button = element('button',labels[route.method]+' · '+(route.issue?'uitgevallen':route.hits.length))
+    const total = route.method==='combined' && data.selectedIds && !$('all').checked
+      ? data.selectedIds.length : route.hits.length
+    const button = element('button',labels[route.method]+' · '+(route.issue?'uitgevallen':total))
     button.className = method===route.method?'':'light'
     button.setAttribute('aria-pressed',String(method===route.method))
     button.onclick = ()=>show(route.method)
     $('methods').append(button)
     if (method!==route.method) continue
     $('info').textContent = (route.issue || help[method])+' · '+route.durationMs+' ms '+(method==='combined'?'voor samenvoegen':'')+' · maximaal 50 bronnen'
-    $('results').replaceChildren(...route.hits.slice(0,count).map((hit,i)=>card(hit,i+1)))
+    const hits = visibleHits(route)
+    $('results').replaceChildren(...hits.slice(0,count).map(hit=>card(hit,route.hits.indexOf(hit)+1)))
     if (!route.issue && !route.hits.length) $('results').append(element('p','Geen treffers.'))
-    $('more').hidden = count>=route.hits.length
+    $('more').hidden = count>=hits.length
   }
 }
+function visibleHits(route) {
+  const available = route.method==='combined' && Array.isArray(data.selectedIds)
+  $('selection').hidden = !available
+  if (!available) return route.hits
+  const selected = route.hits.filter(hit=>data.selectedIds.includes(hit.documentId))
+  $('summary').textContent = selected.length
+    ? selected.length+' van de eerste '+Math.min(10,route.hits.length)+' geselecteerd. De nummers geven de oorspronkelijke plaats aan.'
+    : 'Geen sterke treffer in de eerste tien. Andere bronnen kunnen alsnog bruikbaar zijn.'
+  return $('all').checked ? route.hits : selected
+}
+$('all').onchange = ()=>show('combined')
 async function search() {
   const text = input.value.trim()
   const submit = document.querySelector('form button')
   if (submit.disabled) return
   submit.disabled = true
+  $('all').checked = false
+  $('selection').hidden = true
   $('status').textContent = 'Vier zoekroutes vergelijken…'
   $('more').hidden = true
   for (const id of ['methods','results','issue','info']) $(id).replaceChildren()

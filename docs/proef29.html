@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 29 · Wanneer is minder beter?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 29 · 26 december 2026 · Afgerond</small>
+<h1>Wanneer is <em>minder beter?</em></h1>
+<p class="lead">Bij 30 nieuwe vragen hield het filter 41 van de 300 treffers over. Alle 21 vooraf aangewezen bronnen bleven zichtbaar. Vier aanvullende bronnen verdwenen uit beeld.</p>
+<p>Mijn verwachting was dat de combinatie van woordovereenkomst en betekenis genoeg aanwijzingen geeft om ook eens géén resultaat te tonen. Dat lukte bij zes van de tien vragen waarvoor ik in deze selectie geen antwoord kon vinden.</p>
+<div class="chart">
+<label for="group">Vergelijk per vraagsoort</label>
+<select id="group">
+<option value="all">Alle 30 nieuwe vragen</option>
+<option value="naam">Namen en onderwerpen</option>
+<option value="fout">Tikfouten</option>
+<option value="feit">Concrete feiten</option>
+<option value="vrij">Anders geformuleerd</option>
+<option value="leeg">Geen antwoord bekend</option>
+</select>
+<table><thead><tr><th>Meetwaarde</th><th>Top tien</th><th>Na selectie</th></tr></thead>
+<tbody id="scores" aria-live="polite"></tbody></table>
+<p id="scope"></p>
+</div>
+<h2>Wat valt er weg?</h2>
+<p>Bij één vraag over archeologisch onderzoek bleven de eerder gekozen bron en de daarin beschreven vondsten vindbaar. Vier andere bronnen over resten en opgravingen in dat gebied boden nuttige context. Die vielen alle vier weg. Wie een artikel voorbereidt, kan daarom in het tabblad Gecombineerd ook de zwakkere treffers bekijken.</p>
+<p>Ik heb de extra context apart beoordeeld aan de hand van metadata en passages. Dit was één beoordeling door een AI-assistent, met zicht op de resultaten. Met die vier bronnen erbij stijgt het aandeel bruikbare treffers van 25 op 300 (8,3%) naar 21 op 41 (51,2%). De selectie behoudt daarmee 84% van de als bruikbaar beoordeelde top tien.</p>
+<h2>Waarom verschijnen er soms toch treffers?</h2>
+<p>Bij vier vragen zonder bekend antwoord bleven samen elf treffers staan. Een bekende naam kan de score flink verhogen, zelfs als de gevraagde gebeurtenis nergens wordt genoemd. Denk aan de fictieve vraag ‘Wanneer won VV Zeewind het wereldkampioenschap?’ Een jubileumboek over de club kan goed scoren zonder daar iets over te zeggen.</p>
+<p>Ook de verwerking van jaartallen vraagt aandacht. De zoekroute die spaties uit clubnamen haalt, kan een voorzetsel aan een jaartal vastplakken. Dat zagen we bij één van deze vier vragen. Het effect daarvan is nog niet apart gemeten.</p>
+<h2>Hoe kiest de zoekdienst?</h2>
+<p>De vier routes en de volgorde uit <a href="proef28.html">proef 28</a> blijven gelijk. Voor elk van de eerste tien documenten gelden twee voorwaarden.</p>
+<ol>
+<li>De vectorscore ligt maximaal 0,08 onder die van de beste passage in de hele vectorlijst.</li>
+<li>De vectorscore is minstens 0,50. Vanaf 0,35 volstaat ook een gemiddelde fuzzy woordscore van minstens 0,65. Een ontbrekend zoekwoord telt daarbij als nul.</li>
+</ol>
+<p>Bij een storing blijft de volledige lijst beschikbaar. Ook bij een lege selectie kun je alle kandidaten bekijken. De scores meten overeenkomst. Controleer in de bron of de informatie de vraag beantwoordt.</p>
+<h2>Hoe is dit getest?</h2>
+<p>Voor de afstelling gebruikte ik de 30 eerdere vragen en acht extra vragen zonder bekend antwoord. Alleen een gecombineerde score van minstens 0,40 eisen behield 28 van de 40 vooraf verwachte treffers in de top tien. De gekozen regel behield er 38. Op deze afstelset verloor één vraag alle vooraf aangewezen bronnen.</p>
+<p>Vervolgens stelde ik de 30 apart gehouden vragen via REST aan dezelfde 250 documenten. De vragen en verwachte bronnen lagen vast vóór de eerste meting op deze toetsset. Twintig vragen hadden samen 21 referenties. Voor tien andere vragen heb ik gecontroleerd of bepalende begrippen in de beschikbare tekstvelden voorkwamen. Een ontbrekend begrip sluit een antwoord in andere woorden niet uit.</p>
+<p>De vergelijking gebruikt steeds dezelfde tien kandidaten per vraag, vóór en na selectie. De mediane servertijd na één opwarmvraag was 619 ms. De lokale vectorindex bleef ongewijzigd. Er waren geen betaalde API-aanroepen.</p>
+<h2>Besluit</h2>
+<p>Toon de selectie standaard en houd de volledige lijst bereikbaar. De volgende proef moet nagaan of de passage echt de gevraagde handeling, persoon en periode ondersteunt. Gebruik daarvoor weer nieuwe vragen. De kleine aantallen en bewust gekozen voorbeelden maken de uitkomst nog onzeker voor het hele archief.</p>
+</div>
+<footer><a href="zoeken.html">Zoeken in HKH</a><a href="code.html#search">Bekijk de zoekmodule</a></footer>
+</main>
+<script src="proef29.js"></script>
+</body></html>

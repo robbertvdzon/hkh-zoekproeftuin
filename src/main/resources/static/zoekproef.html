@@ -18,6 +18,12 @@
 <p role="alert" id="issue"></p>
 <nav id="methods" aria-label="Zoekmethoden"></nav>
 <p id="info"></p>
+<div id="selection" hidden>
+  <label><input id="all" type="checkbox"> Ook zwakkere treffers tonen</label>
+  <p id="summary"></p>
+  <details><summary>Hoe werkt de selectie?</summary>
+  <p>Van de eerste tien bronnen blijven alleen treffers binnen 0,08 van de beste vectorscore over. De score moet minimaal 0,50 zijn. Vanaf 0,35 kan een gemiddelde fuzzy woordscore van minstens 0,65 de doorslag geven. Controleer altijd de oorspronkelijke bron.</p></details>
+</div>
 <section id="results"></section>
 <button id="more" hidden>Toon meer bronnen</button>
 </main>

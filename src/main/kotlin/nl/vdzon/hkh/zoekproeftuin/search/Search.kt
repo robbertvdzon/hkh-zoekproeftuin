@@ -10,6 +10,8 @@ interface Search {
      * Gewogen Reciprocal Rank Fusion vanaf positie 1. Elke route geeft gewicht / (5 + positie).
      * Vector heeft gewicht 1,5, de overige routes 1. Een eerste vectorpositie geeft dus 0,25 punt.
      * De score geeft de rangorde aan en is geen kans dat het document de vraag beantwoordt.
+     * selectedIds bevat de selectie uit de gecombineerde top tien in dezelfde volgorde.
+     * Leeg betekent geen sterke aanwijzing. Bij storing is de selectie null en blijven de routes beschikbaar.
      * Bij gelijke scores komt het laagste document-ID eerst. Er wordt niets opgeslagen.
      */
     fun search(query: SearchQuery): SearchResult

@@ -457,3 +457,16 @@ Voor de [vergelijking](docs/proef28.html) blijven de 43 vooraf gekozen
 vraag-bronparen apart van de inhoudelijke beoordeling. Open lokaal
 `prive/p28/rapport.html` voor de oude en nieuwe posities en doorklikbare
 bronnen. Dit bestand bevat archiefgegevens en staat buiten Git.
+
+### Proef 29 · Minder treffers tonen
+
+Open de [zoekproef](http://127.0.0.1:8598/zoekproef.html). In Gecombineerd
+schakelt ‘Ook zwakkere treffers tonen’ tussen de selectie en de oorspronkelijke
+lijst. De vier losse routes blijven ongewijzigd. Het antwoord van
+`POST /api/trial/search` bevat naast de ranglijsten `selectedIds`. Die lijst
+bevat maximaal tien documentnummers, in rangorde. Leeg betekent geen sterke
+treffer. Bij een uitgevallen route is de selectie niet beschikbaar (null).
+
+De regels staan in `search/internal/Selection.kt`. Bekijk de [meting](docs/proef29.html)
+of open lokaal `prive/p29/rapport.html` voor de scores en oorspronkelijke bronnen.
+Het rapport en de toetsvragen blijven buiten Git.

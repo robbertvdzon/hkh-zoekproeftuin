@@ -138,7 +138,7 @@
 <section id="search"><div><small>Module</small><h2>search</h2><a href="#home">↑ Diagram</a></div><div>
 <h3>Vier routes, één zoekvraag</h3>
 <p><code>Search.search(SearchQuery)</code> levert de vier ranglijsten en de combinatie. De module heeft geen eigen tabellen. TextIndex zoekt exact en fuzzy. GraphIndex levert bevestigde knopen en verbindingen. VectorIndex zoekt passages. Elke route heeft een eigen looptijd en foutmelding.</p>
-<p>Elke actuele bron krijgt per route gewicht / (5 + positie) punten. Vector weegt 1,5 en de andere routes elk 1. <a href="proef28.html">Proef 28 vergelijkt de gewichten</a>. TrialSources en ReadingIndex leveren de details voor de resultaten. <a href="proef27.html">Bekijk de meting</a>.</p></div></section>
+<p>Elke actuele bron krijgt per route gewicht / (5 + positie) punten. Vector weegt 1,5 en de andere routes elk 1. <a href="proef28.html">Proef 28 vergelijkt de gewichten</a>. De <a href="proef29.html">selectie uit de eerste tien</a> staat apart in <code>selectedIds</code>. Een lege lijst betekent geen sterke treffer. Bij een storing vervalt de selectie. TrialSources en ReadingIndex leveren de details voor de resultaten. <a href="proef27.html">Bekijk de meting</a>.</p></div></section>
 <section id="vector"><div><small>Module</small><h2>vector</h2><a href="#home">↑ Diagram</a></div><div>
 <h3>Betekenis van passages vergelijken</h3>
 <p><code>VectorIndex.status()</code> telt actuele documenten. <code>build()</code> start via POST /api/trial/vector. De module leest openbare velden via TrialSources en knipt ze in overlappende passages van maximaal 1.100 tekens. Ollama zet ze lokaal om met BGE-M3. Per document worden alle passages en vectoren in één transactie opgeslagen.</p>
