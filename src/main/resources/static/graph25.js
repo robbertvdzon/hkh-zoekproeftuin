@@ -45,9 +45,9 @@ function errorMessage(e) {
 }
 
 async function update(path, decision) {
-  const options = { method: 'POST' }
+  const options = { method: 'POST', headers: { 'X-HKH':'local' } }
   if (decision) {
-    options.headers = { 'Content-Type': 'application/json' }
+    options.headers = { 'X-HKH':'local', 'Content-Type': 'application/json' }
     options.body = JSON.stringify(decision)
   }
   $('#build').disabled = true

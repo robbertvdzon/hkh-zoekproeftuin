@@ -24,14 +24,17 @@ internal class TrialGraphController(private val graph: TrialGraph, private val o
         @RequestParam(defaultValue = "25") limit: Int
     ) = graph.search(GraphQuery(q, offset, limit))
 
+    @GetMapping("/related/{documentId}")
+    fun related(@PathVariable documentId: Long) = graph.related(documentId)
+
     @GetMapping("/nodes/{id}")
     fun explore(@PathVariable id: Long) =
         graph.explore(id) ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
 
-    @PostMapping("/rebuild")
+    @PostMapping("/rebuild", headers=["X-HKH=local"])
     fun rebuild() = graph.rebuild()
 
-    @PostMapping("/matches/{id}")
+    @PostMapping("/matches/{id}", headers=["X-HKH=local"])
     fun decide(@PathVariable id: Long, @RequestBody request: GraphDecision) =
         graph.decide(id, request) ?: throw ResponseStatusException(HttpStatus.CONFLICT)
 

@@ -48,6 +48,8 @@ internal class TrialGraphService(
         return result
     }
 
+    override fun related(documentId: Long) = repository.related(documentId)
+
     @Transactional(readOnly = true)
     override fun search(query: GraphQuery): List<GraphNode> {
         require(query.text.length <= 200 && query.offset >= 0 && query.limit in 1..100)

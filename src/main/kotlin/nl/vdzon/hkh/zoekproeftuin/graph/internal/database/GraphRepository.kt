@@ -19,6 +19,7 @@ internal interface GraphRepository {
     /** Leg een keuze vast voor een nog open kandidaat. False als de kandidaat niet actueel is. */
     fun decide(matchId: Long, decision: GraphDecision): Boolean
 
+    fun related(documentId: Long): List<RelatedSource>
     fun search(query: GraphQuery): List<GraphNode>
     fun explore(nodeId: Long): GraphView?
 }

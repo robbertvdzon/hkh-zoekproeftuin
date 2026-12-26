@@ -41,6 +41,18 @@ async function detail(id, signal) {
     link('Koppelingen in de graph','tabellen.html#table=graph.match&field=document_id&value='+id),
     el('p',digest?.summary || 'Nog geen gekozen lezing.'),fold('Volledige openbare bron en OCR',fields))
   if (digest) box.append(fold('Ingekorte tekst',el('p',digest.compressedText)))
+  const related = await get('graph/related/'+id,signal)
+  if (related.length) {
+    const links = el('div','')
+    for (const match of related) {
+      const row = el('p','')
+      row.append(link('Document '+match.documentId,'#id='+match.documentId),
+        match.confirmed ? ' · gedeelde knoop ' : ' · mogelijke overeenkomst ',
+        link(match.label,'graph25.html#node='+match.nodeId))
+      links.append(row)
+    }
+    box.append(fold('Andere bronnen via de graph ('+related.length+' koppelingen)',links))
+  }
   box.append(el('h2','Beweringen en anekdotes ('+claims.length+')'),...claims.map(renderClaim))
 }
 let active

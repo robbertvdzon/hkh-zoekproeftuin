@@ -113,6 +113,18 @@ internal class PostgresGraphRepository(private val db: JdbcTemplate) : GraphRepo
         """, { row, _ -> GraphBuild(row.getInt(1), rows.size, row.getInt(2)) })!!
     }
 
+    override fun related(documentId: Long) = db.query("""
+        select b.document_id, n.id, n.label,
+               bool_or(a.decision='bevestigd' and b.decision='bevestigd') as confirmed
+        from graph.match a join graph.match b on a.node_id=b.node_id
+        join graph.node n on n.id=a.node_id
+        where a.document_id=? and b.document_id<>a.document_id and a.active and b.active
+          and a.decision in ('bevestigd','kandidaat') and b.decision in ('bevestigd','kandidaat')
+          and (a.decision='bevestigd' or b.decision='bevestigd')
+        group by b.document_id,n.id,n.label
+        order by confirmed desc,b.document_id,n.id limit 50
+    """, { row, _ -> RelatedSource(row.getLong(1), row.getLong(2), row.getString(3), row.getBoolean(4)) }, documentId)
+
     override fun search(query: GraphQuery): List<GraphNode> {
         val text = query.text.lowercase().filter { it.isLetterOrDigit() }
         if (query.text.isNotBlank() && text.isEmpty()) return emptyList()

@@ -74,18 +74,18 @@ class TrialSourcesTest {
             val first = load()
             assertFalse(load().changed)
             assertEquals(original, db.queryForObject("SELECT raw_line FROM source.document", String::class.java))
-            assertTrue(documents.search("intern").isEmpty())
+            assertTrue(documents.search("intern", 0).isEmpty())
             val ocr = "Veld 🌳\n" + "Lange tekst. ".repeat(1000) + "slotwoord"
             master.parent.resolve("ocr").createDirectory().resolve("001.txt").writeText(ocr)
             val second = load()
             assertTrue(second.changed)
             assertEquals(ocr, documents.find(second.documentId)!!.fields["ocr"])
             assertNull(documents.find(first.documentId)!!.fields["ocr"])
-            assertEquals(second.documentId, documents.search("SLOTWOORD").single().id)
+            assertEquals(second.documentId, documents.search("SLOTWOORD", 0).single().id)
             updates.writeText(row("001", "Nieuw", "261231-12:00", "0"), windows)
             assertTrue(load().changed)
             assertTrue(documents.current("artikelen").isEmpty())
-            assertTrue(documents.search("").isEmpty())
+            assertTrue(documents.search("", 0).isEmpty())
         }
     }
 }

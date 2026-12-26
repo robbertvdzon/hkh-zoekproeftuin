@@ -49,6 +49,7 @@ class TrialGraphDatabaseTest {
             assertNull(graph.decide(same.id, GraphDecision("bevestigd", "Vervallen")))
             assertEquals(GraphBuild(5, 3, 2), graph.rebuild())
             assertEquals(2, graph.explore(1)!!.sources.size)
+            assertTrue(graph.related(1).any { it.documentId == 2L && it.confirmed })
             assertEquals(2, graph.explore(1)!!.links.size)
             assertTrue(graph.explore(3)!!.candidates.isEmpty())
             source.facts = source.facts.take(2)

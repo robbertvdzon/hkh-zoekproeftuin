@@ -50,7 +50,16 @@ internal class CodexCli(
         val process = command.start()
         try {
             process.outputStream.bufferedWriter().use { it.write(input) }
-            if (!process.waitFor(seconds, TimeUnit.SECONDS) || process.exitValue() != 0) return null
+            if (!process.waitFor(seconds, TimeUnit.SECONDS)) return null
+            if (process.exitValue() != 0) {
+                val reason = when {
+                    args.first() == "login" -> "login"
+                    Regex("usage.limit|rate.limit|quota", RegexOption.IGNORE_CASE).containsMatchIn(file.readText()) -> "limiet"
+                    else -> "cli_exit"
+                }
+                log.warn("stap=codex_exit reden={} exit={}", reason, process.exitValue())
+                return null
+            }
             return file.readText()
         } finally {
             if (process.isAlive) {
@@ -66,7 +75,9 @@ internal class CodexCli(
             val event = json.readTree(line)
             val item = event.path("item")
             when (event.path("type").asString()) {
-                "turn.failed", "error" -> return null
+                "turn.failed" -> return null
+                // Bij herstel van een onderbroken stream kan alsnog turn.completed volgen.
+                "error" -> log.warn("stap=codex_stream_onderbroken")
                 "item.completed" -> if (item.path("type").asString() == "agent_message") {
                     answer = item.path("text").asString()
                 }

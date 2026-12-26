@@ -17,7 +17,7 @@ class ModuleApiConventionTest {
         val domainTypes = setOf(
             "source.model.TrialDocument", "summary.model.Digest", "summary.model.DigestInput",
             "extraction.model.GraphFact", "extraction.model.GraphParticipant", "extraction.model.ReadingHit",
-            "graph.model.GraphQuery","graph.model.GraphNode","graph.model.GraphView","graph.model.GraphBuild",
+            "graph.model.RelatedSource","graph.model.GraphQuery","graph.model.GraphNode","graph.model.GraphView","graph.model.GraphBuild",
             "graph.model.GraphCandidate","graph.model.GraphDecision","graph.model.GraphLink","graph.model.GraphSource",
             "extraction.model.ArticleReading", "source.model.SourceVersion", "source.model.SourceQuery", "source.model.SourceContext", "source.model.SourceHit",
             "extraction.model.ClaimQuery", "extraction.model.Finding", "ontology.model.ArchiveType",

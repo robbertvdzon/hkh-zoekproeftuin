@@ -18,5 +18,5 @@ interface TrialSources {
      * Vanaf offset maximaal 100 actuele bronnen op collectie en bronnummer, zonder score.
      * Lege zoektekst kiest de eerste 100. Geen treffers geeft een lege lijst.
      */
-    fun search(query: String, offset: Int = 0): List<TrialDocument>
+    fun search(query: String, offset: Int): List<TrialDocument>
 }

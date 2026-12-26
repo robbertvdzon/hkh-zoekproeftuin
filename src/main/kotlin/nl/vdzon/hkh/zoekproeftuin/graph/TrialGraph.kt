@@ -14,6 +14,9 @@ interface TrialGraph {
      */
     fun search(query: GraphQuery): List<GraphNode>
 
+    /** Maximaal 50 andere documenten met gedeelde of voorgestelde knopen. Bevestigde eerst. */
+    fun related(documentId: Long): List<RelatedSource>
+
     /** Toon één stap in beide richtingen met bijbehorende bronnen. Null bij een onbekende of inactieve knoop. */
     fun explore(nodeId: Long): GraphView?
 

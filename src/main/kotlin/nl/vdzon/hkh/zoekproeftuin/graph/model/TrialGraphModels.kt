@@ -1,5 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.graph.model
 
+data class RelatedSource(val documentId: Long, val nodeId: Long, val label: String, val confirmed: Boolean)
+
 data class GraphQuery(val text: String = "", val offset: Int = 0, val limit: Int = 25)
 
 data class GraphNode(val id: Long, val typeId: String, val label: String)
