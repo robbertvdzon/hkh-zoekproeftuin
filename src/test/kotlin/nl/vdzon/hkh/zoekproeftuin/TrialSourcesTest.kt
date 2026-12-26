@@ -66,6 +66,8 @@ class TrialSourcesTest {
             tx.setRollbackOnly()
             db.execute(ddl)
             db.execute(javaClass.getResource("/trial/V6__search_spelling.sql")!!.readText())
+            db.execute(javaClass.getResource("/trial/V8__keep_years_separate.sql")!!.readText())
+            assertEquals("vv20 in 1980", db.queryForObject("select public.hkh_spelling('VV 20 in 1980')", String::class.java))
             val documents = PostgresTrialDocuments(db)
             val importer = TrialImporter(documents, root.toString())
             master.parent.createDirectory()

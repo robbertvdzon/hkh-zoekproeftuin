@@ -36,6 +36,11 @@ class SearchTest {
         assertTrue(rankGraph(listOf(row), listOf("onbekend")).isEmpty())
     }
 
+    @Test fun `jaartallen blijven los van het vorige woord en clubnummers blijven vast`() {
+        assertEquals(listOf("vv20", "1980"), words("VV ’20 in 1980"))
+        assertEquals(listOf("kampioen", "2000"), words("kampioen 2000"))
+    }
+
     @Test fun `toon de originele schrijfwijze diep in de tekst`() {
         assertTrue(snippet(listOf("a".repeat(900) + "VV ’20"), listOf("vv20")).contains("VV ’20"))
     }
