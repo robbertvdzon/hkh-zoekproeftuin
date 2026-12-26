@@ -9,3 +9,6 @@ data/
 # Lokaal HKH-bronmateriaal
 /bronmateriaal/
 /zcbs-archief/
+
+# Reproduceerbare selectie met dezelfde indeling als de privé-export
+/zcbs-proeftuin/

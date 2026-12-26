@@ -1,0 +1,40 @@
+package nl.vdzon.hkh.zoekproeftuin.source.api
+
+import nl.vdzon.hkh.zoekproeftuin.source.TrialSources
+import nl.vdzon.hkh.zoekproeftuin.source.api.model.DocumentImportResponse
+import nl.vdzon.hkh.zoekproeftuin.source.api.model.TrialImportResponse
+import nl.vdzon.hkh.zoekproeftuin.source.internal.TrialImporter
+import org.springframework.context.annotation.Profile
+import org.springframework.http.CacheControl
+import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.annotation.*
+
+@RestController
+@Profile("trial")
+@RequestMapping("/api/trial/sources")
+internal class TrialSourceController(
+    private val sources: TrialSources,
+    private val importer: TrialImporter
+) {
+    @PostMapping("/import", headers = ["X-HKH=local"])
+    fun importSelection(): TrialImportResponse {
+        val results = importer.importSelection()
+        val changed = results.count { it.changed }
+        return TrialImportResponse(results.size, changed, results.size - changed)
+    }
+
+    @PostMapping("/import/{collection}/{number}", headers = ["X-HKH=local"])
+    fun importOne(@PathVariable collection: String, @PathVariable number: String) =
+        importer.importOne(collection, number)?.let { ResponseEntity.ok(DocumentImportResponse(it.documentId, it.changed)) }
+            ?: ResponseEntity.notFound().build()
+
+    @GetMapping("/{id}")
+    fun read(@PathVariable id: Long) = sources.find(id)?.let {
+        ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(it)
+    } ?: ResponseEntity.notFound().build()
+
+    @GetMapping
+    fun search(@RequestParam(defaultValue = "") q: String) =
+        if (q.length > 200) ResponseEntity.badRequest().build()
+        else ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(sources.search(q))
+}

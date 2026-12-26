@@ -16,7 +16,11 @@ internal class ZcbsFiles(@Value("\${hkh.zcbs:zcbs-archief}") directory: String) 
     private val root = Path.of(directory)
     private val windows = charset("windows-1252")
 
-    fun read(layout: ExportLayout, number: String): SourceVersion? {
+    fun read(layout: ExportLayout, number: String): SourceVersion? =
+        readSelection(layout, number).singleOrNull()
+
+    /** Scan beide exports één keer. Lees de volledige OCR pas wanneer de rij aan de beurt is. */
+    fun readSelection(layout: ExportLayout, number: String? = null): Sequence<SourceVersion> {
         val folder = root.resolve(layout.collection)
         check(Files.isDirectory(folder, NOFOLLOW_LINKS))
         val master = folder.resolve(layout.collection + ".txt")
@@ -24,10 +28,17 @@ internal class ZcbsFiles(@Value("\${hkh.zcbs:zcbs-archief}") directory: String) 
         val header = Files.newBufferedReader(master, windows).use { checkNotNull(it.readLine()) }
         layout.checkHeader(header)
         val rows = matches(master, number, skipHeader = true)
-        check(rows.size <= 1) { "Dubbel nummer in de hoofdexport" }
+        check(rows.distinctBy(::recordNumber).size == rows.size) { "Dubbel nummer in de hoofdexport" }
         val updates = matches(folder.resolve("updates.txt"), number, skipHeader = false)
-        val row = newest(rows + updates) ?: return null
-        val ocr = readOcr(folder.resolve("ocr"), number)
+        return (rows + updates).groupBy(::recordNumber).asSequence().map { (key, versions) ->
+            version(layout, key, header, checkNotNull(newest(versions)))
+        }
+    }
+
+    private fun recordNumber(row: ExportLine) = row.raw.split('\t', limit = 4)[2]
+
+    private fun version(layout: ExportLayout, number: String, header: String, row: ExportLine): SourceVersion {
+        val ocr = readOcr(root.resolve(layout.collection).resolve("ocr"), number)
         val encoding = ocr?.let(::encodingOf)
         val metadata = (header + "\n" + row.raw).toByteArray(windows)
         return SourceVersion(0, layout.collection, number, row.origin, row.line, header,
@@ -35,7 +46,7 @@ internal class ZcbsFiles(@Value("\${hkh.zcbs:zcbs-archief}") directory: String) 
             ocr?.let(::digest))
     }
 
-    private fun matches(file: Path, number: String, skipHeader: Boolean): List<ExportLine> {
+    private fun matches(file: Path, number: String?, skipHeader: Boolean): List<ExportLine> {
         if (!skipHeader && Files.notExists(file, NOFOLLOW_LINKS)) return emptyList()
         check(Files.isRegularFile(file, NOFOLLOW_LINKS))
         return Files.newBufferedReader(file, windows).useLines { lines ->
@@ -43,7 +54,8 @@ internal class ZcbsFiles(@Value("\${hkh.zcbs:zcbs-archief}") directory: String) 
                 if (skipHeader && index == 0 || raw.isBlank()) return@mapIndexedNotNull null
                 val fields = raw.split('\t', limit = 4)
                 check(fields.size == 4) { "Onleesbare exportregel" }
-                if (fields[2] != number) return@mapIndexedNotNull null
+                if (number != null && fields[2] != number) return@mapIndexedNotNull null
+                check(fields[2].matches(Regex("[0-9]{1,32}"))) { "Ongeldige bronsleutel" }
                 check(raw.count { it == '\t' } == 34 && '\u0000' !in raw)
                 ExportLine(file.fileName.toString(), index + 1, raw)
             }.toList()

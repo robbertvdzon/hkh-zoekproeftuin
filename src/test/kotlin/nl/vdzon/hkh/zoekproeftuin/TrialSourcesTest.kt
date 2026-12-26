@@ -1,0 +1,91 @@
+package nl.vdzon.hkh.zoekproeftuin
+
+import nl.vdzon.hkh.zoekproeftuin.source.internal.*
+import nl.vdzon.hkh.zoekproeftuin.source.internal.database.impl.PostgresTrialDocuments
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable
+import org.junit.jupiter.api.io.TempDir
+import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.datasource.DataSourceTransactionManager
+import org.springframework.jdbc.datasource.DriverManagerDataSource
+import org.springframework.transaction.support.TransactionTemplate
+import java.nio.file.Path
+import kotlin.io.path.*
+
+class TrialSourcesTest {
+    @TempDir lateinit var root: Path
+
+    private val windows = charset("windows-1252")
+    private val header = (0..34).joinToString("\t") { if (it == 2) "2:Artikelnummer" else "$it:veld" }
+    private val master get() = root.resolve("artikelen/artikelen.txt")
+    private val updates get() = root.resolve("artikelen/updates.txt")
+
+    private fun row(number: String, title: String, stamp: String, publication: String = "2026") =
+        MutableList(35) { "" }.apply {
+            this[2] = number
+            this[5] = title
+            this[19] = "alleen intern"
+            this[21] = publication
+            this[34] = "$stamp|beheer"
+        }.joinToString("\t")
+
+    @Test
+    fun `updates winnen bij gelijke tijd en aanvullende sleutels houden voorloopnullen`() {
+        master.parent.createDirectory()
+        master.writeText("$header\n" + row("001", "Oud", "261230-11:00"), windows)
+        updates.writeText(listOf(
+            row("001", "Café", "261230-11:00"),
+            row("002", "Toegevoegd", "261230-10:00"),
+            row("001", "Achterhaald", "261229-12:00")
+        ).joinToString("\n"), windows)
+        val rows = ZcbsFiles(root.toString()).readSelection(ExportLayout.ARTIKELEN).toList()
+        assertEquals(listOf("001", "002"), rows.map { it.number })
+        assertEquals(listOf("Café", "Toegevoegd"), rows.map { it.fields[5] })
+        assertTrue(rows.all { it.origin == "updates.txt" })
+    }
+
+    @Test
+    fun `beheerinformatie blijft lokaal en elke collectie gebruikt unieke veldnamen`() {
+        for (layout in ExportLayout.entries) {
+            val mapping = TrialColumns.mapping(layout)
+            assertEquals(mapping.size, mapping.values.toSet().size)
+            assertEquals("internal_notes", mapping[19])
+        }
+        val privateNames = setOf("internal_notes", "local_path", "donor", "acquired_from", "owner", "raw_line")
+        assertTrue(privateNames.intersect(TrialColumns.publicNames.toSet()).isEmpty())
+    }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "HKH_TRIAL_SOURCE_TEST", matches = "true")
+    fun `bronversies blijven leesbaar en zoekresultaten volgen alleen de laatste openbare versie`() {
+        val ds = DriverManagerDataSource("jdbc:postgresql://127.0.0.1:54330/hkh_trial_source_test", "proeftuin", "local-only")
+        val db = JdbcTemplate(ds)
+        val ddl = javaClass.getResource("/trial/V2__sources.sql")!!.readText()
+        TransactionTemplate(DataSourceTransactionManager(ds)).executeWithoutResult { tx ->
+            tx.setRollbackOnly()
+            db.execute(ddl)
+            val documents = PostgresTrialDocuments(db)
+            val importer = TrialImporter(documents, root.toString())
+            master.parent.createDirectory()
+            val original = row("001", "Café", "261230-11:00")
+            master.writeText("$header\n$original", windows)
+            fun load() = importer.importOne("artikelen", "001")!!
+            val first = load()
+            assertFalse(load().changed)
+            assertEquals(original, db.queryForObject("SELECT raw_line FROM source.document", String::class.java))
+            assertTrue(documents.search("intern").isEmpty())
+            val ocr = "Veld 🌳\n" + "Lange tekst. ".repeat(1000) + "slotwoord"
+            master.parent.resolve("ocr").createDirectory().resolve("001.txt").writeText(ocr)
+            val second = load()
+            assertTrue(second.changed)
+            assertEquals(ocr, documents.find(second.documentId)!!.fields["ocr"])
+            assertNull(documents.find(first.documentId)!!.fields["ocr"])
+            assertEquals(second.documentId, documents.search("SLOTWOORD").single().id)
+            updates.writeText(row("001", "Nieuw", "261231-12:00", "0"), windows)
+            assertTrue(load().changed)
+            assertTrue(documents.current("artikelen").isEmpty())
+            assertTrue(documents.search("").isEmpty())
+        }
+    }
+}
