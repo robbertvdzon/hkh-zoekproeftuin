@@ -21,6 +21,11 @@ Open [de proeftuin](http://127.0.0.1:8598/proeftuin.html). Importeer, start de l
 ChatGPT-login en bouw na afloop de graph. Alles gaat via [REST](proeftuin.http).
 Er is geen planning of betaalde terugvalroute. Bij pauzeren maken lopende lezers hun
 document af. Hervatten slaat geslaagde lezingen met dezelfde promptversie over.
+Iedere lezer start bij de eigen collectie en helpt daarna bij de langste wachtrij.
+Draai na voltooiing `python3 tools/check_trial.py` vanuit de projectmap. Dit controleert
+de modelinvoer tegen de publieke bronvelden, de twee samenvattingsteksten per
+document en de UTF-16-posities van alle bewaarde citaten. In de bronviewer kun je
+een te stellige bewering met reden markeren. Bouw daarna de graph opnieuw op.
 Nieuwe metadata of latere OCR geeft een nieuwe versie. Genereer de selectie opnieuw
 na een wijziging in de oorspronkelijke bestanden. Vergroot na controle van de kwaliteit
 van 7 naar 250, 750 of 2500. Het lokale manifest behoudt de eerdere selectie.
