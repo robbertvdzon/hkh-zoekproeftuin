@@ -501,3 +501,16 @@ Bij een zoekvraag met vier cijfers laat de app vanaf proef 36 de vindplaatsen
 zien via `documents[id].yearFields`. Probeer bijvoorbeeld ‘VV 20 in 1980’.
 Een jaartal in de publicatiedatum is op zichzelf geen bewijs voor het jaar
 van een gebeurtenis. De vindplaats verandert de score niet.
+
+### Proef 37 · Bronselectie via OpenRouter
+
+De [vergelijking](docs/proef37.html) hergebruikt de 41 kandidaten uit proef 29.
+Per model en per tekstvariant ging één vraag met één bron naar
+`OpenRouter.complete`. De JSON-instructie vroeg uitsluitend om het veld
+`label` met de waarde `direct`, `context` of `nee`. De inhoudelijke instructie
+staat in `tools/relevance/prompt.txt`. De maximale uitvoer was 64 tokens.
+
+Voor de opgeslagen resultaten geeft `python3 -B tools/relevance/openrouter_report.py`
+de openbare totalen in `docs/meting37.js`. Deze stap doet geen modelaanroepen.
+De scriptinvoer en het rapport per bron in `prive/p37/rapport.html` blijven lokaal.
+De kosten komen uit `usage.cost` van OpenRouter. Ontbrekende kosten blijven onbekend.

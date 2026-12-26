@@ -57,6 +57,9 @@ class ModelRoutesTest {
         val via = OpenRouterClient(json, "")
         assertEquals(15L, direct.decode(body).inputTokens)
         assertEquals(3L, via.decode(body).outputTokens)
+        assertNull(via.decode(body).costUsd)
+        val priced = body.replace("15,", "15,\"cost\":0.000123,")
+        assertEquals(java.math.BigDecimal("0.000123"), via.decode(priced).costUsd)
         assertThrows(IllegalStateException::class.java) { direct.decode(body.replace("stop","length")) }
         assertThrows(IllegalStateException::class.java) { via.decode(body.replace("stop","length")) }
     }

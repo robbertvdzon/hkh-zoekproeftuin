@@ -38,7 +38,8 @@ internal class OpenRouterClient(
         val usage = answer.path("usage")
         return OpenRouterAnswer(
             choice.path("message").path("content").asString(),
-            usage.get("prompt_tokens")?.asLong(), usage.get("completion_tokens")?.asLong()
+            usage.get("prompt_tokens")?.asLong(), usage.get("completion_tokens")?.asLong(),
+            usage.get("cost")?.takeIf { it.isNumber }?.decimalValue()
         )
     }
 

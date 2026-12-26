@@ -31,5 +31,20 @@ class SelectionTest(unittest.TestCase):
                 judge.classify('vraag', 'tekst', None)
 
 
+class OpenRouterReportTest(unittest.TestCase):
+    def test_same_document_can_be_correct_for_only_one_question(self):
+        from openrouter_report import evaluate
+        questions = [{'refs': [1]}, {'refs': []}, {'refs': []}]
+        record = dict(label='direct', ms=100, input=20, output=5, cost=0.01)
+        rows = [(1, 1, record), (2, 1, record), (2, 2, dict(record, label='context'))]
+        result = evaluate(rows, questions)
+        self.assertEqual(result['direct'], 1)
+        self.assertEqual(result['extra'], 1)
+        self.assertEqual(result['extraContext'], 1)
+        self.assertEqual(result['falseQuestions'], 1)
+        self.assertEqual(result['medianMs'], 150)
+        self.assertEqual(result['cost'], 0.03)
+
+
 if __name__ == '__main__':
     unittest.main()

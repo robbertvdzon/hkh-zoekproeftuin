@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 37 · Bronselectie via OpenRouter</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 37 · 26 december 2026 · OpenRouter</small>
+<h1>Hoeveel tekst heeft een model <em>nodig?</em></h1>
+<p class="lead">Gemini 2.5 Flash Lite koos met de uitgebreide tekst alle 21 vooraf aangewezen bronnen als direct bruikbaar. Met de korte samenvatting waren dat er 18.</p>
+<p>Ik wilde weten of een sterker model de ontbrekende details uit <a href="proef30.html">proef 30</a> kon opvangen. Drie modellen kregen via OpenRouter dezelfde 41 kandidaten uit de eerdere zoekproef. De zoekopdracht zelf is niet opnieuw uitgevoerd.</p>
+</div>
+<div class="chart">
+<label for="field">Tekst per kandidaat</label>
+<select id="field"><option value="compressed">Uitgebreide tekst · compressed_text</option><option value="summary">Korte samenvatting · summary</option></select>
+<table><thead><tr><th>Model</th><th>Direct</th><th>Achtergrond</th><th>Extra direct</th><th>Mediaan</th><th>Langst</th><th>41 calls</th></tr></thead><tbody id="scores" aria-live="polite"></tbody></table>
+<p>Direct en achtergrond tellen alleen de 21 vooraf gekozen bronnen. Extra direct telt overige kandidaten die het model direct bruikbaar vond. De tijd is de extra wachttijd per zoekvraag met kandidaten.</p>
+<details><summary>Tokens per model</summary><p id="usage"></p></details>
+</div>
+<div class="intro">
+<h2>Een weggelaten naam</h2>
+<p>Bij één vraag zochten we een organisatie die bij een opening betrokken was. De korte versie beschreef de drukte bij de opening en liet de naam weg. Alle drie modellen wezen die bron af. De uitgebreidere tekst noemt de organisatie wel.</p>
+<h2>Hoe is dit gemeten?</h2>
+<p>Van de 30 vragen uit <a href="proef29.html">proef 29</a> hadden er 24 na de eerste selectie minstens één kandidaat. Zes vragen hadden er geen. De modellen hebben die zes vragen dus niet beoordeeld. Een kandidaat die de zoekdienst mist, kan in deze stap niet terugkomen.</p>
+<p>Per aanroep kreeg het model één vraag en één tekst. Het gaf één label terug, direct, achtergrond of onvoldoende. De inhoudelijke instructie uit proef 30 bleef gelijk, met een extra instructie voor het JSON-formaat. De modellen kregen geen referenties, ranglijsten of scores.</p>
+<p>De drie modellen draaiden naast elkaar. Per model liepen de aanroepen achter elkaar. De tabel telt de tijden van de kandidaten per vraag op, inclusief netwerkverkeer. Er was één meting per combinatie. De eerste aanroep per model was ook de controle op een bruikbaar antwoord. De snelheid van OpenRouter kan per moment en aanbieder verschillen.</p>
+<h2>Een station is geen metro</h2>
+<p>Bij een controlevraag over een metro wees GPT-4.1 een artikel over de opening van een treinstation aan als direct bewijs. Claude gaf hetzelfde artikel als achtergrond en Gemini wees het af. GPT-4.1 miste bovendien een beleidsbrochure bij een vraag met een spelfout in de plaatsnaam. Slechts vier van de tien vragen zonder verwachte bron leverden kandidaten op. We hebben dus nog weinig voorbeelden van onterechte treffers.</p>
+<h2>Prijs en snelheid</h2>
+<p>De 246 beoordelingen kostten samen US$ 0,2814 volgens OpenRouter, met 148.034 invoertokens en 2.031 uitvoertokens. Voor de 41 uitgebreide teksten kostte Gemini US$ 0,0039 en Claude US$ 0,1445. Beide selecteerden alle verwachte bronnen direct.</p>
+<p>In <a href="proef30.html">de eerdere meting met Qwen</a> waren dat er 20 direct en één als achtergrond. De mediane extra wachttijd met uitgebreide tekst ging van 2,14 seconden bij die meting naar 0,37 seconde bij Gemini. Qwen is voor deze proef niet opnieuw gestart.</p>
+<h2>Wat zou ik nu kiezen?</h2>
+<p>Ik zou Gemini 2.5 Flash Lite op de uitgebreide tekst testen met nieuwe vragen, vooral met plausibele maar verkeerde treffers. De zoekapp werkt nog zoals voor deze proef. Ook bij een goede selectie blijft het originele document nodig om een antwoord te onderbouwen.</p>
+</div>
+<footer><a href="index.html#proef-37">Terug naar de proeven</a></footer>
+</main>
+<script src="meting37.js"></script>
+<script src="proef37.js"></script>
+</body></html>
