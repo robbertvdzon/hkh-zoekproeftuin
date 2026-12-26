@@ -23,6 +23,13 @@ internal class TrialService(
     @Volatile private var issue: String? = null
     private val failed = AtomicInteger()
 
+    fun flag(claimId: Long, reason: String): Boolean {
+        require(reason.isNotBlank() && reason.length <= 500)
+        val changed = db.flag(claimId, reason.trim())
+        log.info("stap=bewering_markeren gewijzigd={}", changed)
+        return changed
+    }
+
     fun document(id: Long) = requireNotNull(sources.find(id))
     fun findings(id: Long) = db.search("", listOf(id), Int.MAX_VALUE)
 

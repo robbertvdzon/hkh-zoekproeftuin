@@ -9,5 +9,5 @@ data class GraphParticipant(val entityId: Long, val typeId: String, val name: St
 
 data class ReadingHit(
     val documentId: Long, val claimId: Long?, val description: String, val kind: String,
-    val confidence: String, val status: String, val passages: String
+    val confidence: String, val status: String, val passages: String, val reason: String?, val proofStatus: String, val modality: String?
 )

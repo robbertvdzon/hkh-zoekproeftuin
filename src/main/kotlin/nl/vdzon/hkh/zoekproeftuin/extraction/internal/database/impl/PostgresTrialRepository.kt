@@ -90,6 +90,12 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
 
     private fun id(sql: String, vararg args: Any?) = requireNotNull(db.queryForObject(sql, Long::class.java,*args))
 
+    override fun flag(claimId: Long, reason: String) = db.update("""
+        update extraction.claim c set status='te beoordelen', reason=?
+        where c.id=? and c.status='proef'
+          and exists(select from extraction.run r where r.id=c.run_id and r.status='gekozen')
+    """, reason, claimId) == 1
+
     override fun graph(current: Set<Long>): List<GraphFact> {
         val records = db.query("""
             select c.id,c.document_id,c.type_id,c.description,e.id,e.type_id,e.name,p.role,
@@ -113,13 +119,14 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
         if (current.isEmpty()) return emptyList()
         return JdbcClient.create(db).sql("""
             with findings as (
-                select document_id,run_id,id as claim_id,description,kind,confidence,status,passages
+                select document_id,run_id,id as claim_id,description,kind,confidence,status,passages,reason,proof_status,modality
                 from extraction.claim
                 union all
-                select document_id,run_id,claim_id,title||' · '||detail,'anekdote',confidence,proof_status,passages
+                select document_id,run_id,claim_id,title||' · '||detail,'anekdote',confidence,'verhaal',passages,null,proof_status,null
                 from extraction.anecdote
             )
-            select f.document_id,f.claim_id,f.description,f.kind,f.confidence,f.status,f.passages::text
+            select f.document_id,f.claim_id,f.description,f.kind,f.confidence,f.status,f.passages::text,
+                   f.reason,f.proof_status,f.modality
             from findings f join extraction.run r on r.id=f.run_id
             where r.status='gekozen' and f.document_id in (:ids) and (
               strpos(lower(f.description),lower(:q))>0 or exists (

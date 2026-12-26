@@ -19,15 +19,44 @@ async function get(path, signal) {
   if (!response.ok) throw Error('Ophalen mislukt. Controleer het documentnummer en de lokale app.')
   return response.json()
 }
+function flagForm(hit) {
+  const form = el('form','')
+  const input = el('input','')
+  input.required = true
+  input.maxLength = 500
+  input.placeholder = 'Waarom ondersteunt de bron dit verband onvoldoende?'
+  const save = el('button','Markeren')
+  form.append(input,save)
+  form.onsubmit = async event => {
+    event.preventDefault()
+    if (!input.value.trim()) return
+    save.disabled = true
+    try {
+      const response = await fetch('/api/trial/readings/claims/'+hit.claimId+'/flag',{
+        method:'POST', headers:{'X-HKH':'local','Content-Type':'text/plain;charset=UTF-8'},body:input.value
+      })
+      if (!response.ok) throw Error()
+      form.replaceChildren(el('strong','Gemarkeerd. Bouw de graph opnieuw op om de wijziging te zien.'))
+      const card = form.closest('article')
+      card.querySelector('small').textContent = 'Te beoordelen · '+input.value
+    } catch {
+      save.disabled = false
+      form.append(el('em','Opslaan mislukt. Ververs de pagina.'))
+    }
+  }
+  return fold('Buiten de volgende graph houden',form)
+}
 function renderClaim(hit) {
   const card = el('article','')
-  card.append(el('small',[hit.kind,hit.status,'modelzekerheid '+hit.confidence].join(' · ')),el('p',hit.description))
+  card.append(el('small',[hit.kind,hit.modality,hit.status,'modelzekerheid '+hit.confidence,'citaten '+hit.proofStatus].filter(Boolean).join(' · ')),el('p',hit.description))
   const passages = JSON.parse(hit.passages)
   for (const p of passages) {
     card.append(el('small',p.column_name+' · '+p.start+'–'+p.end), el('blockquote',p.quote))
   }
   if (!passages.length) card.append(el('em','Geen eenduidige vindplaats'))
   if (hit.claimId) card.append(link('Deelnemers','tabellen.html#table=extraction.participant&field=claim_id&value='+hit.claimId))
+  if (hit.reason) card.append(el('p',hit.reason))
+  if (hit.status==='proef') card.append(flagForm(hit))
   return card
 }
 async function detail(id, signal) {
