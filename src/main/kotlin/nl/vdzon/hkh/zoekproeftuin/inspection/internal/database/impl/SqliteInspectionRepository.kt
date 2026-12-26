@@ -11,6 +11,7 @@ import java.sql.DriverManager
 import java.sql.ResultSet
 
 @Repository
+@org.springframework.context.annotation.Profile("!trial")
 internal class SqliteInspectionRepository(
     @Value("\${hkh.inspection.path:prive/inspectie.sqlite}") private val file: String
 ) : SnapshotRepository {

@@ -2,7 +2,7 @@ package nl.vdzon.hkh.zoekproeftuin.inspection
 
 import nl.vdzon.hkh.zoekproeftuin.inspection.model.*
 
-/** Doorzoek de afzonderlijke lokale proefkopie. Zonder kopie geven beide operaties null. */
+/** Lees in trial de actuele gegevens via de eigenaar. Standaard lezen we de lokale kopie of geven null als die ontbreekt. */
 interface InspectionSnapshot {
     /** Geeft het tijdstip, alle tabellen, de kolomvolgorde en de doelen van de vreemde sleutels. */
     fun catalog(): Snapshot?

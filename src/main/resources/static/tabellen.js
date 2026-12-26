@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector)
-const api = '/api/inspection/snapshot'
+const api = '/api/inspection/data'
 const colors = { source: '#00675e', ontology: '#785419', graph: '#a03d25', summary: '#913660' }
 let tables, state, active
 
@@ -38,20 +38,26 @@ function showRelated(table, id) {
   if (nav.childElementCount) nav.prepend(element('strong', 'Verwijzingen naar ' + id))
 }
 
+function displayValue(text) {
+  if (!['[', '{'].includes(text[0])) return text
+  try { return JSON.stringify(JSON.parse(text), null, 2) }
+  catch { return text }
+}
+
 function showText(cell, column, text) {
-  if (text.length <= 35 && !text.includes('\n')) {
+  const json = column === 'passages' && text.startsWith('[')
+  if (!json && text.length <= 35 && !text.includes('\n')) {
     cell.textContent = text
     return
   }
-  const short = text.length > 120 || text.includes('\n')
-  const json = column === 'passages' && text.startsWith('[')
+  const short = json || text.length > 120 || text.includes('\n')
   if (!json) cell.append(element('div', short ? text.slice(0, 120).split('\n')[0] + '…' : text))
   if (!short) return
   const open = element('button', json ? 'Bekijk bewijs' : 'Hele inhoud')
   open.className = 'light'
   open.onclick = () => {
     $('dialog strong').textContent = column
-    $('pre').textContent = text
+    $('pre').textContent = displayValue(text)
     $('dialog').showModal()
     $('pre').scrollTop = 0
   }
@@ -60,7 +66,8 @@ function showText(cell, column, text) {
 
 function renderTable(table, rows) {
   const header = element('tr', '')
-  for (const column of table.columns) {
+  const columns = ['id', ...table.columns.filter(column => column !== 'id')]
+  for (const column of columns) {
     const th = element('th', column)
     const target = table.references[column]
     if (column === 'id') th.append(element('small', 'PK'))
@@ -71,9 +78,9 @@ function renderTable(table, rows) {
   $('tbody').replaceChildren()
   for (const row of rows) {
     const tr = $('tbody').insertRow()
-    row.forEach((value, i) => {
+    columns.forEach(column => {
       const cell = tr.insertCell()
-      const column = table.columns[i]
+      const value = row[table.columns.indexOf(column)]
       const target = column === 'id' ? table.name : table.references[column]
       if (value == null || value === '') cell.textContent = '—'
       else if (target) cell.append(link(value, target, 'id', value))
@@ -85,7 +92,7 @@ function renderTable(table, rows) {
 
 function readSelection() {
   const params = new URLSearchParams(location.hash.slice(1))
-  const table = tables.find(t => t.name === params.get('table')) || tables.find(t => t.name === 'extraction.entity')
+  const table = tables.find(t => t.name === params.get('table')) || tables.find(t => t.name === 'extraction.entity') || tables[0]
   const keys = ['id', ...table.columns.filter(c => table.references[c])]
   const field = keys.includes(params.get('field')) ? params.get('field') : 'id'
   const value = (params.get('value') || '').trim()
@@ -123,7 +130,7 @@ async function load() {
     $('#range').textContent = total ? (start + 1) + '–' + (start + rows.length) + ' van ' + total.toLocaleString('nl-NL') : 'Geen resultaten'
     $('#prev').disabled = page === 1
     $('#next').disabled = start + rows.length >= total
-    showRelated(table, field === 'id' && rows.length === 1 ? rows[0][0] : null)
+    showRelated(table, field === 'id' && rows.length === 1 ? rows[0][table.columns.indexOf('id')] : null)
     renderTable(table, rows)
   } catch (error) {
     if (!signal.aborted) $('[role=alert]').textContent = error.message
@@ -131,16 +138,29 @@ async function load() {
 }
 
 async function start() {
-  const snapshot = await get(api)
-  tables = snapshot.tables
-  $('#stamp').textContent = 'Momentopname · ' + new Date(snapshot.createdAt).toLocaleString('nl-NL')
+  const catalog = await get(api)
+  tables = catalog.tables
+  if (catalog.createdAt) {
+    $('#stamp').textContent = 'Momentopname · ' + new Date(catalog.createdAt).toLocaleString('nl-NL')
+    $('#origin').textContent = 'De graph toont proefverbindingen uit proef 23.'
+  } else {
+    $('header a').href = '/proeftuin.html'
+    $('#stamp').textContent = 'Actuele gegevens · PostgreSQL'
+    $('#refresh').hidden = false
+    $('#refresh').onclick = load
+  }
+  if (!tables.length) throw Error('Geen tabellen beschikbaar.')
   $('#table').replaceChildren(...tables.map(t => new Option(t.name, t.name)))
   $('main > form').hidden = false
   $('main > form').onsubmit = event => {
     event.preventDefault()
     location.hash = address($('#table').value, $('#field').value, $('#value').value.trim())
   }
-  $('#clear').onclick = $('#table').onchange = () => { location.hash = address($('#table').value) }
+  $('#clear').onclick = $('#table').onchange = () => {
+    $('#value').value = ''
+    $('#field').value = 'id'
+    location.hash = address($('#table').value)
+  }
   $('#size').onchange = () => { location.hash = address(state.table.name, state.field, state.value) }
   $('#prev').onclick = () => { location.hash = address(state.table.name, state.field, state.value, state.page - 1) }
   $('#next').onclick = () => { location.hash = address(state.table.name, state.field, state.value, state.page + 1) }

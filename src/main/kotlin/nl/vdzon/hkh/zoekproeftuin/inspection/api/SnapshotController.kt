@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*
 import org.springframework.web.server.ResponseStatusException
 
 @RestController
-@RequestMapping("/api/inspection/snapshot")
+@RequestMapping("/api/inspection/data", "/api/inspection/snapshot")
 internal class SnapshotController(private val snapshot: InspectionSnapshot) {
     private val log = LoggerFactory.getLogger(javaClass)
 
