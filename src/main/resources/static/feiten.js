@@ -100,13 +100,13 @@ async function explore(node) {
     const nodes = new Map(data.nodes.map(n=>[n.id,n]))
     selected = nodes.get(data.focus)
     document.querySelectorAll('[data-node]').forEach(item=>item.classList.toggle('active',item.dataset.node===node.document+'|'+node.id))
-    $('focus').textContent = selected.name+' · '+selected.type
+    $('focus').textContent = [selected.name, selected.type, data.entityTypes?.[selected.type]].filter(Boolean).join(' · ')
     $('summary').textContent = node.document+' / '+selected.number+' · '+nodes.size+' knopen · '+data.edges.length+' verbindingen'
     $('source').onclick = ()=>proof(node.document,selected.owner)
     const evidence = edge=>proof(node.document,'f'+edge.idx)
     $('edges').replaceChildren(...data.edges.map(edge=>{
       const item = button([nodes.get(edge.origin).name,edge.predicate,nodes.get(edge.destination).name].join(' → '),()=>evidence(edge))
-      item.append(element('small',[edge.dating,'zekerheid '+edge.confidence,edge.reason,'Bekijk bewijs ↗'].filter(Boolean).join(' · ')))
+      item.append(element('small',[data.predicateTypes?.[edge.predicate],edge.dating,'zekerheid '+edge.confidence,edge.reason,'Bekijk bewijs ↗'].filter(Boolean).join(' · ')))
       return item
     }))
     draw(nodes,data.edges,evidence)

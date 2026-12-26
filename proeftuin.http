@@ -1,8 +1,14 @@
 # IntelliJ HTTP Client. Start de app eerst. Pas de poort zo nodig aan.
-@base = http://127.0.0.1:8101
+@base = http://127.0.0.1:8097
 
-### Bekijk voortgang, typen en controlebesluiten
-GET {{base}}/api/ontology
+### Typen op naam, code of zoekterm. E, G en R staan voor entiteit, gebeurtenis en relatie.
+GET {{base}}/api/ontology?kind=E&q=voorhamer
+
+### Omgekeerde formulering
+GET {{base}}/api/ontology?kind=R&q=kind%20van
+
+### Eerste pagina gebeurtenissen
+GET {{base}}/api/ontology?kind=G&offset=0&limit=20
 
 ### Importeer de geconfigureerde archiefmap
 POST {{base}}/api/extraction/import
@@ -14,81 +20,6 @@ Content-Type: application/json
 ### Eerdere proef met twaalf artikelen via lokale Ollama
 POST {{base}}/api/extraction/local-trial
 X-HKH: local
-
-### Bereid een lege proef voor met het afgesproken maximumbudget in dollars
-POST {{base}}/api/ontology/prepare
-X-HKH: local
-Content-Type: application/json
-
-{"size":100,"interval":100,"budgetUsd":10,"collectionRules":true}
-
-### Start of hervat de betaalde proef
-POST {{base}}/api/ontology/control
-X-HKH: local
-Content-Type: application/json
-
-{"running":true}
-
-### Pauzeer na de lopende aanvraag
-POST {{base}}/api/ontology/control
-X-HKH: local
-Content-Type: application/json
-
-{"running":false}
-
-### Bekijk één aanvraag met antwoord en tokenverbruik
-GET {{base}}/api/ontology/calls/1
-
-### Bekijk de bronfragmenten van type 1
-GET {{base}}/api/ontology/types/1
-
-### Bekijk de eerste proef naast de herhaling
-GET http://127.0.0.1:8099/api/ontology
-
-### Proef 09 met algemene veldregels
-GET http://127.0.0.1:8100/api/ontology
-
-### Herhaal uitsluitend in een lege proef met geïmporteerde bronnen.
-# Gebruik een lokaal bestand met size, interval, budgetUsd, collectionRules en replayIds.
-POST {{base}}/api/ontology/prepare
-X-HKH: local
-Content-Type: application/json
-
-< ./prive/o11/plan.json
-
-### Proef 12 – platte lijst met 350 nieuwe bronnen
-GET http://127.0.0.1:8102/api/ontology
-
-### Bereid proef 12 voor in een lege database. De lokale loting bevat de bronsleutels.
-POST http://127.0.0.1:8102/api/ontology/prepare
-X-HKH: local
-Content-Type: application/json
-
-< ./prive/o12/plan.json
-
-### Proef 13 – vergelijk 20 vrije teksten per Terra-aanroep en één Fable-controle
-GET http://127.0.0.1:8103/api/ontology
-
-### Bereid voor op 8103 met de lokale volgorde uit proef 12
-POST http://127.0.0.1:8103/api/ontology/prepare
-X-HKH: local
-Content-Type: application/json
-
-< ./prive/o13/plan.json
-
-### Start de betaalde proef 13 alleen met afgesproken limiet
-POST http://127.0.0.1:8103/api/ontology/control
-X-HKH: local
-Content-Type: application/json
-
-{"running":true}
-
-### Pauzeer proef 13 na de huidige aanvraag
-POST http://127.0.0.1:8103/api/ontology/control
-X-HKH: local
-Content-Type: application/json
-
-{"running":false}
 
 ### Proef 19 · Vul de database en de graph vanuit de lokale momentopname
 @archive = http://127.0.0.1:8097

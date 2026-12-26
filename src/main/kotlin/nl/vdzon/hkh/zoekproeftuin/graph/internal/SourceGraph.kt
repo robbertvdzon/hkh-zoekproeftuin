@@ -4,13 +4,17 @@ import nl.vdzon.hkh.zoekproeftuin.archive.FactArchive
 import nl.vdzon.hkh.zoekproeftuin.archive.model.Edge
 import nl.vdzon.hkh.zoekproeftuin.graph.KnowledgeGraph
 import nl.vdzon.hkh.zoekproeftuin.graph.model.Neighborhood
+import nl.vdzon.hkh.zoekproeftuin.ontology.Ontology
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Isolation
 import org.springframework.transaction.annotation.Transactional
 
 @Service
-internal class SourceGraph(private val archive: FactArchive) : KnowledgeGraph {
+internal class SourceGraph(private val archive: FactArchive, ontology: Ontology) : KnowledgeGraph {
+    // De lijst wijzigt uitsluitend bij een migratie vóór de applicatiestart.
+    private val entities by lazy { GraphTypes(ontology.entityTypes()) }
+    private val predicates by lazy { GraphTypes(ontology.eventTypes() + ontology.relationTypes()) }
     private val log = LoggerFactory.getLogger(javaClass)
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -23,7 +27,10 @@ internal class SourceGraph(private val archive: FactArchive) : KnowledgeGraph {
         val included = found.flatMap { listOf(it.origin, it.destination) }.toSet() + focus
         log.info("stap=graph stappen={} kandidaten={} verbindingen={} knopen={}",
             depth, available.size, found.size, included.size)
-        return Neighborhood(focus, nodes.filter { it.id in included }, found)
+        val visible = nodes.filter { it.id in included }
+        val entityLabels = visible.filter { it.id.startsWith("e/") }.map { it.type }
+        return Neighborhood(focus, visible, found,
+            entities.identify(entityLabels), predicates.identify(found.map { it.predicate }))
     }
 
     /** Breedte-eerst. Elke verbinding verschijnt eenmaal, ook bij cycli of parallelle feiten. */

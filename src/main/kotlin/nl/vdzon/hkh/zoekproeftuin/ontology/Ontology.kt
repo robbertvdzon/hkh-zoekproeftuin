@@ -1,14 +1,22 @@
 package nl.vdzon.hkh.zoekproeftuin.ontology
 
-import nl.vdzon.hkh.zoekproeftuin.ontology.model.OntologyProgress
+import nl.vdzon.hkh.zoekproeftuin.ontology.model.ArchiveType
+import nl.vdzon.hkh.zoekproeftuin.ontology.model.TypeQuery
 
-/** Verwerkt uitsluitend de vooraf goedgekeurde wachtrij in volgorde, één aanvraag tegelijk. */
+/** Gedeelde, alleen-lezen typenlijst. Alle lijsten staan op naam, dan op ID. */
 interface Ontology {
-    /** Leest de actuele stand zonder een model aan te roepen. */
-    fun progress(): OntologyProgress
+    /** Alle concrete entiteittypen en zoektermen uit de controle van proef 15. */
+    fun entityTypes(): List<ArchiveType>
 
-    /** Pauzeert na de lopende aanvraag. Hervatten kan alleen met een goedgekeurde lijst,
-     * budget en API-sleutel. Geeft false als de overgang niet mogelijk is.
-     */
-    fun setRunning(running: Boolean): Boolean
+    /** Alle gebeurtenissen uit de inventarisatie van proef 14. */
+    fun eventTypes(): List<ArchiveType>
+
+    /** Alle relaties uit proef 14, inclusief bekende omgekeerde formuleringen. */
+    fun relationTypes(): List<ArchiveType>
+
+    /** Zoek letterlijk in ID, hoofdterm, zoektermen en omgekeerde formuleringen.
+     * Lege tekst vindt alles binnen de gekozen soort. Zonder soort doorzoek je alle drie.
+     * Geen score. Vanaf offset 0, maximaal 100 resultaten. Geen treffer geeft een lege lijst.
+     * Zo levert ‘voorhamer’ het type Hamer op. Een zoekterm kan meer dan één type vinden. */
+    fun search(query: TypeQuery): List<ArchiveType>
 }

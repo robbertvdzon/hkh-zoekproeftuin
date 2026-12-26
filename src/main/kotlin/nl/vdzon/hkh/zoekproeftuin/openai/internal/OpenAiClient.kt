@@ -18,10 +18,6 @@ internal class OpenAiClient(
 ) : OpenAi {
     private val http = HttpClient.newHttpClient()
 
-    override fun configured() = key.isNotBlank()
-
-    override fun submit(body: String) = post("chat/completions", body)
-
     override fun embed(model: String, text: String): List<Double> {
         val body = json.writeValueAsString(mapOf("model" to model, "input" to text))
         val vector = json.readTree(post("embeddings", body)).path("data").path(0).path("embedding")

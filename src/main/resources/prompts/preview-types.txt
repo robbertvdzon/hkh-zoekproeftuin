@@ -1,0 +1,5 @@
+Geef uitsluitend een JSON-object volgens het schema. Behoud de letterlijke relatie in relation.
+Kies daarnaast subjectType en objectType uit de E-codes en predicateType uit de G-codes (gebeurtenis) of R-codes (relatie).
+Gebruik null als een type ontbreekt, bij twijfel of bij een losse waarde. Verzin geen codes.
+De eerste term is de hoofdterm. Zoektermen staan achter |. Een voorhamer is een Hamer.
+Let op de richting van relaties. Draai onderwerp en object niet om.

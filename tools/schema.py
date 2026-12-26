@@ -35,7 +35,7 @@ def postgres(database):
         owner, name, kind, columns, keys, views = json.loads(row)
         result[name] = (owner, kind, columns, keys or [], views or [])
     if {r[0] for r in result.values()} != OWNERS:
-        raise ValueError("Gebruik een database met alle modules vanaf Flyway V17")
+        raise ValueError("Gebruik een database met alle modules vanaf Flyway V18")
     return result
 
 
@@ -73,7 +73,8 @@ def box(name, table):
 
 
 def diagram(group, tables, names, views=False):
-    lines = ['digraph G {', 'graph [rankdir=LR bgcolor="transparent" nodesep=0.36 ranksep=0.8 pad=0.18]',
+    direction = 'TB' if group == 'ontology' else 'LR'
+    lines = ['digraph G {', f'graph [rankdir={direction} bgcolor="transparent" nodesep=0.36 ranksep=0.8 pad=0.18]',
              'node [shape=plain fontname="Helvetica" fontsize=13 fontcolor="#132d31"]',
              'edge [color="#00675e" penwidth=1.4 arrowsize=0.8]']
     links = []
@@ -115,7 +116,7 @@ if __name__ == "__main__":
     groups = {}
     for owner in sorted(OWNERS):
         names = {name for name, table in pg.items() if table[0] == owner}
-        if owner in ("ontology", "extraction"):
+        if owner == "extraction":
             names.add("source_record")
         if owner == "archive":
             groups["graph"] = diagram("graph", pg, names - {"archive_evidence"}, views=True)

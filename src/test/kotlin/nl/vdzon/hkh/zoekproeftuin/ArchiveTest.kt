@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable
 import org.junit.jupiter.api.io.TempDir
+import nl.vdzon.hkh.zoekproeftuin.ontology.Ontology
 import org.mockito.Mockito
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.jdbc.datasource.DataSourceTransactionManager
@@ -32,7 +33,7 @@ class ArchiveTest {
         val edges = listOf(edge(0,"A","B"), edge(1,"B","C"), edge(2,"C","A"), edge(3,"A","B"))
         Mockito.`when`(archive.vertices("doc")).thenReturn(nodes)
         Mockito.`when`(archive.edges("doc")).thenReturn(edges)
-        val graph = SourceGraph(archive)
+        val graph = SourceGraph(archive, Mockito.mock(Ontology::class.java))
         fun indices(depth: Int, direction: String) =
             graph.explore("doc", "A", depth, direction)!!.edges.map { it.idx }
 
@@ -83,7 +84,7 @@ class ArchiveTest {
             assertTrue(index.related("a", 1, 10).isEmpty())
             assertEquals(2, archive.nodes(search).size)
             assertEquals(2, archive.search(search.copy(text="bakker")).size)
-            assertEquals(1, SourceGraph(archive).explore("a","e/N",1,"both")!!.edges.size)
+            assertEquals(1, SourceGraph(archive, Mockito.mock(Ontology::class.java)).explore("a","e/N",1,"both")!!.edges.size)
             DriverManager.getConnection("jdbc:sqlite:$file").use {
                 it.createStatement().execute("update runs set stamp='2' where key='b'")
             }

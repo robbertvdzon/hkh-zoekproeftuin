@@ -5,6 +5,7 @@ import nl.vdzon.hkh.zoekproeftuin.extraction.FactPreview
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.Proposal
 import nl.vdzon.hkh.zoekproeftuin.extraction.model.*
 import nl.vdzon.hkh.zoekproeftuin.openai.OpenAi
+import nl.vdzon.hkh.zoekproeftuin.ontology.Ontology
 import nl.vdzon.hkh.zoekproeftuin.openrouter.OpenRouter
 import nl.vdzon.hkh.zoekproeftuin.source.PublicSources
 import nl.vdzon.hkh.zoekproeftuin.source.model.SourceRecord
@@ -17,10 +18,15 @@ internal class SingleSourcePreview(
     private val codex: Codex,
     private val openAi: OpenAi,
     private val router: OpenRouter,
-    private val json: ObjectMapper
+    private val json: ObjectMapper,
+    ontology: Ontology
 ) : FactPreview {
-    private val instructions = listOf("claims-2.txt", "claims.json")
-        .joinToString("\n") { javaClass.getResource("/prompts/$it")!!.readText() }
+    private val types by lazy { PreviewTypes(ontology) }
+    private val instructions by lazy {
+        val prompt = javaClass.getResource("/prompts/claims-2.txt")!!.readText()
+        val schema = javaClass.getResource("/prompts/preview.json")!!.readText()
+        "$prompt\n$schema\n" + types.instructions()
+    }
 
     override fun analyze(query: PreviewQuery): Preview? {
         val source = requireNotNull(sources.findPublicText(query.sourceId, false))
@@ -43,7 +49,10 @@ internal class SingleSourcePreview(
         require(facts.isArray && facts.size() <= 3)
         // Veld 0 is hier de samengestelde openbare tekst, geen positie in de export.
         val record = SourceRecord("", "", text, mapOf(0 to text))
-        val claims = facts.toList().map { EvidenceCheck.assess(record, json.treeToValue(it, Proposal::class.java)) }
+        val claims = facts.toList().map { fact ->
+            val proposal = json.treeToValue(fact, Proposal::class.java)
+            types.classify(EvidenceCheck.assess(record, proposal), proposal)
+        }
         return Preview(claims, input, output)
     }
 }

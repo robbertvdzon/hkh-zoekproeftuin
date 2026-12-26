@@ -16,7 +16,7 @@
 <nav aria-label="Hoofdnavigatie">
   <a href="index.html">Home</a>
   <a href="collecties.html">Collecties</a>
-  <a href="startvoorstel.html">Startlijst</a>
+  <a href="typenlijst.html">Typenlijst</a>
   <span aria-current="page">Code</span>
   <a href="zoeken.html">Zoeken</a>
   <a href="databases.html">Databases</a>
@@ -32,12 +32,12 @@
   <figure>
     <svg viewBox="0 0 1060 461" role="group" aria-labelledby="titel uitleg">
       <title id="titel">Afhankelijkheden tussen de negen modules</title>
-      <desc id="uitleg">extraction gebruikt codex, openrouter, openai en source. ontology gebruikt source en openai. graph gebruikt archive. inspection staat op zichzelf.</desc>
+      <desc id="uitleg">extraction gebruikt codex, openrouter, openai, source en ontology. graph gebruikt archive en ontology. inspection staat op zichzelf.</desc>
       <defs><marker id="punt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z"/></marker></defs>
       <path class="pijl" d="M90 170 V126" marker-end="url(#punt)"/>
       <path class="pijl" d="M155 170 V146 H500 V126" marker-end="url(#punt)"/>
       <path class="pijl" d="M220 170 V156 H825 V126" marker-end="url(#punt)"/>
-      <path class="pijl" d="M950 170 V126" marker-end="url(#punt)"/>
+      <path class="pijl" d="M180 286 V296 H845 V289" marker-end="url(#punt)"/>
       <a href="#codex" transform="translate(20 12)">
         <rect width="262" height="112" rx="9"/>
         <text x="20" y="34" class="module">codex</text>
@@ -57,13 +57,13 @@
         <text x="20" y="91" class="api">OpenAi</text>
       </a>
       <path class="pijl" d="M282 228 H396" marker-end="url(#punt)"/>
-      <path class="pijl" d="M778 228 H664" marker-end="url(#punt)"/>
+      <path class="pijl" d="M180 316 V306 H960 V289" marker-end="url(#punt)"/>
       <path class="pijl" d="M282 374 H396" marker-end="url(#punt)"/>
 
-      <a href="#extraction" transform="translate(20 170)" aria-label="extraction · Datums uit bidprentjes">
+      <a href="#extraction" transform="translate(20 170)" aria-label="extraction · Feiten extraheren">
         <rect width="262" height="116" rx="9"/>
         <text x="20" y="34" class="module">extraction</text>
-        <text x="20" y="63">Datums uit bidprentjes</text>
+        <text x="20" y="63">Feiten extraheren</text>
         <text x="20" y="91" class="api">ClaimExtractor · Claims</text>
       </a>
       <a href="#source" transform="translate(399 170)" aria-label="source · Archiefexports inlezen">
@@ -72,11 +72,11 @@
         <text x="20" y="63">Archiefexports inlezen</text>
         <text x="20" y="91" class="api">Archive · PublicSources</text>
       </a>
-      <a href="#ontology" transform="translate(778 170)" aria-label="ontology · Typen en voorstellen">
+      <a href="#ontology" transform="translate(778 170)" aria-label="ontology · Typenlijst">
         <rect width="262" height="116" rx="9"/>
         <text x="20" y="34" class="module">ontology</text>
-        <text x="20" y="63">Typen en voorstellen</text>
-        <text x="20" y="91" class="api">Ontology · Types</text>
+        <text x="20" y="63">Typenlijst</text>
+        <text x="20" y="91" class="api">Ontology</text>
       </a>
       <a href="#graph" transform="translate(20 316)" aria-label="graph · Verbanden volgen">
         <rect width="262" height="116" rx="9"/>
@@ -128,7 +128,7 @@
 <h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/KnowledgeGraph.kt">KnowledgeGraph.kt ↗</a></h4>
 <dl><dt><code>explore(document, focus, depth, direction) → Neighborhood?</code></dt>
 <dd>Geef de bronsleutel, de startknoop en een afstand van één tot drie stappen. Kies <code>in</code>, <code>out</code> of <code>both</code>. Je krijgt de startknoop, knopen en pijlen terug. Bij een onbekend startpunt is het resultaat <code>null</code>.</dd></dl>
-<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/internal/SourceGraph.kt">SourceGraph.kt ↗</a> vraagt via <code>FactArchive</code> de knopen en relaties op. Eerst komen de directe buren aan bod, daarna de volgende laag. Een bezochte knoop wordt niet opnieuw uitgebreid. Afzonderlijke feiten met dezelfde begin- en eindknoop blijven behouden.</p>
+<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/internal/SourceGraph.kt">SourceGraph.kt ↗</a> vraagt via <code>FactArchive</code> de knopen en relaties op. Bij het verkennen koppelt de graph bekende labels aan de typenlijst. Een dubbelzinnige zoekterm of omgekeerde relatie krijgt geen automatische koppeling. Het oorspronkelijke label blijft zichtbaar. Eerst komen de directe buren aan bod, daarna de volgende laag. Een bezochte knoop wordt niet opnieuw uitgebreid. Afzonderlijke feiten met dezelfde begin- en eindknoop blijven behouden.</p>
 <p><code>GET /api/graph/nodes</code> zoekt via <code>archive</code> een startpunt. <code>GET /api/graph/neighborhood</code> verkent het netwerk. <code>GET /api/graph/related</code> vraagt leestips op via <code>DocumentIndex</code>. Klik je in de viewer op een pijl, dan haalt de browser via het feitnummer het bewijs bij <code>archive</code> op.</p>
 </div></section>
 <section id="source"><div><small>Module</small><h2>source</h2><a href="databases.html#source">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Archiefexports inlezen</h3>
@@ -146,7 +146,7 @@
 <dd><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresSourceRepository.kt">PostgresSourceRepository.kt ↗</a> levert de toegestane broninhoud uit PostgreSQL of <code>null</code> als de bron ongeschikt is. Vaste velden kunnen apart blijven. Aanvullende lokale velden zijn alleen voor de lokale regels.</dd>
 </dl>
 </div></section>
-<section id="extraction"><div><small>Module</small><h2>extraction</h2><a href="databases.html#extraction">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Datums uit bidprentjes</h3>
+<section id="extraction"><div><small>Module</small><h2>extraction</h2><a href="databases.html#extraction">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Feiten extraheren</h3>
 <p>De eerdere extractieproeven gebruiken <code>source</code> om bronrecords te lezen. Met <code>Claims.search(ClaimQuery)</code> lees je beweringen met hun bewijs. <code>ClaimExtractor</code> leest datums uit bidprentjes. De module heeft daarnaast eigen REST-routes voor import, lokale modelproeven en het doorzoeken van beweringen.</p>
 <h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/ClaimExtractor.kt">ClaimExtractor.kt ↗</a></h4>
 <dl><dt><code>extractDates(record) → List&lt;Claim&gt;</code></dt>
@@ -154,15 +154,16 @@
 <p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/MemorialDates.kt">MemorialDates.kt ↗</a> zet herkenbare datums om naar ISO-formaat. Bij twijfel blijft de oorspronkelijke tekst staan met de status <code>REVIEW</code>. Deze functie doet geen netwerk- of databaseaanroepen.</p>
 <p>Bij <code>POST /api/extraction/import</code> laat <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/ImportCommand.kt">ImportCommand.kt ↗</a> de export inlezen, roept de datumextractie aan en bewaart de uitkomst via de opslaglaag. <code>POST /api/claims/search</code> doorzoekt die eerdere proeven.</p>
 </div></section>
-<section id="ontology"><div><small>Module</small><h2>ontology</h2><a href="databases.html#ontology">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Typen en voorstellen</h3>
-<p>Deze module onderzoekt welke typen entiteiten, gebeurtenissen en relaties in de collecties voorkomen. <code>Types.search(TypeQuery)</code> zoekt op naam en alias. De module leest bronnen via <code>PublicSources</code> en beheert zelf de wachtrij, typevoorstellen en controlebesluiten.</p>
+<section id="ontology"><div><small>Module</small><h2>ontology</h2><a href="databases.html#ontology">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Typenlijst</h3>
+<p>Deze module beheert de <a href="typenlijst.html">gemeenschappelijke typenlijst</a>. Extractie en graph lezen dezelfde codes, namen en zoektermen. De module heeft geen wachtrij, modelaanroepen of verwerkingstaken.</p>
 <h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/Ontology.kt">Ontology.kt ↗</a></h4>
-<dl><dt><code>progress() → OntologyProgress</code></dt>
-<dd>Lees de voortgang van de ingestelde proef zonder een model aan te roepen.</dd>
-<dt><code>setRunning(running) → Boolean</code></dt>
-<dd>Pauzeer na de lopende aanvraag of hervat de proef. De methode geeft <code>false</code> terug als de overgang niet mogelijk is. Hervatten vereist een goedgekeurde lijst, budget en een beschikbare API-sleutel.</dd></dl>
-<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/QueuePreparation.kt">QueuePreparation.kt ↗</a> bereidt de selectie voor. <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Workflow.kt">Workflow.kt ↗</a> reserveert eerst de volgende stap in de database. De modelaanroep gebeurt buiten die transactie. Daarna verwerkt de module de uitkomst en het verbruik.</p>
-<p><code>GET /api/ontology</code> toont de stand. <code>POST /api/ontology/control</code> bedient deze typenproef. De afzonderlijke archieflezers uit proef 18 draaien buiten deze workflow.</p>
+<dl>
+<dt><code>entityTypes()</code> · <code>eventTypes()</code> · <code>relationTypes()</code></dt>
+<dd>Lees alle 580 entiteittypen uit proef 15, 255 gebeurtenistypen of 40 relatietypen uit proef 14. De nummering van de entiteiten volgt de lijst van proef 16. Bronvermeldingen zijn historisch geteld.</dd>
+<dt><code>search(TypeQuery)</code></dt>
+<dd>Zoek op code, hoofdterm, zoekterm of omgekeerde formulering. De zoekterm ‘voorhamer’ vindt Hamer (E195). ‘Kind van’ vindt Ouder van, met expliciete vermelding van de omgekeerde richting.</dd>
+</dl>
+<p><code>GET /api/ontology?kind=E&amp;q=voorhamer</code> gaat via de <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/TypeCatalog.kt">service</a> en de <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/database/TypeRepository.kt">repository-interface</a> naar de <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/database/impl/PostgresTypeRepository.kt">SQL</a>. De oude proefdata blijven apart in <code>ontology_history</code>.</p>
 </div></section>
 <section id="inspection"><div><small>Module</small><h2>inspection</h2><a href="#home">↑ Diagram</a></div><div><h3>Tabellen bekijken</h3>
 <p>Welke tabellen zijn in de lokale database zichtbaar? Deze module kan dat zelfstandig beantwoorden via de PostgreSQL-catalogus. Hij hoeft geen andere module aan te roepen.</p>
@@ -176,7 +177,7 @@
   <div><small>Implementatie</small><h2>Modelroutes</h2><a href="#home">↑ Huidige modules</a></div>
   <div>
     <h3>Welke module roept het model aan?</h3>
-    <p><code>FactPreview.analyze</code> kiest per publieke catalogustekst expliciet één route. De proef geeft maximaal drie gecontroleerde voorstellen en het gerapporteerde tokenverbruik terug. Ze schrijft geen feiten weg. De route <code>POST /api/extraction/preview</code> staat standaard uit. Bij een ontbrekende ChatGPT-login of limiet stopt Codex zonder betaalde terugval. De bestaande typenproef gebruikt voor OpenAI de aparte module <code>openai</code>. Fable en de lokale Ollama-proef behouden hun eigen aanroep.</p>
+    <p><code>FactPreview.analyze</code> kiest per publieke catalogustekst expliciet één route. De proef geeft maximaal drie gecontroleerde voorstellen en het gerapporteerde tokenverbruik terug. Ze schrijft geen feiten weg. De route <code>POST /api/extraction/preview</code> staat standaard uit. Bij een ontbrekende ChatGPT-login of limiet stopt Codex zonder betaalde terugval. De preview leest alle drie de typenlijsten via <code>Ontology</code>. Een voorstel mag alleen bekende typecodes van de juiste soort gebruiken of een code openlaten. De lokale Ollama-proef blijft afzonderlijk beschikbaar.</p>
     <figure>
       <svg viewBox="0 0 690 265" role="img" aria-label="De extractiemodule kiest per opdracht één route. Codex via het abonnement, OpenAI direct via de API of OpenRouter via de API.">
         <defs><marker id="routepunt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z"/></marker></defs>

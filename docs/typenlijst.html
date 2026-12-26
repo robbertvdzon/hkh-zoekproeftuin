@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Typenlijst · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <style>
+    main {margin:2rem auto 5rem}
+    h1 {font-size:3.1rem}
+    .keuze {display:flex;gap:1em;margin:1.2rem 0}
+    .keuze a {padding:.35rem .8rem;border-radius:4px}
+    .keuze a[aria-current] {background:var(--teal);color:white;text-decoration:none}
+    th,td {text-align:left;vertical-align:top;padding:.65rem}
+    th:first-child {width:27%}
+    tbody tr:nth-child(odd) {background:#fffdf8}
+    td strong {display:block;color:var(--teal);font-size:1rem}
+    td span {display:block;font-size:.85rem;color:#486262}
+    input {font:inherit;padding:.45em .7em;border:1px solid var(--teal);border-radius:5px;width:340px}
+    .filters {display:flex;align-items:center;justify-content:space-between}
+    td:last-child, th:last-child {text-align:right;font-variant-numeric:tabular-nums}
+    table {width:100%;margin-top:1rem}
+    thead {position:sticky;top:3.3rem;background:#f8f6ef}
+  </style>
+</head>
+<body>
+<header><a href="index.html">← HKH-zoekproeftuin</a></header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <span aria-current="page">Typenlijst</span>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+  <small>24.404 bronnen · zeven collecties</small>
+  <h1>De <em>typenlijst</em></h1>
+  <p>Dezelfde 875 typen als in de database. Na de inventarisatie van <a href="proef14.html">proef 14</a> zijn de entiteittypen afzonderlijk opgeschoond in <a href="proef15.html">proef 15</a>. Terra gebruikte die 580 typen in <a href="proef16.html">proef 16</a>.</p>
+  <p>De aantallen horen bij de inventarisatie van het hele archief. Eén bron kan meerdere typen bevatten. Alleen bij een overeenkomstige hoofdterm uit de <a href="startvoorstel.html">oorspronkelijke startlijst</a> is een omschrijving of leesrichting overgenomen.</p>
+  <div class="keuze">
+    <a href="#entiteiten">Entiteiten · 580</a>
+    <a href="#gebeurtenissen">Gebeurtenissen · 255</a>
+    <a href="#relaties">Relaties · 40</a>
+  </div>
+  <div class="filters"><input id="q" type="search" placeholder="Zoek op naam, code of zoekterm" aria-label="Zoeken binnen dit tabblad"><small id="count" role="status"></small></div>
+  <table>
+    <thead><tr><th>Type</th><th>Betekenis en zoektermen</th><th>Bronnen</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<script src="typenlijst-data.js"></script>
+<script src="typenlijst.js"></script>
+</body></html>

@@ -1,2 +1,2 @@
-@org.springframework.modulith.ApplicationModule(allowedDependencies = {"source", "source::model", "openai"})
+@org.springframework.modulith.ApplicationModule(allowedDependencies = {})
 package nl.vdzon.hkh.zoekproeftuin.ontology;

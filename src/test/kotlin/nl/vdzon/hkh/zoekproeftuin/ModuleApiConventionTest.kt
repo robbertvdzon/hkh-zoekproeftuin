@@ -24,7 +24,7 @@ class ModuleApiConventionTest {
             "archive.model.Inventory", "archive.model.SyncResult", "archive.model.Search",
             "archive.model.Fact", "archive.model.Passage", "archive.model.Document",
             "archive.model.Node", "archive.model.Edge", "graph.model.Neighborhood",
-            "inspection.model.DatabaseTable", "source.model.SourceRecord", "extraction.model.Claim", "ontology.model.OntologyProgress", "source.model.PublicSource")
+            "inspection.model.DatabaseTable", "source.model.SourceRecord", "extraction.model.Claim", "ontology.model.TypeKind", "source.model.PublicSource")
         for (type in classes) {
             val path = type.packageName.removePrefix("$root.").split('.')
             if (path.size == 1 || path[1] == "model") {

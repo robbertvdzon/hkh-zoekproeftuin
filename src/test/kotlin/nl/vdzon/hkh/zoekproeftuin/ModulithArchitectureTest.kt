@@ -19,11 +19,11 @@ class ModulithArchitectureTest {
         val dependencies = mapOf(
             "openai" to emptySet(), "codex" to emptySet(), "openrouter" to emptySet(),
             "archive" to emptySet(),
-            "graph" to setOf("archive", "archive::model"),
+            "graph" to setOf("archive", "archive::model", "ontology", "ontology::model"),
             "inspection" to emptySet(), "source" to emptySet(),
-            "extraction" to setOf("source", "source::model",
+            "extraction" to setOf("source", "source::model", "ontology", "ontology::model",
                 "openai", "openai::model", "openrouter", "openrouter::model", "codex", "codex::model"),
-            "ontology" to setOf("source", "source::model", "openai"))
+            "ontology" to emptySet())
         assertEquals(dependencies.keys, modules.map { it.identifier.toString() }.toSet())
         dependencies.forEach { (name, expected) ->
             val metadata = Class.forName("${application.packageName}.$name.package-info")

@@ -17,4 +17,8 @@ data class Claim(
     val startOffset: Int?,
     val status: String,
     val reason: String,
+    // Alleen in de eenmalige preview. Historische beweringen hebben geen typesleutels.
+    val subjectType: String? = null,
+    val predicateType: String? = null,
+    val objectType: String? = null,
 )
