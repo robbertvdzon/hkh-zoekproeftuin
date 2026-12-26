@@ -8,7 +8,11 @@ import org.springframework.stereotype.Service
 @Service
 @Profile("trial")
 internal class LocalTrialSources(private val documents: TrialDocumentRepository) : TrialSources {
+    override fun currentIds(): List<Long> = listOf(
+        "archief", "artikelen", "beeldbank", "bidprent", "library", "objecten", "transcripties"
+    ).flatMap(::current)
+
     override fun current(collection: String) = documents.current(collection)
     override fun find(id: Long) = documents.find(id)
-    override fun search(query: String) = documents.search(query)
+    override fun search(query: String, offset: Int) = documents.search(query, offset)
 }

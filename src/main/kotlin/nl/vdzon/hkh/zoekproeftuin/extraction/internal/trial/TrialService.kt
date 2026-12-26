@@ -1,0 +1,95 @@
+package nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial
+
+import nl.vdzon.hkh.zoekproeftuin.extraction.TrialFacts
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.TrialRepository
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.*
+import nl.vdzon.hkh.zoekproeftuin.source.TrialSources
+import org.slf4j.LoggerFactory
+import org.slf4j.MDC
+import org.springframework.context.annotation.Profile
+import org.springframework.stereotype.Service
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
+
+@Service
+@Profile("trial")
+internal class TrialService(
+    private val sources: TrialSources, private val db: TrialRepository, private val reader: DocumentReader
+) : TrialFacts {
+    private val log = LoggerFactory.getLogger(javaClass)
+    private val collections = listOf("archief","artikelen","beeldbank","bidprent","library","objecten","transcripties")
+    @Volatile private var running = false
+    @Volatile private var pause = false
+    @Volatile private var issue: String? = null
+    private val failed = AtomicInteger()
+
+    fun document(id: Long) = requireNotNull(sources.find(id))
+    fun findings(id: Long) = db.search("", listOf(id), Int.MAX_VALUE)
+
+    override fun search(query: String) = db.search(query, sources.currentIds())
+    override fun graphInput() = db.graph(sources.currentIds().toSet())
+
+    fun progress(): Progress {
+        val done = db.completed(DocumentReader.VERSION)
+        val byCollection = collections.associateWith {
+            val ids = sources.current(it)
+            CollectionStatus(ids.count(done::contains), ids.size)
+        }
+        val count = byCollection.values.sumOf { it.processed }
+        val total = byCollection.values.sumOf { it.total }
+        val state = when {
+            running -> "RUNNING"
+            pause -> "PAUSED"
+            issue != null -> "ERROR"
+            total > 0 && total == count -> "DONE"
+            else -> "IDLE"
+        }
+        return Progress(state,count,total,failed.get(),byCollection,issue)
+    }
+
+    @Synchronized
+    fun start(): Progress {
+        if (running) return progress()
+        val done = db.completed(DocumentReader.VERSION)
+        val pending = collections.map { sources.current(it).filterNot(done::contains) }
+        running = true
+        failed.set(0)
+        issue = null
+        pause = false
+        val trace = MDC.get("queryId")
+        Thread.startVirtualThread {
+            try {
+                Executors.newVirtualThreadPerTaskExecutor().use { executor ->
+                    pending.forEach { ids ->
+                        executor.execute { MDC.putCloseable("queryId", trace).use { process(ids) } }
+                    }
+                }
+            } finally {
+                running = false
+            }
+        }
+        return progress()
+    }
+
+    private fun process(ids: List<Long>) {
+        for (id in ids) {
+            if (pause) return
+            try {
+                val error = reader.read(requireNotNull(sources.find(id))) ?: continue
+                failed.incrementAndGet()
+                issue = error
+                if (error.startsWith("Codex")) pause = true
+            } catch (e: Exception) {
+                failed.incrementAndGet()
+                log.warn("stap=lezen fout={}",e.javaClass.simpleName)
+                issue = e.javaClass.simpleName
+                pause = true
+            }
+        }
+    }
+
+    fun requestPause(): Progress {
+        if (running) pause = true
+        return progress()
+    }
+}

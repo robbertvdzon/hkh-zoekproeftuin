@@ -159,7 +159,7 @@ function render(view) {
   $('#sources').replaceChildren()
   for (const source of view.sources) {
     const line = make('p', '')
-    line.append(record('source.document',source.documentId),' · ',record('extraction.entity',source.entityId),
+    line.append(link('Lees bron '+source.documentId,'/lezingen.html#id='+source.documentId),' · ',record('source.document',source.documentId),' · ',record('extraction.entity',source.entityId),
       ' · ',record('extraction.claim',source.claimId),' · ', record('extraction.participant',source.entityId,'entity_id'),
       make('small',source.reason))
     $('#sources').append(line)

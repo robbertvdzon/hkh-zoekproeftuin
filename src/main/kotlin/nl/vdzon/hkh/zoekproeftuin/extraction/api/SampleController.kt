@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException
 import java.io.IOException
 
 /** Eén handmatige lokale import. De optionele lezing volgt na opslag van de bron. */
+@org.springframework.context.annotation.Profile("!trial")
 @RestController
 @RequestMapping("/api/extraction/sample", headers = ["X-HKH=local"])
 internal class SampleController(

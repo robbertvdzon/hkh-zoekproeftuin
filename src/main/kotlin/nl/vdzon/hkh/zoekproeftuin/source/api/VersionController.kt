@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
 /** Lokale inspectie van een onveranderlijke versie, inclusief beheerinformatie. */
+@org.springframework.context.annotation.Profile("!trial")
 @RestController
 @RequestMapping("/api/sources/versions", headers = ["X-HKH=local"])
 internal class VersionController(private val sources: ZcbsSources) {

@@ -34,7 +34,7 @@ internal class TrialSourceController(
     } ?: ResponseEntity.notFound().build()
 
     @GetMapping
-    fun search(@RequestParam(defaultValue = "") q: String) =
-        if (q.length > 200) ResponseEntity.badRequest().build()
-        else ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(sources.search(q))
+    fun search(@RequestParam(defaultValue = "") q: String, @RequestParam(defaultValue = "0") offset: Int) =
+        if (q.length > 200 || offset < 0) ResponseEntity.badRequest().build()
+        else ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(sources.search(q, offset))
 }

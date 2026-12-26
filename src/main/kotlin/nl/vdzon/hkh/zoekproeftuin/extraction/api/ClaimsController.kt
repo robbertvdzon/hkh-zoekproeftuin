@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController
 
+@org.springframework.context.annotation.Profile("!trial")
 @RestController
 internal class ClaimsController(private val reader: Claims) {
     private val log = LoggerFactory.getLogger(javaClass)

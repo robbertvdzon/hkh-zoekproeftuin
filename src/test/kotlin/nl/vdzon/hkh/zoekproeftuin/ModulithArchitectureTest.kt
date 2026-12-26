@@ -17,13 +17,17 @@ class ModulithArchitectureTest {
     @Test
     fun `alle modules hebben expliciet goedgekeurde afhankelijkheden`() {
         val dependencies = mapOf(
-            "openai" to emptySet(), "codex" to emptySet(), "openrouter" to emptySet(),
-            "archive" to emptySet(),
-            "graph" to setOf("archive", "archive::model", "ontology", "ontology::model"),
-            "inspection" to emptySet(), "source" to emptySet(),
-            "extraction" to setOf("source", "source::model", "ontology", "ontology::model",
-                "openai", "openai::model", "openrouter", "openrouter::model", "codex", "codex::model"),
-            "ontology" to emptySet())
+            "archive" to setOf(),
+            "codex" to setOf(),
+            "extraction" to setOf("ontology", "ontology::model", "source", "source::model", "openai", "openai::model", "openrouter", "openrouter::model", "codex", "codex::model", "inspection", "inspection::model", "summary", "summary::model"),
+            "graph" to setOf("ontology", "ontology::model", "archive", "archive::model", "inspection", "inspection::model", "extraction", "extraction::model"),
+            "inspection" to setOf(),
+            "ontology" to setOf("inspection", "inspection::model"),
+            "openai" to setOf(),
+            "openrouter" to setOf(),
+            "source" to setOf("inspection", "inspection::model"),
+            "summary" to setOf("inspection", "inspection::model", "source", "source::model")
+        )
         assertEquals(dependencies.keys, modules.map { it.identifier.toString() }.toSet())
         dependencies.forEach { (name, expected) ->
             val metadata = Class.forName("${application.packageName}.$name.package-info")

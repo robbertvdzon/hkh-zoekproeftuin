@@ -71,11 +71,11 @@ internal class PostgresTrialDocuments(private val db: JdbcTemplate) : TrialDocum
         SELECT d.*, r.collection, r.number $fromPublic WHERE d.id=?
     """, reader, id).singleOrNull()
 
-    override fun search(query: String) = db.query("""
+    override fun search(query: String, offset: Int) = db.query("""
         SELECT d.*, r.collection, r.number $fromPublic WHERE $latest
         AND strpos(lower(concat_ws(' ', r.number, $publicText)),lower(?)) > 0
-        ORDER BY r.collection, r.number LIMIT 100
-    """, reader, query)
+        ORDER BY r.collection, r.number LIMIT 100 OFFSET ?
+    """, reader, query, offset)
 
     private companion object {
         val publicText = "concat_ws(' ', " + TrialColumns.publicNames.joinToString { "d.$it" } + ")"

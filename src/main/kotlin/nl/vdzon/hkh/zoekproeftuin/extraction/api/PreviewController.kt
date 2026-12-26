@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController
 
 /** De eenmalige proef staat uit bij een gewone start. Een API-route vraagt afzonderlijke toestemming. */
+@org.springframework.context.annotation.Profile("!trial")
 @RestController
 @ConditionalOnProperty(name = ["hkh.preview.enabled"], havingValue = "true")
 internal class PreviewController(

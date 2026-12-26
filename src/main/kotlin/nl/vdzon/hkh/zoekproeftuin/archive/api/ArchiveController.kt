@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.*
 import org.springframework.web.server.ResponseStatusException
 
+@org.springframework.context.annotation.Profile("!trial")
 @RestController
 @RequestMapping("/api/archive")
 internal class ArchiveController(private val archive: FactArchive, private val index: DocumentIndex) {

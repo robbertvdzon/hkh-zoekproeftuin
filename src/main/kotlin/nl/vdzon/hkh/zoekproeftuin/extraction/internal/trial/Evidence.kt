@@ -1,0 +1,61 @@
+package nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial
+
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.*
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.ResolverStyle
+import java.util.Locale
+
+/** Bij meerdere vindplaatsen blijft de locatie onbekend. We gokken geen offsets. */
+internal class Evidence(private val fields: Map<String,String>) {
+    fun check(reading: Reading, types: Map<String,String>): CheckedReading {
+        require(reading.summary.isNotBlank() && reading.compressed.isNotBlank())
+        val keys = reading.entities.map { it.key }.toSet()
+        require(keys.size == reading.entities.size && keys.none(String::isBlank))
+        reading.entities.forEach { require(it.name.isNotBlank() && it.type.isNotBlank()) }
+        reading.claims.forEach {
+            require(it.roles.isNotEmpty() && keys.containsAll(it.roles.keys))
+            require(it.text.isNotBlank() && it.type.isNotBlank() && it.roles.values.none(String::isBlank))
+        }
+        val quotes = reading.entities.map { it.quotes } + reading.claims.map { it.quotes } + reading.stories.map { it.quotes }
+        return CheckedReading(reading, quotes.distinct().associateWith(::checkQuotes), types)
+    }
+
+    fun checkQuotes(quotes: List<String>): Proof {
+        val fragments = quotes.flatMap(::splitName)
+        val passages = fragments.mapNotNull(::locate)
+        val state = when {
+            passages.isEmpty() -> "ontbreekt"
+            passages.size == fragments.size -> "volledig"
+            else -> "onvolledig"
+        }
+        return Proof(passages, state)
+    }
+
+    // Een samengestelde weergavenaam is geen letterlijk citaat uit één veld.
+    private fun splitName(quote: String): List<String> {
+        val first = fields["first_names"]
+        val last = fields["surname"]
+        if (first != null && last != null && quote == "$first $last") return listOf(first, last)
+        return listOf(quote)
+    }
+
+    private fun locate(quote: String): LocatedQuote? {
+        if (quote.isBlank()) return null
+        fields.entries.singleOrNull { it.value == quote }?.let {
+            return LocatedQuote(it.key, 0, quote.length, quote)
+        }
+        return fields.mapNotNull { (column, field) ->
+            val start = field.indexOf(quote)
+            if (start < 0) null else LocatedQuote(column, start, start + quote.length, quote)
+        }.singleOrNull()?.takeIf { fields.getValue(it.column_name).lastIndexOf(quote) == it.start }
+    }
+}
+
+internal fun exactDate(text: String?): LocalDate? {
+    if (text == null) return null
+    return listOf("d-M-uuuu", "d MMMM uuuu", "uuuu-MM-dd").firstNotNullOfOrNull { pattern ->
+        val format = DateTimeFormatter.ofPattern(pattern, Locale.forLanguageTag("nl")).withResolverStyle(ResolverStyle.STRICT)
+        runCatching { LocalDate.parse(text.trim().lowercase(), format) }.getOrNull()
+    }
+}

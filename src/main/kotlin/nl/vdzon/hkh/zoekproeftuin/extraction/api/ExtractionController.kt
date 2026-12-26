@@ -11,6 +11,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 /** Beide lokale opdrachten wachten op voltooiing. Alleen de server kiest de bestandspaden. */
+@org.springframework.context.annotation.Profile("!trial")
 @RestController
 @RequestMapping("/api/extraction",headers=["X-HKH=local"])
 internal class ExtractionController(

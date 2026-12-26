@@ -9,5 +9,5 @@ internal interface TrialDocumentRepository {
     fun store(source: SourceVersion): TrialImport
     fun current(collection: String): List<Long>
     fun find(id: Long): TrialDocument?
-    fun search(query: String): List<TrialDocument>
+    fun search(query: String, offset: Int = 0): List<TrialDocument>
 }
