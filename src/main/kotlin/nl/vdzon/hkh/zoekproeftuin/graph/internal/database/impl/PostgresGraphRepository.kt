@@ -59,13 +59,13 @@ internal class PostgresGraphRepository(private val db: JdbcTemplate) : GraphRepo
     private fun proposeNamesakes() {
         db.update("""
             with anchors as (
-              select m.*, min(m.node_id) over (partition by n.type_id, lower(trim(n.label))) as anchor
+              select m.*, min(m.node_id) over (partition by n.type_id, public.hkh_spelling(trim(n.label))) as anchor
               from graph.match m join graph.node n on n.id=m.node_id
               where m.active and m.decision='bevestigd'
             )
             insert into graph.match(entity_id,node_id,document_id,claim_id,decision,reason,confidence,decided_by)
             select a.entity_id,a.anchor,a.document_id,a.claim_id,'kandidaat',
-                   'Zelfde naam en type in een andere bron. Controleer de identiteit.','laag','naam'
+                   'Zelfde genormaliseerde naam en type in een andere bron. Controleer de identiteit.','laag','naam'
             from anchors a
             where a.node_id<>a.anchor and a.decided_by='lokaal'
               and not exists (

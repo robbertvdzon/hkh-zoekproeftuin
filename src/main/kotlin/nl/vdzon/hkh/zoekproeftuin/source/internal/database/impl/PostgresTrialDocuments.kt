@@ -73,12 +73,14 @@ internal class PostgresTrialDocuments(private val db: JdbcTemplate) : TrialDocum
 
     override fun search(query: String, offset: Int) = db.query("""
         SELECT d.*, r.collection, r.number $fromPublic WHERE $latest
-        AND strpos(lower(concat_ws(' ', r.number, $publicText)),lower(?)) > 0
+        AND public.hkh_contains(concat_ws(chr(31), r.number, $searchText), ?)
         ORDER BY r.collection, r.number LIMIT 100 OFFSET ?
     """, reader, query, offset)
 
     private companion object {
         val publicText = "concat_ws(' ', " + TrialColumns.publicNames.joinToString { "d.$it" } + ")"
+        // Een letter aan het einde van een veld mag geen clubnaam vormen met het volgende veld.
+        val searchText = "concat_ws(chr(31), " + TrialColumns.publicNames.joinToString { "d.$it" } + ")"
         val fromPublic = """
             FROM source.document d JOIN source.record r ON r.id=d.record_id
             AND d.internet_publication ~ '^[1-9][0-9]{3,4}$'

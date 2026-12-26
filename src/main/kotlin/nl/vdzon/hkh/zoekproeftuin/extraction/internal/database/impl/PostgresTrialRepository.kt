@@ -129,9 +129,9 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
                    f.reason,f.proof_status,f.modality
             from findings f join extraction.run r on r.id=f.run_id
             where r.status='gekozen' and f.document_id in (:ids) and (
-              strpos(lower(f.description),lower(:q))>0 or exists (
+              public.hkh_contains(f.description, :q) or exists (
                 select 1 from extraction.participant p join extraction.entity e on e.id=p.entity_id
-                where p.claim_id=f.claim_id and strpos(lower(e.name),lower(:q))>0
+                where p.claim_id=f.claim_id and public.hkh_contains(e.name, :q)
               ))
             order by f.document_id desc,f.claim_id limit :n
         """).param("n",limit).param("ids",current).param("q",query).query(ReadingHit::class.java).list().requireNoNulls()

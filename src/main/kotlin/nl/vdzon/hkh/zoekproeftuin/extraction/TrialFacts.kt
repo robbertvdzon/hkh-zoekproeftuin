@@ -7,6 +7,6 @@ interface TrialFacts {
     /** Actuele stellige claims met gecontroleerde citaten en getypeerde deelnemers. */
     fun graphInput(): List<GraphFact>
 
-    /** Zoek letterlijk in claims en anekdotes, maximaal 100 per zoekopdracht, nieuwste eerst. */
+    /** Zoek in claims, deelnemers en anekdotes (VV20 vindt ook VV ’20), maximaal 100 per zoekopdracht, nieuwste eerst. */
     fun search(query: String): List<ReadingHit>
 }

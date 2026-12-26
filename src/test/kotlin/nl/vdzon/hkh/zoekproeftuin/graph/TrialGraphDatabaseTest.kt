@@ -25,7 +25,7 @@ class TrialGraphDatabaseTest {
         var facts = (1L..3L).map { id ->
             GraphFact(id, id, "R025", "Lid van de vereniging", listOf(
                 GraphParticipant(id, "E358", "Noor", "lid"),
-                GraphParticipant(id + 10, "E511", "VV ’20", "vereniging")
+                GraphParticipant(id + 10, "E511", if (id == 2L) "VV20" else "VV ’20", "vereniging")
             ))
         }
 

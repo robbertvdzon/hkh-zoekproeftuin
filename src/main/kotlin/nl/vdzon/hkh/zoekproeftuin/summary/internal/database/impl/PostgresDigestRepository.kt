@@ -28,7 +28,7 @@ internal class PostgresDigestRepository(private val db: JdbcClient) : DigestRepo
         return db.sql("""
             select s.* from summary.summary s join summary.run r on r.id=s.run_id
             where r.status='gekozen' and s.document_id in (:ids)
-              and strpos(lower(s.summary || ' ' || s.compressed_text),lower(:q))>0
+              and public.hkh_contains(s.summary || chr(31) || s.compressed_text, :q)
             order by s.document_id desc limit 100
         """).param("ids",current).param("q",query).query(Digest::class.java).list().requireNoNulls()
     }

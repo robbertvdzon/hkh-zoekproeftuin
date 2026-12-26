@@ -14,7 +14,7 @@ interface TrialSources {
     fun find(id: Long): TrialDocument?
 
     /**
-     * Zoek hoofdletterongevoelig naar een letterlijke deeltekst zoals 'Zeewind'.
+     * Zoek hoofdletterongevoelig naar een deeltekst. VV20 vindt ook VV ’20.
      * Vanaf offset maximaal 100 actuele bronnen op collectie en bronnummer, zonder score.
      * Lege zoektekst kiest de eerste 100. Geen treffers geeft een lege lijst.
      */

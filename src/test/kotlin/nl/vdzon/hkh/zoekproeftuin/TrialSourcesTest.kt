@@ -65,6 +65,7 @@ class TrialSourcesTest {
         TransactionTemplate(DataSourceTransactionManager(ds)).executeWithoutResult { tx ->
             tx.setRollbackOnly()
             db.execute(ddl)
+            db.execute(javaClass.getResource("/trial/V6__search_spelling.sql")!!.readText())
             val documents = PostgresTrialDocuments(db)
             val importer = TrialImporter(documents, root.toString())
             master.parent.createDirectory()
@@ -75,13 +76,17 @@ class TrialSourcesTest {
             assertFalse(load().changed)
             assertEquals(original, db.queryForObject("SELECT raw_line FROM source.document", String::class.java))
             assertTrue(documents.search("intern", 0).isEmpty())
-            val ocr = "Veld 🌳\n" + "Lange tekst. ".repeat(1000) + "slotwoord"
+            val ocr = "Veld 🌳\n" + "Lange tekst. ".repeat(1000) + "slotwoord VV ’20 12-03-1961"
             master.parent.resolve("ocr").createDirectory().resolve("001.txt").writeText(ocr)
             val second = load()
             assertTrue(second.changed)
             assertEquals(ocr, documents.find(second.documentId)!!.fields["ocr"])
             assertNull(documents.find(first.documentId)!!.fields["ocr"])
             assertEquals(second.documentId, documents.search("SLOTWOORD", 0).single().id)
+            for (term in listOf("VV20", "VV '20", "VV-20", "vv 20")) {
+                assertEquals(second.documentId, documents.search(term, 0).single().id)
+            }
+            assertTrue(documents.search("12031961", 0).isEmpty())
             updates.writeText(row("001", "Nieuw", "261231-12:00", "0"), windows)
             assertTrue(load().changed)
             assertTrue(documents.current("artikelen").isEmpty())
