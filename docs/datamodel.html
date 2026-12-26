@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Voorstel datamodel · HKH-zoekproeftuin</title>
   <link rel="stylesheet" href="stijl.css?v=6">
-  <link rel="stylesheet" href="datamodel.css?v=2">
+  <link rel="stylesheet" href="datamodel.css?v=3">
 </head>
 <body id="home">
 <header>
@@ -23,7 +23,7 @@
 </nav>
 
 <main>
-<div class="opening"><small>Ontwerp 02 · ter bespreking · fictieve gegevens</small>
+<div class="opening"><small>Ontwerp 03 · ter bespreking · fictieve gegevens</small>
 <h1>Van bron tot <em>bewijs</em></h1>
 <p>Mijn voorstel is één PostgreSQL-database met vijf schema’s. Elke module beheert haar eigen tabellen. De database bewaakt de verwijzingen tussen schema’s. In Kotlin vragen modules gegevens op via elkaars publieke interfaces.</p>
 <p>Alleen een ontwerp. <a href="databases.html">Bekijk de huidige database →</a></p></div>
@@ -41,28 +41,28 @@
  viewBox="0.00 0.00 705.00 526.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 514.8)">
 <title>Tabellen en verwijzingen</title>
-<!-- document -->
+<!-- record -->
 <g id="node1" class="node">
-<title>document</title>
-<g id="a_node1"><a href="#document" xlink:title="source.document">
-<path fill="#00675e" stroke="#00675e" d="M439.94,-504C439.94,-504 367.76,-504 367.76,-504 361.76,-504 355.76,-498 355.76,-492 355.76,-492 355.76,-480 355.76,-480 355.76,-474 361.76,-468 367.76,-468 367.76,-468 439.94,-468 439.94,-468 445.94,-468 451.94,-474 451.94,-480 451.94,-480 451.94,-492 451.94,-492 451.94,-498 445.94,-504 439.94,-504"/>
-<text xml:space="preserve" text-anchor="middle" x="403.85" y="-481.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">document</text>
+<title>record</title>
+<g id="a_node1"><a href="#record" xlink:title="source.record">
+<path fill="#00675e" stroke="#00675e" d="M427.49,-504C427.49,-504 380.21,-504 380.21,-504 374.21,-504 368.21,-498 368.21,-492 368.21,-492 368.21,-480 368.21,-480 368.21,-474 374.21,-468 380.21,-468 380.21,-468 427.49,-468 427.49,-468 433.49,-468 439.49,-474 439.49,-480 439.49,-480 439.49,-492 439.49,-492 439.49,-498 433.49,-504 427.49,-504"/>
+<text xml:space="preserve" text-anchor="middle" x="403.85" y="-481.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">record</text>
 </a>
 </g>
 </g>
-<!-- version -->
+<!-- document -->
 <g id="node2" class="node">
-<title>version</title>
-<g id="a_node2"><a href="#version" xlink:title="source.version">
-<path fill="#00675e" stroke="#00675e" d="M430.6,-426C430.6,-426 377.1,-426 377.1,-426 371.1,-426 365.1,-420 365.1,-414 365.1,-414 365.1,-402 365.1,-402 365.1,-396 371.1,-390 377.1,-390 377.1,-390 430.6,-390 430.6,-390 436.6,-390 442.6,-396 442.6,-402 442.6,-402 442.6,-414 442.6,-414 442.6,-420 436.6,-426 430.6,-426"/>
-<text xml:space="preserve" text-anchor="middle" x="403.85" y="-403.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">version</text>
+<title>document</title>
+<g id="a_node2"><a href="#document" xlink:title="source.document">
+<path fill="#00675e" stroke="#00675e" d="M439.94,-426C439.94,-426 367.76,-426 367.76,-426 361.76,-426 355.76,-420 355.76,-414 355.76,-414 355.76,-402 355.76,-402 355.76,-396 361.76,-390 367.76,-390 367.76,-390 439.94,-390 439.94,-390 445.94,-390 451.94,-396 451.94,-402 451.94,-402 451.94,-414 451.94,-414 451.94,-420 445.94,-426 439.94,-426"/>
+<text xml:space="preserve" text-anchor="middle" x="403.85" y="-403.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">document</text>
 </a>
 </g>
 </g>
-<!-- version&#45;&gt;document -->
+<!-- document&#45;&gt;record -->
 <g id="edge1" class="edge">
-<title>version&#45;&gt;document</title>
-<g id="a_edge1"><a xlink:title="version.document_id → document.id">
+<title>document&#45;&gt;record</title>
+<g id="a_edge1"><a xlink:title="document.record_id → record.id">
 <path fill="none" stroke="#00675e" stroke-width="1.45" d="M403.85,-426.25C403.85,-435.7 403.85,-447.63 403.85,-458.26"/>
 <polygon fill="#00675e" stroke="#00675e" stroke-width="1.45" points="401.33,-458.16 403.85,-465.36 406.37,-458.16 401.33,-458.16"/>
 </a>
@@ -104,12 +104,12 @@
 </a>
 </g>
 </g>
-<!-- run&#45;&gt;version -->
+<!-- run&#45;&gt;document -->
 <g id="edge3" class="edge">
-<title>run&#45;&gt;version</title>
-<g id="a_edge3"><a xlink:title="run.version_id → version.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M225.21,-341.09C258.55,-353.39 315.46,-374.39 356.09,-389.38"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="355.07,-391.69 362.69,-391.82 356.81,-386.96 355.07,-391.69"/>
+<title>run&#45;&gt;document</title>
+<g id="a_edge3"><a xlink:title="run.document_id → document.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M225.21,-341.09C256.34,-352.58 308.03,-371.65 347.82,-386.33"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="346.94,-388.69 354.57,-388.82 348.69,-383.96 346.94,-388.69"/>
 </a>
 </g>
 </g>
@@ -140,10 +140,10 @@
 </a>
 </g>
 </g>
-<!-- mention&#45;&gt;version -->
+<!-- mention&#45;&gt;document -->
 <g id="edge5" class="edge">
-<title>mention&#45;&gt;version</title>
-<g id="a_edge5"><a xlink:title="mention.version_id → version.id">
+<title>mention&#45;&gt;document</title>
+<g id="a_edge5"><a xlink:title="mention.document_id → document.id">
 <path fill="none" stroke="#314e85" stroke-width="1.45" d="M303.47,-270.42C317.04,-297.85 341.85,-348 341.85,-348 341.85,-348 361.68,-366.87 378.91,-383.27"/>
 <polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="377.04,-384.97 383.99,-388.1 380.52,-381.32 377.04,-384.97"/>
 </a>
@@ -257,10 +257,10 @@
 </a>
 </g>
 </g>
-<!-- passage&#45;&gt;version -->
+<!-- passage&#45;&gt;document -->
 <g id="edge14" class="edge">
-<title>passage&#45;&gt;version</title>
-<g id="a_edge14"><a xlink:title="passage.version_id → version.id">
+<title>passage&#45;&gt;document</title>
+<g id="a_edge14"><a xlink:title="passage.document_id → document.id">
 <path fill="none" stroke="#314e85" stroke-width="1.45" d="M482.45,-348.44C468.2,-359.06 449.83,-372.74 434.43,-384.21"/>
 <polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="433.17,-382.01 428.9,-388.33 436.18,-386.05 433.17,-382.01"/>
 </a>
@@ -401,12 +401,12 @@
 </a>
 </g>
 </g>
-<!-- chunk&#45;&gt;version -->
+<!-- chunk&#45;&gt;document -->
 <g id="edge24" class="edge">
-<title>chunk&#45;&gt;version</title>
-<g id="a_edge24"><a xlink:title="chunk.version_id → version.id">
-<path fill="none" stroke="#695188" stroke-width="1.45" d="M588.15,-343.04C551.29,-355.83 492.78,-376.14 451.59,-390.43"/>
-<polygon fill="#695188" stroke="#695188" stroke-width="1.45" points="450.87,-388.01 444.9,-392.76 452.52,-392.78 450.87,-388.01"/>
+<title>chunk&#45;&gt;document</title>
+<g id="a_edge24"><a xlink:title="chunk.document_id → document.id">
+<path fill="none" stroke="#695188" stroke-width="1.45" d="M588.15,-343.04C553.99,-354.9 501.23,-373.21 460.9,-387.2"/>
+<polygon fill="#695188" stroke="#695188" stroke-width="1.45" points="460.28,-384.75 454.31,-389.49 461.93,-389.51 460.28,-384.75"/>
 </a>
 </g>
 </g>
@@ -431,36 +431,1076 @@
 </g>
 </svg>
 
+
 </div>
 <div class="walk"><h2>Volg één voorbeeld</h2>
-<p>Het fictieve artikel <a href="#version-11">Het eerste veld</a> krijgt later OCR. <a href="#version-12">Versie 12</a> bevat nu de volledige tekst. <a href="#run-41">Lezing 41</a> levert een <a href="#summary-51">samenvatting</a> en onder meer <a href="#claim-72">bewering 72</a> over de opening van een clubhuis. Via <a href="#evidence-112">bewijs 112</a> en <a href="#passage-102">passage 102</a> kun je terug naar het <a href="#version-12-ocr">originele OCR-veld</a>.</p>
+<p>Het fictieve artikel <a href="#document-11">Het eerste veld</a> krijgt later OCR. <a href="#document-12">Document 12 (versie 2)</a> bevat nu de volledige tekst. <a href="#run-41">Lezing 41</a> levert een <a href="#summary-51">samenvatting</a> en onder meer <a href="#claim-72">bewering 72</a> over de opening van een clubhuis. Via <a href="#evidence-112">bewijs 112</a> en <a href="#passage-102">passage 102</a> kun je terug naar het <a href="#document-12-ocr">originele OCR-veld</a>.</p>
 <p>Een tweede Jan de Wit wordt pas in 1960 geboren. Bekijk de <a href="#match-145">afgewezen koppeling</a>. Ook binnen één artikel is een gelijke naam hooguit een aanwijzing. De <a href="#edge">graph</a> laat alleen de bevestigde koppelingen zien.</p>
 <p><strong>Leestip</strong> · Elke rij is één record. Klik op een onderstreepte waarde om de bijbehorende rij te markeren. Gebruik de terugknop om terug te keren. Een streepje betekent NULL. Brede tabellen kun je horizontaal schuiven.</p></div>
 <div class="group" id="source" style="--accent:#00675e"><small>source · Bronnen</small><h2>Wat stond er precies in de export?</h2>
-<article id="document"><a class="up" href="#kaart">↑ Overzicht</a><h3>source.document</h3>
+<article id="record"><a class="up" href="#kaart">↑ Overzicht</a><h3>source.record</h3>
 <p>Eén stabiele sleutel per combinatie van collectie en nummer. Bewaar voorloopnullen. Bestandsnaam en regelnummer maken geen deel uit van de identiteit. Een ontbrekende rij in een export is geen bewijs van verwijdering.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="document"><table aria-label="source.document"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">collection<span></span></th><th scope="col">number<span></span></th></tr></thead>
+<div class="scroll" tabindex="0" role="region" aria-label="record"><table aria-label="source.record"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">collection<span></span></th><th scope="col">number<span></span></th></tr></thead>
 <tbody>
-<tr id="document-1"><td>1</td><td>artikelen</td><td>0017</td></tr>
-<tr id="document-2"><td>2</td><td>artikelen</td><td>0032</td></tr>
-<tr id="document-3"><td>3</td><td>beeldbank</td><td>0017</td></tr>
-<tr id="document-4"><td>4</td><td>bidprent</td><td>0008</td></tr>
+<tr id="record-1"><td>1</td><td>artikelen</td><td>0017</td></tr>
+<tr id="record-2"><td>2</td><td>artikelen</td><td>0032</td></tr>
+<tr id="record-3"><td>3</td><td>beeldbank</td><td>0017</td></tr>
+<tr id="record-4"><td>4</td><td>bidprent</td><td>0008</td></tr>
+<tr id="record-5"><td>5</td><td>archief</td><td>0025</td></tr>
+<tr id="record-6"><td>6</td><td>library</td><td>0026</td></tr>
+<tr id="record-7"><td>7</td><td>objecten</td><td>0027</td></tr>
+<tr id="record-8"><td>8</td><td>transcripties</td><td>0028</td></tr>
 </tbody></table></div></article>
-<article id="version"><a class="up" href="#kaart">↑ Overzicht</a><h3>source.version</h3>
-<p>Eén brede rij per versie, met vaste kolommen voor alle collecties. De voorbeelden tonen een selectie. Titel, beschrijving, auteur en OCR staan in dezelfde rij. Een foto kan een fotograaf hebben en een bidprent de naam van de overledene. Ongebruikte kolommen blijven NULL.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="version"><table aria-label="source.version"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">revision<span></span></th><th scope="col">title<span></span></th><th scope="col">description<span></span></th><th scope="col">ocr<span></span></th><th scope="col">author<span></span></th><th scope="col">publication_year<span></span></th><th scope="col">photographer<span></span></th><th scope="col">photo_date<span></span></th><th scope="col">surname<span></span></th><th scope="col">first_names<span></span></th><th scope="col">birth_date<span></span></th><th scope="col">origin<span></span></th><th scope="col">modified<span></span></th><th scope="col">metadata_hash<span></span></th><th scope="col">ocr_hash<span></span></th><th scope="col">imported_at<span></span></th></tr></thead>
+<article id="document"><a class="up" href="#kaart">↑ Overzicht</a><h3>source.version</h3>
+<p>Eén brede rij per versie, met vaste kolommen voor alle collecties. Hier staan alle 90 metadatakolommen, plus OCR en technische velden. De eerste twee rijen zijn twee versies van dezelfde registratie. Titel, beschrijving, auteur en OCR staan in dezelfde rij. Een foto kan een fotograaf hebben en een bidprent de naam van de overledene. Ongebruikte kolommen blijven NULL.</p>
+<div class="filters" hidden><label>Collectie<select id="collection"><option value="">Alle collecties</option><option>archief</option><option>artikelen</option><option>beeldbank</option><option>bidprent</option><option>library</option><option>objecten</option><option>transcripties</option></select></label>
+<label>Ga naar kolom<select id="jump"></select></label><output id="count"></output></div>
+<div class="scroll" tabindex="0" role="region" aria-label="document"><table aria-label="source.document"><thead><tr><th scope="col" data-for="">id<span>PK</span></th>
+<th scope="col" data-for="">record_id<span><a href="#record">↗ record.id</a></span></th>
+<th scope="col" data-for="">version<span></span></th>
+<th scope="col" data-for="archief artikelen beeldbank library objecten transcripties">title<span></span></th>
+<th scope="col" data-for="archief artikelen beeldbank library objecten">description<span></span></th>
+<th scope="col" data-for="">ocr<span></span></th>
+<th scope="col" data-for="archief artikelen library">author<span></span></th>
+<th scope="col" data-for="artikelen library">publication_year<span></span></th>
+<th scope="col" data-for="beeldbank">photographer<span></span></th>
+<th scope="col" data-for="beeldbank">photo_date<span></span></th>
+<th scope="col" data-for="bidprent">surname<span></span></th>
+<th scope="col" data-for="bidprent">first_names<span></span></th>
+<th scope="col" data-for="bidprent">birth_date<span></span></th>
+<th scope="col" data-for="bidprent">death_date<span></span></th>
+<th scope="col" data-for="beeldbank objecten">acquired_from<span></span></th>
+<th scope="col" data-for="archief beeldbank library objecten">acquisition<span></span></th>
+<th scope="col" data-for="archief">additional_material<span></span></th>
+<th scope="col" data-for="bidprent">age<span></span></th>
+<th scope="col" data-for="beeldbank">album<span></span></th>
+<th scope="col" data-for="beeldbank">album_number<span></span></th>
+<th scope="col" data-for="bidprent">birth_place<span></span></th>
+<th scope="col" data-for="library">book_code<span></span></th>
+<th scope="col" data-for="archief objecten">box_number<span></span></th>
+<th scope="col" data-for="transcripties">buyers_or_borrowers<span></span></th>
+<th scope="col" data-for="library">cabinet_number<span></span></th>
+<th scope="col" data-for="transcripties">cadastre_reference<span></span></th>
+<th scope="col" data-for="artikelen">category<span></span></th>
+<th scope="col" data-for="archief">condition_text<span></span></th>
+<th scope="col" data-for="objecten">dating<span></span></th>
+<th scope="col" data-for="bidprent">death_place<span></span></th>
+<th scope="col" data-for="objecten">depot<span></span></th>
+<th scope="col" data-for="archief artikelen beeldbank bidprent library objecten transcripties">desc_date<span></span></th>
+<th scope="col" data-for="library objecten">dimensions<span></span></th>
+<th scope="col" data-for="beeldbank">district<span></span></th>
+<th scope="col" data-for="archief">document_date<span></span></th>
+<th scope="col" data-for="bidprent">donor<span></span></th>
+<th scope="col" data-for="library">edition<span></span></th>
+<th scope="col" data-for="objecten">exhibition_use<span></span></th>
+<th scope="col" data-for="beeldbank bidprent">extra_images<span></span></th>
+<th scope="col" data-for="archief">folder_number<span></span></th>
+<th scope="col" data-for="bidprent">gender<span></span></th>
+<th scope="col" data-for="library">genre<span></span></th>
+<th scope="col" data-for="transcripties">groenlandt_reference<span></span></th>
+<th scope="col" data-for="archief artikelen beeldbank bidprent library objecten transcripties">internal_notes<span></span></th>
+<th scope="col" data-for="archief artikelen beeldbank bidprent library objecten transcripties">internet_publication<span></span></th>
+<th scope="col" data-for="archief">inventory_number<span></span></th>
+<th scope="col" data-for="library">isbn_issn<span></span></th>
+<th scope="col" data-for="artikelen">issue<span></span></th>
+<th scope="col" data-for="archief">keyword<span></span></th>
+<th scope="col" data-for="library">language<span></span></th>
+<th scope="col" data-for="archief">local_path<span></span></th>
+<th scope="col" data-for="objecten">maker<span></span></th>
+<th scope="col" data-for="objecten">material<span></span></th>
+<th scope="col" data-for="artikelen library">medium<span></span></th>
+<th scope="col" data-for="transcripties">meeuwis_reference<span></span></th>
+<th scope="col" data-for="archief artikelen beeldbank bidprent library objecten transcripties">modified<span></span></th>
+<th scope="col" data-for="archief artikelen beeldbank bidprent library objecten transcripties">new_date<span></span></th>
+<th scope="col" data-for="artikelen bidprent">notes<span></span></th>
+<th scope="col" data-for="objecten">object_date<span></span></th>
+<th scope="col" data-for="objecten">object_number<span></span></th>
+<th scope="col" data-for="objecten">old_location<span></span></th>
+<th scope="col" data-for="archief">original_archive<span></span></th>
+<th scope="col" data-for="bidprent">original_present<span></span></th>
+<th scope="col" data-for="archief library">owner<span></span></th>
+<th scope="col" data-for="archief artikelen library">page_count<span></span></th>
+<th scope="col" data-for="artikelen">page_number<span></span></th>
+<th scope="col" data-for="transcripties">parcel_size<span></span></th>
+<th scope="col" data-for="objecten">permanent_location<span></span></th>
+<th scope="col" data-for="beeldbank">photo_number<span></span></th>
+<th scope="col" data-for="objecten">photo_references<span></span></th>
+<th scope="col" data-for="archief beeldbank">place<span></span></th>
+<th scope="col" data-for="transcripties">price_or_loan<span></span></th>
+<th scope="col" data-for="transcripties">property_or_loan<span></span></th>
+<th scope="col" data-for="archief">publication_type<span></span></th>
+<th scope="col" data-for="archief artikelen library">publisher<span></span></th>
+<th scope="col" data-for="bidprent">religion<span></span></th>
+<th scope="col" data-for="bidprent">resting_place<span></span></th>
+<th scope="col" data-for="transcripties">sellers_or_lenders<span></span></th>
+<th scope="col" data-for="artikelen beeldbank">shelf_location<span></span></th>
+<th scope="col" data-for="library objecten">shelf_number<span></span></th>
+<th scope="col" data-for="transcripties">sort_year<span></span></th>
+<th scope="col" data-for="bidprent">spouse_first_names<span></span></th>
+<th scope="col" data-for="bidprent">spouse_surname<span></span></th>
+<th scope="col" data-for="bidprent">storage_location<span></span></th>
+<th scope="col" data-for="archief beeldbank">street<span></span></th>
+<th scope="col" data-for="artikelen">subcategory<span></span></th>
+<th scope="col" data-for="beeldbank">technical_notes<span></span></th>
+<th scope="col" data-for="archief beeldbank objecten">theme<span></span></th>
+<th scope="col" data-for="transcripties">transaction_date<span></span></th>
+<th scope="col" data-for="transcripties">transaction_kind<span></span></th>
+<th scope="col" data-for="library">volume_count<span></span></th>
+<th scope="col" data-for="bidprent">waiver_date<span></span></th>
+<th scope="col" data-for="archief artikelen beeldbank bidprent library objecten transcripties">zcbs_id1<span></span></th>
+<th scope="col" data-for="archief artikelen beeldbank bidprent library objecten transcripties">zcbs_id2<span></span></th>
+<th scope="col" data-for="">origin<span></span></th>
+<th scope="col" data-for="">metadata_hash<span></span></th>
+<th scope="col" data-for="">ocr_hash<span></span></th>
+<th scope="col" data-for="">imported_at<span></span></th>
+<th scope="col" data-for="">ocr_path<span></span></th>
+<th scope="col" data-for="">ocr_encoding<span></span></th>
+<th scope="col" data-for="">raw_header<span></span></th>
+<th scope="col" data-for="">raw_line<span></span></th>
+</tr></thead>
 <tbody>
-<tr id="version-11"><td id="version-11-id">11</td><td id="version-11-document_id"><a href="#document-1">1</a></td><td id="version-11-revision">1</td><td id="version-11-title">Het eerste veld</td><td id="version-11-description" class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td><td id="version-11-ocr" class="long">—</td><td id="version-11-author">L. Vos</td><td id="version-11-publication_year">1935</td><td id="version-11-photographer">—</td><td id="version-11-photo_date">—</td><td id="version-11-surname">—</td><td id="version-11-first_names">—</td><td id="version-11-birth_date">—</td><td id="version-11-origin">artikelen.txt</td><td id="version-11-modified">261101-11:00</td><td id="version-11-metadata_hash">ab12…</td><td id="version-11-ocr_hash">—</td><td id="version-11-imported_at">01-11-2026</td></tr>
-<tr id="version-12"><td id="version-12-id">12</td><td id="version-12-document_id"><a href="#document-1">1</a></td><td id="version-12-revision">2</td><td id="version-12-title">Het eerste veld</td><td id="version-12-description" class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td><td id="version-12-ocr" class="long">Op 3 mei 1911 opende Jan de Wit het clubhuis. De sleutel hing aan een klomp.</td><td id="version-12-author">L. Vos</td><td id="version-12-publication_year">1935</td><td id="version-12-photographer">—</td><td id="version-12-photo_date">—</td><td id="version-12-surname">—</td><td id="version-12-first_names">—</td><td id="version-12-birth_date">—</td><td id="version-12-origin">artikelen.txt</td><td id="version-12-modified">261101-11:00</td><td id="version-12-metadata_hash">ab12…</td><td id="version-12-ocr_hash">de34…</td><td id="version-12-imported_at">02-11-2026</td></tr>
-<tr id="version-13"><td id="version-13-id">13</td><td id="version-13-document_id"><a href="#document-2">2</a></td><td id="version-13-revision">1</td><td id="version-13-title">Het jubileum</td><td id="version-13-description" class="long">—</td><td id="version-13-ocr" class="long">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind. De bal kwam per roeiboot.</td><td id="version-13-author">A. Vis</td><td id="version-13-publication_year">2005</td><td id="version-13-photographer">—</td><td id="version-13-photo_date">—</td><td id="version-13-surname">—</td><td id="version-13-first_names">—</td><td id="version-13-birth_date">—</td><td id="version-13-origin">updates.txt</td><td id="version-13-modified">261102-08:25</td><td id="version-13-metadata_hash">ce45…</td><td id="version-13-ocr_hash">331f…</td><td id="version-13-imported_at">02-11-2026</td></tr>
-<tr id="version-14"><td id="version-14-id">14</td><td id="version-14-document_id"><a href="#document-3">3</a></td><td id="version-14-revision">1</td><td id="version-14-title">Het clubhuis</td><td id="version-14-description" class="long">Bij de opening in 1911 hing de sleutel aan een klomp.</td><td id="version-14-ocr" class="long">—</td><td id="version-14-author">—</td><td id="version-14-publication_year">—</td><td id="version-14-photographer">B. Smit</td><td id="version-14-photo_date">ca. 1911</td><td id="version-14-surname">—</td><td id="version-14-first_names">—</td><td id="version-14-birth_date">—</td><td id="version-14-origin">beeldbank.txt</td><td id="version-14-modified">261102-08:26</td><td id="version-14-metadata_hash">dc89…</td><td id="version-14-ocr_hash">—</td><td id="version-14-imported_at">02-11-2026</td></tr>
-<tr id="version-15"><td id="version-15-id">15</td><td id="version-15-document_id"><a href="#document-4">4</a></td><td id="version-15-revision">1</td><td id="version-15-title">—</td><td id="version-15-description" class="long">—</td><td id="version-15-ocr" class="long">—</td><td id="version-15-author">—</td><td id="version-15-publication_year">—</td><td id="version-15-photographer">—</td><td id="version-15-photo_date">—</td><td id="version-15-surname">Tuin</td><td id="version-15-first_names">Roos</td><td id="version-15-birth_date">12-03-1890</td><td id="version-15-origin">bidprent.txt</td><td id="version-15-modified">261102-09:00</td><td id="version-15-metadata_hash">aa21…</td><td id="version-15-ocr_hash">—</td><td id="version-15-imported_at">02-11-2026</td></tr>
+<tr id="document-11" data-collection="artikelen">
+<td id="document-11-id">11</td>
+<td id="document-11-record_id"><a href="#record-1">1</a></td>
+<td id="document-11-version">1</td>
+<td id="document-11-title">Het eerste veld</td>
+<td id="document-11-description" class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td>
+<td id="document-11-ocr" class="long">—</td>
+<td id="document-11-author">L. Vos</td>
+<td id="document-11-publication_year">1935</td>
+<td id="document-11-photographer">—</td>
+<td id="document-11-photo_date">—</td>
+<td id="document-11-surname">—</td>
+<td id="document-11-first_names">—</td>
+<td id="document-11-birth_date">—</td>
+<td id="document-11-death_date">—</td>
+<td id="document-11-acquired_from">—</td>
+<td id="document-11-acquisition">—</td>
+<td id="document-11-additional_material">—</td>
+<td id="document-11-age">—</td>
+<td id="document-11-album">—</td>
+<td id="document-11-album_number">—</td>
+<td id="document-11-birth_place">—</td>
+<td id="document-11-book_code">—</td>
+<td id="document-11-box_number">—</td>
+<td id="document-11-buyers_or_borrowers">—</td>
+<td id="document-11-cabinet_number">—</td>
+<td id="document-11-cadastre_reference">—</td>
+<td id="document-11-category">Sport</td>
+<td id="document-11-condition_text">—</td>
+<td id="document-11-dating">—</td>
+<td id="document-11-death_place">—</td>
+<td id="document-11-depot">—</td>
+<td id="document-11-desc_date">261101</td>
+<td id="document-11-dimensions">—</td>
+<td id="document-11-district">—</td>
+<td id="document-11-document_date">—</td>
+<td id="document-11-donor">—</td>
+<td id="document-11-edition">—</td>
+<td id="document-11-exhibition_use">—</td>
+<td id="document-11-extra_images">—</td>
+<td id="document-11-folder_number">—</td>
+<td id="document-11-gender">—</td>
+<td id="document-11-genre">—</td>
+<td id="document-11-groenlandt_reference">—</td>
+<td id="document-11-internal_notes">—</td>
+<td id="document-11-internet_publication">2026</td>
+<td id="document-11-inventory_number">—</td>
+<td id="document-11-isbn_issn">—</td>
+<td id="document-11-issue">3</td>
+<td id="document-11-keyword">—</td>
+<td id="document-11-language">—</td>
+<td id="document-11-local_path">—</td>
+<td id="document-11-maker">—</td>
+<td id="document-11-material">—</td>
+<td id="document-11-medium">Jaarboek</td>
+<td id="document-11-meeuwis_reference">—</td>
+<td id="document-11-modified">261101-11:00</td>
+<td id="document-11-new_date">261101</td>
+<td id="document-11-notes">Met illustratie</td>
+<td id="document-11-object_date">—</td>
+<td id="document-11-object_number">—</td>
+<td id="document-11-old_location">—</td>
+<td id="document-11-original_archive">—</td>
+<td id="document-11-original_present">—</td>
+<td id="document-11-owner">—</td>
+<td id="document-11-page_count">2</td>
+<td id="document-11-page_number">12</td>
+<td id="document-11-parcel_size">—</td>
+<td id="document-11-permanent_location">—</td>
+<td id="document-11-photo_number">—</td>
+<td id="document-11-photo_references">—</td>
+<td id="document-11-place">—</td>
+<td id="document-11-price_or_loan">—</td>
+<td id="document-11-property_or_loan">—</td>
+<td id="document-11-publication_type">—</td>
+<td id="document-11-publisher">Dorpspers</td>
+<td id="document-11-religion">—</td>
+<td id="document-11-resting_place">—</td>
+<td id="document-11-sellers_or_lenders">—</td>
+<td id="document-11-shelf_location">Leeszaal</td>
+<td id="document-11-shelf_number">—</td>
+<td id="document-11-sort_year">—</td>
+<td id="document-11-spouse_first_names">—</td>
+<td id="document-11-spouse_surname">—</td>
+<td id="document-11-storage_location">—</td>
+<td id="document-11-street">—</td>
+<td id="document-11-subcategory">Voetbal</td>
+<td id="document-11-technical_notes">—</td>
+<td id="document-11-theme">—</td>
+<td id="document-11-transaction_date">—</td>
+<td id="document-11-transaction_kind">—</td>
+<td id="document-11-volume_count">—</td>
+<td id="document-11-waiver_date">—</td>
+<td id="document-11-zcbs_id1">Z1</td>
+<td id="document-11-zcbs_id2">B1</td>
+<td id="document-11-origin">artikelen.txt</td>
+<td id="document-11-metadata_hash">ab12…</td>
+<td id="document-11-ocr_hash">—</td>
+<td id="document-11-imported_at">01-11-2026</td>
+<td id="document-11-ocr_path">—</td>
+<td id="document-11-ocr_encoding">—</td>
+<td id="document-11-raw_header">id1 · id2 · …</td>
+<td id="document-11-raw_line">Z1 · B1 · …</td>
+</tr>
+<tr id="document-12" data-collection="artikelen">
+<td id="document-12-id">12</td>
+<td id="document-12-record_id"><a href="#record-1">1</a></td>
+<td id="document-12-version">2</td>
+<td id="document-12-title">Het eerste veld</td>
+<td id="document-12-description" class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td>
+<td id="document-12-ocr" class="long">Op 3 mei 1911 opende Jan de Wit het clubhuis. De sleutel hing aan een klomp.</td>
+<td id="document-12-author">L. Vos</td>
+<td id="document-12-publication_year">1935</td>
+<td id="document-12-photographer">—</td>
+<td id="document-12-photo_date">—</td>
+<td id="document-12-surname">—</td>
+<td id="document-12-first_names">—</td>
+<td id="document-12-birth_date">—</td>
+<td id="document-12-death_date">—</td>
+<td id="document-12-acquired_from">—</td>
+<td id="document-12-acquisition">—</td>
+<td id="document-12-additional_material">—</td>
+<td id="document-12-age">—</td>
+<td id="document-12-album">—</td>
+<td id="document-12-album_number">—</td>
+<td id="document-12-birth_place">—</td>
+<td id="document-12-book_code">—</td>
+<td id="document-12-box_number">—</td>
+<td id="document-12-buyers_or_borrowers">—</td>
+<td id="document-12-cabinet_number">—</td>
+<td id="document-12-cadastre_reference">—</td>
+<td id="document-12-category">Sport</td>
+<td id="document-12-condition_text">—</td>
+<td id="document-12-dating">—</td>
+<td id="document-12-death_place">—</td>
+<td id="document-12-depot">—</td>
+<td id="document-12-desc_date">261101</td>
+<td id="document-12-dimensions">—</td>
+<td id="document-12-district">—</td>
+<td id="document-12-document_date">—</td>
+<td id="document-12-donor">—</td>
+<td id="document-12-edition">—</td>
+<td id="document-12-exhibition_use">—</td>
+<td id="document-12-extra_images">—</td>
+<td id="document-12-folder_number">—</td>
+<td id="document-12-gender">—</td>
+<td id="document-12-genre">—</td>
+<td id="document-12-groenlandt_reference">—</td>
+<td id="document-12-internal_notes">—</td>
+<td id="document-12-internet_publication">2026</td>
+<td id="document-12-inventory_number">—</td>
+<td id="document-12-isbn_issn">—</td>
+<td id="document-12-issue">3</td>
+<td id="document-12-keyword">—</td>
+<td id="document-12-language">—</td>
+<td id="document-12-local_path">—</td>
+<td id="document-12-maker">—</td>
+<td id="document-12-material">—</td>
+<td id="document-12-medium">Jaarboek</td>
+<td id="document-12-meeuwis_reference">—</td>
+<td id="document-12-modified">261101-11:00</td>
+<td id="document-12-new_date">261101</td>
+<td id="document-12-notes">Met illustratie</td>
+<td id="document-12-object_date">—</td>
+<td id="document-12-object_number">—</td>
+<td id="document-12-old_location">—</td>
+<td id="document-12-original_archive">—</td>
+<td id="document-12-original_present">—</td>
+<td id="document-12-owner">—</td>
+<td id="document-12-page_count">2</td>
+<td id="document-12-page_number">12</td>
+<td id="document-12-parcel_size">—</td>
+<td id="document-12-permanent_location">—</td>
+<td id="document-12-photo_number">—</td>
+<td id="document-12-photo_references">—</td>
+<td id="document-12-place">—</td>
+<td id="document-12-price_or_loan">—</td>
+<td id="document-12-property_or_loan">—</td>
+<td id="document-12-publication_type">—</td>
+<td id="document-12-publisher">Dorpspers</td>
+<td id="document-12-religion">—</td>
+<td id="document-12-resting_place">—</td>
+<td id="document-12-sellers_or_lenders">—</td>
+<td id="document-12-shelf_location">Leeszaal</td>
+<td id="document-12-shelf_number">—</td>
+<td id="document-12-sort_year">—</td>
+<td id="document-12-spouse_first_names">—</td>
+<td id="document-12-spouse_surname">—</td>
+<td id="document-12-storage_location">—</td>
+<td id="document-12-street">—</td>
+<td id="document-12-subcategory">Voetbal</td>
+<td id="document-12-technical_notes">—</td>
+<td id="document-12-theme">—</td>
+<td id="document-12-transaction_date">—</td>
+<td id="document-12-transaction_kind">—</td>
+<td id="document-12-volume_count">—</td>
+<td id="document-12-waiver_date">—</td>
+<td id="document-12-zcbs_id1">Z1</td>
+<td id="document-12-zcbs_id2">B1</td>
+<td id="document-12-origin">artikelen.txt</td>
+<td id="document-12-metadata_hash">ab12…</td>
+<td id="document-12-ocr_hash">de34…</td>
+<td id="document-12-imported_at">02-11-2026</td>
+<td id="document-12-ocr_path">ocr/0017.txt</td>
+<td id="document-12-ocr_encoding">UTF-8</td>
+<td id="document-12-raw_header">id1 · id2 · …</td>
+<td id="document-12-raw_line">Z1 · B1 · …</td>
+</tr>
+<tr id="document-13" data-collection="artikelen">
+<td id="document-13-id">13</td>
+<td id="document-13-record_id"><a href="#record-2">2</a></td>
+<td id="document-13-version">1</td>
+<td id="document-13-title">Het jubileum</td>
+<td id="document-13-description" class="long">—</td>
+<td id="document-13-ocr" class="long">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind. De bal kwam per roeiboot.</td>
+<td id="document-13-author">A. Vis</td>
+<td id="document-13-publication_year">2005</td>
+<td id="document-13-photographer">—</td>
+<td id="document-13-photo_date">—</td>
+<td id="document-13-surname">—</td>
+<td id="document-13-first_names">—</td>
+<td id="document-13-birth_date">—</td>
+<td id="document-13-death_date">—</td>
+<td id="document-13-acquired_from">—</td>
+<td id="document-13-acquisition">—</td>
+<td id="document-13-additional_material">—</td>
+<td id="document-13-age">—</td>
+<td id="document-13-album">—</td>
+<td id="document-13-album_number">—</td>
+<td id="document-13-birth_place">—</td>
+<td id="document-13-book_code">—</td>
+<td id="document-13-box_number">—</td>
+<td id="document-13-buyers_or_borrowers">—</td>
+<td id="document-13-cabinet_number">—</td>
+<td id="document-13-cadastre_reference">—</td>
+<td id="document-13-category">—</td>
+<td id="document-13-condition_text">—</td>
+<td id="document-13-dating">—</td>
+<td id="document-13-death_place">—</td>
+<td id="document-13-depot">—</td>
+<td id="document-13-desc_date">261101</td>
+<td id="document-13-dimensions">—</td>
+<td id="document-13-district">—</td>
+<td id="document-13-document_date">—</td>
+<td id="document-13-donor">—</td>
+<td id="document-13-edition">—</td>
+<td id="document-13-exhibition_use">—</td>
+<td id="document-13-extra_images">—</td>
+<td id="document-13-folder_number">—</td>
+<td id="document-13-gender">—</td>
+<td id="document-13-genre">—</td>
+<td id="document-13-groenlandt_reference">—</td>
+<td id="document-13-internal_notes">—</td>
+<td id="document-13-internet_publication">2026</td>
+<td id="document-13-inventory_number">—</td>
+<td id="document-13-isbn_issn">—</td>
+<td id="document-13-issue">—</td>
+<td id="document-13-keyword">—</td>
+<td id="document-13-language">—</td>
+<td id="document-13-local_path">—</td>
+<td id="document-13-maker">—</td>
+<td id="document-13-material">—</td>
+<td id="document-13-medium">—</td>
+<td id="document-13-meeuwis_reference">—</td>
+<td id="document-13-modified">261102-08:25</td>
+<td id="document-13-new_date">261101</td>
+<td id="document-13-notes">—</td>
+<td id="document-13-object_date">—</td>
+<td id="document-13-object_number">—</td>
+<td id="document-13-old_location">—</td>
+<td id="document-13-original_archive">—</td>
+<td id="document-13-original_present">—</td>
+<td id="document-13-owner">—</td>
+<td id="document-13-page_count">—</td>
+<td id="document-13-page_number">—</td>
+<td id="document-13-parcel_size">—</td>
+<td id="document-13-permanent_location">—</td>
+<td id="document-13-photo_number">—</td>
+<td id="document-13-photo_references">—</td>
+<td id="document-13-place">—</td>
+<td id="document-13-price_or_loan">—</td>
+<td id="document-13-property_or_loan">—</td>
+<td id="document-13-publication_type">—</td>
+<td id="document-13-publisher">—</td>
+<td id="document-13-religion">—</td>
+<td id="document-13-resting_place">—</td>
+<td id="document-13-sellers_or_lenders">—</td>
+<td id="document-13-shelf_location">—</td>
+<td id="document-13-shelf_number">—</td>
+<td id="document-13-sort_year">—</td>
+<td id="document-13-spouse_first_names">—</td>
+<td id="document-13-spouse_surname">—</td>
+<td id="document-13-storage_location">—</td>
+<td id="document-13-street">—</td>
+<td id="document-13-subcategory">—</td>
+<td id="document-13-technical_notes">—</td>
+<td id="document-13-theme">—</td>
+<td id="document-13-transaction_date">—</td>
+<td id="document-13-transaction_kind">—</td>
+<td id="document-13-volume_count">—</td>
+<td id="document-13-waiver_date">—</td>
+<td id="document-13-zcbs_id1">Z2</td>
+<td id="document-13-zcbs_id2">B2</td>
+<td id="document-13-origin">updates.txt</td>
+<td id="document-13-metadata_hash">ce45…</td>
+<td id="document-13-ocr_hash">331f…</td>
+<td id="document-13-imported_at">02-11-2026</td>
+<td id="document-13-ocr_path">ocr/0032.txt</td>
+<td id="document-13-ocr_encoding">UTF-8</td>
+<td id="document-13-raw_header">id1 · id2 · …</td>
+<td id="document-13-raw_line">Z2 · B2 · …</td>
+</tr>
+<tr id="document-14" data-collection="beeldbank">
+<td id="document-14-id">14</td>
+<td id="document-14-record_id"><a href="#record-3">3</a></td>
+<td id="document-14-version">1</td>
+<td id="document-14-title">Het clubhuis</td>
+<td id="document-14-description" class="long">Bij de opening in 1911 hing de sleutel aan een klomp.</td>
+<td id="document-14-ocr" class="long">—</td>
+<td id="document-14-author">—</td>
+<td id="document-14-publication_year">—</td>
+<td id="document-14-photographer">B. Smit</td>
+<td id="document-14-photo_date">ca. 1911</td>
+<td id="document-14-surname">—</td>
+<td id="document-14-first_names">—</td>
+<td id="document-14-birth_date">—</td>
+<td id="document-14-death_date">—</td>
+<td id="document-14-acquired_from">Clubarchief</td>
+<td id="document-14-acquisition">—</td>
+<td id="document-14-additional_material">—</td>
+<td id="document-14-age">—</td>
+<td id="document-14-album">Sport</td>
+<td id="document-14-album_number">5</td>
+<td id="document-14-birth_place">—</td>
+<td id="document-14-book_code">—</td>
+<td id="document-14-box_number">—</td>
+<td id="document-14-buyers_or_borrowers">—</td>
+<td id="document-14-cabinet_number">—</td>
+<td id="document-14-cadastre_reference">—</td>
+<td id="document-14-category">—</td>
+<td id="document-14-condition_text">—</td>
+<td id="document-14-dating">—</td>
+<td id="document-14-death_place">—</td>
+<td id="document-14-depot">—</td>
+<td id="document-14-desc_date">261101</td>
+<td id="document-14-dimensions">—</td>
+<td id="document-14-district">Noord</td>
+<td id="document-14-document_date">—</td>
+<td id="document-14-donor">—</td>
+<td id="document-14-edition">—</td>
+<td id="document-14-exhibition_use">—</td>
+<td id="document-14-extra_images">1</td>
+<td id="document-14-folder_number">—</td>
+<td id="document-14-gender">—</td>
+<td id="document-14-genre">—</td>
+<td id="document-14-groenlandt_reference">—</td>
+<td id="document-14-internal_notes">—</td>
+<td id="document-14-internet_publication">2026</td>
+<td id="document-14-inventory_number">—</td>
+<td id="document-14-isbn_issn">—</td>
+<td id="document-14-issue">—</td>
+<td id="document-14-keyword">—</td>
+<td id="document-14-language">—</td>
+<td id="document-14-local_path">—</td>
+<td id="document-14-maker">—</td>
+<td id="document-14-material">—</td>
+<td id="document-14-medium">—</td>
+<td id="document-14-meeuwis_reference">—</td>
+<td id="document-14-modified">261102-08:26</td>
+<td id="document-14-new_date">261101</td>
+<td id="document-14-notes">—</td>
+<td id="document-14-object_date">—</td>
+<td id="document-14-object_number">—</td>
+<td id="document-14-old_location">—</td>
+<td id="document-14-original_archive">—</td>
+<td id="document-14-original_present">—</td>
+<td id="document-14-owner">—</td>
+<td id="document-14-page_count">—</td>
+<td id="document-14-page_number">—</td>
+<td id="document-14-parcel_size">—</td>
+<td id="document-14-permanent_location">—</td>
+<td id="document-14-photo_number">F17</td>
+<td id="document-14-photo_references">—</td>
+<td id="document-14-place">Duinwijk</td>
+<td id="document-14-price_or_loan">—</td>
+<td id="document-14-property_or_loan">—</td>
+<td id="document-14-publication_type">—</td>
+<td id="document-14-publisher">—</td>
+<td id="document-14-religion">—</td>
+<td id="document-14-resting_place">—</td>
+<td id="document-14-sellers_or_lenders">—</td>
+<td id="document-14-shelf_location">—</td>
+<td id="document-14-shelf_number">—</td>
+<td id="document-14-sort_year">—</td>
+<td id="document-14-spouse_first_names">—</td>
+<td id="document-14-spouse_surname">—</td>
+<td id="document-14-storage_location">—</td>
+<td id="document-14-street">Duinpad</td>
+<td id="document-14-subcategory">—</td>
+<td id="document-14-technical_notes">Zwart-wit</td>
+<td id="document-14-theme">—</td>
+<td id="document-14-transaction_date">—</td>
+<td id="document-14-transaction_kind">—</td>
+<td id="document-14-volume_count">—</td>
+<td id="document-14-waiver_date">—</td>
+<td id="document-14-zcbs_id1">Z3</td>
+<td id="document-14-zcbs_id2">B3</td>
+<td id="document-14-origin">beeldbank.txt</td>
+<td id="document-14-metadata_hash">dc89…</td>
+<td id="document-14-ocr_hash">—</td>
+<td id="document-14-imported_at">02-11-2026</td>
+<td id="document-14-ocr_path">—</td>
+<td id="document-14-ocr_encoding">—</td>
+<td id="document-14-raw_header">id1 · id2 · …</td>
+<td id="document-14-raw_line">Z3 · B3 · …</td>
+</tr>
+<tr id="document-15" data-collection="bidprent">
+<td id="document-15-id">15</td>
+<td id="document-15-record_id"><a href="#record-4">4</a></td>
+<td id="document-15-version">1</td>
+<td id="document-15-title">—</td>
+<td id="document-15-description" class="long">—</td>
+<td id="document-15-ocr" class="long">—</td>
+<td id="document-15-author">—</td>
+<td id="document-15-publication_year">—</td>
+<td id="document-15-photographer">—</td>
+<td id="document-15-photo_date">—</td>
+<td id="document-15-surname">Tuin</td>
+<td id="document-15-first_names">Roos</td>
+<td id="document-15-birth_date">12-03-1890</td>
+<td id="document-15-death_date">15-04-1970</td>
+<td id="document-15-acquired_from">—</td>
+<td id="document-15-acquisition">—</td>
+<td id="document-15-additional_material">—</td>
+<td id="document-15-age">80</td>
+<td id="document-15-album">—</td>
+<td id="document-15-album_number">—</td>
+<td id="document-15-birth_place">Duinwijk</td>
+<td id="document-15-book_code">—</td>
+<td id="document-15-box_number">—</td>
+<td id="document-15-buyers_or_borrowers">—</td>
+<td id="document-15-cabinet_number">—</td>
+<td id="document-15-cadastre_reference">—</td>
+<td id="document-15-category">—</td>
+<td id="document-15-condition_text">—</td>
+<td id="document-15-dating">—</td>
+<td id="document-15-death_place">Duinwijk</td>
+<td id="document-15-depot">—</td>
+<td id="document-15-desc_date">261101</td>
+<td id="document-15-dimensions">—</td>
+<td id="document-15-district">—</td>
+<td id="document-15-document_date">—</td>
+<td id="document-15-donor">Familie</td>
+<td id="document-15-edition">—</td>
+<td id="document-15-exhibition_use">—</td>
+<td id="document-15-extra_images">—</td>
+<td id="document-15-folder_number">—</td>
+<td id="document-15-gender">V</td>
+<td id="document-15-genre">—</td>
+<td id="document-15-groenlandt_reference">—</td>
+<td id="document-15-internal_notes">—</td>
+<td id="document-15-internet_publication">2026</td>
+<td id="document-15-inventory_number">—</td>
+<td id="document-15-isbn_issn">—</td>
+<td id="document-15-issue">—</td>
+<td id="document-15-keyword">—</td>
+<td id="document-15-language">—</td>
+<td id="document-15-local_path">—</td>
+<td id="document-15-maker">—</td>
+<td id="document-15-material">—</td>
+<td id="document-15-medium">—</td>
+<td id="document-15-meeuwis_reference">—</td>
+<td id="document-15-modified">261102-09:00</td>
+<td id="document-15-new_date">261101</td>
+<td id="document-15-notes">—</td>
+<td id="document-15-object_date">—</td>
+<td id="document-15-object_number">—</td>
+<td id="document-15-old_location">—</td>
+<td id="document-15-original_archive">—</td>
+<td id="document-15-original_present">Ja</td>
+<td id="document-15-owner">—</td>
+<td id="document-15-page_count">—</td>
+<td id="document-15-page_number">—</td>
+<td id="document-15-parcel_size">—</td>
+<td id="document-15-permanent_location">—</td>
+<td id="document-15-photo_number">—</td>
+<td id="document-15-photo_references">—</td>
+<td id="document-15-place">—</td>
+<td id="document-15-price_or_loan">—</td>
+<td id="document-15-property_or_loan">—</td>
+<td id="document-15-publication_type">—</td>
+<td id="document-15-publisher">—</td>
+<td id="document-15-religion">RK</td>
+<td id="document-15-resting_place">Duinhof</td>
+<td id="document-15-sellers_or_lenders">—</td>
+<td id="document-15-shelf_location">—</td>
+<td id="document-15-shelf_number">—</td>
+<td id="document-15-sort_year">—</td>
+<td id="document-15-spouse_first_names">Piet</td>
+<td id="document-15-spouse_surname">Vos</td>
+<td id="document-15-storage_location">Lade 4</td>
+<td id="document-15-street">—</td>
+<td id="document-15-subcategory">—</td>
+<td id="document-15-technical_notes">—</td>
+<td id="document-15-theme">—</td>
+<td id="document-15-transaction_date">—</td>
+<td id="document-15-transaction_kind">—</td>
+<td id="document-15-volume_count">—</td>
+<td id="document-15-waiver_date">05-06-2001</td>
+<td id="document-15-zcbs_id1">Z4</td>
+<td id="document-15-zcbs_id2">B4</td>
+<td id="document-15-origin">bidprent.txt</td>
+<td id="document-15-metadata_hash">aa21…</td>
+<td id="document-15-ocr_hash">—</td>
+<td id="document-15-imported_at">02-11-2026</td>
+<td id="document-15-ocr_path">—</td>
+<td id="document-15-ocr_encoding">—</td>
+<td id="document-15-raw_header">id1 · id2 · …</td>
+<td id="document-15-raw_line">Z4 · B4 · …</td>
+</tr>
+<tr id="document-16" data-collection="archief">
+<td id="document-16-id">16</td>
+<td id="document-16-record_id"><a href="#record-5">5</a></td>
+<td id="document-16-version">1</td>
+<td id="document-16-title">Het eerste sportpark</td>
+<td id="document-16-description" class="long">Verslag van de aanleg.</td>
+<td id="document-16-ocr" class="long">In 1910 begon de aanleg van het veld.</td>
+<td id="document-16-author">A. Wind</td>
+<td id="document-16-publication_year">—</td>
+<td id="document-16-photographer">—</td>
+<td id="document-16-photo_date">—</td>
+<td id="document-16-surname">—</td>
+<td id="document-16-first_names">—</td>
+<td id="document-16-birth_date">—</td>
+<td id="document-16-death_date">—</td>
+<td id="document-16-acquired_from">—</td>
+<td id="document-16-acquisition">Schenking</td>
+<td id="document-16-additional_material">Kaart</td>
+<td id="document-16-age">—</td>
+<td id="document-16-album">—</td>
+<td id="document-16-album_number">—</td>
+<td id="document-16-birth_place">—</td>
+<td id="document-16-book_code">—</td>
+<td id="document-16-box_number">4</td>
+<td id="document-16-buyers_or_borrowers">—</td>
+<td id="document-16-cabinet_number">—</td>
+<td id="document-16-cadastre_reference">—</td>
+<td id="document-16-category">—</td>
+<td id="document-16-condition_text">Goed</td>
+<td id="document-16-dating">—</td>
+<td id="document-16-death_place">—</td>
+<td id="document-16-depot">—</td>
+<td id="document-16-desc_date">261101</td>
+<td id="document-16-dimensions">—</td>
+<td id="document-16-district">—</td>
+<td id="document-16-document_date">1910</td>
+<td id="document-16-donor">—</td>
+<td id="document-16-edition">—</td>
+<td id="document-16-exhibition_use">—</td>
+<td id="document-16-extra_images">—</td>
+<td id="document-16-folder_number">2</td>
+<td id="document-16-gender">—</td>
+<td id="document-16-genre">—</td>
+<td id="document-16-groenlandt_reference">—</td>
+<td id="document-16-internal_notes">Controleer doosnummer</td>
+<td id="document-16-internet_publication">2026</td>
+<td id="document-16-inventory_number">A25</td>
+<td id="document-16-isbn_issn">—</td>
+<td id="document-16-issue">—</td>
+<td id="document-16-keyword">Sport</td>
+<td id="document-16-language">—</td>
+<td id="document-16-local_path">voorbeeld/kaart.pdf</td>
+<td id="document-16-maker">—</td>
+<td id="document-16-material">—</td>
+<td id="document-16-medium">—</td>
+<td id="document-16-meeuwis_reference">—</td>
+<td id="document-16-modified">261102-11:00</td>
+<td id="document-16-new_date">261101</td>
+<td id="document-16-notes">—</td>
+<td id="document-16-object_date">—</td>
+<td id="document-16-object_number">—</td>
+<td id="document-16-old_location">—</td>
+<td id="document-16-original_archive">Dorpsraad</td>
+<td id="document-16-original_present">—</td>
+<td id="document-16-owner">Dorpsarchief</td>
+<td id="document-16-page_count">8</td>
+<td id="document-16-page_number">—</td>
+<td id="document-16-parcel_size">—</td>
+<td id="document-16-permanent_location">—</td>
+<td id="document-16-photo_number">—</td>
+<td id="document-16-photo_references">—</td>
+<td id="document-16-place">Duinwijk</td>
+<td id="document-16-price_or_loan">—</td>
+<td id="document-16-property_or_loan">—</td>
+<td id="document-16-publication_type">Verslag</td>
+<td id="document-16-publisher">Dorpsraad</td>
+<td id="document-16-religion">—</td>
+<td id="document-16-resting_place">—</td>
+<td id="document-16-sellers_or_lenders">—</td>
+<td id="document-16-shelf_location">—</td>
+<td id="document-16-shelf_number">—</td>
+<td id="document-16-sort_year">—</td>
+<td id="document-16-spouse_first_names">—</td>
+<td id="document-16-spouse_surname">—</td>
+<td id="document-16-storage_location">—</td>
+<td id="document-16-street">Duinpad</td>
+<td id="document-16-subcategory">—</td>
+<td id="document-16-technical_notes">—</td>
+<td id="document-16-theme">Sport</td>
+<td id="document-16-transaction_date">—</td>
+<td id="document-16-transaction_kind">—</td>
+<td id="document-16-volume_count">—</td>
+<td id="document-16-waiver_date">—</td>
+<td id="document-16-zcbs_id1">Z5</td>
+<td id="document-16-zcbs_id2">B5</td>
+<td id="document-16-origin">archief.txt</td>
+<td id="document-16-metadata_hash">cf05…</td>
+<td id="document-16-ocr_hash">ed12…</td>
+<td id="document-16-imported_at">02-11-2026</td>
+<td id="document-16-ocr_path">ocr/0025.txt</td>
+<td id="document-16-ocr_encoding">UTF-8</td>
+<td id="document-16-raw_header">id1 · id2 · …</td>
+<td id="document-16-raw_line">Z5 · B5 · …</td>
+</tr>
+<tr id="document-17" data-collection="library">
+<td id="document-17-id">17</td>
+<td id="document-17-record_id"><a href="#record-6">6</a></td>
+<td id="document-17-version">1</td>
+<td id="document-17-title">Spelen in de duinen</td>
+<td id="document-17-description" class="long">—</td>
+<td id="document-17-ocr" class="long">—</td>
+<td id="document-17-author">P. Mos</td>
+<td id="document-17-publication_year">1975</td>
+<td id="document-17-photographer">—</td>
+<td id="document-17-photo_date">—</td>
+<td id="document-17-surname">—</td>
+<td id="document-17-first_names">—</td>
+<td id="document-17-birth_date">—</td>
+<td id="document-17-death_date">—</td>
+<td id="document-17-acquired_from">—</td>
+<td id="document-17-acquisition">—</td>
+<td id="document-17-additional_material">—</td>
+<td id="document-17-age">—</td>
+<td id="document-17-album">—</td>
+<td id="document-17-album_number">—</td>
+<td id="document-17-birth_place">—</td>
+<td id="document-17-book_code">B26</td>
+<td id="document-17-box_number">—</td>
+<td id="document-17-buyers_or_borrowers">—</td>
+<td id="document-17-cabinet_number">3</td>
+<td id="document-17-cadastre_reference">—</td>
+<td id="document-17-category">—</td>
+<td id="document-17-condition_text">—</td>
+<td id="document-17-dating">—</td>
+<td id="document-17-death_place">—</td>
+<td id="document-17-depot">—</td>
+<td id="document-17-desc_date">261101</td>
+<td id="document-17-dimensions">20 × 25 cm</td>
+<td id="document-17-district">—</td>
+<td id="document-17-document_date">—</td>
+<td id="document-17-donor">—</td>
+<td id="document-17-edition">2</td>
+<td id="document-17-exhibition_use">—</td>
+<td id="document-17-extra_images">—</td>
+<td id="document-17-folder_number">—</td>
+<td id="document-17-gender">—</td>
+<td id="document-17-genre">Sport</td>
+<td id="document-17-groenlandt_reference">—</td>
+<td id="document-17-internal_notes">—</td>
+<td id="document-17-internet_publication">2026</td>
+<td id="document-17-inventory_number">—</td>
+<td id="document-17-isbn_issn">voorbeeld-26</td>
+<td id="document-17-issue">—</td>
+<td id="document-17-keyword">—</td>
+<td id="document-17-language">NL</td>
+<td id="document-17-local_path">—</td>
+<td id="document-17-maker">—</td>
+<td id="document-17-material">—</td>
+<td id="document-17-medium">Boek</td>
+<td id="document-17-meeuwis_reference">—</td>
+<td id="document-17-modified">261102-11:00</td>
+<td id="document-17-new_date">261101</td>
+<td id="document-17-notes">—</td>
+<td id="document-17-object_date">—</td>
+<td id="document-17-object_number">—</td>
+<td id="document-17-old_location">—</td>
+<td id="document-17-original_archive">—</td>
+<td id="document-17-original_present">—</td>
+<td id="document-17-owner">—</td>
+<td id="document-17-page_count">84</td>
+<td id="document-17-page_number">—</td>
+<td id="document-17-parcel_size">—</td>
+<td id="document-17-permanent_location">—</td>
+<td id="document-17-photo_number">—</td>
+<td id="document-17-photo_references">—</td>
+<td id="document-17-place">—</td>
+<td id="document-17-price_or_loan">—</td>
+<td id="document-17-property_or_loan">—</td>
+<td id="document-17-publication_type">—</td>
+<td id="document-17-publisher">Dorpspers</td>
+<td id="document-17-religion">—</td>
+<td id="document-17-resting_place">—</td>
+<td id="document-17-sellers_or_lenders">—</td>
+<td id="document-17-shelf_location">—</td>
+<td id="document-17-shelf_number">2</td>
+<td id="document-17-sort_year">—</td>
+<td id="document-17-spouse_first_names">—</td>
+<td id="document-17-spouse_surname">—</td>
+<td id="document-17-storage_location">—</td>
+<td id="document-17-street">—</td>
+<td id="document-17-subcategory">—</td>
+<td id="document-17-technical_notes">—</td>
+<td id="document-17-theme">—</td>
+<td id="document-17-transaction_date">—</td>
+<td id="document-17-transaction_kind">—</td>
+<td id="document-17-volume_count">1</td>
+<td id="document-17-waiver_date">—</td>
+<td id="document-17-zcbs_id1">Z6</td>
+<td id="document-17-zcbs_id2">B6</td>
+<td id="document-17-origin">library.txt</td>
+<td id="document-17-metadata_hash">cf06…</td>
+<td id="document-17-ocr_hash">—</td>
+<td id="document-17-imported_at">02-11-2026</td>
+<td id="document-17-ocr_path">—</td>
+<td id="document-17-ocr_encoding">—</td>
+<td id="document-17-raw_header">id1 · id2 · …</td>
+<td id="document-17-raw_line">Z6 · B6 · …</td>
+</tr>
+<tr id="document-18" data-collection="objecten">
+<td id="document-18-id">18</td>
+<td id="document-18-record_id"><a href="#record-7">7</a></td>
+<td id="document-18-version">1</td>
+<td id="document-18-title">Kampioensbeker</td>
+<td id="document-18-description" class="long">—</td>
+<td id="document-18-ocr" class="long">—</td>
+<td id="document-18-author">—</td>
+<td id="document-18-publication_year">—</td>
+<td id="document-18-photographer">—</td>
+<td id="document-18-photo_date">—</td>
+<td id="document-18-surname">—</td>
+<td id="document-18-first_names">—</td>
+<td id="document-18-birth_date">—</td>
+<td id="document-18-death_date">—</td>
+<td id="document-18-acquired_from">VV Zeewind</td>
+<td id="document-18-acquisition">Bruikleen</td>
+<td id="document-18-additional_material">—</td>
+<td id="document-18-age">—</td>
+<td id="document-18-album">—</td>
+<td id="document-18-album_number">—</td>
+<td id="document-18-birth_place">—</td>
+<td id="document-18-book_code">—</td>
+<td id="document-18-box_number">8</td>
+<td id="document-18-buyers_or_borrowers">—</td>
+<td id="document-18-cabinet_number">—</td>
+<td id="document-18-cadastre_reference">—</td>
+<td id="document-18-category">—</td>
+<td id="document-18-condition_text">—</td>
+<td id="document-18-dating">ca. 1920</td>
+<td id="document-18-death_place">—</td>
+<td id="document-18-depot">West</td>
+<td id="document-18-desc_date">261101</td>
+<td id="document-18-dimensions">26 cm</td>
+<td id="document-18-district">—</td>
+<td id="document-18-document_date">—</td>
+<td id="document-18-donor">—</td>
+<td id="document-18-edition">—</td>
+<td id="document-18-exhibition_use">Jubileum</td>
+<td id="document-18-extra_images">—</td>
+<td id="document-18-folder_number">—</td>
+<td id="document-18-gender">—</td>
+<td id="document-18-genre">—</td>
+<td id="document-18-groenlandt_reference">—</td>
+<td id="document-18-internal_notes">—</td>
+<td id="document-18-internet_publication">2026</td>
+<td id="document-18-inventory_number">—</td>
+<td id="document-18-isbn_issn">—</td>
+<td id="document-18-issue">—</td>
+<td id="document-18-keyword">—</td>
+<td id="document-18-language">—</td>
+<td id="document-18-local_path">—</td>
+<td id="document-18-maker">Atelier Zand</td>
+<td id="document-18-material">Tin</td>
+<td id="document-18-medium">—</td>
+<td id="document-18-meeuwis_reference">—</td>
+<td id="document-18-modified">261102-11:00</td>
+<td id="document-18-new_date">261101</td>
+<td id="document-18-notes">—</td>
+<td id="document-18-object_date">1980</td>
+<td id="document-18-object_number">K27</td>
+<td id="document-18-old_location">Kantine</td>
+<td id="document-18-original_archive">—</td>
+<td id="document-18-original_present">—</td>
+<td id="document-18-owner">—</td>
+<td id="document-18-page_count">—</td>
+<td id="document-18-page_number">—</td>
+<td id="document-18-parcel_size">—</td>
+<td id="document-18-permanent_location">Vitrine</td>
+<td id="document-18-photo_number">—</td>
+<td id="document-18-photo_references">F17</td>
+<td id="document-18-place">—</td>
+<td id="document-18-price_or_loan">—</td>
+<td id="document-18-property_or_loan">—</td>
+<td id="document-18-publication_type">—</td>
+<td id="document-18-publisher">—</td>
+<td id="document-18-religion">—</td>
+<td id="document-18-resting_place">—</td>
+<td id="document-18-sellers_or_lenders">—</td>
+<td id="document-18-shelf_location">—</td>
+<td id="document-18-shelf_number">3</td>
+<td id="document-18-sort_year">—</td>
+<td id="document-18-spouse_first_names">—</td>
+<td id="document-18-spouse_surname">—</td>
+<td id="document-18-storage_location">—</td>
+<td id="document-18-street">—</td>
+<td id="document-18-subcategory">—</td>
+<td id="document-18-technical_notes">—</td>
+<td id="document-18-theme">Sport</td>
+<td id="document-18-transaction_date">—</td>
+<td id="document-18-transaction_kind">—</td>
+<td id="document-18-volume_count">—</td>
+<td id="document-18-waiver_date">—</td>
+<td id="document-18-zcbs_id1">Z7</td>
+<td id="document-18-zcbs_id2">B7</td>
+<td id="document-18-origin">objecten.txt</td>
+<td id="document-18-metadata_hash">cf07…</td>
+<td id="document-18-ocr_hash">—</td>
+<td id="document-18-imported_at">02-11-2026</td>
+<td id="document-18-ocr_path">—</td>
+<td id="document-18-ocr_encoding">—</td>
+<td id="document-18-raw_header">id1 · id2 · …</td>
+<td id="document-18-raw_line">Z7 · B7 · …</td>
+</tr>
+<tr id="document-19" data-collection="transcripties">
+<td id="document-19-id">19</td>
+<td id="document-19-record_id"><a href="#record-8">8</a></td>
+<td id="document-19-version">1</td>
+<td id="document-19-title">Koop van een veld</td>
+<td id="document-19-description" class="long">—</td>
+<td id="document-19-ocr" class="long">—</td>
+<td id="document-19-author">—</td>
+<td id="document-19-publication_year">—</td>
+<td id="document-19-photographer">—</td>
+<td id="document-19-photo_date">—</td>
+<td id="document-19-surname">—</td>
+<td id="document-19-first_names">—</td>
+<td id="document-19-birth_date">—</td>
+<td id="document-19-death_date">—</td>
+<td id="document-19-acquired_from">—</td>
+<td id="document-19-acquisition">—</td>
+<td id="document-19-additional_material">—</td>
+<td id="document-19-age">—</td>
+<td id="document-19-album">—</td>
+<td id="document-19-album_number">—</td>
+<td id="document-19-birth_place">—</td>
+<td id="document-19-book_code">—</td>
+<td id="document-19-box_number">—</td>
+<td id="document-19-buyers_or_borrowers">VV Zeewind</td>
+<td id="document-19-cabinet_number">—</td>
+<td id="document-19-cadastre_reference">D 28</td>
+<td id="document-19-category">—</td>
+<td id="document-19-condition_text">—</td>
+<td id="document-19-dating">—</td>
+<td id="document-19-death_place">—</td>
+<td id="document-19-depot">—</td>
+<td id="document-19-desc_date">261101</td>
+<td id="document-19-dimensions">—</td>
+<td id="document-19-district">—</td>
+<td id="document-19-document_date">—</td>
+<td id="document-19-donor">—</td>
+<td id="document-19-edition">—</td>
+<td id="document-19-exhibition_use">—</td>
+<td id="document-19-extra_images">—</td>
+<td id="document-19-folder_number">—</td>
+<td id="document-19-gender">—</td>
+<td id="document-19-genre">—</td>
+<td id="document-19-groenlandt_reference">G28</td>
+<td id="document-19-internal_notes">—</td>
+<td id="document-19-internet_publication">2026</td>
+<td id="document-19-inventory_number">—</td>
+<td id="document-19-isbn_issn">—</td>
+<td id="document-19-issue">—</td>
+<td id="document-19-keyword">—</td>
+<td id="document-19-language">—</td>
+<td id="document-19-local_path">—</td>
+<td id="document-19-maker">—</td>
+<td id="document-19-material">—</td>
+<td id="document-19-medium">—</td>
+<td id="document-19-meeuwis_reference">M28</td>
+<td id="document-19-modified">261102-11:00</td>
+<td id="document-19-new_date">261101</td>
+<td id="document-19-notes">—</td>
+<td id="document-19-object_date">—</td>
+<td id="document-19-object_number">—</td>
+<td id="document-19-old_location">—</td>
+<td id="document-19-original_archive">—</td>
+<td id="document-19-original_present">—</td>
+<td id="document-19-owner">—</td>
+<td id="document-19-page_count">—</td>
+<td id="document-19-page_number">—</td>
+<td id="document-19-parcel_size">1 ha</td>
+<td id="document-19-permanent_location">—</td>
+<td id="document-19-photo_number">—</td>
+<td id="document-19-photo_references">—</td>
+<td id="document-19-place">—</td>
+<td id="document-19-price_or_loan">500 gulden</td>
+<td id="document-19-property_or_loan">Grasland aan het Duinpad</td>
+<td id="document-19-publication_type">—</td>
+<td id="document-19-publisher">—</td>
+<td id="document-19-religion">—</td>
+<td id="document-19-resting_place">—</td>
+<td id="document-19-sellers_or_lenders">A. Duin</td>
+<td id="document-19-shelf_location">—</td>
+<td id="document-19-shelf_number">—</td>
+<td id="document-19-sort_year">1909</td>
+<td id="document-19-spouse_first_names">—</td>
+<td id="document-19-spouse_surname">—</td>
+<td id="document-19-storage_location">—</td>
+<td id="document-19-street">—</td>
+<td id="document-19-subcategory">—</td>
+<td id="document-19-technical_notes">—</td>
+<td id="document-19-theme">—</td>
+<td id="document-19-transaction_date">03-04-1909</td>
+<td id="document-19-transaction_kind">Koop</td>
+<td id="document-19-volume_count">—</td>
+<td id="document-19-waiver_date">—</td>
+<td id="document-19-zcbs_id1">Z8</td>
+<td id="document-19-zcbs_id2">B8</td>
+<td id="document-19-origin">transcripties.txt</td>
+<td id="document-19-metadata_hash">cf08…</td>
+<td id="document-19-ocr_hash">—</td>
+<td id="document-19-imported_at">02-11-2026</td>
+<td id="document-19-ocr_path">—</td>
+<td id="document-19-ocr_encoding">—</td>
+<td id="document-19-raw_header">id1 · id2 · …</td>
+<td id="document-19-raw_line">Z8 · B8 · …</td>
+</tr>
 </tbody></table></div>
-<p><strong>Wat maakt een nieuwe versie?</strong> Vergelijk de inhoud van de metadata en de OCR afzonderlijk. Versie 12 krijgt OCR bij dezelfde metadata. Een verplaatsing van updates.txt naar het hoofdbestand of een andere regelvolgorde verandert de versie niet. <code>origin</code> vermeldt waar de rij bij het maken van de versie stond. Een regelnummer slaan we niet op.</p>
-<p>Per document is <code>revision</code> uniek. Kies bij import de nieuwste rij op wijzigingstijd uit veld 34. Bij gelijke tijd wint de laatste update. Bewaar eerdere versies, ook als OCR later ontbreekt. Controleer onverwachte verdwijningen eerst.</p>
+<p><strong>Wat maakt een nieuwe versie?</strong> Vergelijk de inhoud van de metadata en de OCR afzonderlijk. Document 12 (versie 2) krijgt OCR bij dezelfde metadata. Een verplaatsing van updates.txt naar het hoofdbestand of een andere regelvolgorde verandert de versie niet. <code>origin</code> vermeldt waar de rij bij het maken van de versie stond. Een regelnummer slaan we niet op.</p>
+<p>De combinatie <code>(record_id, version)</code> is uniek. Elke lezing verwijst via <code>document_id</code> naar precies één rij, ook als er later een nieuwere versie verschijnt. Kies bij import de nieuwste rij op wijzigingstijd uit veld 34. Bij gelijke tijd wint de laatste update. Bewaar eerdere versies, ook als OCR later ontbreekt. Controleer onverwachte verdwijningen eerst.</p>
 <h4>Welke kolommen horen bij welke collectie?</h4>
 <p>In de zeven kopregels onderscheiden we 90 ZCBS-kolommen voor deze tabel, naast de OCR en technische kolommen. De veldnummers beginnen bij nul. Bewaar oorspronkelijke schrijfwijzen, ook bij datums zoals “ca. 1911”.</p>
-<p>Gemeenschappelijk zijn 0 → <code>zcbs_id1</code>, 1 → <code>zcbs_id2</code>, 2 → <code>document.number</code>, 19 → <code>internal_notes</code>, 21 → <code>internet_publication</code>, 32 → <code>new_date</code>, 33 → <code>desc_date</code>, 34 → <code>modified</code>. Nummer 2 staat uitsluitend in <code>source.document</code>. Veld 7 betekent per collectie iets anders.</p>
+<p>Gemeenschappelijk zijn 0 → <code>zcbs_id1</code>, 1 → <code>zcbs_id2</code>, 2 → <code>record.number</code>, 19 → <code>internal_notes</code>, 21 → <code>internet_publication</code>, 32 → <code>new_date</code>, 33 → <code>desc_date</code>, 34 → <code>modified</code>. Nummer 2 staat uitsluitend in <code>source.record</code>. Veld 7 betekent per collectie iets anders.</p>
 <details><summary>archief · 20 specifieke veldtoewijzingen</summary><ul>
 <li>3:Type publicatie → <code>publication_type</code></li>
 <li>4:Trefwoord → <code>keyword</code></li>
@@ -591,7 +1631,7 @@
 <li>31:Prijs of leningsbedrag → <code>price_or_loan</code></li>
 </ul></details>
 <p>Bewaar ook de originele kopregel en rij in <code>raw_header</code> en <code>raw_line</code> binnen dezelfde versie. Zo blijven zelfs waarden in velden met alleen een nummer of “Empty” behouden. Bewaar bij OCR het bestandspad, de tekencodering en waar bekend de paginagrenzen. Alleen expliciet vrijgegeven kolommen van openbare documenten mogen naar een model.</p>
-<p><strong>Terug naar de tekst.</strong> Een verwijzing gebruikt <code>version_id</code>, een vaste kolomnaam en twee tekenposities. Klik bijvoorbeeld op <a href="#version-12-ocr">versie 12 · ocr</a>. Laat de bronmodule de naam toetsen aan toegestane kolommen.</p>
+<p><strong>Terug naar de tekst.</strong> Een verwijzing gebruikt <code>document_id</code>, een vaste kolomnaam en twee tekenposities. Klik bijvoorbeeld op <a href="#document-12-ocr">document 12 · ocr</a>. Laat de bronmodule de naam toetsen aan toegestane kolommen.</p>
 </article>
 </div>
 <div class="group" id="ontology" style="--accent:#785419"><small>ontology · Typen</small><h2>Welke begrippen herkennen we?</h2>
@@ -617,11 +1657,11 @@
 <div class="group" id="extraction" style="--accent:#314e85"><small>extraction · Extractie</small><h2>Wat beweert een bron?</h2>
 <article id="run"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.run</h3>
 <p>Een poging leest precies één versie. Bewaar ook invoerhash, exacte instructies, origineel antwoord, duur en eventuele fout lokaal. Alleen een geslaagde, geselecteerde lezing per versie voedt het zoeken. Een nieuwe poging overschrijft de vorige nooit. Voorbeeldverbruik is verzonnen.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="run"><table aria-label="extraction.run"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">version_id<span><a href="#version">↗ version.id</a></span></th><th scope="col">method<span></span></th><th scope="col">model<span></span></th><th scope="col">prompt_version<span></span></th><th scope="col">catalog_version<span></span></th><th scope="col">status<span></span></th><th scope="col">input_tokens<span></span></th><th scope="col">output_tokens<span></span></th><th scope="col">created_at<span></span></th></tr></thead>
+<div class="scroll" tabindex="0" role="region" aria-label="run"><table aria-label="extraction.run"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">method<span></span></th><th scope="col">model<span></span></th><th scope="col">prompt_version<span></span></th><th scope="col">catalog_version<span></span></th><th scope="col">status<span></span></th><th scope="col">input_tokens<span></span></th><th scope="col">output_tokens<span></span></th><th scope="col">created_at<span></span></th></tr></thead>
 <tbody>
-<tr id="run-41"><td>41</td><td><a href="#version-12">12</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>21000</td><td>540</td><td>02-11 10:15</td></tr>
-<tr id="run-42"><td>42</td><td><a href="#version-13">13</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>20300</td><td>397</td><td>02-11 10:18</td></tr>
-<tr id="run-43"><td>43</td><td><a href="#version-14">14</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>20010</td><td>140</td><td>02-11 10:22</td></tr>
+<tr id="run-41"><td>41</td><td><a href="#document-12">12</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>21000</td><td>540</td><td>02-11 10:15</td></tr>
+<tr id="run-42"><td>42</td><td><a href="#document-13">13</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>20300</td><td>397</td><td>02-11 10:18</td></tr>
+<tr id="run-43"><td>43</td><td><a href="#document-14">14</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>20010</td><td>140</td><td>02-11 10:22</td></tr>
 </tbody></table></div></article>
 <article id="summary"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.summary</h3>
 <p>Hoogstens één korte samenvatting per lezing. Optioneel en doorzoekbaar. Gebruik haar voor bronselectie. Een samenvatting kan geen bewijs zijn.</p>
@@ -632,14 +1672,14 @@
 </tbody></table></div></article>
 <article id="mention"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.mention</h3>
 <p>Eén vermelding per vindplaats. Twee identieke namen blijven apart totdat er voldoende aanwijzingen voor een koppeling zijn. De versie moet overeenkomen met die van de lezing. Posities tellen vanaf nul in UTF-16, het einde telt niet mee.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="mention"><table aria-label="extraction.mention"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">name<span></span></th><th scope="col">version_id<span><a href="#version">↗ version.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>
+<div class="scroll" tabindex="0" role="region" aria-label="mention"><table aria-label="extraction.mention"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">name<span></span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>
 <tbody>
-<tr id="mention-61"><td>61</td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#version-12">12</a></td><td><a href="#version-12-description">description</a></td><td>0</td><td>10</td></tr>
-<tr id="mention-62"><td>62</td><td><a href="#run-41">41</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#version-12">12</a></td><td><a href="#version-12-description">description</a></td><td>31</td><td>41</td></tr>
-<tr id="mention-63"><td>63</td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#version-12">12</a></td><td><a href="#version-12-ocr">ocr</a></td><td>21</td><td>31</td></tr>
-<tr id="mention-64"><td>64</td><td><a href="#run-41">41</a></td><td><a href="#type-E157">E157</a></td><td>clubhuis</td><td><a href="#version-12">12</a></td><td><a href="#version-12-ocr">ocr</a></td><td>36</td><td>44</td></tr>
-<tr id="mention-65"><td>65</td><td><a href="#run-42">42</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>0</td><td>10</td></tr>
-<tr id="mention-66"><td>66</td><td><a href="#run-42">42</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>50</td><td>60</td></tr>
+<tr id="mention-61"><td>61</td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#document-12">12</a></td><td><a href="#document-12-description">description</a></td><td>0</td><td>10</td></tr>
+<tr id="mention-62"><td>62</td><td><a href="#run-41">41</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#document-12">12</a></td><td><a href="#document-12-description">description</a></td><td>31</td><td>41</td></tr>
+<tr id="mention-63"><td>63</td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#document-12">12</a></td><td><a href="#document-12-ocr">ocr</a></td><td>21</td><td>31</td></tr>
+<tr id="mention-64"><td>64</td><td><a href="#run-41">41</a></td><td><a href="#type-E157">E157</a></td><td>clubhuis</td><td><a href="#document-12">12</a></td><td><a href="#document-12-ocr">ocr</a></td><td>36</td><td>44</td></tr>
+<tr id="mention-65"><td>65</td><td><a href="#run-42">42</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#document-13">13</a></td><td><a href="#document-13-ocr">ocr</a></td><td>0</td><td>10</td></tr>
+<tr id="mention-66"><td>66</td><td><a href="#run-42">42</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#document-13">13</a></td><td><a href="#document-13-ocr">ocr</a></td><td>50</td><td>60</td></tr>
 </tbody></table></div></article>
 <article id="claim"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.claim</h3>
 <p>Eén bewering. Een gebeurtenis krijgt een G-code, een relatie een R-code. Een losse waarde kan in een extra literal-kolom. De datumgrenzen beschrijven precisie, geen duur. Bewaar ook ontkenning, voornemen en overlevering. De zekerheid van het model staat los van de inhoudelijke controle.</p>
@@ -670,13 +1710,13 @@
 </tbody></table></div></article>
 <article id="passage"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.passage</h3>
 <p>Eén letterlijk fragment binnen één kolom van één versie. De tekst vóór en na het fragment blijft via dat veld beschikbaar. Controleer bij opslag dat de selectie exact overeenkomt met het citaat.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="passage"><table aria-label="extraction.passage"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">version_id<span><a href="#version">↗ version.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th><th scope="col">quote<span></span></th></tr></thead>
+<div class="scroll" tabindex="0" role="region" aria-label="passage"><table aria-label="extraction.passage"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th><th scope="col">quote<span></span></th></tr></thead>
 <tbody>
-<tr id="passage-101"><td>101</td><td><a href="#version-12">12</a></td><td><a href="#version-12-description">description</a></td><td>0</td><td>42</td><td class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td></tr>
-<tr id="passage-102"><td>102</td><td><a href="#version-12">12</a></td><td><a href="#version-12-ocr">ocr</a></td><td>0</td><td>76</td><td class="long">Op 3 mei 1911 opende Jan de Wit het clubhuis. De sleutel hing aan een klomp.</td></tr>
-<tr id="passage-103"><td>103</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>0</td><td>61</td><td class="long">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind.</td></tr>
-<tr id="passage-104"><td>104</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>62</td><td>87</td><td class="long">De bal kwam per roeiboot.</td></tr>
-<tr id="passage-105"><td>105</td><td><a href="#version-14">14</a></td><td><a href="#version-14-description">description</a></td><td>0</td><td>53</td><td class="long">Bij de opening in 1911 hing de sleutel aan een klomp.</td></tr>
+<tr id="passage-101"><td>101</td><td><a href="#document-12">12</a></td><td><a href="#document-12-description">description</a></td><td>0</td><td>42</td><td class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td></tr>
+<tr id="passage-102"><td>102</td><td><a href="#document-12">12</a></td><td><a href="#document-12-ocr">ocr</a></td><td>0</td><td>76</td><td class="long">Op 3 mei 1911 opende Jan de Wit het clubhuis. De sleutel hing aan een klomp.</td></tr>
+<tr id="passage-103"><td>103</td><td><a href="#document-13">13</a></td><td><a href="#document-13-ocr">ocr</a></td><td>0</td><td>61</td><td class="long">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind.</td></tr>
+<tr id="passage-104"><td>104</td><td><a href="#document-13">13</a></td><td><a href="#document-13-ocr">ocr</a></td><td>62</td><td>87</td><td class="long">De bal kwam per roeiboot.</td></tr>
+<tr id="passage-105"><td>105</td><td><a href="#document-14">14</a></td><td><a href="#document-14-description">description</a></td><td>0</td><td>53</td><td class="long">Bij de opening in 1911 hing de sleutel aan een klomp.</td></tr>
 </tbody></table></div></article>
 <article id="evidence"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.evidence</h3>
 <p>Precies één doel per rij, een bewering óf een anekdote. Het fragment moet uit dezelfde bronversie komen. Meerdere citaten per doel zijn mogelijk. Eén citaat kan verschillende uitspraken dragen. Registreer ook twijfel en tegenspraak.</p>
@@ -732,11 +1772,11 @@
 <div class="group" id="vector" style="--accent:#695188"><small>vector · Vector</small><h2>Hoe vinden we een passage terug?</h2>
 <article id="chunk"><a class="up" href="#kaart">↑ Overzicht</a><h3>vector.chunk</h3>
 <p>Een zoekfragment wijst naar de oorspronkelijke tekst. Ook een bron zonder feiten kan zo gevonden worden. Gebruik alleen vrijgegeven velden. De tekst is uit de posities terug te lezen.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="chunk"><table aria-label="vector.chunk"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">version_id<span><a href="#version">↗ version.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>
+<div class="scroll" tabindex="0" role="region" aria-label="chunk"><table aria-label="vector.chunk"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>
 <tbody>
-<tr id="chunk-161"><td>161</td><td><a href="#version-12">12</a></td><td><a href="#version-12-ocr">ocr</a></td><td>0</td><td>76</td></tr>
-<tr id="chunk-162"><td>162</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>0</td><td>87</td></tr>
-<tr id="chunk-163"><td>163</td><td><a href="#version-14">14</a></td><td><a href="#version-14-description">description</a></td><td>0</td><td>53</td></tr>
+<tr id="chunk-161"><td>161</td><td><a href="#document-12">12</a></td><td><a href="#document-12-ocr">ocr</a></td><td>0</td><td>76</td></tr>
+<tr id="chunk-162"><td>162</td><td><a href="#document-13">13</a></td><td><a href="#document-13-ocr">ocr</a></td><td>0</td><td>87</td></tr>
+<tr id="chunk-163"><td>163</td><td><a href="#document-14">14</a></td><td><a href="#document-14-description">description</a></td><td>0</td><td>53</td></tr>
 </tbody></table></div></article>
 <article id="embedding"><a class="up" href="#kaart">↑ Overzicht</a><h3>vector.embedding</h3>
 <p>Eén vector per fragment en modelversie. Alleen vectoren van hetzelfde model en dezelfde dimensie vergelijken. De getallen zijn fictief en ingekort. Bij een nieuw model kunnen we de index opnieuw opbouwen.</p>
@@ -758,4 +1798,5 @@
 <p>Voor een volledig artikel moeten we later ook vastleggen welke bronnen elkaars tekst overnemen en welke beweringen uit verschillende bronnen over dezelfde gebeurtenis gaan. Anders tellen tien kopieën als tien onafhankelijke bevestigingen. Voorlopig tellen we binnen één lezing unieke beweringen en tonen we anekdotes apart.</p>
 <p>De oude experimenten blijven als referentie beschikbaar. Dit voorstel bevat geen migratie. De tabellen tonen de belangrijkste kolommen, met ingekorte hashes en vectoren. De typen en codes volgen de <a href="typenlijst.html">bestaande lijst</a>. De verhalen, namen, nummers en meetwaarden zijn verzonnen.</p></div>
 <footer><a href="#kaart">↑ Terug naar de tekening</a><a href="databases.html">Huidig schema →</a></footer>
-</main></body></html>
+</main><script src="datamodel.js"></script>
+</body></html>
