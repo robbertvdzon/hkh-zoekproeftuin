@@ -82,3 +82,35 @@ X-HKH: local
 ### Zoek in alle samenvattingen
 GET {{sample}}/api/extraction/sample/articles?q=plein
 X-HKH: local
+
+### Proef 25 · afzonderlijke database op 8598
+GET http://127.0.0.1:8598/api/trial/readings
+
+### Hele lokale selectie importeren
+POST http://127.0.0.1:8598/api/trial/sources/import
+X-HKH: local
+
+### Eén document uit de selectie
+POST http://127.0.0.1:8598/api/trial/sources/import/{{collectie}}/{{nummer}}
+X-HKH: local
+
+### Start of hervat de zeven lezers via het abonnement
+POST http://127.0.0.1:8598/api/trial/readings
+X-HKH: local
+
+### Pauze na de lopende documenten
+POST http://127.0.0.1:8598/api/trial/readings/pause
+X-HKH: local
+
+### Opnieuw afleiden
+POST http://127.0.0.1:8598/api/trial/graph/rebuild
+X-HKH: local
+
+### Teksten en beweringen
+GET http://127.0.0.1:8598/api/trial/readings/search?q=ADO
+
+### Bron met bewijs
+GET http://127.0.0.1:8598/api/trial/readings/document/1
+
+### Andere bronnen via de graph
+GET http://127.0.0.1:8598/api/trial/graph/related/1

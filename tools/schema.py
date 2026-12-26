@@ -10,7 +10,7 @@ OUT = Path("docs/schema")
 OWNERS = {"source", "archive", "extraction", "ontology"}
 
 
-def postgres(database):
+def postgres(database, trial=False):
     sql = """
     SELECT json_build_array(n.nspname, c.relname, c.relkind,
         (SELECT json_agg(json_build_array(a.attname, format_type(a.atttypid,a.atttypmod),
@@ -27,6 +27,10 @@ def postgres(database):
     WHERE n.nspname IN ('source','archive','extraction','ontology') AND c.relkind IN ('r','v')
     ORDER BY c.relname
     """
+    if trial:
+        sql = sql.replace("c.relname, c.relkind", "n.nspname||'_'||c.relname, c.relkind")
+        sql = sql.replace("t.relname,", "(SELECT nspname FROM pg_namespace WHERE oid=t.relnamespace)||'_'||t.relname,")
+        sql = sql.replace("'archive'", "'graph','summary'").replace("IN ('r','v')", "= 'r'")
     cmd = ["docker", "compose", "exec", "-T", "database", "psql", "-XAt",
            "-U", "proeftuin", "-d", database, "-v", "ON_ERROR_STOP=1", "-c", sql]
     rows = subprocess.check_output(cmd, text=True).splitlines()
@@ -34,6 +38,10 @@ def postgres(database):
     for row in rows:
         owner, name, kind, columns, keys, views = json.loads(row)
         result[name] = (owner, kind, columns, keys or [], views or [])
+    if trial:
+        if len(result) != 14 or "summary_run" not in result:
+            raise ValueError("Verwacht de 14 proeftabellen vanaf V5")
+        return result
     if {r[0] for r in result.values()} != OWNERS or "article_reading" not in result:
         raise ValueError("Gebruik een database met alle modules vanaf Flyway V20")
     return result
@@ -57,11 +65,15 @@ def snapshot():
     return tables
 
 
-def box(name, table):
+def box(name, table, trial=False):
     owner, kind, columns, keys, _ = table
     color = "#00675e" if kind == "r" else "#a04025"
+    title = name
+    if name.startswith(owner + "_") and trial:
+        title = name[len(owner)+1:]
+        color = {"graph":"#a03d25","summary":"#913660","extraction":"#314e85","ontology":"#785419"}.get(owner,color)
     label = "VIEW" if kind == "v" else owner
-    rows = [f'<TR><TD COLSPAN="3" BGCOLOR="{color}"><FONT COLOR="white"><B>{name}</B> - {label}</FONT></TD></TR>']
+    rows = [f'<TR><TD COLSPAN="3" BGCOLOR="{color}"><FONT COLOR="white"><B>{title}</B> - {label}</FONT></TD></TR>']
     for i, (field, datatype, required) in enumerate(columns, 1):
         flags = {key[0] for key in keys if i in key[1]}
         mark = " ".join(tag for key, tag in [("p","PK"), ("f","FK")] if key in flags)
@@ -80,9 +92,11 @@ def diagram(group, tables, names, views=False):
     links = []
     for name in sorted(names):
         table = tables[name]
-        lines.append(box(name, table))
+        lines.append(box(name, table, group.startswith("trial-")))
         for kind, fields, target, refs in table[3]:
             if kind != "f" or views:
+                continue
+            if group.startswith("trial-") and target not in names:
                 continue
             assert target in names
             left = ", ".join(table[2][i-1][0] for i in fields)
@@ -111,6 +125,14 @@ def diagram(group, tables, names, views=False):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    if sys.argv[1:2] == ["--trial"]:
+        pg = postgres(sys.argv[2], trial=True)
+        links = {}
+        for owner in sorted({table[0] for table in pg.values()}):
+            links["trial-" + owner] = diagram("trial-" + owner, pg, {key for key, table in pg.items() if table[0] == owner})
+        links["trial-all"] = diagram("trial-all", pg, set(pg))
+        (OUT / "trial.js").write_text("Object.assign(relaties, " + json.dumps(links, ensure_ascii=False, indent=2) + ")\n")
+        sys.exit(0)
     pg = postgres(sys.argv[1] if len(sys.argv)>1 else "proeftuin")
     sq = snapshot()
     groups = {}

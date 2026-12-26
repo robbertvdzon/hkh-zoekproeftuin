@@ -24,15 +24,21 @@
 </nav>
 <main>
 <div class="heading">
-<small>Spring Modulith · Flyway V20</small>
+<small>Spring Modulith · proef 25</small>
 <h1>Waar staan <em>de gegevens?</em></h1>
-<p><a href="datamodel.html">Voorstel voor het nieuwe datamodel · bekijk de tekening en voorbeeldrecords →</a></p>
-<p>De proeftuin gebruikt één PostgreSQL-database met vier actieve schema’s. SQLite levert de eerder gelezen bronnen aan. De graph bestaat uit views op het feitenarchief. De vectorindex moet nog worden gebouwd.</p>
+<p><a href="datamodel.html">Datamodel met fictieve records · bekijk de tekening en voorbeeldrecords →</a></p>
+<p>De lokale proef op poort 8598 gebruikt een aparte PostgreSQL-database met 14 tabellen in vijf schema’s. Kies het overzicht voor de verwijzingen tussen schema’s. Elk deeldiagram toont de interne sleutels. De vectorindex volgt later.</p>
 </div>
-<div class="tabs" aria-label="Kies een diagram">
+<h3 id="trial">Proef 25 · <a href="proef25.html">Bekijk de meting</a></h3>
+<div class="tabs" aria-label="Actuele schema’s">
+<a href="#trial-all">Alle tabellen</a><a href="#trial-source">Bronnen</a><a href="#trial-ontology">Typen</a><a href="#trial-summary">Samenvatting</a><a href="#trial-extraction">Feiten</a><a href="#trial-graph">Graph</a>
+</div>
+<details id="old"><summary>Eerder profiel · poort 8097</summary>
+<div class="tabs" aria-label="Eerdere schema’s">
 <a href="#archive">Feiten en bewijs</a><a href="#graph">Graph</a><a href="#source">Bronnen</a>
 <a href="#extraction">Extractie</a><a href="#ontology">Typen</a><a href="#sqlite">SQLite-invoer</a>
 </div>
+</details>
 <div id="schema">
 <h2></h2>
 <p id="info"></p>
@@ -45,5 +51,6 @@
 <footer><a href="code.html">Naar de module-interfaces</a><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/schema.py">Diagrammen genereren ↗</a></footer>
 </main>
 <script src="schema/links.js?v=20"></script>
-<script src="schema.js?v=20"></script>
+<script src="schema/trial.js"></script>
+<script src="schema.js?v=25"></script>
 </body></html>

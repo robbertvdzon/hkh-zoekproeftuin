@@ -24,134 +24,105 @@
 <main>
   <div class="heading">
     <small>Kotlin · Spring Modulith</small>
-    <h1>De code <em>in negen modules</em></h1>
+    <h1>De code <em>in tien modules</em></h1>
     <p>Een pijl wijst naar de module waarvan de aanroeper de interface of modeltypen gebruikt.
     Kies een blok voor de methoden, de verantwoordelijkheden en de Kotlin-code.</p>
     <a href="#processen">Import, extractie, graph en zoeken ↓</a><br>
     <a href="#ontwerp">Drie modelmodules en eigen databasebeheer per module ↓</a>
   </div>
   <figure>
-    <svg viewBox="0 0 1060 461" role="group" aria-labelledby="titel uitleg">
-      <title id="titel">Afhankelijkheden tussen de negen modules</title>
-      <desc id="uitleg">extraction gebruikt codex, openrouter, openai, source en ontology. graph gebruikt archive en ontology. inspection staat op zichzelf.</desc>
+    <svg viewBox="0 0 1014 459" role="group" aria-labelledby="titel">
+      <title id="titel">Toegestane moduleafhankelijkheden</title>
       <defs><marker id="punt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z"/></marker></defs>
-      <path class="pijl" d="M90 170 V126" marker-end="url(#punt)"/>
-      <path class="pijl" d="M155 170 V146 H500 V126" marker-end="url(#punt)"/>
-      <path class="pijl" d="M220 170 V156 H825 V126" marker-end="url(#punt)"/>
-      <path class="pijl" d="M180 286 V296 H845 V289" marker-end="url(#punt)"/>
-      <a href="#codex" transform="translate(20 12)">
-        <rect width="262" height="112" rx="9"/>
-        <text x="20" y="34" class="module">codex</text>
-        <text x="20" y="63">ChatGPT via CLI</text>
-        <text x="20" y="91" class="api">Codex</text>
+      <path class="pijl" d="M120 185V110" marker-end="url(#punt)"/>
+      <path class="pijl" d="M220 221H277" marker-end="url(#punt)"/>
+      <path class="pijl" d="M200 185L300 110" marker-end="url(#punt)"/>
+      <path class="pijl" d="M377 185V110" marker-end="url(#punt)"/>
+      <path class="pijl" d="M477 221H534" marker-end="url(#punt)"/>
+      <path class="pijl" d="M734 221H791" marker-end="url(#punt)"/>
+      <path class="pijl" d="M891 185V110" marker-end="url(#punt)"/>
+      <path class="pijl" d="M477 60H791" marker-end="url(#punt)"/>
+      <path class="pijl" d="M445 185V146H831V185" marker-end="url(#punt)"/>
+      <path class="pijl" d="M634 185V130H805V110" marker-end="url(#punt)"/>
+      <path class="pijl" d="M300 275L150 355" marker-end="url(#punt)"/>
+      <path class="pijl" d="M377 275V355" marker-end="url(#punt)"/>
+      <path class="pijl" d="M450 275L600 355" marker-end="url(#punt)"/>
+      <path class="pijl" d="M220 197L250 172V8H891V20" marker-end="url(#punt)"/>
+      <path class="pijl" d="M420 185V119H780V90H791" marker-end="url(#punt)"/>
+      <a href="#graph" transform="translate(20 185)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">graph</text>
+        <text x="12" y="64" class="api">TrialGraph</text>
       </a>
-      <a href="#openrouter" transform="translate(399 12)">
-        <rect width="262" height="112" rx="9"/>
-        <text x="20" y="34" class="module">openrouter</text>
-        <text x="20" y="63">Via OpenRouter</text>
-        <text x="20" y="91" class="api">OpenRouter</text>
+      <a href="#archive" transform="translate(20 20)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">archive</text>
+        <text x="12" y="64" class="api">FactArchive · eerdere proef</text>
       </a>
-      <a href="#openai" transform="translate(778 12)">
-        <rect width="262" height="112" rx="9"/>
-        <text x="20" y="34" class="module">openai</text>
-        <text x="20" y="63">Directe API en embeddings</text>
-        <text x="20" y="91" class="api">OpenAi</text>
+      <a href="#extraction" transform="translate(277 185)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">extraction</text>
+        <text x="12" y="64" class="api">TrialFacts</text>
       </a>
-      <path class="pijl" d="M282 228 H396" marker-end="url(#punt)"/>
-      <path class="pijl" d="M180 316 V306 H960 V289" marker-end="url(#punt)"/>
-      <path class="pijl" d="M282 374 H396" marker-end="url(#punt)"/>
-
-      <a href="#extraction" transform="translate(20 170)" aria-label="extraction · Feiten extraheren">
-        <rect width="262" height="116" rx="9"/>
-        <text x="20" y="34" class="module">extraction</text>
-        <text x="20" y="63">Feiten extraheren</text>
-        <text x="20" y="91" class="api">ClaimExtractor · Claims</text>
+      <a href="#ontology" transform="translate(277 20)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">ontology</text>
+        <text x="12" y="64" class="api">Ontology</text>
       </a>
-      <a href="#source" transform="translate(399 170)" aria-label="source · Archiefexports inlezen">
-        <rect width="262" height="116" rx="9"/>
-        <text x="20" y="34" class="module">source</text>
-        <text x="20" y="63">Archiefexports inlezen</text>
-        <text x="20" y="91" class="api">Archive · PublicSources</text>
+      <a href="#summary" transform="translate(534 185)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">summary</text>
+        <text x="12" y="64" class="api">Digests</text>
       </a>
-      <a href="#ontology" transform="translate(778 170)" aria-label="ontology · Typenlijst">
-        <rect width="262" height="116" rx="9"/>
-        <text x="20" y="34" class="module">ontology</text>
-        <text x="20" y="63">Typenlijst</text>
-        <text x="20" y="91" class="api">Ontology</text>
+      <a href="#source" transform="translate(791 185)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">source</text>
+        <text x="12" y="64" class="api">TrialSources</text>
       </a>
-      <a href="#graph" transform="translate(20 316)" aria-label="graph · Verbanden volgen">
-        <rect width="262" height="116" rx="9"/>
-        <text x="20" y="34" class="module">graph</text>
-        <text x="20" y="63">Verbanden volgen</text>
-        <text x="20" y="91" class="api">KnowledgeGraph</text>
+      <a href="#inspection" transform="translate(791 20)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">inspection</text>
+        <text x="12" y="64" class="api">DatabaseCatalog</text>
       </a>
-      <a href="#archive" transform="translate(399 316)" aria-label="archive · Feiten en bewijs">
-        <rect width="262" height="116" rx="9"/>
-        <text x="20" y="34" class="module">archive</text>
-        <text x="20" y="63">Feiten en bewijs</text>
-        <text x="20" y="91" class="api">FactArchive · DocumentIndex</text>
+      <a href="#codex" transform="translate(20 355)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">codex</text>
+        <text x="12" y="64" class="api">Codex</text>
       </a>
-      <a href="#inspection" transform="translate(778 316)" aria-label="inspection · Tabellen bekijken">
-        <rect width="262" height="116" rx="9"/>
-        <text x="20" y="34" class="module">inspection</text>
-        <text x="20" y="63">Tabellen bekijken</text>
-        <text x="20" y="91" class="api">DatabaseCatalog</text>
+      <a href="#openrouter" transform="translate(277 355)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">openrouter</text>
+        <text x="12" y="64" class="api">OpenRouter</text>
+      </a>
+      <a href="#openai" transform="translate(534 355)">
+        <rect width="200" height="90" rx="9"/>
+        <text x="12" y="36" class="module">openai</text>
+        <text x="12" y="64" class="api">OpenAi</text>
       </a>
     </svg>
-    <figcaption>Bovenaan staan de drie modelroutes. De middelste rij werkt met de zeven exports. De onderste rij toont de feitenviewer en de zelfstandige tabelcatalogus. De pijlen geven codeafhankelijkheden aan.</figcaption>
+    <figcaption>Toegestane afhankelijkheden in Spring Modulith. Proef 25 gebruikt Codex. De route via archive hoort bij het oude profiel. De vijf eigenaren bieden hun tabellen via inspection aan.</figcaption>
   </figure>
   <div id="processen">
     <small>Architectuur · gegevensstromen</small>
     <h2>Van bron naar zoekresultaat</h2>
-    <p>De pijlen volgen de gegevens. De eerste twee stappen horen bij de handmatige proef. De graph gebruikt voorlopig de eerdere lezingen uit SQLite.</p>
+    <p>De pijlen volgen de gegevens. In proef 25 start iedere stap via REST. De vijf schema’s staan in één aparte proefdatabase.</p>
     <div class="steps" aria-label="Kies een proces">
       <button type="button" aria-controls="stap1" aria-pressed="true">01 &nbsp;Bron importeren</button>
       <button type="button" aria-controls="stap2" aria-pressed="false">02 &nbsp;Feiten en samenvatting</button>
       <button type="button" aria-controls="stap3" aria-pressed="false">03 &nbsp;Graph opbouwen</button>
       <button type="button" aria-controls="stap4" aria-pressed="false">04 &nbsp;Zoeken en teruglezen</button>
     </div>
-    <figure id="stap1"><h3>POST /api/extraction/sample</h3>
-      <div class="lane">
-        <a href="#extraction"><small>REST · extraction</small><b>SampleController</b>Eén collectie en één nummer, inclusief voorloopnullen.</a>
-        <a href="#source"><small>Bestanden · source</small><b>ZcbsFiles</b>Hoofdexport + updates.txt en ocr/nummer.txt als dat er is.</a>
-        <a href="#source"><small>Module · source</small><b>ZcbsSources</b>Kies de laatste rij en vergelijk de hashes van metadata en OCR.</a>
-        <a href="databases.html#source"><small>PostgreSQL · source</small><b>zcbs_version</b>Kopregel, 35 velden, herkomst, OCR en controlesommen.</a>
-      </div>
-      <figcaption>Alleen op aanvraag. Identieke inhoud houdt dezelfde versie. Latere OCR maakt een nieuwe versie. Als eerder aanwezige OCR verdwijnt, stopt de import voor controle.</figcaption>
-    </figure>
-    <figure id="stap2"><h3>Na opslag van de bron</h3>
-      <div class="lane">
-        <a href="#source"><small>Module · source</small><b>publicArticle</b>Geef bij een openbaar artikel velden 5–8 en de volledige OCR door.</a>
-        <a href="#extraction"><small>Module · extraction</small><b>ArticleAnalysis</b>Lees typen uit ontology en controleer of er al een lezing is.</a>
-        <a href="#codex"><small>Module · codex</small><b>Codex.complete</b>Terra via ChatGPT. Eén samenvatting en maximaal drie voorstellen.</a>
-        <a href="databases.html#extraction"><small>PostgreSQL · extraction</small><b>article_reading</b>Bewaar na citaatcontrole de lezing met bronversie, model en tokens.</a>
-      </div>
-      <figcaption>Voor alle zeven collecties geeft LocalFacts ook veldwaarden en mogelijke jaarparen terug. Die lokale resultaten worden telkens berekend. De optionele modelstap leest alleen artikelen. Zonder OCR of bij uitval blijft de bron bewaard. Een samenvatting dient voor selectie. Controleer het bewijs in het origineel.</figcaption>
-    </figure>
-    <figure id="stap3"><h3>POST /api/archive/import</h3>
-      <div class="lane">
-        <a href="databases.html#sqlite"><small>SQLite · proef 18</small><b>Momentopname</b>Eerdere lezingen met documenten, vermeldingen, feiten en citaten.</a>
-        <a href="#archive"><small>Module · archive</small><b>FactArchive.sync</b>Lees de momentopname en controleer de verwijzingen en citaten.</a>
-        <a href="databases.html#archive"><small>PostgreSQL · archive</small><b>Basistabellen</b>archive_document · archive_entity · archive_fact · archive_evidence</a>
-        <a href="databases.html#archive"><small>Views · archive</small><b>Knopen en pijlen</b>archive_node en archive_edge volgen de opgeslagen feiten direct.</a>
-      </div>
-      <figcaption>De module graph leest via FactArchive. Er is geen aparte graphdatabase. De nieuwe artikelvoorstellen gaan nog niet naar deze tabellen. Eerst moeten we naamgenoten onderscheiden en de koppeling met bronversies controleren.</figcaption>
-    </figure>
-    <figure id="stap4"><h3>GET · vier ingangen</h3>
-      <div class="lane">
-        <a href="#source"><small>Bronnen · source</small><b>/api/sources/versions</b>Zoek in de nieuwste metadata en OCR van zcbs_version.</a>
-        <a href="#extraction"><small>Lezingen · extraction</small><b>/api/extraction/sample/articles</b>Zoek in samenvattingen uit article_reading, ook in eerdere versies.</a>
-        <a href="#archive"><small>Feiten · archive</small><b>/api/archive/facts</b>Zoek beweringen in archive_fact en lees het citaat in archive_evidence.</a>
-        <a href="#graph"><small>Module · graph</small><b>/api/graph/neighborhood</b>Volg vanuit een knoop de pijlen via archive. Ontleen typen aan ontology.</a>
-      </div>
-      <figcaption>Deze vier zoekroutes werken los van elkaar. Via /api/graph/nodes kies je een startpunt. /api/graph/related vindt verwante documenten. De combinatie met vectorzoeken en het schrijven van een artikel uit de geselecteerde bronnen volgen later.</figcaption>
-    </figure>
-    <p><a href="databases.html#source">Tabellen met sleutels en relaties →</a> &nbsp; <a href="index.html#proef-22">Resultaten van de importproef →</a></p>
+<figure id="stap1"><h3>POST /api/trial/sources/import</h3><div class="lane"><a href="#source"><small>source</small><b>TrialSourceController</b>Eén bron of de hele selectie.</a><a href="#source"><small>source</small><b>zcbs-proeftuin</b>Lees export, updates en beschikbare OCR.</a><a href="#source"><small>source</small><b>TrialDocumentRepository</b>Vergelijk metadata en OCR met de huidige versie.</a><a href="#source"><small>source</small><b>record en document</b>Bewaar identiteit, versie, kolommen en originele regel.</a></div><figcaption>Latere OCR krijgt een nieuwe versie. Ongewijzigde inhoud houdt dezelfde sleutel.</figcaption></figure>
+<figure id="stap2"><h3>POST /api/trial/readings</h3><div class="lane"><a href="#source"><small>source</small><b>TrialSources</b>Lees alle vrijgegeven velden en de hele OCR.</a><a href="#extraction"><small>extraction</small><b>DocumentReader</b>Voeg de typen van ontology toe en controleer de citaten na de lezing.</a><a href="#codex"><small>codex</small><b>Codex.complete</b>Eén document per opdracht via de ChatGPT-login.</a><a href="#summary"><small>summary</small><b>Digests</b>Sla beide teksten samen met de extractie in één transactie op.</a></div><figcaption>Zeven parallelle lezers. Per collectie verwerkt de app de documenten op volgorde. Bij uitval van Codex pauzeert de proef.</figcaption></figure>
+<figure id="stap3"><h3>POST /api/trial/graph/rebuild</h3><div class="lane"><a href="#extraction"><small>extraction</small><b>TrialFacts</b>Lever bruikbare beweringen uit de actuele lezingen.</a><a href="#graph"><small>graph</small><b>TrialProjection</b>Begin met afzonderlijke identiteiten.</a><a href="#graph"><small>graph</small><b>match</b>Bewaar beslissingen en zet naamgenoten klaar voor beoordeling.</a><a href="#graph"><small>graph</small><b>connection</b>Verbind twee deelnemers via de bewering.</a></div><figcaption>Controleer een voorgestelde koppeling in de graphviewer. De originele lokale entiteiten blijven bewaard.</figcaption></figure>
+<figure id="stap4"><h3>GET /api/trial/…</h3><div class="lane"><a href="#source"><small>source</small><b>sources</b>Doorzoek openbare velden en OCR.</a><a href="#extraction"><small>extraction</small><b>readings/search</b>Zoek in beweringen, anekdotes en deelnemers.</a><a href="#summary"><small>summary</small><b>Digests.search</b>Zoek ook in beide teksten van de gekozen lezing.</a><a href="#graph"><small>graph</small><b>graph</b>Kies een knoop en lees de onderliggende bronnen.</a></div><figcaption>De zoekactie is letterlijk en negeert hoofdletters. Lees voor een artikel altijd de bronnen zelf.</figcaption></figure>
   </div>
   <script src="processen.js"></script>
-  <p class="route"><strong>Wil je een feit volgen?</strong> Begin bij <a href="#archive">archive</a> voor de import en de vindplaats. Ga naar <a href="#graph">graph</a> om te zien hoe de viewer de bijbehorende pijlen vindt.</p>
+  <p class="route"><a href="proef25.html">Proef 25</a> · <a href="databases.html#trial">Actuele tabellen</a>. Hieronder staan ook de contracten van het eerdere profiel op poort 8097.</p>
+<section id="summary"><div><small>Module</small><h2>summary</h2><a href="#home">↑ Diagram</a></div><div><h3>Samenvattingen</h3>
+<p><code>Digests.save</code> bewaart de korte samenvatting en de ingekorte brontekst onder één eigen run. Een vorige lezing blijft bewaard. <code>find</code> haalt de gekozen teksten op voor één document. <code>search</code> zoekt in beide teksten van actuele documenten. Gebruik de treffers voor bronselectie.</p></div></section>
 <section id="archive"><div><small>Module</small><h2>archive</h2><a href="databases.html#archive">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Feiten en bewijs</h3>
-<p>Wie wil weten waar een bewering vandaan komt, begint hier. <code>archive</code> beheert de lokale kopie van bronnen, entiteiten, beweringen en bewijs in PostgreSQL. De archieflezers leveren hun resultaten vooraf aan in SQLite.</p>
+<p><strong>Proef 25.</strong> Deze module dient voor de eerdere SQLite-import en is buiten de verwerkingsroute van proef 25 gebleven.</p><h4>Eerder profiel</h4><p>Wie wil weten waar een bewering vandaan komt, begint hier. <code>archive</code> beheert de lokale kopie van bronnen, entiteiten, beweringen en bewijs in PostgreSQL. De archieflezers leveren hun resultaten vooraf aan in SQLite.</p>
 <h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/FactArchive.kt">FactArchive.kt ↗</a></h4>
 <dl>
 <dt><code>sync() → SyncResult</code> · <code>inventory() → Inventory</code></dt>
@@ -174,7 +145,7 @@
 </dl>
 </div></section>
 <section id="graph"><div><small>Module</small><h2>graph</h2><a href="databases.html#graph">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Verbanden volgen</h3>
-<p>Deze module beantwoordt de vraag welke verbindingen vanaf een gekozen knoop bereikbaar zijn. Elke verkenning blijft binnen één bron. Twee personen met dezelfde naam uit verschillende documenten blijven gescheiden.</p>
+<p><strong>Proef 25.</strong> TrialGraph bouwt de graph opnieuw op en verwerkt beslissingen over identiteiten. De tabel connection verwijst naar de oorspronkelijke claim.</p><h4>Eerder profiel</h4><p>Deze module beantwoordt de vraag welke verbindingen vanaf een gekozen knoop bereikbaar zijn. Elke verkenning blijft binnen één bron. Twee personen met dezelfde naam uit verschillende documenten blijven gescheiden.</p>
 <h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/KnowledgeGraph.kt">KnowledgeGraph.kt ↗</a></h4>
 <dl><dt><code>explore(document, focus, depth, direction) → Neighborhood?</code></dt>
 <dd>Geef de bronsleutel, de startknoop en een afstand van één tot drie stappen. Kies <code>in</code>, <code>out</code> of <code>both</code>. Je krijgt de startknoop, knopen en pijlen terug. Bij een onbekend startpunt is het resultaat <code>null</code>.</dd></dl>
@@ -182,7 +153,7 @@
 <p><code>GET /api/graph/nodes</code> zoekt via <code>archive</code> een startpunt. <code>GET /api/graph/neighborhood</code> verkent het netwerk. <code>GET /api/graph/related</code> vraagt leestips op via <code>DocumentIndex</code>. Klik je in de viewer op een pijl, dan haalt de browser via het feitnummer het bewijs bij <code>archive</code> op.</p>
 </div></section>
 <section id="source"><div><small>Module</small><h2>source</h2><a href="databases.html#source">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Archiefexports inlezen</h3>
-<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/ZcbsSources.kt">ZcbsSources</a> importeert via <code>importOne(collectie, nummer)</code> één actuele bron. <code>read(id)</code> leest een exacte versie en <code>search(query)</code> zoekt in de nieuwste versie per nummer. De <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/VersionRepository.kt">VersionRepository</a> vergrendelt de sleutel en voegt alleen gewijzigde inhoud toe.</p>
+<p><strong>Proef 25.</strong> TrialSources levert de actuele documentnummers, leest één versie en zoekt per pagina van 100. De proef bewaart alle oorspronkelijke velden lokaal.</p><h4>Eerder profiel</h4><p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/ZcbsSources.kt">ZcbsSources</a> importeert via <code>importOne(collectie, nummer)</code> één actuele bron. <code>read(id)</code> leest een exacte versie en <code>search(query)</code> zoekt in de nieuwste versie per nummer. De <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/VersionRepository.kt">VersionRepository</a> vergrendelt de sleutel en voegt alleen gewijzigde inhoud toe.</p>
 <p>De oude route blijft los beschikbaar. Hier worden de zeven tekstexports gelezen. <code>source</code> bewaart de originele rijen in <code>source_record</code> en levert andere modules een selectie van de velden. De gelijknamige interface <code>Archive</code> hoort bij deze exportbestanden. Voor de resultaten van de archieflezers gebruik je <code>FactArchive</code> in <a href="#archive">archive</a>.</p>
 <h4>Publieke interfaces · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/Archive.kt">Archive.kt ↗</a> en <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/PublicSources.kt">PublicSources.kt ↗</a></h4>
 <dl>
@@ -198,7 +169,7 @@
 </dl>
 </div></section>
 <section id="extraction"><div><small>Module</small><h2>extraction</h2><a href="databases.html#extraction">Schema ↗</a><br><a href="#home">↑ Diagram</a></div><div><h3>Feiten extraheren</h3>
-<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/api/SampleController.kt">SampleController</a> start de handmatige import. <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/ArticleReadings.kt">ArticleReadings</a> biedt <code>read(version)</code> en <code>search(query)</code>. <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/ArticleAnalysis.kt">ArticleAnalysis</a> controleert nieuwe voorstellen tegen de oorspronkelijke velden. Een vindbaar citaat garandeert geen juiste interpretatie.</p>
+<p><strong>Proef 25.</strong> TrialFacts.search zoekt in de gekozen lezingen. graphInput selecteert getypeerde, stellig geformuleerde beweringen met hoge modelzekerheid en herleidbaar bewijs.</p><h4>Eerder profiel</h4><p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/api/SampleController.kt">SampleController</a> start de handmatige import. <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/ArticleReadings.kt">ArticleReadings</a> biedt <code>read(version)</code> en <code>search(query)</code>. <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/ArticleAnalysis.kt">ArticleAnalysis</a> controleert nieuwe voorstellen tegen de oorspronkelijke velden. Een vindbaar citaat garandeert geen juiste interpretatie.</p>
 <p>De eerdere extractieproeven gebruiken <code>source</code> om bronrecords te lezen. Met <code>Claims.search(ClaimQuery)</code> lees je beweringen met hun bewijs. <code>ClaimExtractor</code> leest datums uit bidprentjes. De module heeft daarnaast eigen REST-routes voor import, lokale modelproeven en het doorzoeken van beweringen.</p>
 <h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/ClaimExtractor.kt">ClaimExtractor.kt ↗</a></h4>
 <dl><dt><code>extractDates(record) → List&lt;Claim&gt;</code></dt>

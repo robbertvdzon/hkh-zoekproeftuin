@@ -2,13 +2,45 @@
 
 [Onderzoeksverslag](https://robbertvdzon.github.io/hkh-zoekproeftuin/) · [Experimenten](https://robbertvdzon.github.io/hkh-zoekproeftuin/#experimenten)
 
+## Proef 25 op poort 8598
+
+Gebruik een aparte, lege database naast het eerdere profiel. Laat de originele exports in
+`zcbs-archief/<collectie>/<collectie>.txt` staan, samen met eventuele `updates.txt`
+en `ocr/<nummer>.txt`. Beide archiefmappen zijn lokaal en uitgesloten van Git.
+
+```sh
+docker compose up -d database
+# Alleen bij de eerste installatie
+docker compose exec -T database createdb -U proeftuin hkh_trial25
+python3 tools/select_trial.py 7
+codex login status
+mvn spring-boot:run -Dspring-boot.run.profiles=trial
+```
+
+Open [de proeftuin](http://127.0.0.1:8598/proeftuin.html). Importeer, start de lezing met
+ChatGPT-login en bouw na afloop de graph. Alles gaat via [REST](proeftuin.http).
+Er is geen planning of betaalde terugvalroute. Bij pauzeren maken lopende lezers hun
+document af. Hervatten slaat geslaagde lezingen met dezelfde promptversie over.
+Nieuwe metadata of latere OCR geeft een nieuwe versie. Genereer de selectie opnieuw
+na een wijziging in de oorspronkelijke bestanden. Vergroot na controle van de kwaliteit
+van 7 naar 250, 750 of 2500. Het lokale manifest behoudt de eerdere selectie.
+
+Bekijk [bronnen](http://127.0.0.1:8598/lezingen.html), [tabellen](http://127.0.0.1:8598/tabellen.html)
+en [verbanden](http://127.0.0.1:8598/graph25.html). De graph is een momentopname.
+Controleer kandidaten voor samenvoeging. Vindbare citaten bewijzen op zichzelf geen
+historische juistheid. De database bevat ook ruwe lokale velden. Deel de viewer niet.
+Genereer de schema’s met `python3 tools/schema.py --trial hkh_trial25` met
+`@viz-js/viz` op het Node-zoekpad. Zie [proef 25](docs/proef25.html).
+
+## Eerder profiel op poort 8097
+
 We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De Spring Modulith-app bevat bronimport, extractie, ontologiebeheer, database-inspectie, feitimport en een graphviewer. [DatabaseCatalog](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
 
 De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/#module-3) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De oorspronkelijke graph blijft apart. De nieuwe app koppelt nog geen personen tussen bronnen.
 
 ## Modules en databases
 
-[Zoeken op de huidige site en in de POC](docs/zoeken.html) · [Negen modules](docs/code.html) · [Databaseschema’s](docs/databases.html)
+[Zoeken op de huidige site en in de POC](docs/zoeken.html) · [Tien modules](docs/code.html) · [Databaseschema’s](docs/databases.html)
 
 Flyway V14–V17 verplaatst de bestaande tabellen en views naar vier eigen schema’s.
 Stop oude applicatieversies op dezelfde database vóór de eerste start. Die versies
