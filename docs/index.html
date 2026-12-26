@@ -5,20 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>HKH-zoekproeftuin · Robbert van der Zon</title>
-  <link rel="stylesheet" href="stijl.css?v=3">
+  <link rel="stylesheet" href="stijl.css?v=6">
 </head>
 <body id="home">
 <header>
   <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
   <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
 </header>
-<nav aria-label="Onderzoeksverslag">
-  <a href="#home">Home</a>
-  <a href="#module-3">Module 3</a>
-  <a href="#brondata">Brondata</a>
-  <a href="#knowledge-graph">Knowledge graph</a>
-  <a href="#experimenten">Experimenten</a>
-  <a href="#architectuur">Architectuur</a>
+<nav aria-label="Hoofdnavigatie">
+  <span aria-current="page">Home</span>
+  <a href="collecties.html">Collecties</a>
+  <a href="startvoorstel.html">Startlijst</a>
+  <a href="code.html">Code</a>
 </nav>
 <main>
   <div class="intro">
@@ -329,8 +327,8 @@
     <small>05 / Architectuur</small>
     <div>
       <h2>Hoe volg je een query?</h2>
-      <p><a href="proef20.html">Proef 20 · Vergelijk zoeken in feiten en zoeken via knopen.</a></p>
-      <p>De Kotlin-app heeft zes Spring Modulith-modules. In <a href="proef19.html">proef 19</a> leest <code>archive</code> feiten en bewijs in en volgt <code>graph</code> verbindingen binnen een bron. <code>source</code> leest de exports, <code>extraction</code> bewaart de beweringen, <code>ontology</code> beheert de typen en het bewijs per bron en <code>inspection</code> toont de databasecatalogus. Het publieke contract beschrijft welke tabellen je terugkrijgt, in welke volgorde en wat er bij een databasefout gebeurt.</p>
+      <p><a href="code.html">Bekijk de zes modules en hun interfaces →</a></p>
+      <p>Zo volg je een aanvraag voor de tabelcatalogus door de app.</p>
       <ol>
         <li>Vraag lokaal <code>GET /api/inspection/tables</code> op. De app geeft de aanvraag een uniek nummer.</li>
         <li><code>DatabaseCatalog.listTables()</code> leest via Spring JDBC de tabelnamen uit PostgreSQL. Je ziet onder meer <code>source_record</code>, <code>extraction_run</code> en <code>claim</code>.</li>
@@ -343,6 +341,6 @@
   </section>
 </main>
 <footer>Robbert van der Zon · HKH-zoekproeftuin <a href="#home">Naar boven ↑</a></footer>
-<script src="vergelijk.js?v=2"></script>
+<script src="vergelijk.js?v=3"></script>
 </body>
 </html>

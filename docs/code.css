@@ -1,0 +1,20 @@
+.heading {max-width:850px;margin:2.2rem 0 1.5rem}
+h1 {font-size:3.3rem}
+figure {margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffdf8}
+svg {width:100%;display:block}
+rect {fill:#f1f6ef;stroke:#96b6aa}
+svg a:hover rect,svg a:focus rect {fill:#e2eee7;stroke:var(--rust);stroke-width:2}
+text {fill:var(--ink);font:16px system-ui}
+.module {fill:var(--teal);font:bold 22px ui-monospace,monospace}
+.api {fill:#536760;font:14px ui-monospace,monospace}
+.pijl {stroke:var(--rust);stroke-width:2.5;fill:none}
+marker path {fill:var(--rust)}
+figcaption {font-size:.85rem;padding:10px 20px 15px;font-weight:450}
+.route {margin:1.5rem 0 2.4rem}
+section:target h2 {color:var(--rust)}
+section h2 {font:600 1.6rem ui-monospace,monospace;margin:.25rem 0 1rem}
+section h3 {font:normal 1.9rem Georgia;margin:0}
+section a {font-size:.9rem}
+dt {color:var(--teal);font-weight:600;margin-top:.85rem}
+dd {margin:.3rem 0 .7rem}
+dl {border-left:3px solid var(--line);padding-left:1rem}

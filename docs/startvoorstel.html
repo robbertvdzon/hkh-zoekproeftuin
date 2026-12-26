@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <title>Voorstel voor de startlijst · HKH</title>
-  <link rel="stylesheet" href="stijl.css?v=4">
+  <link rel="stylesheet" href="stijl.css?v=6">
   <style>
     main {margin:2rem auto 5rem}
     h1 {font-size:3.1rem}
-    nav a {padding:.35rem .8rem;border-radius:4px}
-    nav a[aria-current] {background:var(--teal);color:white;text-decoration:none}
+    .keuze {display:flex;gap:1em;margin:1.2rem 0}
+    .keuze a {padding:.35rem .8rem;border-radius:4px}
+    .keuze a[aria-current] {background:var(--teal);color:white;text-decoration:none}
     th,td {text-align:left;vertical-align:top;padding:.65rem}
     th:first-child {width:27%}
     tbody tr:nth-child(odd) {background:#fffdf8}
@@ -19,13 +20,19 @@
 </head>
 <body>
 <header><a href="./#startvoorstel">← HKH-zoekproeftuin</a></header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <span aria-current="page">Startlijst</span>
+  <a href="code.html">Code</a>
+</nav>
 <main>
   <h1>Voorstel voor de <em>startlijst</em></h1>
-  <nav aria-label="Startlijst">
+  <div class="keuze" role="group" aria-label="Startlijst">
     <a href="#entiteiten">Entiteiten</a>
     <a href="#gebeurtenissen">Gebeurtenissen</a>
     <a href="#relaties">Relaties</a>
-  </nav>
+  </div>
   <table>
     <thead><tr><th>Type</th><th>Omschrijving en zoektermen</th></tr></thead>
     <tbody></tbody>
@@ -35,6 +42,6 @@
 <script src="gebeurtenissen.js"></script>
 <script src="relaties.js"></script>
 <script src="keuzes.js?v=2"></script>
-<script src="startvoorstel.js?v=2"></script>
+<script src="startvoorstel.js?v=3"></script>
 </body>
 </html>

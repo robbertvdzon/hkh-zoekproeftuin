@@ -28,7 +28,7 @@ function renderRow(type, kind) {
 
 function render() {
     const kind = tabs.get(location.hash) || 'E'
-    document.querySelectorAll('nav a').forEach(link => {
+    document.querySelectorAll('.keuze a').forEach(link => {
         if (tabs.get(link.hash) === kind) link.setAttribute('aria-current', 'page')
         else link.removeAttribute('aria-current')
     })

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Code · HKH-zoekproeftuin</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="code.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="startvoorstel.html">Startlijst</a>
+  <span aria-current="page">Code</span>
+</nav>
+<main>
+  <div class="heading">
+    <small>Kotlin · Spring Modulith</small>
+    <h1>De code <em>in zes modules</em></h1>
+    <p>Een pijl wijst naar de module waarvan de aanroeper de interface of modeltypen gebruikt.
+    Kies een blok voor de methoden, de verantwoordelijkheden en de Kotlin-code.</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 1060 310" role="group" aria-labelledby="titel uitleg">
+      <title id="titel">Afhankelijkheden tussen de zes modules</title>
+      <desc id="uitleg">extraction en ontology gebruiken source. graph gebruikt archive. inspection staat op zichzelf.</desc>
+      <defs><marker id="punt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z"/></marker></defs>
+      <path class="pijl" d="M282 82 H396" marker-end="url(#punt)"/>
+      <path class="pijl" d="M778 82 H664" marker-end="url(#punt)"/>
+      <path class="pijl" d="M282 228 H396" marker-end="url(#punt)"/>
+
+      <a href="#extraction" transform="translate(20 24)" aria-label="extraction · Datums uit bidprentjes">
+        <rect width="262" height="116" rx="9"/>
+        <text x="20" y="34" class="module">extraction</text>
+        <text x="20" y="63">Datums uit bidprentjes</text>
+        <text x="20" y="91" class="api">ClaimExtractor</text>
+      </a>
+      <a href="#source" transform="translate(399 24)" aria-label="source · Archiefexports inlezen">
+        <rect width="262" height="116" rx="9"/>
+        <text x="20" y="34" class="module">source</text>
+        <text x="20" y="63">Archiefexports inlezen</text>
+        <text x="20" y="91" class="api">Archive · PublicSources</text>
+      </a>
+      <a href="#ontology" transform="translate(778 24)" aria-label="ontology · Typen en voorstellen">
+        <rect width="262" height="116" rx="9"/>
+        <text x="20" y="34" class="module">ontology</text>
+        <text x="20" y="63">Typen en voorstellen</text>
+        <text x="20" y="91" class="api">Ontology</text>
+      </a>
+      <a href="#graph" transform="translate(20 170)" aria-label="graph · Verbanden volgen">
+        <rect width="262" height="116" rx="9"/>
+        <text x="20" y="34" class="module">graph</text>
+        <text x="20" y="63">Verbanden volgen</text>
+        <text x="20" y="91" class="api">KnowledgeGraph</text>
+      </a>
+      <a href="#archive" transform="translate(399 170)" aria-label="archive · Feiten en bewijs">
+        <rect width="262" height="116" rx="9"/>
+        <text x="20" y="34" class="module">archive</text>
+        <text x="20" y="63">Feiten en bewijs</text>
+        <text x="20" y="91" class="api">FactArchive</text>
+      </a>
+      <a href="#inspection" transform="translate(778 170)" aria-label="inspection · Tabellen bekijken">
+        <rect width="262" height="116" rx="9"/>
+        <text x="20" y="34" class="module">inspection</text>
+        <text x="20" y="63">Tabellen bekijken</text>
+        <text x="20" y="91" class="api">DatabaseCatalog</text>
+      </a>
+    </svg>
+    <figcaption>De bovenste rij werkt met de zeven exports. De onderste rij toont de feitenviewer en de zelfstandige tabelcatalogus. De pijlen geven codeafhankelijkheden aan.</figcaption>
+  </figure>
+  <p class="route"><strong>Wil je een feit volgen?</strong> Begin bij <a href="#archive">archive</a> voor de import en de vindplaats. Ga naar <a href="#graph">graph</a> om te zien hoe de viewer de bijbehorende pijlen vindt.</p>
+<section id="archive"><div><small>Module</small><h2>archive</h2><a href="#home">↑ Diagram</a></div><div><h3>Feiten en bewijs</h3>
+<p>Wie wil weten waar een bewering vandaan komt, begint hier. <code>archive</code> beheert de lokale kopie van bronnen, entiteiten, beweringen en bewijs in PostgreSQL. De archieflezers leveren hun resultaten vooraf aan in SQLite.</p>
+<h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/FactArchive.kt">FactArchive.kt ↗</a></h4>
+<dl>
+<dt><code>sync() → SyncResult</code> · <code>inventory() → Inventory</code></dt>
+<dd>Importeer nieuwe of gewijzigde lezingen en krijg de aantallen terug. Met <code>inventory()</code> lees je alleen de huidige tellingen.</dd>
+<dt><code>search(query) → List&lt;Fact&gt;</code></dt>
+<dd>Zoek een letterlijke deeltekst in onder meer namen, relaties en citaten. Filter op collectie, zekerheid of relatie. De volgorde volgt de bron en het feitnummer.</dd>
+<dt><code>document(id)</code> · <code>evidence(document, owner)</code></dt>
+<dd>Lees de volledige beschikbare bron of de passages bij één feit of vermelding. Een onbekende bron levert <code>null</code> op, ontbrekend bewijs een lege lijst.</dd>
+<dt><code>nodes(query)</code> · <code>vertices(document)</code> · <code>edges(document)</code></dt>
+<dd>Zoek startknopen in alle bronnen of lees alle knopen en gerichte verbindingen van één bron.</dd>
+</dl>
+<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/internal/ArchiveImporter.kt">ArchiveImporter.kt ↗</a> leest één momentopname en controleert elk citaat op de opgeslagen tekstpositie. Per groep van maximaal 40 bronnen schrijft de app alle wijzigingen in één transactie. Twee PostgreSQL-views geven de knopen en pijlen direct weer.</p>
+<p>De viewer gebruikt <code>POST /api/archive/import</code> en <code>GET /api/archive/facts</code>. De leesqueries staan achter <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/internal/ArchiveRepository.kt">ArchiveRepository.kt ↗</a>.</p>
+</div></section>
+<section id="graph"><div><small>Module</small><h2>graph</h2><a href="#home">↑ Diagram</a></div><div><h3>Verbanden volgen</h3>
+<p>Deze module beantwoordt de vraag welke verbindingen vanaf een gekozen knoop bereikbaar zijn. Elke verkenning blijft binnen één bron. Twee personen met dezelfde naam uit verschillende documenten blijven gescheiden.</p>
+<h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/KnowledgeGraph.kt">KnowledgeGraph.kt ↗</a></h4>
+<dl><dt><code>explore(document, focus, depth, direction) → Neighborhood?</code></dt>
+<dd>Geef de bronsleutel, de startknoop en een afstand van één tot drie stappen. Kies <code>in</code>, <code>out</code> of <code>both</code>. Je krijgt de startknoop, knopen en pijlen terug. Bij een onbekend startpunt is het resultaat <code>null</code>.</dd></dl>
+<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/internal/SourceGraph.kt">SourceGraph.kt ↗</a> vraagt via <code>FactArchive</code> de knopen en relaties op. Eerst komen de directe buren aan bod, daarna de volgende laag. Een bezochte knoop wordt niet opnieuw uitgebreid. Afzonderlijke feiten met dezelfde begin- en eindknoop blijven behouden.</p>
+<p><code>GET /api/graph/nodes</code> zoekt via <code>archive</code> een startpunt. <code>GET /api/graph/neighborhood</code> verkent het netwerk. Klik je in de viewer op een pijl, dan haalt de browser via het feitnummer het bewijs bij <code>archive</code> op.</p>
+</div></section>
+<section id="source"><div><small>Module</small><h2>source</h2><a href="#home">↑ Diagram</a></div><div><h3>Archiefexports inlezen</h3>
+<p>Hier worden de zeven tekstexports gelezen. <code>source</code> bewaart de originele rijen in <code>source_record</code> en levert andere modules een selectie van de velden. De gelijknamige interface <code>Archive</code> hoort bij deze exportbestanden. Voor de resultaten van de archieflezers gebruik je <code>FactArchive</code> in <a href="#archive">archive</a>.</p>
+<h4>Publieke interfaces · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/Archive.kt">Archive.kt ↗</a> en <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/PublicSources.kt">PublicSources.kt ↗</a></h4>
+<dl>
+<dt><code>Archive.importDirectory(directory)</code></dt>
+<dd>Bewaar alle rijen en geef de beschreven records in bestandsvolgorde terug. <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/TsvArchive.kt">TsvArchive.kt ↗</a> controleert de kolomkoppen en nummers. Een afwijkende export breekt de transactie af.</dd>
+<dt><code>Archive.articleSample()</code></dt>
+<dd>Lees de eerste twaalf geschikte artikelen voor de lokale proef met beschrijvingen van 180 tot 1.300 tekens.</dd>
+<dt><code>PublicSources.titles(ids)</code> · <code>eligibleIds(excluded)</code></dt>
+<dd>Zoek titels op voor de bewijsweergave of selecteer per collectie geschikte bronsleutels met uitsluiting van eerder gebruikte bronnen.</dd>
+<dt><code>PublicSources.findPublicText(id, separateFields)</code></dt>
+<dd><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/PublicSourceReader.kt">PublicSourceReader.kt ↗</a> levert de toegestane broninhoud uit PostgreSQL of <code>null</code> als de bron ongeschikt is. Vaste velden kunnen apart blijven. Aanvullende lokale velden zijn alleen voor de lokale regels.</dd>
+</dl>
+</div></section>
+<section id="extraction"><div><small>Module</small><h2>extraction</h2><a href="#home">↑ Diagram</a></div><div><h3>Datums uit bidprentjes</h3>
+<p>De eerdere extractieproeven gebruiken <code>source</code> om bronrecords te lezen. De publieke interface richt zich op de datums van bidprentjes. De module heeft daarnaast eigen REST-routes voor import, lokale modelproeven en het doorzoeken van beweringen.</p>
+<h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/ClaimExtractor.kt">ClaimExtractor.kt ↗</a></h4>
+<dl><dt><code>extractDates(record) → List&lt;Claim&gt;</code></dt>
+<dd>Geef één <code>SourceRecord</code> mee. Je krijgt eerst de geboortedatum en daarna de overlijdensdatum, voor zover aanwezig. Bij andere collecties blijft de lijst leeg.</dd></dl>
+<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/MemorialDates.kt">MemorialDates.kt ↗</a> zet herkenbare datums om naar ISO-formaat. Bij twijfel blijft de oorspronkelijke tekst staan met de status <code>REVIEW</code>. Deze functie doet geen netwerk- of databaseaanroepen.</p>
+<p>Bij <code>POST /api/extraction/import</code> laat <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/ImportCommand.kt">ImportCommand.kt ↗</a> de export inlezen, roept de datumextractie aan en bewaart de uitkomst via de opslaglaag. <code>POST /api/claims/search</code> doorzoekt die eerdere proeven.</p>
+</div></section>
+<section id="ontology"><div><small>Module</small><h2>ontology</h2><a href="#home">↑ Diagram</a></div><div><h3>Typen en voorstellen</h3>
+<p>Deze module onderzoekt welke typen entiteiten, gebeurtenissen en relaties in de collecties voorkomen. De module leest bronnen via <code>PublicSources</code> en beheert zelf de wachtrij, typevoorstellen en controlebesluiten.</p>
+<h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/Ontology.kt">Ontology.kt ↗</a></h4>
+<dl><dt><code>progress() → OntologyProgress</code></dt>
+<dd>Lees de voortgang van de ingestelde proef zonder een model aan te roepen.</dd>
+<dt><code>setRunning(running) → Boolean</code></dt>
+<dd>Pauzeer na de lopende aanvraag of hervat de proef. De methode geeft <code>false</code> terug als de overgang niet mogelijk is. Hervatten vereist een goedgekeurde lijst, budget en een beschikbare API-sleutel.</dd></dl>
+<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/QueuePreparation.kt">QueuePreparation.kt ↗</a> bereidt de selectie voor. <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/internal/Workflow.kt">Workflow.kt ↗</a> reserveert eerst de volgende stap in de database. De modelaanroep gebeurt buiten die transactie. Daarna verwerkt de module de uitkomst en het verbruik.</p>
+<p><code>GET /api/ontology</code> toont de stand. <code>POST /api/ontology/control</code> bedient deze typenproef. De afzonderlijke archieflezers uit proef 18 draaien buiten deze workflow.</p>
+</div></section>
+<section id="inspection"><div><small>Module</small><h2>inspection</h2><a href="#home">↑ Diagram</a></div><div><h3>Tabellen bekijken</h3>
+<p>Welke tabellen zijn in de lokale database zichtbaar? Deze module kan dat zelfstandig beantwoorden via de PostgreSQL-catalogus. Hij hoeft geen andere module aan te roepen.</p>
+<h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt">DatabaseCatalog.kt ↗</a></h4>
+<dl><dt><code>listTables() → List&lt;DatabaseTable&gt;</code></dt>
+<dd>Geef per gewone tabel één regel terug, gesorteerd op schema en tabelnaam. Flyway telt mee. Systeemtabellen en views vallen buiten de lijst. Een databasefout wordt doorgegeven aan de aanroeper.</dd></dl>
+<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/PostgresDatabaseCatalog.kt">PostgresDatabaseCatalog.kt ↗</a> leest voor <code>GET /api/inspection/tables</code> uitsluitend de structuur. De twee graphviews vind je daarom in de migratie en niet in deze lijst.</p>
+<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt">QueryTraceFilter.kt ↗</a> geeft iedere HTTP-aanvraag een eigen <code>X-Query-Id</code>. Zoek dat nummer in het lokale log om ook voor andere modules de stappen, status en duur terug te vinden.</p>
+</div></section>
+</main>
+<footer><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/test/kotlin/nl/vdzon/hkh/zoekproeftuin/ModulithArchitectureTest.kt">Architectuurtest ↗</a><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/proeftuin.http">REST-voorbeelden ↗</a></footer>
+</body></html>

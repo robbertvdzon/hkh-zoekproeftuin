@@ -79,3 +79,4 @@ table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-n
 td, th { text-align: right; padding: .5em .15em; border-top: 1px solid var(--line) }
 td:first-child, th:first-child { text-align: left }
 article figure { padding: .8rem 0; margin: 1rem 0 }
+nav span[aria-current="page"] { color: var(--rust); text-decoration: underline; text-underline-offset: .22em }
