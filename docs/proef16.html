@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hoe vaak voegt Terra onnodig een type toe? · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main {max-width:1020px;margin:2.5rem auto 5rem}
+    h1 {font-size:3rem}
+    h2 {font-size:1.9rem}
+    p {max-width:820px}
+    button,input {font:inherit;padding:.5rem .7rem;border:1px solid var(--teal);color:var(--teal);background:transparent}
+    button {cursor:pointer}
+    button[aria-pressed=true] {color:white;background:var(--teal)}
+    #filters {display:flex;gap:1rem;align-items:end;margin:1rem 0}
+    input {display:block;width:100%;margin-top:.35rem;box-sizing:border-box}
+    label {flex:1}
+    th,td {padding:.6rem;vertical-align:top}
+    tr>:first-child,#proposals tr>:nth-child(2),#proposals tr>:nth-child(3) {text-align:left}
+    #proposals th:first-child {width:23%}
+    #proposals th:nth-child(2) {width:16%}
+    tbody tr:nth-child(odd) {background:#fffdf8}
+    #summary,#verdict {color:var(--teal);font-weight:bold}
+    #round {margin:1rem 0}
+  </style>
+  <script defer src="uitkomst16.js"></script>
+  <script defer src="proef16.js"></script>
+</head>
+<body>
+<header><a href="index.html">HKH-zoekproeftuin</a><a href="index.html#proef-16">Onderzoekslogboek ↗</a></header>
+<main>
+  <small>Proef 16 · 26 december 2026 · Entiteittypen</small>
+  <h1>Hoe vaak stelt Terra een overbodig type voor?</h1>
+  <p>Terra kreeg steeds <a href="proef15.html">dezelfde 580 typen met zoektermen</a>. Een nieuw type moet een herkenbaar ding, een plek, persoon of organisatie aanduiden waarover je een eigen historische vraag kunt stellen. Ook een zeldzaam type kan dus zinvol zijn.</p>
+  <div id="round" aria-label="Kies een groep bronnen"></div>
+  <p class="lead" id="verdict"></p>
+  <p id="breakdown"></p>
+  <p id="aliases"></p>
+  <h2>Waar komen de voorstellen vandaan?</h2>
+  <table>
+    <thead><tr><th>Collectie</th><th>Bronnen</th><th>Bestaand type</th><th>Nieuw voorstel</th><th>Overbodig</th><th>Zoekterm</th><th id="check">Verwacht type</th></tr></thead>
+    <tbody id="groups"></tbody>
+  </table>
+  <p>Elke kolom telt unieke bronnen. Eén bron kan een bestaand type, een bruikbaar voorstel én een overbodig voorstel opleveren. De kolommen overlappen dus. De laatste kolom van de steekproef laat zien hoe vaak Terra een gekozen herkenningspunt in tien bronnen terugvond.</p>
+  <h2>Welke namen verdienen een eigen type?</h2>
+  <p>Mijn beoordeling staat per naam bij de voorstellen. De startlijst blijft ongewijzigd tot we de keuzes samen hebben bekeken.</p>
+  <div id="filters">
+    <label>Beoordeling<select id="status">
+      <option value="all">Alle voorstellen</option><option value="bad">Overbodig</option>
+      <option value="K">Kandidaat</option><option value="T">Bespreken</option>
+    </select></label>
+    <label>Zoek in naam en beoordeling<input id="query" type="search" placeholder="Bijvoorbeeld toren"></label>
+  </div>
+  <p id="summary" aria-live="polite"></p>
+  <table id="proposals">
+    <thead><tr><th>Voorstel</th><th>Beoordeling</th><th>Waarom?</th><th>Bronnen</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+  <h2>Wat mist Terra?</h2>
+  <p id="anchors"></p>
+  <p>Voor dezelfde 70 bronnen controleerde ik ook één door loting gekozen toekenning per bron. Bij 67 vond ik steun in de tekst of metadata. Bij één is onzeker of een religieuze gemeenschap als kloosterorde telt. Bij twee objecten gaf Terra geen bestaand type terug. Deze controle zegt niets over de overige toekenningen per bron.</p>
+  <p>De controle was klein en deels achteraf. Een algemeen type als Plaats kan kloppen terwijl de weg op de foto ontbreekt. We weten dus nog niet hoeveel van alle entiteiten Terra vindt. Bij de volgende stap zou ik vooral de gemiste typen onderzoeken.</p>
+  <h2>Hoe hebben we geteld?</h2>
+  <p>De steekproef omvat 420 documentteksten met samen 2.912.352 tekens. Ze bevat 140 bronnen per collectie en 20 extra uit de beeldbank. De volgorde is reproduceerbaar geloot op collectienaam en bronnummer. We selecteerden beschrijvingen met inhoud en voor artikelen, archief en transcripties minstens 100 tekens documenttekst. Bekende probleemgevallen bleven zoveel mogelijk buiten de steekproef. Deze collecties hielpen eerder al de lijst samen te stellen.</p>
+  <p id="follow"></p>
+  <p>Terra las in groepen van maximaal 100 bronnen alle beschikbare openbare metadata en de beschikbare tekst, ook als een artikel over meerdere stukken doorliep. Scans en afbeeldingen zijn niet visueel beoordeeld. Bij 259 pdf’s ontbreekt tekst en sommige teksten zijn onvolledig of bevatten OCR-fouten. Zie de <a href="proef14.html#dekking">dekking per collectie</a>.</p>
+  <p>We controleren de bronverwijzingen en tellen een voorgestelde naam per bron eenmaal, ongeacht hoofdletters. Verschillende spellingen kunnen nog apart staan. Voor de beoordeling kijk ik naar de betekenis en naar het dichtstbijzijnde bestaande type. Een variant, dubbeling of ongeschikt begrip telt als overbodig. Twijfelgevallen blijven apart. Zoektermen kunnen ook specifiekere varianten zijn.</p>
+  <p>Alleen entiteittypen zijn onderzocht. Er zijn geen gebeurtenissen, relaties of feiten aan de graph toegevoegd. Terra werkte via het Codex-abonnement. Er zijn geen aparte API-kosten gemaakt. Het tokenverbruik per bron is onbekend.</p>
+</main>
+</body>
+</html>
