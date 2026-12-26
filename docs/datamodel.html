@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Voorstel datamodel · HKH-zoekproeftuin</title>
   <link rel="stylesheet" href="stijl.css?v=6">
-  <link rel="stylesheet" href="datamodel.css?v=8">
+  <link rel="stylesheet" href="datamodel.css?v=9">
 </head>
 <body id="home">
 <header>
@@ -23,7 +23,7 @@
 </nav>
 
 <main>
-<div class="opening"><small>Ontwerp 08 · ter bespreking · fictieve gegevens</small>
+<div class="opening"><small>Ontwerp 09 · ter bespreking · fictieve gegevens</small>
 <h1>Van bron tot <em>bewijs</em></h1>
 <p>Mijn voorstel is één PostgreSQL-database met zes schema’s. Elke module beheert haar eigen tabellen. De database bewaakt de verwijzingen tussen schema’s. In Kotlin vragen modules gegevens op via elkaars publieke interfaces.</p>
 <p>Alleen een ontwerp. <a href="databases.html">Bekijk de huidige database →</a></p></div>
@@ -110,6 +110,7 @@
 <tr id="record-6"><td>6</td><td>library</td><td>0026</td></tr>
 <tr id="record-7"><td>7</td><td>objecten</td><td>0027</td></tr>
 <tr id="record-8"><td>8</td><td>transcripties</td><td>0028</td></tr>
+<tr id="record-9"><td>9</td><td>artikelen</td><td>0041</td></tr>
 </tbody></table></div></article>
 <article id="document"><a class="up" href="#kaart">↑ Overzicht</a><h3>source.document</h3>
 <p>Eén brede rij per versie, met vaste kolommen voor alle collecties. Hier staan alle 90 metadatakolommen, plus OCR en technische velden. De eerste twee rijen zijn twee versies van dezelfde registratie. Titel, beschrijving, auteur en OCR staan in dezelfde rij. Een foto kan een fotograaf hebben en een bidprent de naam van de overledene. Ongebruikte kolommen blijven NULL.</p>
@@ -1159,6 +1160,111 @@ De zaal zat vol.
 <td id="document-19-raw_header">id1 · id2 · …</td>
 <td id="document-19-raw_line">Z8 · B8 · …</td>
 </tr>
+<tr id="document-20" data-collection="artikelen">
+<td id="document-20-id">20</td>
+<td id="document-20-record_id"><a href="#record-9">9</a></td>
+<td id="document-20-version">1</td>
+<td id="document-20-title">Jan en Sjaan</td>
+<td id="document-20-description" class="long">—</td>
+<td id="document-20-ocr" class="long"><span class="fragment" id="document-20-ocr-0-42">Jan de Wit werd geboren op 1 januari 1980.</span>
+<span class="fragment" id="document-20-ocr-43-84">Op 2 februari 2000 trouwde hij met Sjaan.</span></td>
+<td id="document-20-author">A. Vis</td>
+<td id="document-20-publication_year">2005</td>
+<td id="document-20-photographer">—</td>
+<td id="document-20-photo_date">—</td>
+<td id="document-20-surname">—</td>
+<td id="document-20-first_names">—</td>
+<td id="document-20-birth_date">—</td>
+<td id="document-20-death_date">—</td>
+<td id="document-20-acquired_from">—</td>
+<td id="document-20-acquisition">—</td>
+<td id="document-20-additional_material">—</td>
+<td id="document-20-age">—</td>
+<td id="document-20-album">—</td>
+<td id="document-20-album_number">—</td>
+<td id="document-20-birth_place">—</td>
+<td id="document-20-book_code">—</td>
+<td id="document-20-box_number">—</td>
+<td id="document-20-buyers_or_borrowers">—</td>
+<td id="document-20-cabinet_number">—</td>
+<td id="document-20-cadastre_reference">—</td>
+<td id="document-20-category">—</td>
+<td id="document-20-condition_text">—</td>
+<td id="document-20-dating">—</td>
+<td id="document-20-death_place">—</td>
+<td id="document-20-depot">—</td>
+<td id="document-20-desc_date">261101</td>
+<td id="document-20-dimensions">—</td>
+<td id="document-20-district">—</td>
+<td id="document-20-document_date">—</td>
+<td id="document-20-donor">—</td>
+<td id="document-20-edition">—</td>
+<td id="document-20-exhibition_use">—</td>
+<td id="document-20-extra_images">—</td>
+<td id="document-20-folder_number">—</td>
+<td id="document-20-gender">—</td>
+<td id="document-20-genre">—</td>
+<td id="document-20-groenlandt_reference">—</td>
+<td id="document-20-internal_notes">—</td>
+<td id="document-20-internet_publication">2026</td>
+<td id="document-20-inventory_number">—</td>
+<td id="document-20-isbn_issn">—</td>
+<td id="document-20-issue">—</td>
+<td id="document-20-keyword">—</td>
+<td id="document-20-language">—</td>
+<td id="document-20-local_path">—</td>
+<td id="document-20-maker">—</td>
+<td id="document-20-material">—</td>
+<td id="document-20-medium">—</td>
+<td id="document-20-meeuwis_reference">—</td>
+<td id="document-20-modified">261102-08:25</td>
+<td id="document-20-new_date">261101</td>
+<td id="document-20-notes">—</td>
+<td id="document-20-object_date">—</td>
+<td id="document-20-object_number">—</td>
+<td id="document-20-old_location">—</td>
+<td id="document-20-original_archive">—</td>
+<td id="document-20-original_present">—</td>
+<td id="document-20-owner">—</td>
+<td id="document-20-page_count">—</td>
+<td id="document-20-page_number">—</td>
+<td id="document-20-parcel_size">—</td>
+<td id="document-20-permanent_location">—</td>
+<td id="document-20-photo_number">—</td>
+<td id="document-20-photo_references">—</td>
+<td id="document-20-place">—</td>
+<td id="document-20-price_or_loan">—</td>
+<td id="document-20-property_or_loan">—</td>
+<td id="document-20-publication_type">—</td>
+<td id="document-20-publisher">—</td>
+<td id="document-20-religion">—</td>
+<td id="document-20-resting_place">—</td>
+<td id="document-20-sellers_or_lenders">—</td>
+<td id="document-20-shelf_location">—</td>
+<td id="document-20-shelf_number">—</td>
+<td id="document-20-sort_year">—</td>
+<td id="document-20-spouse_first_names">—</td>
+<td id="document-20-spouse_surname">—</td>
+<td id="document-20-storage_location">—</td>
+<td id="document-20-street">—</td>
+<td id="document-20-subcategory">—</td>
+<td id="document-20-technical_notes">—</td>
+<td id="document-20-theme">—</td>
+<td id="document-20-transaction_date">—</td>
+<td id="document-20-transaction_kind">—</td>
+<td id="document-20-volume_count">—</td>
+<td id="document-20-waiver_date">—</td>
+<td id="document-20-zcbs_id1">Z9</td>
+<td id="document-20-zcbs_id2">B9</td>
+<td id="document-20-origin">updates.txt</td>
+<td id="document-20-metadata_hash">d291…</td>
+<td id="document-20-ocr_hash">ab58…</td>
+<td id="document-20-imported_at">02-11-2026</td>
+<td id="document-20-ocr_path">ocr/0041.txt</td>
+<td id="document-20-ocr_encoding">UTF-8</td>
+<td id="document-20-raw_header">id1 · id2 · …</td>
+<td id="document-20-raw_line">Z9 · B9 · …</td>
+</tr>
 </tbody></table></div>
 <p><strong>Wat maakt een nieuwe versie?</strong> Vergelijk de inhoud van de metadata en de OCR afzonderlijk. Document 12 (versie 2) krijgt OCR bij dezelfde metadata. Een verplaatsing van updates.txt naar het hoofdbestand of een andere regelvolgorde verandert de versie niet. <code>origin</code> vermeldt waar de rij bij het maken van de versie stond. Een regelnummer slaan we niet op.</p>
 <p>De combinatie <code>(record_id, version)</code> is uniek. Elke lezing verwijst via <code>document_id</code> naar precies één rij, ook als er later een nieuwere versie verschijnt. Kies bij import de nieuwste rij op wijzigingstijd uit veld 34. Bij gelijke tijd wint de laatste update. Bewaar eerdere versies, ook als OCR later ontbreekt. Controleer onverwachte verdwijningen eerst.</p>
@@ -1309,6 +1415,8 @@ De zaal zat vol.
 <tr id="type-E157"><td>E157</td><td>E</td><td>Gebouw</td><td>—</td></tr>
 <tr id="type-R025"><td>R025</td><td>R</td><td>Lid van</td><td>Persoon → Vereniging</td></tr>
 <tr id="type-G152"><td>G152</td><td>G</td><td>Opening</td><td>—</td></tr>
+<tr id="type-G078"><td>G078</td><td>G</td><td>Geboorte</td><td>—</td></tr>
+<tr id="type-G103"><td>G103</td><td>G</td><td>Huwelijk</td><td>—</td></tr>
 </tbody></table></div></article>
 <article id="alias"><a class="up" href="#kaart">↑ Overzicht</a><h3>ontology.alias</h3>
 <p>Een zoekterm is geen nieuw type. Toon tellingen als het aantal verschillende actuele documenten per type. Tien vermeldingen in één artikel tellen één keer.</p>
@@ -1485,6 +1593,7 @@ De zaal zat vol.
 <tr id="run-41"><td>41</td><td><a href="#document-12">12</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>21000</td><td>540</td><td>02-11 10:15</td></tr>
 <tr id="run-42"><td>42</td><td><a href="#document-13">13</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>20300</td><td>397</td><td>02-11 10:18</td></tr>
 <tr id="run-43"><td>43</td><td><a href="#document-14">14</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>20010</td><td>140</td><td>02-11 10:22</td></tr>
+<tr id="run-44"><td>44</td><td><a href="#document-20">20</a></td><td>Codex</td><td>Terra</td><td>p3</td><td>t1</td><td>gekozen</td><td>20100</td><td>180</td><td>02-11 10:25</td></tr>
 </tbody></table></div></article>
 <article id="entity"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.entity</h3>
 <p>Eén rij per herkende entiteit binnen een lezing. <code>mention_count</code> telt de vermeldingen die we aan die entiteit toeschrijven. VV Zeewind komt in de titel en de beschrijving voor en krijgt dus één rij met telling 2. Bij twijfel houden we naamgenoten apart. De vindplaatsen staan bij de <a href="#claim">beweringen</a> en <a href="#anecdote">anekdotes</a>. De zekerheid gaat hier over de herkenning van de entiteit.</p>
@@ -1496,15 +1605,20 @@ De zaal zat vol.
 <tr id="entity-64"><td>64</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-E157">E157</a></td><td>clubhuis</td><td>1</td><td>hoog</td></tr>
 <tr id="entity-65"><td>65</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td>1</td><td>hoog</td></tr>
 <tr id="entity-66"><td>66</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td>1</td><td>hoog</td></tr>
+<tr id="entity-67"><td>67</td><td><a href="#document-20">20</a></td><td><a href="#run-44">44</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td>1</td><td>hoog</td></tr>
+<tr id="entity-68"><td>68</td><td><a href="#document-20">20</a></td><td><a href="#run-44">44</a></td><td><a href="#type-E358">E358</a></td><td>Sjaan</td><td>1</td><td>hoog</td></tr>
 </tbody></table></div></article>
 <article id="claim"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.claim</h3>
-<p>Eén bewering. Een gebeurtenis krijgt een G-code, een relatie een R-code. In <code>time_text</code> staat de tijdsaanduiding uit de bron. Laat dit veld leeg als de datering ontbreekt. De citaten bij 71 en 73 laten zien of iemand al lid was of toen lid werd. Bewaar ook ontkenning, voornemen en overlevering. De zekerheid van het model staat los van de inhoudelijke controle. Klik op een regelnummer om het citaat in het bronveld te markeren.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="claim"><table aria-label="extraction.claim"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">time_text<span></span></th><th scope="col">modality<span></span></th><th scope="col">confidence<span></span></th><th scope="col">passages<span>0 of meer</span></th></tr></thead>
+<p><code>description</code> verwoordt de bewering in één leesbare zin. De letterlijke citaten staan in <code>passages</code>. Een gebeurtenis krijgt een G-code, een relatie een R-code. In <code>time_text</code> staat de tijdsaanduiding uit de bron. Laat dit veld leeg als de datering ontbreekt. De citaten bij 71 en 73 laten zien of iemand al lid was of toen lid werd. Bewaar ook ontkenning, voornemen en overlevering. De zekerheid van het model staat los van de inhoudelijke controle. Klik op een regelnummer om het citaat in het bronveld te markeren.</p>
+<p id="jan-en-sjaan"><strong>Jan en Sjaan.</strong> In <a href="#document-20-ocr">document 20</a> staat eerst de <a href="#claim-74">geboorte van Jan</a>. In de volgende zin verwijst ‘hij’ naar Jan. Daarom staan beide zinnen bij <a href="#claim-75">het huwelijk</a>. De twee <a href="#participant-88">huwelijkspartners</a> delen één claim.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="claim"><table aria-label="extraction.claim"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">description<span></span></th><th scope="col">time_text<span></span></th><th scope="col">modality<span></span></th><th scope="col">confidence<span></span></th><th scope="col">passages<span>0 of meer</span></th></tr></thead>
 <tbody>
-<tr id="claim-71"><td>71</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-R025">R025</a></td><td>in 1910</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="42"><a href="#document-12-description-0-42">description · regel 1</a><br><span>Jan de Wit was in 1910 lid van VV Zeewind.</span></div></td></tr>
-<tr id="claim-72"><td>72</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-G152">G152</a></td><td>3 mei 1911</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="54"><a href="#document-12-ocr-0-54">ocr · regels 1–2</a><br><span>De opening van het clubhuis vond plaats
+<tr id="claim-71"><td>71</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-R025">R025</a></td><td class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td><td>in 1910</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="42"><a href="#document-12-description-0-42">description · regel 1</a><br><span>Jan de Wit was in 1910 lid van VV Zeewind.</span></div></td></tr>
+<tr id="claim-72"><td>72</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#type-G152">G152</a></td><td class="long">Jan de Wit opende op 3 mei 1911 het clubhuis.</td><td>3 mei 1911</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="54"><a href="#document-12-ocr-0-54">ocr · regels 1–2</a><br><span>De opening van het clubhuis vond plaats
 op 3 mei 1911.</span></div><div class="quote" data-start="72" data-end="105"><a href="#document-12-ocr-72-105">ocr · regel 4</a><br><span>Jan de Wit verrichtte de opening.</span></div></td></tr>
-<tr id="claim-73"><td>73</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-R025">R025</a></td><td>in 1980</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="61"><a href="#document-13-ocr-0-61">ocr · regel 1</a><br><span>Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind.</span></div></td></tr>
+<tr id="claim-73"><td>73</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#type-R025">R025</a></td><td class="long">Jan de Wit werd in 1980 lid van VV Zeewind.</td><td>in 1980</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="61"><a href="#document-13-ocr-0-61">ocr · regel 1</a><br><span>Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind.</span></div></td></tr>
+<tr id="claim-74"><td>74</td><td><a href="#document-20">20</a></td><td><a href="#run-44">44</a></td><td><a href="#type-G078">G078</a></td><td class="long">Jan de Wit is op 1 januari 1980 geboren.</td><td>1 januari 1980</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="42"><a href="#document-20-ocr-0-42">ocr · regel 1</a><br><span>Jan de Wit werd geboren op 1 januari 1980.</span></div></td></tr>
+<tr id="claim-75"><td>75</td><td><a href="#document-20">20</a></td><td><a href="#run-44">44</a></td><td><a href="#type-G103">G103</a></td><td class="long">Jan de Wit trouwde op 2 februari 2000 met Sjaan.</td><td>2 februari 2000</td><td>gesteld</td><td>hoog</td><td class="long"><div class="quote" data-start="0" data-end="42"><a href="#document-20-ocr-0-42">ocr · regel 1</a><br><span>Jan de Wit werd geboren op 1 januari 1980.</span></div><div class="quote" data-start="43" data-end="84"><a href="#document-20-ocr-43-84">ocr · regel 2</a><br><span>Op 2 februari 2000 trouwde hij met Sjaan.</span></div></td></tr>
 </tbody></table></div><h4>Hoe lees je de vindplaatsen?</h4>
 <p>Bij bewering 72 staan de datum en het gebouw op regel 1–2. De naam van de opener staat op regel 4. We bewaren beide passages apart in één lijst in de kolom <code>passages</code> (JSONB). Zo blijft zichtbaar welke zinnen samen de bewering ondersteunen.</p>
 <p>Elk fragment bevat <code>column_name</code>, <code>start</code>, <code>end</code> en <code>quote</code>. De posities tellen vanaf nul in UTF-16 binnen het oorspronkelijke veld van dit document. Het einde telt niet mee. Controleer of het geselecteerde fragment exact gelijk is aan het citaat. De regelnummers volgen uit de regeleinden in dit veld, vanaf regel 1. De breedte van het scherm heeft daar geen invloed op.</p>
@@ -1519,6 +1633,9 @@ op 3 mei 1911.</span></div><div class="quote" data-start="72" data-end="105"><a 
 <tr id="participant-84"><td>84</td><td><a href="#document-12">12</a></td><td><a href="#run-41">41</a></td><td><a href="#claim-72">72</a></td><td>gebouw</td><td><a href="#entity-64">64</a></td></tr>
 <tr id="participant-85"><td>85</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#claim-73">73</a></td><td>lid</td><td><a href="#entity-65">65</a></td></tr>
 <tr id="participant-86"><td>86</td><td><a href="#document-13">13</a></td><td><a href="#run-42">42</a></td><td><a href="#claim-73">73</a></td><td>vereniging</td><td><a href="#entity-66">66</a></td></tr>
+<tr id="participant-87"><td>87</td><td><a href="#document-20">20</a></td><td><a href="#run-44">44</a></td><td><a href="#claim-74">74</a></td><td>geboren persoon</td><td><a href="#entity-67">67</a></td></tr>
+<tr id="participant-88"><td>88</td><td><a href="#document-20">20</a></td><td><a href="#run-44">44</a></td><td><a href="#claim-75">75</a></td><td>huwelijkspartner</td><td><a href="#entity-67">67</a></td></tr>
+<tr id="participant-89"><td>89</td><td><a href="#document-20">20</a></td><td><a href="#run-44">44</a></td><td><a href="#claim-75">75</a></td><td>huwelijkspartner</td><td><a href="#entity-68">68</a></td></tr>
 </tbody></table></div></article>
 <article id="anecdote"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.anecdote</h3>
 <p>Een opmerkelijk detail mag zelfstandig bestaan. Koppel het eventueel aan een bewering uit dezelfde lezing. Bij de zoekvraag bepalen we of het iets nieuws toevoegt. Net als bij een claim verwijst elk citaat naar de betreffende regels in het oorspronkelijke bronveld. Klik op het regelnummer om de tekst te bekijken.</p>

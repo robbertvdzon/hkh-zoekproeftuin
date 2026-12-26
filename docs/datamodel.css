@@ -51,7 +51,7 @@ tbody tr:target td {background:#ffe5ac}
 #extraction summary {color:var(--accent);cursor:pointer;font-weight:600}
 #sleutels svg {max-width:670px}
 .quote {font-size:.87rem}
-.quote span,#document-12-ocr {white-space:pre-line}
+.quote span,#document-12-ocr,#document-20-ocr {white-space:pre-line}
 .quote + .quote {margin-top:.65rem;border-top:1px solid var(--line);padding-top:.65rem}
 #kaart .model {max-width:1120px;margin-top:22px}
 .model .label {font:650 15px system-ui}
