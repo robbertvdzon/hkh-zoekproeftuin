@@ -1,0 +1,13 @@
+main{display:grid;grid-template-columns:30% minmax(0,1fr);gap:22px;align-items:start}
+#list,#claims,#links{display:grid;gap:8px}
+#list button,#claims button,#links a{background:#fffefa;text-align:left;overflow-wrap:anywhere;white-space:normal;display:block;font-weight:500;line-height:1.45;border:1px solid #cbd5cd;border-radius:4px;padding:12px;color:#132d31;text-decoration:none;font-size:16px}
+#list small,#claims small,#links small{display:block;font-size:13px;margin:3px 0}
+#list button:hover,#claims button:hover,#links a:hover,#list button.active{background:#e2eee7;border-color:#00675e}
+#tabs{display:flex;gap:8px;margin:18px 0}
+#more,#trace{margin-top:16px}
+#trace{display:block}
+#body{font:18px/1.65 Georgia;overflow-wrap:anywhere}
+#context{color:#99381f;font-weight:600}
+#record{scroll-margin:20px}
+mark{scroll-margin:100px}
+footer{justify-content:space-between;margin-top:0}

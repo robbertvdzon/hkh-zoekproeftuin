@@ -1,6 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.archive.api
 
 import nl.vdzon.hkh.zoekproeftuin.archive.FactArchive
+import nl.vdzon.hkh.zoekproeftuin.archive.DocumentIndex
 import nl.vdzon.hkh.zoekproeftuin.archive.model.Search
 import org.slf4j.LoggerFactory
 import org.springframework.http.HttpStatus
@@ -9,7 +10,7 @@ import org.springframework.web.server.ResponseStatusException
 
 @RestController
 @RequestMapping("/api/archive")
-internal class ArchiveController(private val archive: FactArchive) {
+internal class ArchiveController(private val archive: FactArchive, private val index: DocumentIndex) {
     private val log = LoggerFactory.getLogger(javaClass)
 
     @GetMapping("/stats")
@@ -33,6 +34,17 @@ internal class ArchiveController(private val archive: FactArchive) {
         @RequestParam(defaultValue = "0") offset: Int,
         @RequestParam(defaultValue = "25") limit: Int
     ) = archive.search(Search(q.trim(), collection, confidence, predicate, offset, limit))
+
+    @GetMapping("/documents")
+    fun documents(
+        @RequestParam(defaultValue = "") q: String,
+        @RequestParam(defaultValue = "") collection: String,
+        @RequestParam(defaultValue = "0") offset: Int,
+        @RequestParam(defaultValue = "25") limit: Int
+    ) = index.documents(Search(q.trim(), collection, "", "", offset, limit))
+
+    @GetMapping("/documents/{id}/facts")
+    fun documentFacts(@PathVariable id: String) = index.facts(id)
 
     @GetMapping("/documents/{id}")
     fun document(@PathVariable id: String) =

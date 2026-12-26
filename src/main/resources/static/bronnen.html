@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>HKH · Verwerkte bronnen</title>
+<link rel="stylesheet" href="feiten.css">
+<link rel="stylesheet" href="bronnen.css">
+<script defer src="bronnen.js"></script>
+<header><a href="/">← HKH / Lokale proeftuin</a><span id="stats"></span><a href="/feiten.html">Feiten en knowledge graph →</a></header>
+<h1>Verwerkte <em>bronnen</em></h1>
+<form>
+<label>Zoek in tekst, metadata of bronnummer<input id="q" type="search" maxlength="200"></label>
+<label>Collectie<select id="collection"><option value="">Alle collecties</option>
+<option value="archief">Archief</option><option value="artikelen">Artikelen</option><option value="beeldbank">Beeldbank</option>
+<option value="bidprent">Bidprentjes</option><option value="library">Bibliotheek</option><option value="objecten">Objecten</option>
+<option value="transcripties">Transcripties</option></select></label>
+<button class="primary">Zoeken</button>
+</form>
+<p id="notice" role="status"></p>
+<main>
+<div>
+<footer><button id="prev" aria-label="Vorige bronnen">←</button><span id="range"></span><button id="next" aria-label="Volgende bronnen">→</button></footer>
+<div id="list"></div>
+</div>
+<section id="record" hidden>
+<small id="ref"></small>
+<h2 id="title"></h2>
+<div id="tabs">
+<button data-tab="text">Brontekst</button>
+<button data-tab="facts">Feiten</button>
+<button data-tab="related">Andere bronnen</button>
+</div>
+<div id="text">
+<details><summary>Metadata, veldnamen en extractie</summary><pre id="meta"></pre></details>
+<p id="context"></p>
+<pre id="body"></pre>
+</div>
+<div id="facts" hidden><p>Voorlopige beweringen. Klik op een feit om het bewijs in de tekst te zien.</p><div id="claims"></div></div>
+<div id="related" hidden>
+<p>Andere bronnen met dezelfde naam en hetzelfde type in de graph. Zeldzame overeenkomsten tellen zwaarder. Een naamgenoot kan iemand anders zijn.</p>
+<div id="links"></div><button id="more">Meer bronnen</button>
+</div>
+<small id="trace"></small>
+</section>
+</main></html>

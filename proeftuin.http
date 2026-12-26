@@ -117,3 +117,12 @@ GET {{archive}}/api/archive/documents/{{document}}/evidence/f0
 
 ### Volledige bron en metadata
 GET {{archive}}/api/archive/documents/{{document}}
+
+### Verwerkte bronnen met titel en aantal beweringen
+GET {{archive}}/api/archive/documents?collection=artikelen&limit=20
+
+### Alle beweringen van één bron
+GET {{archive}}/api/archive/documents/{{document}}/facts
+
+### Andere bronnen met overeenkomende knopen
+GET {{archive}}/api/graph/related?document={{document}}&limit=10

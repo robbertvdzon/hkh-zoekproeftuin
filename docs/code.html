@@ -63,7 +63,7 @@
         <rect width="262" height="116" rx="9"/>
         <text x="20" y="34" class="module">archive</text>
         <text x="20" y="63">Feiten en bewijs</text>
-        <text x="20" y="91" class="api">FactArchive</text>
+        <text x="20" y="91" class="api">FactArchive · DocumentIndex</text>
       </a>
       <a href="#inspection" transform="translate(778 170)" aria-label="inspection · Tabellen bekijken">
         <rect width="262" height="116" rx="9"/>
@@ -90,6 +90,13 @@
 </dl>
 <p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/internal/ArchiveImporter.kt">ArchiveImporter.kt ↗</a> leest één momentopname en controleert elk citaat op de opgeslagen tekstpositie. Per groep van maximaal 40 bronnen schrijft de app alle wijzigingen in één transactie. Twee PostgreSQL-views geven de knopen en pijlen direct weer.</p>
 <p>De viewer gebruikt <code>POST /api/archive/import</code> en <code>GET /api/archive/facts</code>. De leesqueries staan achter <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/internal/ArchiveRepository.kt">ArchiveRepository.kt ↗</a>.</p>
+<h4>Bladeren door bronnen · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/DocumentIndex.kt">DocumentIndex.kt ↗</a></h4>
+<dl>
+<dt><code>documents(query)</code> · <code>facts(document)</code></dt>
+<dd>Blader door alle geïmporteerde bronnen en lees de volledige lijst beweringen van één bron. De bronlijst zoekt ook in tekst die in geen enkel citaat staat.</dd>
+<dt><code>related(document, offset, limit)</code></dt>
+<dd>Geef andere bronnen met gedeelde knoopnamen en dezelfde typen. Per overeenkomst draagt het omgekeerde van het aantal bronnen met die naam bij aan de rangschikking. De viewer toont de namen zodat je de suggestie kunt controleren.</dd>
+</dl>
 </div></section>
 <section id="graph"><div><small>Module</small><h2>graph</h2><a href="#home">↑ Diagram</a></div><div><h3>Verbanden volgen</h3>
 <p>Deze module beantwoordt de vraag welke verbindingen vanaf een gekozen knoop bereikbaar zijn. Elke verkenning blijft binnen één bron. Twee personen met dezelfde naam uit verschillende documenten blijven gescheiden.</p>
@@ -97,7 +104,7 @@
 <dl><dt><code>explore(document, focus, depth, direction) → Neighborhood?</code></dt>
 <dd>Geef de bronsleutel, de startknoop en een afstand van één tot drie stappen. Kies <code>in</code>, <code>out</code> of <code>both</code>. Je krijgt de startknoop, knopen en pijlen terug. Bij een onbekend startpunt is het resultaat <code>null</code>.</dd></dl>
 <p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/internal/SourceGraph.kt">SourceGraph.kt ↗</a> vraagt via <code>FactArchive</code> de knopen en relaties op. Eerst komen de directe buren aan bod, daarna de volgende laag. Een bezochte knoop wordt niet opnieuw uitgebreid. Afzonderlijke feiten met dezelfde begin- en eindknoop blijven behouden.</p>
-<p><code>GET /api/graph/nodes</code> zoekt via <code>archive</code> een startpunt. <code>GET /api/graph/neighborhood</code> verkent het netwerk. Klik je in de viewer op een pijl, dan haalt de browser via het feitnummer het bewijs bij <code>archive</code> op.</p>
+<p><code>GET /api/graph/nodes</code> zoekt via <code>archive</code> een startpunt. <code>GET /api/graph/neighborhood</code> verkent het netwerk. <code>GET /api/graph/related</code> vraagt leestips op via <code>DocumentIndex</code>. Klik je in de viewer op een pijl, dan haalt de browser via het feitnummer het bewijs bij <code>archive</code> op.</p>
 </div></section>
 <section id="source"><div><small>Module</small><h2>source</h2><a href="#home">↑ Diagram</a></div><div><h3>Archiefexports inlezen</h3>
 <p>Hier worden de zeven tekstexports gelezen. <code>source</code> bewaart de originele rijen in <code>source_record</code> en levert andere modules een selectie van de velden. De gelijknamige interface <code>Archive</code> hoort bij deze exportbestanden. Voor de resultaten van de archieflezers gebruik je <code>FactArchive</code> in <a href="#archive">archive</a>.</p>

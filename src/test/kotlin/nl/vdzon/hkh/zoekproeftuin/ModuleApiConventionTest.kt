@@ -15,6 +15,7 @@ class ModuleApiConventionTest {
     @Test
     fun `alleen interfaces en expliciete domeintypen zijn publiek binnen de modulith`() {
         val domainTypes = setOf(
+            "archive.model.DocumentEntry", "archive.model.RelatedDocument",
             "archive.model.Inventory", "archive.model.SyncResult", "archive.model.Search",
             "archive.model.Fact", "archive.model.Passage", "archive.model.Document",
             "archive.model.Node", "archive.model.Edge", "graph.model.Neighborhood",

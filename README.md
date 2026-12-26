@@ -579,3 +579,20 @@ Deze query toont per collectie het aantal opgeslagen bronnen en hoeveel er nog o
 ```sh
 sqlite3 -readonly prive/p18/archief.sqlite "select collection, count(r.key) as opgeslagen, count(*)-count(r.key) as open, max(r.stamp) as laatste_opslag from sources left join runs r using(key) group by collection order by collection"
 ```
+
+## Verwerkte bronnen
+
+Open [de bronviewer](http://127.0.0.1:8097/bronnen.html) na het starten van de app.
+[DocumentIndex](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/DocumentIndex.kt)
+zoekt in de bestaande import van proef 18. De lijst bevat ook bronnen zonder beweringen.
+Klik op een feit voor de gemarkeerde passages in de volledige beschikbare brontekst.
+De tab Andere bronnen zoekt op gedeelde knoopnamen van minimaal drie tekens binnen
+hetzelfde type. Voor verenigingen negeren we ook spaties en leestekens. Elke naam draagt
+eenmaal per type bij aan de rangschikking. Een naam die in twee bronnen voorkomt telt
+voor 1/2 mee en een naam in honderd bronnen voor 1/100. Controleer de identiteit in beide
+bronnen. Deze suggesties voegen geen knopen samen.
+
+De zeven oorspronkelijke exports bevatten catalogusvelden. Aanvullende documenttekst is
+voor de proef apart aangeleverd. De bewaarde tekst in `archive_document.body` is de
+samengestelde invoer waarop de bewijsposities betrekking hebben. De kolom
+`source_record.document_text` bevat een selectie exportvelden.

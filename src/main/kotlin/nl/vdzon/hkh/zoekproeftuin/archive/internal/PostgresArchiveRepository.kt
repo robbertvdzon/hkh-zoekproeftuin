@@ -41,13 +41,6 @@ internal class PostgresArchiveRepository(private val db: JdbcTemplate) : Archive
         query.confidence, query.confidence, query.predicate, query.predicate,
         query.text, query.text, query.limit, query.offset)
 
-    private fun fact(r: ResultSet) = Fact(
-        r.getString("document"), r.getString("number"), r.getString("collection"), r.getInt("idx"),
-        r.getString("subject"), r.getString("name"), r.getString("predicate"), r.getString("target"),
-        r.getString("result"), r.getString("dating"), r.getString("confidence"), r.getString("reason"),
-        r.getString("status")
-    )
-
     override fun nodes(query: Search) = db.query("""
         select n.*,d.number from archive_node n join archive_document d on n.document=d.id
         where (?='' or d.collection=?) and (
@@ -74,3 +67,10 @@ internal class PostgresArchiveRepository(private val db: JdbcTemplate) : Archive
             r.getString("predicate"), r.getString("dating"), r.getString("confidence"), r.getString("reason"))
     }, document)
 }
+
+internal fun fact(r: ResultSet) = Fact(
+    r.getString("document"), r.getString("number"), r.getString("collection"), r.getInt("idx"),
+    r.getString("subject"), r.getString("name"), r.getString("predicate"), r.getString("target"),
+    r.getString("result"), r.getString("dating"), r.getString("confidence"), r.getString("reason"),
+    r.getString("status")
+)
