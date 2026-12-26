@@ -30,7 +30,7 @@
   <aside aria-label="Voortgang">
     <small>Stand van de proeftuin</small>
     <div>
-      <p><a href="#proef-22">Proef 22 · Eén artikel importeren met OCR en samenvatting →</a></p>
+      <p><a href="proef23.html">Proef 23 · Houdt het datamodel alle feiten vindbaar? →</a></p>
       <p>De verwerking is gepauzeerd bij 2.078 bronnen. Een proef met veertien bronnen leverde acht anekdotes op en minder losse beweringen dan de eerdere lezing.</p>
       <p><a href="typenlijst.html">De gezamenlijke typenlijst voor extractie en graph →</a></p>
       <p><a href="zoeken.html">Hoe zoekt de huidige HKH-site en wat willen we veranderen?</a></p>
@@ -73,6 +73,7 @@
     <small>02 / Brondata</small>
     <div>
       <h2>Wat staat er in de collectie?</h2>
+      <p>De <a href="proef23.html#bron">controle van bronversies</a> laat zien waarom citaten aan één tekstversie gebonden blijven.</p>
       <p>De nieuwe map bevat 24.648 unieke bronsleutels en 7.635 bijpassende OCR-bestanden. De <a href="#proef-22">handmatige import</a> staat los van de eerdere momentopname.</p>
       <p><a href="proef21.html">Proef 21</a> vergelijkt de dekking van enkele onderwerpen in de eerste 2.078 bronnen met die in het hele archief.</p>
       <p><a href="proef20.html">Proef 20 · Hoeveel namen zijn per collectie verbonden met een feit?</a></p>
@@ -117,6 +118,7 @@
     <small>03 / Knowledge graph</small>
     <div>
       <h2>Van een zin naar een relatie</h2>
+      <p><a href="proef23.html#club">ADO ’20 in proef 23</a> leverde via verbindingen één bron op, via deelnemers vijf en via tekst zeven.</p>
       <p>De lokale bronviewer laat naast de tekst en alle feiten ook andere bronnen met gedeelde knoopnamen zien. Dat zijn aanwijzingen voor verder lezen. De identiteit blijft per bron gescheiden.</p>
       <p><a href="proef20.html">Proef 20 · Welke bronnen mis je als je alleen de pijlen volgt?</a></p>
       <p>In <a href="proef19.html">de lokale graphviewer</a> kun je tot drie stappen volgen binnen één bron. Klik op een relatie voor het citaat en de volledige beschikbare tekst.</p>
@@ -160,6 +162,13 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-23">
+        <small>Proef 23 · 26 december 2026 · Lokale controle afgerond</small>
+        <h3>Kunnen we de eerdere extracties kwijt in ontwerp 10?</h3>
+        <p>We verwachtten dat de deelnemers ook feiten zonder tweede knoop vindbaar houden. In een aparte PostgreSQL-database testten we 21.588 beweringen uit 2.078 bronnen op type, vindplaats en bereikbaarheid via de graph.</p>
+        <p>Alle 451 geboortes waren via de deelnemers bereikbaar. De proefgraph bevatte er 332. Voor 11.653 oudere beweringen ontbrak een directe typekoppeling, waaronder 9.982 kenmerken. Eerst de losse waarden en onbekende typen oplossen. De kwaliteit van de extractie zelf is nog niet vastgesteld.</p>
+        <a href="proef23.html">Bekijk de zoekvragen en aanbevelingen →</a>
+      </article>
       <article id="proef-22">
         <small>Proef 22 · 26 december 2026 · Eén artikel getest</small>
         <h3>Kunnen we één artikel inclusief OCR importeren en de lezing hergebruiken?</h3>

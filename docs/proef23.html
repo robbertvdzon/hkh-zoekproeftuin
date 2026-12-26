@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Controle van ontwerp 10 · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <style>
+    main {max-width:980px;margin:2.5rem auto 5rem}
+    h1 {font-size:3rem}
+    h2 {font-size:1.9rem}
+    p {max-width:820px}
+    th,td {padding:.6rem;text-align:left;vertical-align:top}
+    tbody tr:nth-child(odd) {background:#fffdf8}
+    strong {color:var(--teal)}
+    pre {overflow:auto;background:#fff;padding:1rem;font-size:.86rem}
+    summary {cursor:pointer;color:var(--teal);font-weight:bold}
+    h2 {scroll-margin-top:5rem}
+    td:first-child {font-weight:600}
+  </style>
+</head>
+<body>
+<header><a href="index.html">HKH-zoekproeftuin</a><a href="index.html#proef-23">Onderzoekslogboek ↗</a></header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+  <small>Proef 23 · 26 december 2026 · Lokale controle van ontwerp 10</small>
+  <h1>Welke feiten blijven vindbaar?</h1>
+  <p class="lead">Van 451 geboortes vonden we er 332 via een verbinding in de graph. Via de deelnemers vonden we ze alle 451. Een persoon en een geboortedatum zijn al genoeg voor een bruikbare bewering.</p>
+  <p>We toetsten het <a href="datamodel.html#kaart">voorgestelde datamodel</a> met bestaande extracties uit zeven collecties. De belangrijkste aanpassing vóór de bouw is ruimte voor losse waarden, zoals een beroep of afmetingen. Voor bronselectie hebben we naast de graph ook de deelnemers en de originele tekst nodig.</p>
+  <h2 id="club">Wat vinden we over ADO ’20?</h2>
+  <p>We zochten naar drie schrijfwijzen van de verenigingsnaam. In de tekst lieten we ook variaties in spaties, punten en aanhalingstekens toe. We telden iedere bron per route één keer.</p>
+  <table>
+    <thead><tr><th>Zoekroute</th><th>Bronnen</th><th>Wat kwamen we tegen?</th></tr></thead>
+    <tbody>
+      <tr><td>Verbindingen</td><td>1</td><td>Eén relatie met een speler. De passage noemt spelen in het eerste elftal. Formeel lidmaatschap is een interpretatie.</td></tr>
+      <tr><td>Deelnemers</td><td>5</td><td>Twaalf beweringen, waaronder drie jubilea zonder tweede deelnemer.</td></tr>
+      <tr><td>Titel, beschrijving en beschikbare documenttekst</td><td>7</td><td>Alle vijf bronnen plus twee andere teksttreffers. De relevantie van die twee is nog niet beoordeeld.</td></tr>
+    </tbody>
+  </table>
+  <p>Van de twaalf beweringen hadden zeven geen passend type op naam, drie geen tweede deelnemer en één een lagere zekerheid. Eén voldeed aan alle testregels. De acht anekdotes uit proef 21 bevatten ook een verhaal over de club. Dat is een extra reden om een bron te lezen.</p>
+  <details><summary>SQL voor het zoeken via deelnemers</summary>
+<pre>SELECT count(DISTINCT p.document_id) AS bronnen,
+       count(DISTINCT p.claim_id) AS beweringen,
+       count(DISTINCT g.id) AS verbindingen
+FROM extraction.entity e
+JOIN extraction.participant p ON p.entity_id = e.id
+LEFT JOIN graph.connection g ON g.claim_id = p.claim_id
+WHERE e.type_id = 'E511'
+  AND e.name IN ('ADO 1920', 'ADO ''20', 'ADO''20');</pre>
+  </details>
+  <h2>Welke vragen kan de graph beantwoorden?</h2>
+  <table>
+    <thead><tr><th>Vraag</th><th>Uitkomst van de query</th></tr></thead>
+    <tbody>
+      <tr><td>Wie is in Heemskerk geboren?</td><td>162 beweringen met die plaats, waarvan 161 verbindingen in 160 bronnen. Dit telt vindplaatsen, geen unieke inwoners.</td></tr>
+      <tr><td>Welke ouders horen bij die geboortes?</td><td>Via ouder → kind → geboorteplaats vonden we 29 paden bij 15 geboorteverbindingen binnen bronnen.</td></tr>
+      <tr><td>Wie trouwde met wie?</td><td>167 gebeurtenissen ‘Huwelijk’ en 484 relaties ‘Gehuwd met’. Zoek bij beide partners in beide richtingen. Een relatie bewijst op zichzelf geen trouwdatum.</td></tr>
+      <tr><td>Welke geboortes missen een tweede deelnemer?</td><td>116 hebben alleen een persoon als deelnemer. Alle 116 hebben een tijdsaanduiding. De overige drie ontbrekende verbindingen vielen onder de andere testfilters.</td></tr>
+    </tbody>
+  </table>
+  <details><summary>SQL voor twee stappen vanaf de ouder</summary>
+<pre>SELECT count(*) AS paden, count(DISTINCT geboorte.id) AS geboortes
+FROM graph.connection ouder
+JOIN graph.connection geboorte ON geboorte.from_node = ouder.to_node
+JOIN graph.node plaats ON plaats.id = geboorte.to_node
+WHERE ouder.type_id = 'R031' AND geboorte.type_id = 'G078'
+  AND lower(plaats.label) = 'heemskerk';</pre>
+  </details>
+  <h2>Wat ontbreekt er in het voorstel?</h2>
+  <ol>
+    <li><strong>Een losse waarde.</strong> Van 21.588 beweringen bevatten er 10.074 een losse waarde. Bij 7.777 stond die waarde niet letterlijk in de oude toelichting. Voeg een optionele <code>value_text</code> toe. In een aparte testweergave met oorspronkelijke kenmerknamen en waarden konden we 296 beroepen en 506 afmetingen rechtstreeks opvragen.</li>
+    <li><strong>Een route voor onbekende typen.</strong> 9.935 beweringen pasten direct op naam. De overige 11.653 bestonden uit 9.982 kenmerken en 1.671 andere beweringen, waaronder 1.238 keer ‘Gaat over’. Bewaar de oorspronkelijke aanduiding bij twijfel en houd zulke voorstellen buiten de graph. Bespreek ‘Gaat over’ als bronverwijzing. Een nieuw type per kenmerk zou veel varianten opleveren.</li>
+    <li><strong>De herkomst van de interpretatie.</strong> Een toelichting zoals ‘afmetingen zonder eenheid’ vertelt iets anders dan een beschrijving van het voorwerp. Houd de oorspronkelijke modeluitvoer per lezing beschikbaar. Laat onbekende zekerheid, modaliteit en aantallen vermeldingen leeg tot ze zijn vastgesteld.</li>
+    <li><strong>Zoeken op datum.</strong> 4.846 beweringen hadden een tijdsaanduiding. Slechts 771 volgden exact het patroon DD-MM-JJJJ. Behoud <code>time_text</code>. Vul eventueel een datum voor sorteren in als de volledige datum geldig en ondubbelzinnig is.</li>
+  </ol>
+  <h2 id="bron">Kunnen we terug naar de juiste tekst?</h2>
+  <p>In de oude, samengestelde invoer klopten alle 42.269 vindplaatsen van beweringen. Na het splitsen naar documentvelden pasten er direct 39.179. Door onder meer regeleinden en HTML-opmaak bij het zoeken te herkennen, vonden we er 2.283 extra. We bewaarden steeds het oorspronkelijke fragment en controleerden alle 41.462 posities opnieuw in UTF-16.</p>
+  <p>Bij 769 beweringen ontbrak daarna minstens één fragment, bij drie ontbraken ze allemaal. Markeer een onvolledige omzetting expliciet. Een resterend citaat kan zonder de andere zin een verkeerde indruk geven.</p>
+  <p>Bij één artikel kwamen de ruwe metadata overeen, maar de teksten telden 9.842 en 9.313 tekens. Van 241 oude tekstverwijzingen kwamen er 44 letterlijk terug in de andere versie en geen enkele op de oude positie. Bewaar dus beide documenten onder hetzelfde record. Controleer citaten altijd tegen het document van hun eigen lezing.</p>
+  <p>Ook zes velden zonder duidelijke kop bleken gevuld. Zo had veld 4 bij 334 objecten inhoud. Bewaar de ruwe rij en maak voor deze velden een expliciete keuze bij de import.</p>
+  <h2>Wanneer is het dezelfde persoon?</h2>
+  <p>731 verschillende persoonsnamen kwamen na omzetting naar kleine letters in meerdere documenten voor. Bij zes namen gaven verschillende documenten uiteenlopende volledige geboortedatums. Dat kan wijzen op naamgenoten of een fout. Houd de knopen apart totdat de koppeling is onderbouwd. Test ook twee gelijknamige personen binnen één document.</p>
+  <h2>Wat is precies getest?</h2>
+  <p>Een aparte lokale PostgreSQL-database bevatte 2.078 bronnen, 16.439 lokale entiteiten, 21.588 beweringen en 32.013 deelnemers uit eerdere proeven. We namen alle zeven collecties mee. De selectie is onvolledig en ongelijk verdeeld. Er zijn geen nieuwe modelaanroepen gedaan.</p>
+  <p>We gebruikten de kolommen van ontwerp 10 en extra controletabellen voor het oorspronkelijke materiaal. De oude toelichting diende als tijdelijke beschrijving. We gebruikten onderwerp en doel als voorlopige rollen. Bij 16 entiteiten en 11.653 beweringen bleef het type leeg. Dit meet de aansluiting op de oude extracties. Het is geen beoordeling van een nieuwe extractie met dit schema.</p>
+  <p>Voor de proef kreeg elke herkende entiteit een eigen lokale knoop. Alleen een bekend type, twee getypeerde deelnemers, hoge zekerheid van de bewering en volledig teruggevonden passages leverden een verbinding op. Zo ontstonden 7.617 proefverbindingen uit 1.701 bronnen. Een hoge modelzekerheid is geen inhoudelijke goedkeuring. Identiteiten tussen documenten zijn niet samengevoegd.</p>
+  <p>We laadden ook acht anekdotes met 33 van 35 fragmenten en één bestaande samenvatting bij de juiste tekstversie. De kwaliteit van samenvattingen, gecomprimeerde tekst, vectoren, productiesnelheid en de volledigheid van historische antwoorden zijn hiermee nog niet getest.</p>
+  <p><a href="datamodel.html#claim">Bekijk de voorgestelde claim</a> · <a href="index.html#proef-23">Terug naar het onderzoekslogboek</a></p>
+</main>
+</body>
+</html>
