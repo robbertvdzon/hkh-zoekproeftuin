@@ -24,7 +24,9 @@
 - Declareer per module expliciete `allowedDependencies` in `src/main/java/.../package-info.java`, zonder wildcards. Werk de verwachte modules en toegestane domeintypen bij in `ModulithArchitectureTest` en `ModuleApiConventionTest`. Bewaak ook de werkelijk gecompileerde metadata.
 - Voeg tests toe voor gedrag en foutgevallen. Voer `mvn clean verify` uit en controleer database- en UI-wijzigingen ook met een lokale proef. Behoud de tag `module-3-baseline` als referentie.
 
-## Historische artikelen
+## Historische antwoorden en artikelen
+
+Gebruik de knowledge graph voor een snel, voorlopig antwoord en om bronnen te vinden. Benoem het voorlopige karakter. Lees voor elk definitief antwoord of artikel de oorspronkelijke bronpassages in context. Onderbouw iedere historische uitspraak met een herleidbare bronverwijzing. Als de graph afwijkt van de bron, volg dan de bron. Benoem onzekerheid of tegenspraak tussen bronnen.
 
 Lees bij wijzigingen aan feitextractie, bewijsopslag, bronselectie en artikelgeneratie de [praktijkvraag over ADO’20](ARTIKELEN.md). Bewaar de mogelijkheid om naast bronnen met veel verschillende feiten ook een bron met één verrassend, goed onderbouwd detail te selecteren.
 

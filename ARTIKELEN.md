@@ -4,6 +4,12 @@
 
 De gebruiker kan ook *ado20*, *ADO 20* of *ADO'20* typen. Controleer in de bron of de verwijzing inderdaad bij de Heemskerkse vereniging hoort. Een vermelding van alleen ADO kan dubbelzinnig zijn.
 
+## Van eerste antwoord naar onderbouwd verhaal
+
+De knowledge graph helpt om snel een voorlopig antwoord te geven en relevante bronnen te vinden. Lees daarna de oorspronkelijke passages in hun context. Baseer het definitieve antwoord of artikel op wat die bronnen ondersteunen en verwijs naar de vindplaatsen. Blijft een bewering uit de graph zonder onderbouwing, laat die dan weg of benoem wat nog onbekend is.
+
+**Fictieve controle.** De graph noemt 1935 als openingsjaar van een clubgebouw. De krant uit 1935 kondigt alleen een bouwplan aan. Het definitieve antwoord mag het plan vermelden. De openingsdatum blijft onbekend totdat een bron die bevestigt.
+
 ## Wat de selectie moet opleveren
 
 1. **De grote lijn.** Geef voorrang aan bronnen die veel verschillende, onderbouwde feiten over de club bevatten. Orden die feiten in de tijd en bekijk welke perioden en onderwerpen nog onderbelicht zijn.

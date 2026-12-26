@@ -8,6 +8,8 @@ De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/
 
 ## Praktijkvraag en bewijzen
 
+De knowledge graph helpt bij een snel, voorlopig antwoord en bij het vinden van bronnen. Definitieve antwoorden en artikelen baseren we op de oorspronkelijke bronnen, met een vindplaats per historische uitspraak.
+
 [De geschiedenis van ADO’20](ARTIKELEN.md) is de vaste praktijkvraag voor bronselectie en artikelgeneratie. We willen zowel overzichtsbronnen als losse, verrassende details terugvinden.
 
 [Proef 17](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef17.html) is een eenmalige proef buiten de app. Op de onderzoeksmachine staat de lokale viewer in `prive/p17/feiten.html`. Kies de lezing en de bron, bekijk de bewijsfragmenten en open de oorspronkelijke invoer. De bestanden bevatten brongegevens en blijven buiten Git. De app op poort 8097 gebruikt deze bestanden nog niet.
