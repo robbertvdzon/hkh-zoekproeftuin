@@ -53,3 +53,9 @@ tbody tr:target td {background:#ffe5ac}
 .quote {font-size:.87rem}
 .quote span,#document-12-ocr {white-space:pre-line}
 .quote + .quote {margin-top:.65rem;border-top:1px solid var(--line);padding-top:.65rem}
+#kaart .model {max-width:1120px;margin-top:22px}
+.model .label {font:650 15px system-ui}
+.model a text {font:600 17px ui-monospace,monospace}
+.model a:hover rect,.model a:focus rect {stroke:#e59122;stroke-width:4}
+.model .link {stroke-width:2;fill:none}
+.model .link:hover {stroke-width:3}
