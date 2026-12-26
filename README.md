@@ -591,3 +591,31 @@ python3 -B tools/relevance/quality41.py
 Deze offline herberekening vereist de afgeschermde proefbestanden. Bekijk
 `prive/p41/rapport.html` om per vraag de citaten, oorspronkelijke scores,
 kosten en redenen te inspecteren. De openbare pagina bevat alleen totalen.
+
+### Proef 42 · Vraaganalyse met GPT-6 Luna
+
+[Vergelijk de oorspronkelijke vraag, de analyse en beide samen](docs/proef42.html).
+Luna krijgt de vraag en de volledige HKH-catalogus (namen, codes, aliassen en
+inverse formuleringen) bij de instructie in `tools/relevance/query42.txt`.
+De beoordelaar krijgt de oorspronkelijke vraag en dezelfde uitgebreide tekst als
+in proef 41. Alleen nieuwe vraag-bronparen zijn opnieuw beoordeeld.
+
+De offline herhaling vereist de proefdatabase van proef 39, de afgeschermde
+metingen van proef 39–41 en de bestanden onder `prive/p42`. De momentopnamen
+`nodes.json` en `links.json` koppelen knoop-ID en claim-ID aan de typecode
+in de graph. Gebruik ze alleen bij dezelfde graph. De mappen `analysis`,
+`vector` en `judge` bevatten de opgeslagen antwoorden en verbruiksgegevens.
+In `review` staan de aanvullende beoordelingen van extra directe treffers.
+
+```sh
+mvn -q compile dependency:build-classpath -Dmdep.outputFile=prive/p42/classpath
+cp42="target/classes:$(cat prive/p42/classpath):prive/p42"
+javac -proc:none -cp "$cp42" -d prive/p42 tools/relevance/TrialSearch.java tools/relevance/QueryTrial.java
+java -cp "$cp42" QueryTrial
+python3 -B -m unittest discover -s tools/relevance
+python3 -B tools/relevance/quality42.py
+```
+
+Open `prive/p42/rapport.html` voor de zoekplannen, typecodes, ranglijsten,
+scores en oordelen per vraag. De losse ranglijsten zonder typebonus staan
+in `plain1.json` tot en met `plain100.json`. De normale zoekapp is ongewijzigd.

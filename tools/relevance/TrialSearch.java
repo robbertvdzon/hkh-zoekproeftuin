@@ -40,7 +40,7 @@ class TrialSearch implements VectorIndex {
         return json.treeToValue(data.get("vectors"), double[][].class);
     }
 
-    private double[] unit(double[] values) {
+    static double[] unit(double[] values) {
         double norm = Math.sqrt(Arrays.stream(values).map(v -> v*v).sum());
         if (values.length!=1024 || !(norm>0)) throw new IllegalArgumentException();
         for (int i = 0; i < values.length; i++) values[i] /= norm;

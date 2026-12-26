@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 42 · Vraaganalyse met Luna</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 42 · 26 december 2026 · Vraaganalyse</small>
+<h1>Wat voegt Luna toe aan de <em>zoekvraag?</em></h1>
+<p class="lead">Met beide zoekopdrachten samen koos Luna 78 van de 80 verwachte bronnen. Met de oorspronkelijke vraag waren dat er 76. Alleen de herschreven vraag verplaatste vooral de juiste bronnen naar boven.</p>
+<p>Ik verwachtte dat de analyse vooral bij vrije formuleringen zou helpen. Daar kwam de juiste bron 12 van de 20 keer bovenaan, tegen 6 keer met de oorspronkelijke vraag. Na de bronbeoordeling bleef één extra verwachte bron over in die groep.</p>
+</div>
+<div class="chart">
+<label for="group">Vraagsoort</label>
+<select id="group">
+<option value="all">Alle 100 vragen</option>
+<option value="naam">Namen en onderwerpen</option>
+<option value="fout">Spelfouten</option>
+<option value="feit">Concrete feiten</option>
+<option value="vrij">Vrij geformuleerd</option>
+<option value="leeg">Geen antwoord verwacht</option>
+</select>
+<h2>Van ranglijst naar bronselectie</h2>
+<p id="scope" aria-live="polite"></p>
+<table><thead><tr><th>Variant</th><th>Op 1</th><th>Top 10</th><th>Door filter*</th><th>Direct</th><th>Kandidaten</th></tr></thead><tbody id="mainScores"></tbody></table>
+<p>* De voorselectie bevat de filterresultaten plus de eerste drie vectorresultaten. Bij C komen alle kandidaten uit A en B samen. Daardoor kan een verwachte bron ook buiten de gecombineerde top tien door het filter komen. Direct telt hoeveel referenties Luna als direct bruikbaar beoordeelde.</p>
+<h2>Welke zoekroute profiteert?</h2>
+<label for="metric">Positie van de verwachte bron</label>
+<select id="metric"><option value="0">Eerste plaats</option><option value="1">Top 3</option><option value="2">Top 10</option></select>
+<table><thead><tr><th>Zoekroute</th><th>A · Origineel</th><th>B · Analyse</th><th>C · Beide</th></tr></thead><tbody id="routes"></tbody></table>
+<h2>Wat kwam er nog meer door?</h2>
+<table><thead><tr><th>Variant</th><th>Goed alternatief</th><th>Alleen achtergrond</th><th>Onterecht</th><th>Fout bij controle</th></tr></thead><tbody id="extra"></tbody></table>
+<p>Ik heb de extra directe treffers inhoudelijk ingedeeld. Ook een juiste bron kan te weinig informatie geven voor een direct antwoord. De laatste kolom telt controlevragen met een directe treffer.</p>
+</div>
+<div class="intro">
+<h2>Twee gewonnen, twee verloren</h2>
+<p>B vond twee extra referenties, maar verloor er ook twee. C behield ze alle vier. De prijs daarvoor was een ruimere selectie van 395 in plaats van 315 kandidaten. Het voordeel van C kan dus ook komen doordat Luna meer documenten mocht beoordelen.</p>
+<p>Bij één gemiste referentie zette de graph het juiste document in beide zoekopdrachten bovenaan. De bron haalde de voorselectie niet, omdat het filter steun van de vectorroute vraagt. Bij de tweede gemiste referentie zag Luna de bron wel, maar gaf het oordeel achtergrond.</p>
+<h2>Wat doet de eigen typenlijst?</h2>
+<p>Luna kreeg bij elke vraag alle 580 entiteittypen, 255 gebeurtenistypen en 40 relatietypen uit de HKH-catalogus, met hun codes, namen, zoektermen en omgekeerde formuleringen. Luna koos bij 99 vragen minstens één code en gebruikte in totaal 96 verschillende codes. Alle gekozen codes bestonden.</p>
+<p>Bij mijn controle vond ik vijf duidelijke interpretatiefouten en drie twijfelgevallen. Zo las Luna een wedstrijd als een geschil en een persoonsnaam als een plaatsnaam. De controle is uitgevoerd door dezelfde AI-assistent die de vragen opstelde.</p>
+<p>Bij 73 vragen kreeg minstens één graphresultaat extra punten door de codes. Bij 41 vragen veranderde de rangorde. Met dezelfde geanalyseerde zoekwoorden en zonder typebonus vond de graph 52 van de 80 referenties in de top tien. Met bonus waren dat er 53. Op de eerste plaats ging het van 38 naar 37.</p>
+<details><summary>Hoe berekenden we de ranglijsten?</summary>
+<p><strong>A</strong> hergebruikt de ranglijsten uit proef 39 en de oordelen van GPT-6 Luna uit <a href="proef41.html">proef 41</a>.</p>
+<p><strong>B</strong> zoekt exact op namen, varianten, kernwoorden en jaren. Fuzzy gebruikt namen en varianten, of anders de kernwoorden. De vectorroute gebruikt de herschreven zin en BGE-M3 via OpenRouter. De graph gebruikt de woorden van de exacte route. Bij een woordtreffer op een knoop of verbinding krijgt het document maximaal één punt extra voor een passend entiteittype en twee voor een passende gebeurtenis of relatie. Een code alleen levert geen treffer op.</p>
+<p>De eerste berekening miste de typebonus doordat de bestaande woordscore bij één rij wordt overgeslagen. In de proef controleer ik nu de woordovereenkomst per rij rechtstreeks. Ik heb de gecorrigeerde uitkomst voor alle 100 vragen herhaald. De basisrangschikking in A en B heeft nog de bestaande beperking voor vijf documenten met slechts één graphregel. De app is ongewijzigd.</p>
+<p><strong>C</strong> telt per document de rangpunten van A en B op. Elke positie geeft 1 / (5 + positie) punten. Dit gebeurt per zoekroute en afzonderlijk voor de twee gecombineerde ranglijsten. De eerste 50 blijven staan. De voorselectie is de vereniging van beide kandidatenlijsten, zonder dubbelingen per vraag.</p>
+<p>Alle varianten gebruiken dezelfde 250 documenten en de oorspronkelijke vraag bij de bronbeoordeling. De uitgebreide tekst en de instructie om te citeren zijn gelijk aan proef 41. We vergelijken directe oordelen vóór de letterlijke citaatcontrole. De 100 vragen zijn eerder gebruikt. Een nieuwe set is nodig om te zien of het voordeel standhoudt.</p>
+</details>
+</div>
+<div class="chart">
+<h2>Wat kost het voor alle 100 vragen?</h2>
+<table><thead><tr><th>Variant</th><th>Mediane modeltijd</th><th>Modelkosten</th></tr></thead><tbody id="timing"></tbody></table>
+<p>Deze schatting telt de modelaanroepen achter elkaar op, zonder lokale zoektijd. De oorspronkelijke vectoren zijn al beschikbaar. Voor B en C tellen de analyse en de nieuwe vraagvector mee. Gedeelde beoordelingen staan bij elke variant tegen hun eerdere prijs, inclusief reserveringen uit proef 41. De analyse alleen duurde mediaan 2,72 seconden.</p>
+<p>Deze proef kostte werkelijk US$ 0,04529. We hergebruikten 332 oordelen en vroegen 63 nieuwe aan. De 100 analyses gebruikten 995.898 invoer- en 33.385 uitvoertokens. De 100 vraagvectoren vergden 1.782 tokens. De extra beoordelingen gebruikten 73.265 invoer- en 5.679 uitvoertokens. De kosten van de vaak herhaalde catalogus kunnen bij andere cachecondities verschillen.</p>
+</div>
+<div class="intro">
+<h2>Volgende stap</h2>
+<p>Test of het helpt om ook de eerste graphhit altijd aan Luna voor te leggen. Vergelijk bij evenveel kandidaten de oorspronkelijke vectorvraag met de geanalyseerde tekst- en graphroutes. Zo kunnen we vaststellen welke verbetering de extra wachttijd waard is.</p>
+</div>
+<footer><a href="index.html#proef-42">Terug naar de proeven</a></footer>
+</main>
+<script src="meting42.js"></script>
+<script src="proef42.js"></script>
+</body></html>
