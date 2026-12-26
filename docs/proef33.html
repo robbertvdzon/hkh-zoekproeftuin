@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 33 · Maakt de volgorde uit?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 33 · 26 december 2026 · Afgerond</small>
+<h1>Maakt de volgorde uit?</h1>
+<p class="lead">Ja. Bij drie van de dertig vragen veranderde de directe selectie toen het model dezelfde tien bronnen in omgekeerde volgorde kreeg.</p>
+<p>Ik verwachtte dat een inhoudelijk oordeel gelijk zou blijven. Ik heb <a href="proef32.html">proef 32</a> herhaald met precies dezelfde vragen, titels, samenvattingen, instructie en modelinstellingen. Alleen de volgorde veranderde. De nummers volgden de nieuwe positie. Voor de vergelijking heb ik ze terugvertaald naar de oorspronkelijke documenten.</p>
+<table><thead><tr><th>Directe selectie</th><th>Normaal</th><th>Omgekeerd</th></tr></thead><tbody>
+<tr><td>Documenten gekozen</td><td>21</td><td>24</td></tr>
+<tr><td>Vooraf verwachte bronnen</td><td>20 / 21</td><td>21 / 21</td></tr>
+<tr><td>Onterecht gevulde vragen</td><td>0 / 10</td><td>2 / 10</td></tr>
+<tr><td>Mediane modeltijd per vraag</td><td>3,16 s</td><td>3,23 s</td></tr>
+</tbody></table>
+<h2>Wat veranderde er?</h2>
+<p>De eerder gemiste bron bij een tikfout kwam terug. Tegelijk koos het model bij twee onbeantwoorde vragen een document dat alleen een deel van de vraag raakte. In het ene geval klopte de sport niet, in het andere ontbrak de gevraagde prestatie. Ook de achtergrondselectie veranderde bij vijf vragen.</p>
+<p>Beide volgordes combineren loste het hier niet op. Alleen de documenten behouden die beide keren direct werden gekozen leverde exact de oorspronkelijke selectie op. Alle keuzes samen leverden de omgekeerde selectie op.</p>
+<p>De tweede ronde gebruikte 25.781 invoertokens en 386 uitvoertokens. De dertig lokale aanroepen duurden samen 95,10 seconden. Er is per volgorde één keer gemeten. Daardoor kunnen we het effect van nummering, volgorde en eventuele variatie tussen modelaanroepen niet afzonderlijk bepalen.</p>
+<h2>Besluit</h2><p>Laat de oorspronkelijke zoekresultaten bereikbaar. Eén modelbeoordeling is te onzeker om een bron definitief te laten verdwijnen. <a href="proef34.html">Proef 34</a> toetst de oorspronkelijke methode op de aparte jaartalvragen.</p>
+</div>
+<footer><a href="index.html#proef-33">Onderzoekslogboek</a><a href="zoeken.html">Zoeken in HKH</a></footer>
+</main></body></html>

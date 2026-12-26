@@ -18,3 +18,10 @@ internal fun snippet(fields: Collection<String>, terms: List<String>): String {
     val first = patterns.mapNotNull { it.find(field)?.range?.first }.minOrNull() ?: 0
     return field.drop(maxOf(first - 75, 0)).take(320)
 }
+
+/** Zoek alleen naar losse getallen. De rangorde blijft onafhankelijk van de vindplaats. */
+internal fun yearFields(fields: Map<String, String>, terms: List<String>): Map<String, List<String>> =
+    terms.filter { it.length == 4 && it.all(Char::isDigit) }.associateWith { year ->
+        val pattern = Regex("(?<!\\p{N})$year(?!\\p{N})")
+        fields.filterValues(pattern::containsMatchIn).keys.toList()
+    }

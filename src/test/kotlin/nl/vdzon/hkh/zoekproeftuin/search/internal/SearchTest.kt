@@ -41,6 +41,13 @@ class SearchTest {
         assertEquals(listOf("kampioen", "2000"), words("kampioen 2000"))
     }
 
+    @Test fun `fotodatering en publicatiejaar zijn afzonderlijke aanwijzingen`() {
+        val fields = mapOf("photo_date" to "12-05-1942", "publication_year" to "1980", "ocr" to "119420")
+        val years = yearFields(fields, listOf("foto", "1942", "1980", "2021"))
+        assertEquals(mapOf("1942" to listOf("photo_date"), "1980" to listOf("publication_year"),
+            "2021" to emptyList()), years)
+    }
+
     @Test fun `toon de originele schrijfwijze diep in de tekst`() {
         assertTrue(snippet(listOf("a".repeat(900) + "VV ’20"), listOf("vv20")).contains("VV ’20"))
     }

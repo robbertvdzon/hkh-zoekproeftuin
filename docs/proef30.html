@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 30 · Helpt een tweede lezer?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 30 · 26 december 2026 · Afgerond</small>
+<h1>Helpt een tweede lezer?</h1>
+<p class="lead">Met alleen de korte samenvattingen wees het lokale taalmodel vier verwachte bronnen af. Met de uitgebreide tekst bleven er twintig over als direct antwoord en één als achtergrond.</p>
+<p>Ik wilde weten of het model bij een zoekvraag over een gebeurtenis herkent dat een bron alleen dezelfde naam bevat. Ik gebruikte de 41 geselecteerde treffers uit <a href="proef29.html">proef 29</a>. Iedere treffer kreeg twee keer dezelfde vraag en dezelfde instructie. Alleen de brontekst verschilde.</p>
+<h2>Hoeveel blijft er over?</h2>
+<table><thead><tr><th>Oordeel</th><th>Kort</th><th>Uitgebreid</th></tr></thead><tbody>
+<tr><td>Direct bruikbaar volgens het model</td><td>17</td><td>21</td></tr>
+<tr><td>Daarvan vooraf verwacht</td><td>17 / 21</td><td>20 / 21</td></tr>
+<tr><td>Alleen achtergrond</td><td>0</td><td>1</td></tr>
+<tr><td>Afgewezen</td><td>24</td><td>19</td></tr>
+<tr><td>Vragen zonder verwacht antwoord die leeg bleven</td><td>10 / 10</td><td>9 / 10</td></tr>
+</tbody></table>
+<p>Zes van die tien vragen waren al leeg vóór de modelstap. Bij de overige vier vragen wees de korte variant alle kandidaten af. De langere variant verwarde bij één vraag twee soorten openbaar vervoer. Een gedetailleerd verhaal over een station leek voldoende om ook een vraag over een metro te beantwoorden.</p>
+<p>De korte samenvatting liet bij een andere vraag juist de naam van een gezochte organisatie weg. De uitgebreidere versie bevatte dat detail wel. De vier aanvullende achtergrondbronnen uit proef 29 konden geen van beide varianten terughalen. Ze waren al weggefilterd.</p>
+<h2>Wat kost die controle?</h2>
+<table><thead><tr><th>41 beoordelingen per variant</th><th>Kort</th><th>Uitgebreid</th></tr></thead><tbody>
+<tr><td>Mediane extra tijd per niet-lege vraag</td><td>1,18 s</td><td>2,14 s</td></tr>
+<tr><td>Langste controle per vraag</td><td>9,11 s</td><td>32,23 s</td></tr>
+<tr><td>Alle modelaanroepen samen</td><td>50,85 s</td><td>127,37 s</td></tr>
+<tr><td>Invoer in tokens</td><td>9.388</td><td>37.971</td></tr>
+<tr><td>Uitvoer in tokens</td><td>495</td><td>405</td></tr>
+</tbody></table>
+<p>Qwen3.5 9B Q4 draaide lokaal via Ollama, zonder betaalde API. Na één opwarmvraag heb ik de aanroepen per vraag na elkaar uitgevoerd. De tijden voor 24 niet-lege vragen zijn inclusief lokaal verkeer en exclusief de zoekactie. Tijdens een deel van de meting draaide ook een zoekproef op dezelfde laptop. De tijden geven een indicatie.</p>
+<h2>Besluit</h2>
+<p>Ik zou de eerste resultaten direct tonen. Een beoordeling van alle uitgebreide teksten kan te lang duren. Een afwijzing op basis van een samenvatting is ook geen reden om de bron definitief te verbergen. In <a href="proef32.html">proef 32</a> vergelijk ik tien kandidaten in één aanroep. Het model selecteert bronnen. Voor een historisch antwoord blijft de oorspronkelijke tekst nodig.</p>
+</div>
+<footer><a href="index.html#proef-30">Onderzoekslogboek</a><a href="zoeken.html">Zoeken in HKH</a></footer>
+</main></body></html>

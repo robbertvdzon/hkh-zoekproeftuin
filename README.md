@@ -470,3 +470,34 @@ treffer. Bij een uitgevallen route is de selectie niet beschikbaar (null).
 De regels staan in `search/internal/Selection.kt`. Bekijk de [meting](docs/proef29.html)
 of open lokaal `prive/p29/rapport.html` voor de scores en oorspronkelijke bronnen.
 Het rapport en de toetsvragen blijven buiten Git.
+
+### Proef 30–36 · Relevantie en jaartallen
+
+De zoekapp houdt jaartallen sinds proef 31 gescheiden van het vorige woord.
+De AI-beoordeling is een lokaal experiment buiten de REST-route. Ze wijzigt geen
+bronnen, feiten of zoekresultaten in de database. Er is geen externe terugvalroute.
+
+De scripts gebruiken Ollama op loopback met `qwen3.5:9b-q4_K_M` en de lokale
+momentopnamen `prive/p26/docs.json` en `prive/p29/test.json`. Deze bestanden
+bevatten de bronteksten, vragen en oorspronkelijke ranglijsten en blijven privé.
+Voer vanuit de projectmap de volgende opdrachten uit.
+
+```sh
+python3 -B tools/relevance/test_relevance.py
+python3 -B tools/relevance/judge.py
+python3 -B tools/relevance/batch.py
+python3 -B tools/relevance/batch.py --reverse
+python3 -B tools/relevance/batch.py --years
+python3 -B tools/relevance/compare.py
+python3 -B tools/relevance/years.py
+```
+
+Voor de jaartalproef is ook de lokale REST-meting in `prive/p31/new.json` nodig.
+De scripts hergebruiken eerdere antwoorden per identieke aanvraag. De opgeslagen
+tijden zijn van de eerste uitvoering. Open voor de lokale vergelijking
+`prive/p30/rapport.html` en voor de jaartalcontrole `prive/p31/rapport.html`.
+
+Bij een zoekvraag met vier cijfers laat de app vanaf proef 36 de vindplaatsen
+zien via `documents[id].yearFields`. Probeer bijvoorbeeld ‘VV 20 in 1980’.
+Een jaartal in de publicatiedatum is op zichzelf geen bewijs voor het jaar
+van een gebeurtenis. De vindplaats verandert de score niet.

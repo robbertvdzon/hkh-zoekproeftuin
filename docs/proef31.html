@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 31 · Waar bleef het jaartal?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 31 · 26 december 2026 · Afgerond</small>
+<h1>Waar bleef het jaartal?</h1>
+<p class="lead">Bij acht vragen met een bekende bron staat er nu acht keer een verwachte bron bovenaan. Voor de aanpassing lukte dat zeven keer.</p>
+<h2>Een clubnaam of een jaartal?</h2>
+<p>In <a href="proef29.html">proef 29</a> viel op dat de zoekdienst het jaartal aan het vorige woord plakte. De regel voor clubnamen maakte van ‘VV ’20 in 1980’ de zoekwoorden ‘vv20’ en ‘in1980’. Daardoor kon een tekst met ‘sinds 1980’ de datum missen.</p>
+<p>Mijn verwachting was dat zelfstandige jaartallen vooral de twee routes voor woorden zouden helpen. Kotlin en PostgreSQL houden nu een spatie of leesteken vóór vier of meer cijfers als scheiding. ‘VV ’20’ en ‘VV20’ blijven gelijkwaardig. Bestaande documenten en vectoren bleven ongewijzigd.</p>
+<h2>Welke methode zet een verwachte bron bovenaan?</h2>
+<table><thead><tr><th>Route</th><th>Voor</th><th>Na</th></tr></thead><tbody>
+<tr><td>Exacte woorden</td><td>4 / 8</td><td>6 / 8</td></tr>
+<tr><td>Fuzzy</td><td>4 / 8</td><td>7 / 8</td></tr>
+<tr><td>Graph</td><td>4 / 8</td><td>4 / 8</td></tr>
+<tr><td>Vector</td><td>8 / 8</td><td>8 / 8</td></tr>
+<tr><td>Gecombineerd</td><td>7 / 8</td><td>8 / 8</td></tr>
+</tbody></table>
+<p>Ik stelde dezelfde tien vragen via REST vóór en na de wijziging. Voor acht vragen waren twaalf bronnen aangewezen. Bij beide metingen stonden alle twaalf in de gecombineerde top tien en bleven er elf over na het filter. Bij één van de twee vragen zonder verwacht antwoord bleef de selectie ten onrechte gevuld.</p>
+<p>Ik heb de dertig vragen uit proef 29 ook opnieuw uitgevoerd. Alle geselecteerde documentnummers en hun volgorde bleven gelijk. Deze controle zegt niets over jaartallen van drie cijfers of het verschil tussen de datum van een gebeurtenis en de publicatiedatum.</p>
+<h2>Besluit</h2><p>De correctie blijft actief. Een juist jaartal alleen bewijst nog geen verband. In <a href="proef32.html">proef 32</a> onderzoek ik of een model de inhoud van meerdere bronnen tegelijk kan beoordelen.</p>
+</div>
+<footer><a href="index.html#proef-31">Onderzoekslogboek</a><a href="zoeken.html">Zoeken in HKH</a></footer>
+</main></body></html>

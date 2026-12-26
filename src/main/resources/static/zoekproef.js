@@ -55,7 +55,14 @@ function card(hit,position) {
     }
     if (route.method==='vector' && method==='combined') fragment = match.passage
   }
-  article.append(title,element('p',fragment || doc.snippet),ranks)
+  article.append(title)
+  const fieldNames = {photo_date:'fotodatering', publication_year:'publicatiejaar',
+    document_date:'documentdatum', description:'beschrijving', title:'titel', ocr:'OCR'}
+  for (const [year,fields] of Object.entries(doc.yearFields || {})) {
+    const found = fields.map(key=>fieldNames[key] || key).join(', ')
+    article.append(element('strong',year+' · '+(found || 'niet letterlijk gevonden')))
+  }
+  article.append(element('p',fragment || doc.snippet),ranks)
   if (doc.claims.length || doc.stories.length) {
     const details = document.createElement('details')
     details.append(element('summary','Selectie uit deze bron · '+doc.claims.length+' beweringen · '+doc.stories.length+' anekdotes'))

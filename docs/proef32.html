@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 32 · Kun je tien bronnen tegelijk beoordelen?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 32 · 26 december 2026 · Afgerond</small>
+<h1>Kun je tien bronnen tegelijk beoordelen?</h1>
+<p class="lead">Met één lokale modelaanroep per vraag vond ik 20 van de 21 vooraf aangewezen bronnen. Bij alle tien vragen zonder bekend antwoord koos het model geen enkele bron als direct antwoord.</p>
+<p>Bij <a href="proef30.html">proef 30</a> kon het model alleen kiezen uit de al gefilterde lijst. Mijn vermoeden was dat een gezamenlijke beoordeling van alle tien kandidaten meer context zou terughalen en de lange wachttijd bij veel treffers zou beperken.</p>
+<h2>Dezelfde 30 vragen, andere invoer</h2>
+<p>Ik gebruikte de oorspronkelijke ranglijsten van proef 29, zodat ook de wijziging in de herkenning van jaartallen geen invloed kon hebben. Per vraag las Qwen3.5 9B Q4 tien genummerde titels met hun korte samenvattingen. Het model gaf twee lijsten met nummers terug. Het kende de verwachte bronnen en de scores niet.</p>
+<table><thead><tr><th>Per methode</th><th>Los, kort</th><th>Los, uitgebreid</th><th>Samen, kort met titel</th></tr></thead><tbody>
+<tr><td>Beoordeelde kandidaten</td><td>41</td><td>41</td><td>300</td></tr>
+<tr><td>Verwacht en direct gekozen</td><td>17 / 21</td><td>20 / 21</td><td>20 / 21</td></tr>
+<tr><td>Direct gekozen, totaal</td><td>17</td><td>21</td><td>21</td></tr>
+<tr><td>Vragen zonder bekend antwoord en toch een directe keuze</td><td>0 / 10</td><td>1 / 10</td><td>0 / 10</td></tr>
+<tr><td>Langste modeltijd per vraag</td><td>9,11 s</td><td>32,23 s</td><td>3,40 s</td></tr>
+</tbody></table>
+<h2>Eén gemiste bron en één ontdekking</h2>
+<p>De gemiste bron ging over een sporthal. De zoekterm bevatte een tikfout. De andere keuze was interessanter. Bij controle in de originele beschrijving bleek een derde bron een instantie te noemen die bezwaar maakte tegen bebouwing. De bron specificeert het soort bebouwing niet. Zij geeft dus nuttige aanvullende informatie. Ik heb haar niet achteraf aan de vaste referenties toegevoegd.</p>
+<p>De vier eerder gevonden achtergrondbronnen bij de archeologievraag kwamen geen van alle terug. Het model gaf één andere bron het label achtergrond op basis van een locatie. Voor de gevraagde gebeurtenis bood die geen steun. Voor een breed artikel zou ik de overige kandidaten daarom bereikbaar houden.</p>
+<h2>Hoe verhoudt de tijd zich tot de winst?</h2>
+<p>De dertig groepen kostten samen 93,34 seconden, mediaan 3,16 seconden per vraag, exclusief het zoeken. Na opwarming gebruikte het lokale model 25.781 invoertokens en 351 uitvoertokens voor de meting. Geen betaalde API. Per vraag duurde dit ook bij een lege selectie van proef 29 enkele seconden.</p>
+<p>De invoer, het aantal kandidaten en de instructie veranderden tegelijk. We kunnen de winst dus niet alleen aan groeperen toeschrijven. In <a href="proef33.html">proef 33</a> controleer ik of de volgorde de keuze beïnvloedt. De beoordeling draait voorlopig buiten de zoekapp.</p>
+</div>
+<footer><a href="index.html#proef-32">Onderzoekslogboek</a><a href="zoeken.html">Zoeken in HKH</a></footer>
+</main></body></html>

@@ -30,7 +30,7 @@ internal class SearchDetails(private val sources: TrialSources, private val read
             doc.id to DocumentInfo(doc.collection, doc.number, doc.title.orEmpty(),
                 claims.take(3).map { "${it.description} (${it.confidence} · ${it.status})" },
                 stories.take(2).map { "${it.description} (${it.status})" },
-                snippet(doc.fields.values, terms))
+                snippet(doc.fields.values, terms), yearFields(doc.fields, terms))
         }
     }
 }

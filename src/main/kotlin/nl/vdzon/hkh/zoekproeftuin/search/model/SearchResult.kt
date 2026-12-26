@@ -30,5 +30,8 @@ data class Contribution(val method: String, val rank: Int, val score: Double, va
 
 data class DocumentInfo(
     val collection: String, val number: String, val title: String,
-    val claims: List<String>, val stories: List<String>, val snippet: String
+    val claims: List<String>, val stories: List<String>, val snippet: String,
+    /** Per viercijferige zoekterm de openbare velden waarin hij buiten langere getallen voorkomt.
+     * Een lege lijst betekent dat de cijfers ontbreken. De vindplaats bewijst geen gebeurtenisdatum. */
+    val yearFields: Map<String, List<String>>
 )
