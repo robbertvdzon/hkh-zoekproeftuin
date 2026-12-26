@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Welke entiteittypen houden we? · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main {max-width:1020px;margin:2.5rem auto 5rem}
+    h1 {font-size:3rem}
+    h2 {font-size:1.9rem}
+    p {max-width:800px}
+    .bar {display:flex;gap:.45rem;flex-wrap:wrap}
+    button,input {font:inherit;padding:.5rem .7rem;border:1px solid var(--teal);color:var(--teal);background:transparent}
+    button {cursor:pointer}
+    button[aria-pressed=true] {color:white;background:var(--teal)}
+    input {width:100%;margin-top:1rem;box-sizing:border-box}
+    th,td {padding:.6rem;text-align:left;vertical-align:top}
+    th:first-child {width:21%}
+    th:last-child,td:last-child {width:9%;text-align:right}
+    tbody tr:nth-child(odd) {background:#fffdf8}
+    #summary {color:var(--teal);font-weight:bold}
+    #list {scroll-margin-top:2rem}
+  </style>
+  <script defer src="uitkomst14.js"></script>
+  <script defer src="controle15.js"></script>
+  <script defer src="proef15.js"></script>
+</head>
+<body>
+<header><a href="index.html">HKH-zoekproeftuin</a><a href="index.html#proef-15">Onderzoekslogboek ↗</a></header>
+<main>
+  <small>Proef 15 · 26 december 2026 · Voorstel ter beoordeling</small>
+  <h1>Welke entiteittypen houden we?</h1>
+  <p class="lead">Kan een bron verwijzen naar een herkenbare persoon, organisatie, plek of zaak? Dat is de eerste vraag bij elk van de 669 typen uit <a href="proef14.html#typen">proef 14</a>.</p>
+  <p>Een zeldzame siersteen zoals een gem mag blijven. Een beroep als duiker hoort bij een persoon. Bij een onderpand willen we weten welk huis of perceel als zekerheid diende. En bij een bank moeten we eerst vaststellen of de bron over een instelling, een gebouw of een zitbank gaat.</p>
+  <h2 id="list">Voorstel en onderbouwing</h2>
+  <div class="bar" id="choices" aria-label="Weergave"></div>
+  <input id="query" type="search" aria-label="Zoek op naam of zoekterm" placeholder="Zoek op naam of zoekterm, bijvoorbeeld voorhamer">
+  <p id="summary" aria-live="polite"></p>
+  <table><thead id="heading"></thead><tbody id="results"></tbody></table>
+  <h2>Hoe lees je de tellingen?</h2>
+  <p>Het voorstel telt unieke records per type. Bij samenvoeging telt een bron die beide namen heeft maar één keer mee. De andere weergaven tonen de oorspronkelijke telling per label. Zoektermen kunnen ook specifiekere varianten zijn. De exacte oude naam blijft terug te vinden bij een wijziging.</p>
+  <p>De controle betreft de typen en hun zoektermen. Bij twijfel zijn voorbeelden uit de lokale brongegevens bekeken. De afzonderlijke toekenningen uit proef 14 zijn niet allemaal opnieuw beoordeeld. Een bron kan meerdere typen noemen en sommige teksten ontbreken of zijn onvolledig.</p>
+  <p>Voor algemene typen als Gebouw geldt dat we ze alleen gebruiken als de bron geen preciezere indeling toelaat. School en Schoolgebouw blijven apart omdat een onderwijsinstelling kan verhuizen. Het aantal vermeldingen heeft geen ondergrens.</p>
+  <a href="proef14.html">Bekijk de oorspronkelijke drie lijsten →</a>
+</main>
+</body>
+</html>
