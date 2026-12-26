@@ -18,3 +18,5 @@ section a {font-size:.9rem}
 dt {color:var(--teal);font-weight:600;margin-top:.85rem}
 dd {margin:.3rem 0 .7rem}
 dl {border-left:3px solid var(--line);padding-left:1rem}
+.tree {padding:1rem;background:#fffdf8;border-left:3px solid var(--teal);font:15px/1.7 ui-monospace,monospace;overflow:auto}
+#ontwerp h3:not(:first-child) {margin-top:2rem}

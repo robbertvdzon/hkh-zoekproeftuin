@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Code · HKH-zoekproeftuin</title>
   <link rel="stylesheet" href="stijl.css?v=6">
-  <link rel="stylesheet" href="code.css">
+  <link rel="stylesheet" href="code.css?v=2">
 </head>
 <body id="home">
 <header>
@@ -25,6 +25,7 @@
     <h1>De code <em>in zes modules</em></h1>
     <p>Een pijl wijst naar de module waarvan de aanroeper de interface of modeltypen gebruikt.
     Kies een blok voor de methoden, de verantwoordelijkheden en de Kotlin-code.</p>
+    <a href="#ontwerp">Gepland · Drie modelmodules en eigen databasebeheer per module ↓</a>
   </div>
   <figure>
     <svg viewBox="0 0 1060 310" role="group" aria-labelledby="titel uitleg">
@@ -146,6 +147,63 @@
 <p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/PostgresDatabaseCatalog.kt">PostgresDatabaseCatalog.kt ↗</a> leest voor <code>GET /api/inspection/tables</code> uitsluitend de structuur. De twee graphviews vind je daarom in de migratie en niet in deze lijst.</p>
 <p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt">QueryTraceFilter.kt ↗</a> geeft iedere HTTP-aanvraag een eigen <code>X-Query-Id</code>. Zoek dat nummer in het lokale log om ook voor andere modules de stappen, status en duur terug te vinden.</p>
 </div></section>
+<section id="ontwerp">
+  <div><small>Gepland</small><h2>Ontwerp</h2><a href="#home">↑ Huidige modules</a></div>
+  <div>
+    <h3>Welke module roept het model aan?</h3>
+    <p>De volgende indeling is afgesproken voor de herstructurering. De huidige implementatie staat in het diagram bovenaan. Zo zit de directe OpenAI-aanroep vandaag nog in <code>ontology</code>.</p>
+    <figure>
+      <svg viewBox="0 0 690 265" role="img" aria-label="De extractiemodule kiest per opdracht één route. Codex via het abonnement, OpenAI direct via de API of OpenRouter via de API.">
+        <defs><marker id="routepunt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z"/></marker></defs>
+        <rect x="232" y="12" width="226" height="70" rx="8"/>
+        <g text-anchor="middle">
+          <text x="345" y="42" class="module">extraction</text>
+          <text x="345" y="65">kiest één route</text>
+          <path class="pijl" d="M345 82 V119 H115 V157" marker-end="url(#routepunt)"/>
+          <path class="pijl" d="M345 82 V157" marker-end="url(#routepunt)"/>
+          <path class="pijl" d="M345 82 V119 H575 V157" marker-end="url(#routepunt)"/>
+          <rect x="10" y="161" width="210" height="86" rx="8"/>
+          <rect x="240" y="161" width="210" height="86" rx="8"/>
+          <rect x="470" y="161" width="210" height="86" rx="8"/>
+          <text class="module" x="115" y="196">codex</text>
+          <text class="module" x="345" y="196">openai</text>
+          <text class="module" x="575" y="196">openrouter</text>
+          <text x="115" y="224">CLI · abonnement</text>
+          <text x="345" y="224">Directe OpenAI-API</text>
+          <text x="575" y="224">OpenRouter-API</text>
+        </g>
+      </svg>
+      <figcaption>Voor de eerste verwerking kiezen we Codex. Bij een limiet pauzeert de verwerking. Alleen een expliciete keuze kan de betaalde route activeren.</figcaption>
+    </figure>
+    <dl>
+      <dt>codex</dt><dd>Start de lokale CLI met ChatGPT-login en leest het gestructureerde antwoord terug.</dd>
+      <dt>openai</dt><dd>Verzorgt directe API-aanroepen naar OpenAI, inclusief eventuele embeddings voor de vectorindex.</dd>
+      <dt>openrouter</dt><dd>Verzorgt alle aanvragen via OpenRouter. Ook als je via OpenRouter een model van OpenAI kiest, gaat de aanvraag hierheen.</dd>
+    </dl>
+    <p>De aanroeper bepaalt de prompt en controleert de inhoud. De gekozen module handelt de verbinding, authenticatie, foutafhandeling en rapportage van verbruik af.</p>
+    <h3>Waar vind je de databasequeries?</h3>
+    <p>Elke module met opslag beheert haar eigen gegevens. Een andere module zoekt via de publieke interface. Binnen de module zie je in de repository-interface alle beschikbare lees- en schrijfbewerkingen bij elkaar.</p>
+    <pre class="tree">source/
+  Sources.kt                         publieke zoekinterface
+  model/
+    SourceQuery.kt
+    SourceHit.kt
+  internal/
+    SourceService.kt                 voert de zoekopdracht uit
+    database/
+      SourceRepository.kt            lees- en schrijfbewerkingen
+      impl/
+        JdbcSourceRepository.kt      SQL
+      model/
+        SourceRow.kt                 interne dataklasse</pre>
+    <p>Een voorbeeld van het geplande contract voor bronnen, met een eigen zoekvraag en een lijst treffers in vaste volgorde.</p>
+    <pre class="tree">interface Sources {
+    fun search(query: SourceQuery): List&lt;SourceHit&gt;
+}</pre>
+    <p>Dezelfde indeling geldt voor feiten, graph en vectorindex. Elke module kiest filters en resultaattypen die bij haar gegevens passen. Wie een gecombineerde zoekopdracht maakt, roept deze interfaces aan. De tabellen en repository’s blijven binnen de module.</p>
+    <p>Een gedeelde PostgreSQL-installatie kan hiervoor per module een eigen schema gebruiken. De drie modelmodules hebben alleen een repository nodig als ze zelf gegevens bewaren.</p>
+  </div>
+</section>
 </main>
 <footer><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/test/kotlin/nl/vdzon/hkh/zoekproeftuin/ModulithArchitectureTest.kt">Architectuurtest ↗</a><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/proeftuin.http">REST-voorbeelden ↗</a></footer>
 </body></html>
