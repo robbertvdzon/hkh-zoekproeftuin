@@ -531,3 +531,16 @@ dat de beantwoording verandert, zoals koper en verkoper. Formuleringen van dezel
 gebeurtenis staan bij elkaar. De rubrieken zijn navigatiehulp. Richtingen zijn
 voorbeelden van het gewenste gebruik. Voor tellingen per formulering leest
 `docs/boom.js` de bestaande geaggregeerde labels van Opus, Terra en Sol.
+
+## Lokale bronprofielen uit proef 18
+
+De [proef met naamgenoten](https://robbertvdzon.github.io/hkh-zoekproeftuin/proef18.html) draait los van de Spring-app. Open op de onderzoeksmachine `prive/p18/profielen.html` voor de 14 proefbronnen. Kies een bron en klap de vermeldingen of een bewering uit. Een bewering kan bij beide betrokkenen zichtbaar zijn. Het nummer blijft binnen die bron hetzelfde.
+
+De privéwerkmap bevat ook `archief.sqlite`. De combinatie van bron en lokaal nummer identificeert een entiteit. Iedere rij in `inspect` toont één bewijsverwijzing. Tel beweringen in `facts`. De database bevat kandidaatbeweringen. Bronoverschrijdende identiteit en historische juistheid zijn onbekend.
+
+```sh
+sqlite3 -readonly prive/p18/archief.sqlite "select collection,count(r.key),count(*) from sources left join runs r using(key) group by collection"
+sqlite3 -readonly prive/p18/archief.sqlite "select key,subject,predicate,object,whenText,confidence,reason,quote,locations from inspect where predicate='Ouder van' limit 10"
+```
+
+De tekenposities gelden voor `sources.source` en tellen Unicode-codepunten vanaf nul, exclusief de eindpositie. `sources.header` verklaart de velden. De mappen bij `runs.original`, `selection` en `review` bevatten de invoer en modeluitvoer. Houd daarom de privéwerkmap bij elkaar. De onbewerkte gegevens en lokale hulpmiddelen staan buiten Git.

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wie is wie binnen één bron? · HKH</title>
+  <link rel="stylesheet" href="stijl.css?v=4">
+  <style>
+    main {max-width:980px;margin:2.5rem auto 5rem}
+    h1 {font-size:3rem}
+    h2 {font-size:1.9rem}
+    p {max-width:820px}
+    th,td {padding:.6rem;text-align:left;vertical-align:top}
+    tbody tr:nth-child(odd) {background:#fffdf8}
+    strong {color:var(--teal)}
+  </style>
+</head>
+<body>
+<header><a href="index.html">HKH-zoekproeftuin</a><a href="index.html#proef-18">Onderzoekslogboek ↗</a></header>
+<main>
+  <small>Proef 18 · 26 december 2026 · Proef afgerond, archiefverwerking gestart</small>
+  <h1>Wie is wie binnen één bron?</h1>
+  <p class="lead">Een artikel noemt Jan de Wit, J. de Wit, de bakker en hij. Welke beweringen horen bij dezelfde persoon? Wat als zijn zoon ook Jan heet?</p>
+  <p>Terra geeft iedere herkenbare persoon, organisatie, plek en zaak een eigen nummer binnen de bron. Alle beweringen verwijzen naar die nummers. De koppeling tussen verschillende bronnen volgt later.</p>
+  <h2>Vier fictieve controles</h2>
+  <table>
+    <thead><tr><th>Situatie</th><th>Resultaat na de aanpassingen</th></tr></thead>
+    <tbody>
+      <tr><td>Acht gegevens over één Jan de Wit</td><td>De naamvarianten en verwijzingen kwamen bij één persoon terecht. Het huwelijk telde één keer mee.</td></tr>
+      <tr><td>Vader en zoon met dezelfde naam</td><td>Twee personen met hun eigen geboortejaar en beroep. Een onduidelijk opschrift werd aan geen van beiden toegeschreven.</td></tr>
+      <tr><td>Een plaatsnaam, een legende en een bouwplan</td><td>Alleen de oprichting van de vereniging bleef over. De oprichtingsplaats bleef onbekend.</td></tr>
+      <tr><td>Twee naamgenoten op een foto</td><td>De smid en de leraar bleven gescheiden. Het onzekere koorlidmaatschap kreeg geen eigenaar.</td></tr>
+    </tbody>
+  </table>
+  <details><summary>Wat ging er bij de eerdere lezingen mis?</summary>
+    <p>Bij de eerste lezing kreeg hetzelfde huwelijk twee vermeldingen, als gebeurtenis en als relatie. De volgende instructie voorkwam die dubbeltelling, maar de modeluitvoer bevatte een lege relatie en sommige overgenomen citaten weken af van de bron. Eén antwoord was geen leesbare JSON.</p>
+    <p>Daarom nummeren we alle fragmenten vóór het lezen. Terra verwijst naar de nummers en de opslag haalt de tekst uit het origineel. Bij vijf verwijzingen kwam dezelfde tekst meerdere keren voor. Het fragmentnummer wijst de bedoelde positie aan. Een bekende zoekterm werd teruggebracht naar het bestaande type. Eén lege eigendomsrelatie zonder bewijs is buiten de resultaten gehouden.</p>
+  </details>
+  <h2>Dezelfde 14 bronnen als in proef 17</h2>
+  <p>We gebruikten twee bronnen per collectie, inclusief alle beschikbare openbare metadata en de zes documentteksten. De 222 lokale entiteiten dragen samen <strong>281 kandidaatbeweringen</strong>. Daarvan zijn er 144 relaties of gebeurtenissen en 137 kenmerken, zoals beroep of afmetingen. Die kenmerken verklaren een deel van het verschil met <a href="proef17.html">de vorige proef</a>.</p>
+  <p>Alle 1.200 verwijzingen van entiteiten en beweringen naar tekstfragmenten zijn op hun exacte positie teruggelezen. Terra beoordeelde 254 beweringen als hoog en 27 als middel. Die inschatting is geen onafhankelijke historische bevestiging. De kleine proef meet evenmin hoeveel informatie ontbreekt of hoe vaak alle identiteiten kloppen.</p>
+  <h2>Wat gebeurt er met het archief?</h2>
+  <p>De eerste 14 bronnen tellen mee voor het totaal van 24.404. Op 26 december zijn de overige 24.390 in de wachtrij gezet. Dit is een momentopname van de start. De resultaten blijven lokaal en komen pas na verdere beoordeling in aanmerking voor de graph.</p>
+  <p>Bronnen blijven heel. Korte beschrijvingen kunnen samen in een opdracht, lange artikelen gaan afzonderlijk. Bij een nieuw type beoordeelt Astra het voorstel. Bij afwijzing leest Astra die bron opnieuw. De verwerking gebruikt het Codex-abonnement. De vastgelegde modelaanroepen van de proef vóór de archiefverwerking telden samen 311.436 invoertokens, waarvan 193.152 uit de cache, en 47.428 uitvoertokens. Dat is inclusief de mislukte antwoorden en de instructies van de Codex CLI. Er waren geen aparte API-kosten.</p>
+  <p>Volledigheid hangt af van de beschikbare tekst. Van sommige pdf’s ontbreekt tekst of is maar een deel beschikbaar. De foto's en scans zijn niet visueel beoordeeld. Zie <a href="proef14.html#dekking">de dekking per collectie</a>.</p>
+  <p>Voor de <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/ARTIKELEN.md">praktijkvraag over ADO’20</a> blijven ook de oorspronkelijke passages bij losse details beschikbaar. De volgende controle gaat over onterechte samenvoegingen, gemiste details en overeenkomsten tussen bronnen.</p>
+</main>
+</body>
+</html>
