@@ -30,8 +30,8 @@
   <aside aria-label="Voortgang">
     <small>Stand van de proeftuin</small>
     <div>
-      <p>Welke vermeldingen horen bij dezelfde persoon? Na vier fictieve controles en 14 echte bronnen is de volledige archiefverwerking gestart.</p>
-      <a href="proef18.html">Bekijk de proef met naamgenoten →</a>
+      <p>De eerste 1.052 bronnen zijn lokaal doorzoekbaar. Vanuit elke verbinding in de graph kun je het bijbehorende bewijs opzoeken. De archiefverwerking loopt door.</p>
+      <a href="proef19.html">Bekijk de eerste import →</a>
     </div>
   </aside>
 
@@ -70,6 +70,7 @@
     <small>02 / Brondata</small>
     <div>
       <h2>Wat staat er in de collectie?</h2>
+      <p><a href="proef19.html">Proef 19</a> controleert bij het inlezen van alle zeven collecties of ieder citaat op de opgegeven plek staat.</p>
       <p><a href="proef18.html">Proef 18</a> koppelt iedere vermelding aan een genummerd fragment in de volledige beschikbare bron.</p>
       <p><a href="proef17.html">Proef 17</a> laat zien hoe een bewering terugleidt naar een veld of tekstfragment.</p>
       <p>In <a href="proef16.html">proef 16</a> lezen we de openbare metadata en alle beschikbare documenttekst opnieuw, per collectie.</p>
@@ -110,6 +111,7 @@
     <small>03 / Knowledge graph</small>
     <div>
       <h2>Van een zin naar een relatie</h2>
+      <p>In <a href="proef19.html">de lokale graphviewer</a> kun je tot drie stappen volgen binnen één bron. Klik op een relatie voor het citaat en de volledige beschikbare tekst.</p>
       <p>Een knowledge graph legt vast hoe personen, plaatsen en gebeurtenissen met elkaar verbonden zijn. Welke verbanden mag je uit deze fictieve zin afleiden?</p>
       <blockquote>“In 1923 opende Noor een bakkerij aan de Kerkweg.”</blockquote>
       <p>Kies een bewering om de onderbouwing te bekijken.</p>
@@ -149,6 +151,13 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-19">
+        <small>Proef 19 · 26 december 2026 · Technische controle afgerond</small>
+        <h3>Kun je vanuit elke verbinding terug naar het bewijs?</h3>
+        <p>We verwachten dat één graph per bron de bewijsverwijzingen intact houdt. We importeerden de eerste 1.052 bronnen uit zeven collecties in PostgreSQL en controleerden alle tekstposities en eindknopen.</p>
+        <p>Alle 44.103 fragmenten kwamen exact overeen. Alle 12.317 verbindingen hadden een eindknoop. We behouden deze aanpak en beoordelen hierna de betekenis van de beweringen in hun context.</p>
+        <a href="proef19.html">Bekijk de meting en de werking van de viewer →</a>
+      </article>
       <article id="proef-18">
         <small>Proef 18 · 26 december 2026 · Archiefverwerking gestart</small>
         <h3>Hoe houden we naamgenoten uit elkaar?</h3>
@@ -310,7 +319,7 @@
     <small>05 / Architectuur</small>
     <div>
       <h2>Hoe volg je een query?</h2>
-      <p>De Kotlin-app heeft vier Spring Modulith-modules. <code>source</code> leest de exports, <code>extraction</code> bewaart de beweringen, <code>ontology</code> beheert de typen en het bewijs per bron en <code>inspection</code> toont de databasecatalogus. Het publieke contract beschrijft welke tabellen je terugkrijgt, in welke volgorde en wat er bij een databasefout gebeurt.</p>
+      <p>De Kotlin-app heeft zes Spring Modulith-modules. In <a href="proef19.html">proef 19</a> leest <code>archive</code> feiten en bewijs in en volgt <code>graph</code> verbindingen binnen een bron. <code>source</code> leest de exports, <code>extraction</code> bewaart de beweringen, <code>ontology</code> beheert de typen en het bewijs per bron en <code>inspection</code> toont de databasecatalogus. Het publieke contract beschrijft welke tabellen je terugkrijgt, in welke volgorde en wat er bij een databasefout gebeurt.</p>
       <ol>
         <li>Vraag lokaal <code>GET /api/inspection/tables</code> op. De app geeft de aanvraag een uniek nummer.</li>
         <li><code>DatabaseCatalog.listTables()</code> leest via Spring JDBC de tabelnamen uit PostgreSQL. Je ziet onder meer <code>source_record</code>, <code>extraction_run</code> en <code>claim</code>.</li>

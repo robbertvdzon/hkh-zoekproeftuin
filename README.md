@@ -2,7 +2,7 @@
 
 [Onderzoeksverslag](https://robbertvdzon.github.io/hkh-zoekproeftuin/) · [Experimenten](https://robbertvdzon.github.io/hkh-zoekproeftuin/#experimenten)
 
-We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De Spring Modulith-app bevat bronimport, extractie, ontologiebeheer en database-inspectie. [DatabaseCatalog](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
+We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De Spring Modulith-app bevat bronimport, extractie, ontologiebeheer, database-inspectie, feitimport en een graphviewer. [DatabaseCatalog](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
 
 De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/#module-3) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De oorspronkelijke graph blijft apart. De nieuwe app koppelt nog geen personen tussen bronnen.
 
@@ -106,6 +106,29 @@ tools/sql oud -c 'SELECT relation_type_id, count(*) FROM graaf.relations GROUP B
 ```
 
 Gebruik in psql `\x auto` voor brede resultaten, `\timing on` voor de looptijd en `\q` om te stoppen. Deze rechtstreekse queries lopen buiten de HTTP-logging.
+
+## Proef 19 · Feiten en verbanden
+
+Open [Feiten en verbanden](http://127.0.0.1:8097/feiten.html) na het starten. Kies **Nieuwe bronnen importeren**. De lokale invoer is het bestand `prive/p18/archief.sqlite` van proef 18. Stel een ander pad bij het starten in met `--hkh.archive.path=/pad/archief.sqlite`. De REST-call accepteert geen bestandspad.
+
+De module [archive](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/FactArchive.kt) leest een consistente momentopname van de beschikbare lezingen. Elke groep van maximaal 40 bronnen wordt in één transactie opgeslagen. Bij een fout blijven eerdere groepen behouden. Opnieuw importeren verwerkt alleen nieuwe of gewijzigde versies op basis van versie, tijdstempel en selectie. Een ontbrekende bron wordt niet verwijderd. Er zijn geen modelaanroepen.
+
+1. Zoek bij **Feiten in de database** op een woord uit een citaat, een naam of een bronnummer. Filter eventueel op relatie en modelzekerheid. De letterlijke zoekopdracht negeert hoofdletters. Resultaten staan op bronsleutel en feitnummer.
+2. Kies **Toon in graph** om het onderwerp te verkennen. Je kunt ook direct een naam, type, bronnummer of uitgaande relatie zoeken in **Knowledge graph**. Exacte namen staan bovenaan. Geen van beide zoekmethoden kent een relevantiescore toe.
+3. [graph](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/KnowledgeGraph.kt) volgt ingaande of uitgaande verbindingen tot drie stappen binnen één document. Een klik op een knoop verplaatst het startpunt. Een klik op een relatie opent het bewijs. Lees de passage in context. De modelzekerheid is geen verificatie van de historische juistheid.
+
+Bekijk [REST-voorbeelden](proeftuin.http) en [de tabellen en views](src/main/resources/db/migration/V12__archive_graph.sql). De graph is direct actueel na de import. Dezelfde lokale sleutel kan in verschillende documenten voorkomen. Gebruik daarom altijd beide delen van de sleutel in joins.
+
+```sql
+select e.document, a.name, e.predicate, b.name, e.confidence, p.quote
+from archive_edge e
+join archive_node a on (a.document,a.node)=(e.document,e.origin)
+join archive_node b on (b.document,b.node)=(e.document,e.destination)
+join archive_evidence p on p.document=e.document and p.owner='f'||e.idx
+order by e.document,e.idx,p.seq limit 20;
+```
+
+Met de lokale Compose-database voert `HKH_ARCHIVE_TEST=true mvn clean verify` ook de integratietest uit. Die gebruikt fictieve gegevens in een tijdelijk schema en draait de transactie terug.
 
 ## De bestaande graph verkennen
 

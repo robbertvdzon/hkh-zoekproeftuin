@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{max-width:1460px;margin:0 auto;padding:24px 4%;background:#f8f6ef;color:#132d31;font:16px/1.5 system-ui}
+header,nav,form,footer{display:flex;align-items:center;gap:14px}
+header{justify-content:space-between}
+body>header,form{padding-bottom:18px;border-bottom:1px solid #bdccc2}
+h1,h2,h3{font:normal 48px/1.2 Georgia;margin:.5em 0;overflow-wrap:anywhere}
+h2{font-size:26px}h3{font-size:22px}
+em,#notice,mark{color:#99381f}
+a,summary,small,label,#stats{color:#00675e;font-weight:600;font-size:14px}
+input,select,button{padding:9px 13px;border:1px solid #88a099;border-radius:5px;background:white;color:#005c53;font:inherit}
+input,select{display:block;width:100%;margin-top:5px;height:42px}
+button,summary{cursor:pointer}
+button:hover,button.active{background:#e2eee7}
+button[aria-pressed=true],.primary{color:white;background:#00675e}
+button:disabled{opacity:.5;cursor:default}
+form{align-items:end;margin:18px 0}
+form label:first-child{flex:1}
+footer{margin:14px 0;font-size:14px}
+#trace{margin-left:auto;font:12px monospace}
+article,section{background:#fffefa;border-left:3px solid #00675e;padding:16px 22px;margin-bottom:12px;overflow-wrap:anywhere}
+article button{margin-right:10px;font-size:14px}
+article p,section p{font-size:14px}
+main.graph{display:grid;grid-template-columns:265px minmax(0,1fr);gap:20px;align-items:start}
+#results>button,#edges button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin-bottom:6px}
+#results small,#edges small{display:block;font-weight:400}
+#map{overflow:auto;max-height:490px;background:#f6f7f1;border:1px solid #cfdbd4;margin:16px 0}
+svg{display:block;font-size:13px}
+g{cursor:pointer}g:hover text,g:focus text{fill:#b23c18;text-decoration:underline}
+rect{fill:#fffefa;stroke:#75968e}.root rect{fill:#cce9df}
+line{stroke:#00675e;stroke-width:1.6}
+text{fill:#132d31;text-anchor:middle}
+.link text{fill:#00675e;font-weight:600}
+dialog{width:860px;max-height:86vh;border:0;padding:0 30px 28px;color:inherit}
+dialog header{position:sticky;top:0;background:white;padding:15px 0;border-bottom:1px solid #bdccc2}
+dialog::backdrop{background:#112e3280}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.65 system-ui}
+blockquote{border-left:3px solid #00675e;padding-left:14px;margin:14px 0;white-space:pre-wrap}
+mark{background:#ffed9b}

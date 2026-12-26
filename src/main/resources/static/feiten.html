@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>HKH · Feiten en verbanden</title>
+<link rel="stylesheet" href="feiten.css">
+<script defer src="feiten.js"></script>
+<header><a href="/">← HKH / Lokale proeftuin</a><span id="stats"></span><button id="sync">Nieuwe bronnen importeren</button></header>
+<h1>Feiten <em>&amp; verbanden</em></h1>
+<p>Voorlopige beweringen uit zeven collecties. Controleer het bewijs in de oorspronkelijke tekst voordat je een conclusie trekt.</p>
+<nav><button id="facts" aria-pressed="true">Feiten in de database</button><button id="nodes" aria-pressed="false">Knowledge graph</button></nav>
+<form>
+<label><span id="hint">Naam, waarde, relatie, citaat of bronnummer</span><input id="q" type="search" maxlength="200"></label>
+<label>Collectie<select id="collection"><option value="">Alle collecties</option>
+<option value="archief">Archief</option><option value="artikelen">Artikelen</option><option value="beeldbank">Beeldbank</option>
+<option value="bidprent">Bidprentjes</option><option value="library">Bibliotheek</option><option value="objecten">Objecten</option>
+<option value="transcripties">Transcripties</option></select></label>
+<label class="filter">Relatie (exact)<input id="predicate"></label>
+<label class="filter">Modelzekerheid<select id="confidence"><option value="">Alle</option><option>hoog</option><option>middel</option><option>laag</option></select></label>
+<button class="primary">Zoeken</button>
+</form>
+<div id="notice" role="status"></div>
+<footer><button id="prev">← Vorige</button><span id="range"></span><button id="next">Volgende →</button><small id="trace"></small></footer>
+<main>
+<div id="results"></div>
+<section id="panel" hidden>
+<header><label>Afstand<select id="depth"><option value="1">1 stap</option><option value="2">2 stappen</option><option value="3">3 stappen</option></select></label>
+<label>Richting<select id="direction"><option value="both">Beide</option><option value="in">Inkomend</option><option value="out">Uitgaand</option></select></label>
+<button id="source">Bron bekijken</button></header>
+<h2 id="focus"></h2><small id="summary"></small>
+<p>Klik op een knoop om verder te gaan of op een relatie voor bewijs. Elke graph hoort bij één bron. Een knoop kan langs meerdere paden voorkomen.</p>
+<div id="map"></div>
+<div id="edges"></div>
+</section>
+</main>
+<dialog><header><strong id="ref"></strong><button id="close">Sluiten ×</button></header>
+<div id="proof"></div><details><summary>Metadata en extractie</summary><pre id="meta"></pre></details>
+<h2>Volledige brontekst</h2><pre id="body"></pre></dialog>
+</html>

@@ -89,3 +89,31 @@ X-HKH: local
 Content-Type: application/json
 
 {"running":false}
+
+### Proef 19 · Vul de database en de graph vanuit de lokale momentopname
+@archive = http://127.0.0.1:8097
+POST {{archive}}/api/archive/import
+X-HKH: local
+Content-Type: application/json
+
+{}
+
+### Stand van de import
+GET {{archive}}/api/archive/stats
+
+### Zoek ook in citaten
+GET {{archive}}/api/archive/facts?q=bakker&confidence=hoog&offset=0&limit=12
+
+### Zoek een beginknoop
+GET {{archive}}/api/graph/nodes?q=persoon&collection=bidprent
+
+### Vul document en id in uit het resultaat hierboven
+@document = voorbeeld-1
+@node = e/P1
+GET {{archive}}/api/graph/neighborhood?document={{document}}&node={{node}}&depth=2&direction=both
+
+### Gebruik f met het nummer idx van de gekozen verbinding
+GET {{archive}}/api/archive/documents/{{document}}/evidence/f0
+
+### Volledige bron en metadata
+GET {{archive}}/api/archive/documents/{{document}}
