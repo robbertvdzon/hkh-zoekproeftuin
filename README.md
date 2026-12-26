@@ -565,3 +565,29 @@ python3 -B tools/relevance/quality40.py
 De technische controle vergelijkt letterlijke tekst, inclusief interpunctie.
 Bekijk de inhoudelijke beoordeling apart. Een citaat uit de uitgebreide
 tekst bewijst geen historische uitspraak.
+
+### Proef 41 · Modellen voor bronselectie
+
+[Vergelijk zeven modellen](docs/proef41.html) op dezelfde voorselectie uit
+proef 40. De volledige meting gebruikt 100 vragen, de gelote deelmeting vier
+vragen per groep (Python Random, seed 41). Vier modellen verwerken alle
+434 paren. Voor de hoofdvergelijking gebruiken we daarvan de 315 paren
+van het filter met de eerste drie vectorresultaten. GPT-4.1 en Sonnet 4.6
+verwerken alleen de bijbehorende 61 paren uit de deelmeting. De referentie
+Gemini 2.5 Flash Lite komt uit de opgeslagen antwoorden van proef 40.
+
+De prompt en JSON-indeling zijn gelijk aan proef 40. Voor Haiku is tijdens
+de meting de uitvoerlimiet verhoogd naar 1.024 tokens en voor Luna alleen
+bij herkansingen. De lokale mappen m0 t/m m5 onder `prive/p41` volgen de
+modelvolgorde van `tools/relevance/quality41.py`. Bestandsnamen bevatten
+vraagnummer, document-ID en poging. De lokale beoordelingen uit proef 39,
+40 en 41 delen dezelfde sleutel van vraagnummer en document-ID.
+
+```sh
+python3 -B -m unittest discover -s tools/relevance
+python3 -B tools/relevance/quality41.py
+```
+
+Deze offline herberekening vereist de afgeschermde proefbestanden. Bekijk
+`prive/p41/rapport.html` om per vraag de citaten, oorspronkelijke scores,
+kosten en redenen te inspecteren. De openbare pagina bevat alleen totalen.
