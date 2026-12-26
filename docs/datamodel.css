@@ -50,3 +50,6 @@ tbody tr:target td {background:#ffe5ac}
 #extraction details {border-top:1px solid var(--line);padding:.6rem 0}
 #extraction summary {color:var(--accent);cursor:pointer;font-weight:600}
 #sleutels svg {max-width:670px}
+.quote {font-size:.87rem}
+.quote span,#document-12-ocr {white-space:pre-line}
+.quote + .quote {margin-top:.65rem;border-top:1px solid var(--line);padding-top:.65rem}
