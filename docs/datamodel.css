@@ -29,3 +29,8 @@ tr:nth-child(even) td {background:#f3f5f0}
 tr:hover td {background:#e2eee7}
 tbody tr:target td {background:#ffe5ac}
 .walk li {margin-bottom:1rem}
+#version details {border-top:1px solid var(--line);padding:.5rem 0}
+#version summary {color:var(--teal);cursor:pointer;font-weight:600}
+#version ul {columns:2;font-size:.9rem}
+#version li {break-inside:avoid}
+#version td:target {background:#ffe5ac;scroll-margin:6rem 5rem}

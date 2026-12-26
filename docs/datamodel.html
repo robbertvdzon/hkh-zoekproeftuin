@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Voorstel datamodel · HKH-zoekproeftuin</title>
   <link rel="stylesheet" href="stijl.css?v=6">
-  <link rel="stylesheet" href="datamodel.css">
+  <link rel="stylesheet" href="datamodel.css?v=2">
 </head>
 <body id="home">
 <header>
@@ -23,7 +23,7 @@
 </nav>
 
 <main>
-<div class="opening"><small>Ontwerp 01 · ter bespreking · fictieve gegevens</small>
+<div class="opening"><small>Ontwerp 02 · ter bespreking · fictieve gegevens</small>
 <h1>Van bron tot <em>bewijs</em></h1>
 <p>Mijn voorstel is één PostgreSQL-database met vijf schema’s. Elke module beheert haar eigen tabellen. De database bewaakt de verwijzingen tussen schema’s. In Kotlin vragen modules gegevens op via elkaars publieke interfaces.</p>
 <p>Alleen een ontwerp. <a href="databases.html">Bekijk de huidige database →</a></p></div>
@@ -37,16 +37,16 @@
 <a style="--accent:#a03d25" href="#graph">Graph · graph</a>
 <a style="--accent:#695188" href="#vector">Vector · vector</a>
 </div>
-<svg role="group" aria-label="Verwijzingen tussen de 19 tabellen" width="748pt" height="526pt"
- viewBox="0.00 0.00 748.00 526.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg role="group" aria-label="Verwijzingen tussen de 18 tabellen" width="705pt" height="526pt"
+ viewBox="0.00 0.00 705.00 526.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 514.8)">
 <title>Tabellen en verwijzingen</title>
 <!-- document -->
 <g id="node1" class="node">
 <title>document</title>
 <g id="a_node1"><a href="#document" xlink:title="source.document">
-<path fill="#00675e" stroke="#00675e" d="M429.3,-504C429.3,-504 357.11,-504 357.11,-504 351.11,-504 345.11,-498 345.11,-492 345.11,-492 345.11,-480 345.11,-480 345.11,-474 351.11,-468 357.11,-468 357.11,-468 429.3,-468 429.3,-468 435.3,-468 441.3,-474 441.3,-480 441.3,-480 441.3,-492 441.3,-492 441.3,-498 435.3,-504 429.3,-504"/>
-<text xml:space="preserve" text-anchor="middle" x="393.21" y="-481.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">document</text>
+<path fill="#00675e" stroke="#00675e" d="M439.94,-504C439.94,-504 367.76,-504 367.76,-504 361.76,-504 355.76,-498 355.76,-492 355.76,-492 355.76,-480 355.76,-480 355.76,-474 361.76,-468 367.76,-468 367.76,-468 439.94,-468 439.94,-468 445.94,-468 451.94,-474 451.94,-480 451.94,-480 451.94,-492 451.94,-492 451.94,-498 445.94,-504 439.94,-504"/>
+<text xml:space="preserve" text-anchor="middle" x="403.85" y="-481.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">document</text>
 </a>
 </g>
 </g>
@@ -54,8 +54,8 @@
 <g id="node2" class="node">
 <title>version</title>
 <g id="a_node2"><a href="#version" xlink:title="source.version">
-<path fill="#00675e" stroke="#00675e" d="M419.96,-426C419.96,-426 366.46,-426 366.46,-426 360.46,-426 354.46,-420 354.46,-414 354.46,-414 354.46,-402 354.46,-402 354.46,-396 360.46,-390 366.46,-390 366.46,-390 419.96,-390 419.96,-390 425.96,-390 431.96,-396 431.96,-402 431.96,-402 431.96,-414 431.96,-414 431.96,-420 425.96,-426 419.96,-426"/>
-<text xml:space="preserve" text-anchor="middle" x="393.21" y="-403.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">version</text>
+<path fill="#00675e" stroke="#00675e" d="M430.6,-426C430.6,-426 377.1,-426 377.1,-426 371.1,-426 365.1,-420 365.1,-414 365.1,-414 365.1,-402 365.1,-402 365.1,-396 371.1,-390 377.1,-390 377.1,-390 430.6,-390 430.6,-390 436.6,-390 442.6,-396 442.6,-402 442.6,-402 442.6,-414 442.6,-414 442.6,-420 436.6,-426 430.6,-426"/>
+<text xml:space="preserve" text-anchor="middle" x="403.85" y="-403.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">version</text>
 </a>
 </g>
 </g>
@@ -63,425 +63,536 @@
 <g id="edge1" class="edge">
 <title>version&#45;&gt;document</title>
 <g id="a_edge1"><a xlink:title="version.document_id → document.id">
-<path fill="none" stroke="#00675e" stroke-width="1.45" d="M393.21,-426.25C393.21,-435.7 393.21,-447.63 393.21,-458.26"/>
-<polygon fill="#00675e" stroke="#00675e" stroke-width="1.45" points="390.69,-458.16 393.21,-465.36 395.73,-458.16 390.69,-458.16"/>
-</a>
-</g>
-</g>
-<!-- field -->
-<g id="node3" class="node">
-<title>field</title>
-<g id="a_node3"><a href="#field" xlink:title="source.field">
-<path fill="#00675e" stroke="#00675e" d="M272.84,-348C272.84,-348 241.57,-348 241.57,-348 235.57,-348 229.57,-342 229.57,-336 229.57,-336 229.57,-324 229.57,-324 229.57,-318 235.57,-312 241.57,-312 241.57,-312 272.84,-312 272.84,-312 278.84,-312 284.84,-318 284.84,-324 284.84,-324 284.84,-336 284.84,-336 284.84,-342 278.84,-348 272.84,-348"/>
-<text xml:space="preserve" text-anchor="middle" x="257.21" y="-325.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">field</text>
-</a>
-</g>
-</g>
-<!-- field&#45;&gt;version -->
-<g id="edge2" class="edge">
-<title>field&#45;&gt;version</title>
-<g id="a_edge2"><a xlink:title="field.version_id → version.id">
-<path fill="none" stroke="#00675e" stroke-width="1.45" d="M285.06,-346.56C304.9,-357.65 331.86,-372.72 353.89,-385.03"/>
-<polygon fill="#00675e" stroke="#00675e" stroke-width="1.45" points="352.64,-387.22 360.15,-388.53 355.1,-382.82 352.64,-387.22"/>
+<path fill="none" stroke="#00675e" stroke-width="1.45" d="M403.85,-426.25C403.85,-435.7 403.85,-447.63 403.85,-458.26"/>
+<polygon fill="#00675e" stroke="#00675e" stroke-width="1.45" points="401.33,-458.16 403.85,-465.36 406.37,-458.16 401.33,-458.16"/>
 </a>
 </g>
 </g>
 <!-- type -->
-<g id="node4" class="node">
+<g id="node3" class="node">
 <title>type</title>
-<g id="a_node4"><a href="#type" xlink:title="ontology.type">
-<path fill="#785419" stroke="#785419" d="M399.29,-348C399.29,-348 367.13,-348 367.13,-348 361.13,-348 355.13,-342 355.13,-336 355.13,-336 355.13,-324 355.13,-324 355.13,-318 361.13,-312 367.13,-312 367.13,-312 399.29,-312 399.29,-312 405.29,-312 411.29,-318 411.29,-324 411.29,-324 411.29,-336 411.29,-336 411.29,-342 405.29,-348 399.29,-348"/>
-<text xml:space="preserve" text-anchor="middle" x="383.21" y="-325.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">type</text>
+<g id="a_node3"><a href="#type" xlink:title="ontology.type">
+<path fill="#785419" stroke="#785419" d="M397.93,-348C397.93,-348 365.77,-348 365.77,-348 359.77,-348 353.77,-342 353.77,-336 353.77,-336 353.77,-324 353.77,-324 353.77,-318 359.77,-312 365.77,-312 365.77,-312 397.93,-312 397.93,-312 403.93,-312 409.93,-318 409.93,-324 409.93,-324 409.93,-336 409.93,-336 409.93,-342 403.93,-348 397.93,-348"/>
+<text xml:space="preserve" text-anchor="middle" x="381.85" y="-325.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">type</text>
 </a>
 </g>
 </g>
 <!-- alias -->
-<g id="node5" class="node">
+<g id="node4" class="node">
 <title>alias</title>
-<g id="a_node5"><a href="#alias" xlink:title="ontology.alias">
-<path fill="#785419" stroke="#785419" d="M268.62,-270C268.62,-270 233.79,-270 233.79,-270 227.79,-270 221.79,-264 221.79,-258 221.79,-258 221.79,-246 221.79,-246 221.79,-240 227.79,-234 233.79,-234 233.79,-234 268.62,-234 268.62,-234 274.62,-234 280.62,-240 280.62,-246 280.62,-246 280.62,-258 280.62,-258 280.62,-264 274.62,-270 268.62,-270"/>
-<text xml:space="preserve" text-anchor="middle" x="251.21" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">alias</text>
+<g id="a_node4"><a href="#alias" xlink:title="ontology.alias">
+<path fill="#785419" stroke="#785419" d="M492.26,-270C492.26,-270 457.44,-270 457.44,-270 451.44,-270 445.44,-264 445.44,-258 445.44,-258 445.44,-246 445.44,-246 445.44,-240 451.44,-234 457.44,-234 457.44,-234 492.26,-234 492.26,-234 498.26,-234 504.26,-240 504.26,-246 504.26,-246 504.26,-258 504.26,-258 504.26,-264 498.26,-270 492.26,-270"/>
+<text xml:space="preserve" text-anchor="middle" x="474.85" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">alias</text>
 </a>
 </g>
 </g>
 <!-- alias&#45;&gt;type -->
-<g id="edge3" class="edge">
+<g id="edge2" class="edge">
 <title>alias&#45;&gt;type</title>
-<g id="a_edge3"><a xlink:title="alias.type_id → type.id">
-<path fill="none" stroke="#785419" stroke-width="1.45" d="M280.83,-270.06C300.42,-281.34 326.24,-296.2 347.04,-308.18"/>
-<polygon fill="#785419" stroke="#785419" stroke-width="1.45" points="345.64,-310.28 353.14,-311.69 348.15,-305.91 345.64,-310.28"/>
+<g id="a_edge2"><a xlink:title="alias.type_id → type.id">
+<path fill="none" stroke="#785419" stroke-width="1.45" d="M453.75,-270.25C440.88,-280.76 424.26,-294.34 410.25,-305.79"/>
+<polygon fill="#785419" stroke="#785419" stroke-width="1.45" points="408.87,-303.66 404.89,-310.17 412.06,-307.57 408.87,-303.66"/>
 </a>
 </g>
 </g>
 <!-- run -->
-<g id="node6" class="node">
+<g id="node5" class="node">
 <title>run</title>
-<g id="a_node6"><a href="#run" xlink:title="extraction.run">
-<path fill="#314e85" stroke="#314e85" d="M543.21,-348C543.21,-348 513.21,-348 513.21,-348 507.21,-348 501.21,-342 501.21,-336 501.21,-336 501.21,-324 501.21,-324 501.21,-318 507.21,-312 513.21,-312 513.21,-312 543.21,-312 543.21,-312 549.21,-312 555.21,-318 555.21,-324 555.21,-324 555.21,-336 555.21,-336 555.21,-342 549.21,-348 543.21,-348"/>
-<text xml:space="preserve" text-anchor="middle" x="528.21" y="-325.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">run</text>
+<g id="a_node5"><a href="#run" xlink:title="extraction.run">
+<path fill="#314e85" stroke="#314e85" d="M212.85,-348C212.85,-348 182.85,-348 182.85,-348 176.85,-348 170.85,-342 170.85,-336 170.85,-336 170.85,-324 170.85,-324 170.85,-318 176.85,-312 182.85,-312 182.85,-312 212.85,-312 212.85,-312 218.85,-312 224.85,-318 224.85,-324 224.85,-324 224.85,-336 224.85,-336 224.85,-342 218.85,-348 212.85,-348"/>
+<text xml:space="preserve" text-anchor="middle" x="197.85" y="-325.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">run</text>
 </a>
 </g>
 </g>
 <!-- run&#45;&gt;version -->
-<g id="edge4" class="edge">
+<g id="edge3" class="edge">
 <title>run&#45;&gt;version</title>
-<g id="a_edge4"><a xlink:title="run.version_id → version.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M500.89,-346.38C481.21,-357.46 454.37,-372.56 432.41,-384.93"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="431.21,-382.71 426.17,-388.44 433.69,-387.1 431.21,-382.71"/>
+<g id="a_edge3"><a xlink:title="run.version_id → version.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M225.21,-341.09C258.55,-353.39 315.46,-374.39 356.09,-389.38"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="355.07,-391.69 362.69,-391.82 356.81,-386.96 355.07,-391.69"/>
 </a>
 </g>
 </g>
 <!-- summary -->
-<g id="node7" class="node">
+<g id="node6" class="node">
 <title>summary</title>
-<g id="a_node7"><a href="#summary" xlink:title="extraction.summary">
-<path fill="#314e85" stroke="#314e85" d="M714.06,-270C714.06,-270 646.36,-270 646.36,-270 640.36,-270 634.36,-264 634.36,-258 634.36,-258 634.36,-246 634.36,-246 634.36,-240 640.36,-234 646.36,-234 646.36,-234 714.06,-234 714.06,-234 720.06,-234 726.06,-240 726.06,-246 726.06,-246 726.06,-258 726.06,-258 726.06,-264 720.06,-270 714.06,-270"/>
-<text xml:space="preserve" text-anchor="middle" x="680.21" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">summary</text>
+<g id="a_node6"><a href="#summary" xlink:title="extraction.summary">
+<path fill="#314e85" stroke="#314e85" d="M79.7,-270C79.7,-270 12,-270 12,-270 6,-270 0,-264 0,-258 0,-258 0,-246 0,-246 0,-240 6,-234 12,-234 12,-234 79.7,-234 79.7,-234 85.7,-234 91.7,-240 91.7,-246 91.7,-246 91.7,-258 91.7,-258 91.7,-264 85.7,-270 79.7,-270"/>
+<text xml:space="preserve" text-anchor="middle" x="45.85" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">summary</text>
 </a>
 </g>
 </g>
 <!-- summary&#45;&gt;run -->
-<g id="edge5" class="edge">
+<g id="edge4" class="edge">
 <title>summary&#45;&gt;run</title>
-<g id="a_edge5"><a xlink:title="summary.run_id → run.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M645.33,-270.44C620.87,-282.67 588.28,-298.97 563.68,-311.26"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="562.62,-308.98 557.31,-314.45 564.87,-313.48 562.62,-308.98"/>
+<g id="a_edge4"><a xlink:title="summary.run_id → run.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M80.72,-270.44C105.18,-282.67 137.78,-298.97 162.38,-311.26"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="161.18,-313.48 168.75,-314.45 163.44,-308.98 161.18,-313.48"/>
 </a>
 </g>
 </g>
 <!-- mention -->
-<g id="node8" class="node">
+<g id="node7" class="node">
 <title>mention</title>
-<g id="a_node8"><a href="#mention" xlink:title="extraction.mention">
-<path fill="#314e85" stroke="#314e85" d="M460.63,-270C460.63,-270 401.79,-270 401.79,-270 395.79,-270 389.79,-264 389.79,-258 389.79,-258 389.79,-246 389.79,-246 389.79,-240 395.79,-234 401.79,-234 401.79,-234 460.63,-234 460.63,-234 466.63,-234 472.63,-240 472.63,-246 472.63,-246 472.63,-258 472.63,-258 472.63,-264 466.63,-270 460.63,-270"/>
-<text xml:space="preserve" text-anchor="middle" x="431.21" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">mention</text>
+<g id="a_node7"><a href="#mention" xlink:title="extraction.mention">
+<path fill="#314e85" stroke="#314e85" d="M324.27,-270C324.27,-270 265.43,-270 265.43,-270 259.43,-270 253.43,-264 253.43,-258 253.43,-258 253.43,-246 253.43,-246 253.43,-240 259.43,-234 265.43,-234 265.43,-234 324.27,-234 324.27,-234 330.27,-234 336.27,-240 336.27,-246 336.27,-246 336.27,-258 336.27,-258 336.27,-264 330.27,-270 324.27,-270"/>
+<text xml:space="preserve" text-anchor="middle" x="294.85" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">mention</text>
 </a>
 </g>
 </g>
-<!-- mention&#45;&gt;field -->
-<g id="edge6" class="edge">
-<title>mention&#45;&gt;field</title>
-<g id="a_edge6"><a xlink:title="mention.field_id → field.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M391.29,-270.44C361.92,-283.26 322.3,-300.57 293.76,-313.03"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="292.88,-310.67 287.29,-315.86 294.9,-315.29 292.88,-310.67"/>
+<!-- mention&#45;&gt;version -->
+<g id="edge5" class="edge">
+<title>mention&#45;&gt;version</title>
+<g id="a_edge5"><a xlink:title="mention.version_id → version.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M303.47,-270.42C317.04,-297.85 341.85,-348 341.85,-348 341.85,-348 361.68,-366.87 378.91,-383.27"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="377.04,-384.97 383.99,-388.1 380.52,-381.32 377.04,-384.97"/>
 </a>
 </g>
 </g>
 <!-- mention&#45;&gt;type -->
-<g id="edge8" class="edge">
+<g id="edge7" class="edge">
 <title>mention&#45;&gt;type</title>
-<g id="a_edge8"><a xlink:title="mention.type_id → type.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M420.31,-270.25C414.04,-280.18 406.04,-292.85 399.07,-303.88"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="397.11,-302.27 395.39,-309.7 401.37,-304.96 397.11,-302.27"/>
+<g id="a_edge7"><a xlink:title="mention.type_id → type.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M314.59,-270.25C326.52,-280.67 341.89,-294.09 354.92,-305.48"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="353.15,-307.28 360.23,-310.12 356.47,-303.48 353.15,-307.28"/>
 </a>
 </g>
 </g>
 <!-- mention&#45;&gt;run -->
-<g id="edge7" class="edge">
+<g id="edge6" class="edge">
 <title>mention&#45;&gt;run</title>
-<g id="a_edge7"><a xlink:title="mention.run_id → run.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M453.22,-270.25C466.64,-280.76 483.97,-294.34 498.59,-305.79"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="497,-307.75 504.22,-310.21 500.11,-303.78 497,-307.75"/>
+<g id="a_edge6"><a xlink:title="mention.run_id → run.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M272.84,-270.25C259.42,-280.76 242.09,-294.34 227.47,-305.79"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="225.95,-303.78 221.84,-310.21 229.06,-307.75 225.95,-303.78"/>
 </a>
 </g>
 </g>
 <!-- claim -->
-<g id="node9" class="node">
+<g id="node8" class="node">
 <title>claim</title>
-<g id="a_node9"><a href="#claim" xlink:title="extraction.claim">
-<path fill="#314e85" stroke="#314e85" d="M547.83,-270C547.83,-270 508.58,-270 508.58,-270 502.58,-270 496.58,-264 496.58,-258 496.58,-258 496.58,-246 496.58,-246 496.58,-240 502.58,-234 508.58,-234 508.58,-234 547.83,-234 547.83,-234 553.83,-234 559.83,-240 559.83,-246 559.83,-246 559.83,-258 559.83,-258 559.83,-264 553.83,-270 547.83,-270"/>
-<text xml:space="preserve" text-anchor="middle" x="528.21" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">claim</text>
+<g id="a_node8"><a href="#claim" xlink:title="extraction.claim">
+<path fill="#314e85" stroke="#314e85" d="M217.48,-270C217.48,-270 178.22,-270 178.22,-270 172.22,-270 166.22,-264 166.22,-258 166.22,-258 166.22,-246 166.22,-246 166.22,-240 172.22,-234 178.22,-234 178.22,-234 217.48,-234 217.48,-234 223.48,-234 229.48,-240 229.48,-246 229.48,-246 229.48,-258 229.48,-258 229.48,-264 223.48,-270 217.48,-270"/>
+<text xml:space="preserve" text-anchor="middle" x="197.85" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">claim</text>
 </a>
 </g>
 </g>
 <!-- claim&#45;&gt;type -->
-<g id="edge10" class="edge">
+<g id="edge9" class="edge">
 <title>claim&#45;&gt;type</title>
-<g id="a_edge10"><a xlink:title="claim.type_id → type.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M496.39,-269.68C473.72,-281.56 443.2,-297.56 419.57,-309.94"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="418.67,-307.57 413.46,-313.14 421.01,-312.03 418.67,-307.57"/>
+<g id="a_edge9"><a xlink:title="claim.type_id → type.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M229.9,-266.24C261.94,-279.47 311.17,-299.8 344.85,-313.72"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="343.84,-316.03 351.46,-316.45 345.76,-311.37 343.84,-316.03"/>
 </a>
 </g>
 </g>
 <!-- claim&#45;&gt;run -->
-<g id="edge9" class="edge">
+<g id="edge8" class="edge">
 <title>claim&#45;&gt;run</title>
-<g id="a_edge9"><a xlink:title="claim.run_id → run.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M528.21,-270.25C528.21,-279.7 528.21,-291.63 528.21,-302.26"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="525.69,-302.16 528.21,-309.36 530.73,-302.16 525.69,-302.16"/>
+<g id="a_edge8"><a xlink:title="claim.run_id → run.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M197.85,-270.25C197.85,-279.7 197.85,-291.63 197.85,-302.26"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="195.33,-302.16 197.85,-309.36 200.37,-302.16 195.33,-302.16"/>
 </a>
 </g>
 </g>
 <!-- participant -->
-<g id="node10" class="node">
+<g id="node9" class="node">
 <title>participant</title>
-<g id="a_node10"><a href="#participant" xlink:title="extraction.participant">
-<path fill="#314e85" stroke="#314e85" d="M507.08,-192C507.08,-192 431.34,-192 431.34,-192 425.34,-192 419.34,-186 419.34,-180 419.34,-180 419.34,-168 419.34,-168 419.34,-162 425.34,-156 431.34,-156 431.34,-156 507.08,-156 507.08,-156 513.08,-156 519.08,-162 519.08,-168 519.08,-168 519.08,-180 519.08,-180 519.08,-186 513.08,-192 507.08,-192"/>
-<text xml:space="preserve" text-anchor="middle" x="469.21" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">participant</text>
+<g id="a_node9"><a href="#participant" xlink:title="extraction.participant">
+<path fill="#314e85" stroke="#314e85" d="M311.72,-192C311.72,-192 235.98,-192 235.98,-192 229.98,-192 223.98,-186 223.98,-180 223.98,-180 223.98,-168 223.98,-168 223.98,-162 229.98,-156 235.98,-156 235.98,-156 311.72,-156 311.72,-156 317.72,-156 323.72,-162 323.72,-168 323.72,-168 323.72,-180 323.72,-180 323.72,-186 317.72,-192 311.72,-192"/>
+<text xml:space="preserve" text-anchor="middle" x="273.85" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">participant</text>
 </a>
 </g>
 </g>
 <!-- participant&#45;&gt;mention -->
-<g id="edge12" class="edge">
+<g id="edge11" class="edge">
 <title>participant&#45;&gt;mention</title>
-<g id="a_edge12"><a xlink:title="participant.mention_id → mention.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M460.58,-192.25C455.71,-201.99 449.52,-214.36 444.09,-225.24"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="441.87,-224.03 440.91,-231.6 446.38,-226.28 441.87,-224.03"/>
+<g id="a_edge11"><a xlink:title="participant.mention_id → mention.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M278.62,-192.25C281.26,-201.8 284.59,-213.87 287.55,-224.59"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="285.1,-225.18 289.45,-231.44 289.96,-223.83 285.1,-225.18"/>
 </a>
 </g>
 </g>
 <!-- participant&#45;&gt;claim -->
-<g id="edge11" class="edge">
+<g id="edge10" class="edge">
 <title>participant&#45;&gt;claim</title>
-<g id="a_edge11"><a xlink:title="participant.claim_id → claim.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M482.59,-192.25C490.38,-202.28 500.34,-215.1 508.96,-226.2"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="506.92,-227.68 513.32,-231.83 510.9,-224.59 506.92,-227.68"/>
+<g id="a_edge10"><a xlink:title="participant.claim_id → claim.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M256.61,-192.25C246.28,-202.57 233.01,-215.84 221.69,-227.16"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="220.15,-225.13 216.84,-232.01 223.72,-228.7 220.15,-225.13"/>
 </a>
 </g>
 </g>
 <!-- anecdote -->
-<g id="node11" class="node">
+<g id="node10" class="node">
 <title>anecdote</title>
-<g id="a_node11"><a href="#anecdote" xlink:title="extraction.anecdote">
-<path fill="#314e85" stroke="#314e85" d="M673.08,-192C673.08,-192 605.33,-192 605.33,-192 599.33,-192 593.33,-186 593.33,-180 593.33,-180 593.33,-168 593.33,-168 593.33,-162 599.33,-156 605.33,-156 605.33,-156 673.08,-156 673.08,-156 679.08,-156 685.08,-162 685.08,-168 685.08,-168 685.08,-180 685.08,-180 685.08,-186 679.08,-192 673.08,-192"/>
-<text xml:space="preserve" text-anchor="middle" x="639.21" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">anecdote</text>
+<g id="a_node10"><a href="#anecdote" xlink:title="extraction.anecdote">
+<path fill="#314e85" stroke="#314e85" d="M137.73,-192C137.73,-192 69.97,-192 69.97,-192 63.97,-192 57.97,-186 57.97,-180 57.97,-180 57.97,-168 57.97,-168 57.97,-162 63.97,-156 69.97,-156 69.97,-156 137.73,-156 137.73,-156 143.73,-156 149.73,-162 149.73,-168 149.73,-168 149.73,-180 149.73,-180 149.73,-186 143.73,-192 137.73,-192"/>
+<text xml:space="preserve" text-anchor="middle" x="103.85" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">anecdote</text>
 </a>
 </g>
 </g>
 <!-- anecdote&#45;&gt;run -->
-<g id="edge14" class="edge">
+<g id="edge13" class="edge">
 <title>anecdote&#45;&gt;run</title>
-<g id="a_edge14"><a xlink:title="anecdote.run_id → run.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M626.92,-192.42C607.57,-219.85 572.21,-270 572.21,-270 572.21,-270 558.63,-288.21 546.56,-304.4"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="544.77,-302.58 542.48,-309.86 548.81,-305.59 544.77,-302.58"/>
+<g id="a_edge13"><a xlink:title="anecdote.run_id → run.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M113.02,-192.42C127.46,-219.85 153.85,-270 153.85,-270 153.85,-270 167.43,-288.21 179.5,-304.4"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="177.25,-305.59 183.58,-309.86 181.29,-302.58 177.25,-305.59"/>
 </a>
 </g>
 </g>
 <!-- anecdote&#45;&gt;claim -->
-<g id="edge13" class="edge">
+<g id="edge12" class="edge">
 <title>anecdote&#45;&gt;claim</title>
-<g id="a_edge13"><a xlink:title="anecdote.claim_id → claim.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M613.74,-192.44C598.09,-203.15 577.87,-216.99 561.03,-228.53"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="559.88,-226.26 555.36,-232.41 562.73,-230.42 559.88,-226.26"/>
+<g id="a_edge12"><a xlink:title="anecdote.claim_id → claim.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M125.18,-192.25C138.19,-202.76 154.98,-216.34 169.15,-227.79"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="167.39,-229.61 174.57,-232.18 170.56,-225.69 167.39,-229.61"/>
 </a>
 </g>
 </g>
 <!-- passage -->
-<g id="node12" class="node">
+<g id="node11" class="node">
 <title>passage</title>
-<g id="a_node12"><a href="#passage" xlink:title="extraction.passage">
-<path fill="#314e85" stroke="#314e85" d="M74.41,-192C74.41,-192 12,-192 12,-192 6,-192 0,-186 0,-180 0,-180 0,-168 0,-168 0,-162 6,-156 12,-156 12,-156 74.41,-156 74.41,-156 80.41,-156 86.41,-162 86.41,-168 86.41,-168 86.41,-180 86.41,-180 86.41,-186 80.41,-192 74.41,-192"/>
-<text xml:space="preserve" text-anchor="middle" x="43.21" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">passage</text>
+<g id="a_node11"><a href="#passage" xlink:title="extraction.passage">
+<path fill="#314e85" stroke="#314e85" d="M537.06,-348C537.06,-348 474.64,-348 474.64,-348 468.64,-348 462.64,-342 462.64,-336 462.64,-336 462.64,-324 462.64,-324 462.64,-318 468.64,-312 474.64,-312 474.64,-312 537.06,-312 537.06,-312 543.06,-312 549.06,-318 549.06,-324 549.06,-324 549.06,-336 549.06,-336 549.06,-342 543.06,-348 537.06,-348"/>
+<text xml:space="preserve" text-anchor="middle" x="505.85" y="-325.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">passage</text>
 </a>
 </g>
 </g>
-<!-- passage&#45;&gt;field -->
-<g id="edge15" class="edge">
-<title>passage&#45;&gt;field</title>
-<g id="a_edge15"><a xlink:title="passage.field_id → field.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M56.78,-192.42C78.14,-219.85 117.21,-270 117.21,-270 117.21,-270 179.22,-296.13 220.7,-313.62"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="219.58,-315.88 227.19,-316.35 221.53,-311.23 219.58,-315.88"/>
+<!-- passage&#45;&gt;version -->
+<g id="edge14" class="edge">
+<title>passage&#45;&gt;version</title>
+<g id="a_edge14"><a xlink:title="passage.version_id → version.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M482.45,-348.44C468.2,-359.06 449.83,-372.74 434.43,-384.21"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="433.17,-382.01 428.9,-388.33 436.18,-386.05 433.17,-382.01"/>
 </a>
 </g>
 </g>
 <!-- evidence -->
-<g id="node13" class="node">
+<g id="node12" class="node">
 <title>evidence</title>
-<g id="a_node13"><a href="#evidence" xlink:title="extraction.evidence">
-<path fill="#314e85" stroke="#314e85" d="M589.19,-114C589.19,-114 523.22,-114 523.22,-114 517.22,-114 511.22,-108 511.22,-102 511.22,-102 511.22,-90 511.22,-90 511.22,-84 517.22,-78 523.22,-78 523.22,-78 589.19,-78 589.19,-78 595.19,-78 601.19,-84 601.19,-90 601.19,-90 601.19,-102 601.19,-102 601.19,-108 595.19,-114 589.19,-114"/>
-<text xml:space="preserve" text-anchor="middle" x="556.21" y="-91.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">evidence</text>
+<g id="a_node12"><a href="#evidence" xlink:title="extraction.evidence">
+<path fill="#314e85" stroke="#314e85" d="M219.83,-114C219.83,-114 153.87,-114 153.87,-114 147.87,-114 141.87,-108 141.87,-102 141.87,-102 141.87,-90 141.87,-90 141.87,-84 147.87,-78 153.87,-78 153.87,-78 219.83,-78 219.83,-78 225.83,-78 231.83,-84 231.83,-90 231.83,-90 231.83,-102 231.83,-102 231.83,-108 225.83,-114 219.83,-114"/>
+<text xml:space="preserve" text-anchor="middle" x="186.85" y="-91.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">evidence</text>
 </a>
 </g>
 </g>
 <!-- evidence&#45;&gt;claim -->
-<g id="edge17" class="edge">
+<g id="edge16" class="edge">
 <title>evidence&#45;&gt;claim</title>
-<g id="a_edge17"><a xlink:title="evidence.claim_id → claim.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M553.05,-114.37C548.15,-141.31 538.69,-193.37 532.96,-224.87"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="530.51,-224.24 531.7,-231.77 535.47,-225.14 530.51,-224.24"/>
+<g id="a_edge16"><a xlink:title="evidence.claim_id → claim.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M188.09,-114.37C190.02,-141.31 193.73,-193.37 195.98,-224.87"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="193.45,-224.74 196.48,-231.74 198.48,-224.38 193.45,-224.74"/>
 </a>
 </g>
 </g>
 <!-- evidence&#45;&gt;anecdote -->
-<g id="edge16" class="edge">
+<g id="edge15" class="edge">
 <title>evidence&#45;&gt;anecdote</title>
-<g id="a_edge16"><a xlink:title="evidence.anecdote_id → anecdote.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M575.04,-114.25C586.42,-124.67 601.08,-138.09 613.52,-149.48"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="611.53,-151.07 618.54,-154.08 614.93,-147.36 611.53,-151.07"/>
+<g id="a_edge15"><a xlink:title="evidence.anecdote_id → anecdote.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M168.02,-114.25C156.64,-124.67 141.98,-138.09 129.54,-149.48"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="128.12,-147.36 124.52,-154.08 131.53,-151.07 128.12,-147.36"/>
 </a>
 </g>
 </g>
 <!-- evidence&#45;&gt;passage -->
-<g id="edge18" class="edge">
+<g id="edge17" class="edge">
 <title>evidence&#45;&gt;passage</title>
-<g id="a_edge18"><a xlink:title="evidence.passage_id → passage.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M511.04,-102.82C395.49,-117.7 98.21,-156 98.21,-156 98.21,-156 97.3,-156.28 95.73,-156.77"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="95.04,-154.34 88.91,-158.87 96.53,-159.16 95.04,-154.34"/>
+<g id="a_edge17"><a xlink:title="evidence.passage_id → passage.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M232.25,-105.14C322.5,-121.33 515.85,-156 515.85,-156 515.85,-156 515.85,-270 515.85,-270 515.85,-270 512.98,-286.92 510.32,-302.64"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="507.88,-301.93 509.16,-309.45 512.85,-302.78 507.88,-301.93"/>
 </a>
 </g>
 </g>
 <!-- review -->
-<g id="node14" class="node">
+<g id="node13" class="node">
 <title>review</title>
-<g id="a_node14"><a href="#review" xlink:title="extraction.review">
-<path fill="#314e85" stroke="#314e85" d="M580.28,-36C580.28,-36 532.13,-36 532.13,-36 526.13,-36 520.13,-30 520.13,-24 520.13,-24 520.13,-12 520.13,-12 520.13,-6 526.13,0 532.13,0 532.13,0 580.28,0 580.28,0 586.28,0 592.28,-6 592.28,-12 592.28,-12 592.28,-24 592.28,-24 592.28,-30 586.28,-36 580.28,-36"/>
-<text xml:space="preserve" text-anchor="middle" x="556.21" y="-13.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">review</text>
+<g id="a_node13"><a href="#review" xlink:title="extraction.review">
+<path fill="#314e85" stroke="#314e85" d="M210.93,-36C210.93,-36 162.77,-36 162.77,-36 156.77,-36 150.77,-30 150.77,-24 150.77,-24 150.77,-12 150.77,-12 150.77,-6 156.77,0 162.77,0 162.77,0 210.93,0 210.93,0 216.93,0 222.93,-6 222.93,-12 222.93,-12 222.93,-24 222.93,-24 222.93,-30 216.93,-36 210.93,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="186.85" y="-13.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">review</text>
 </a>
 </g>
 </g>
 <!-- review&#45;&gt;evidence -->
-<g id="edge19" class="edge">
+<g id="edge18" class="edge">
 <title>review&#45;&gt;evidence</title>
-<g id="a_edge19"><a xlink:title="review.evidence_id → evidence.id">
-<path fill="none" stroke="#314e85" stroke-width="1.45" d="M556.21,-36.25C556.21,-45.7 556.21,-57.63 556.21,-68.26"/>
-<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="553.69,-68.16 556.21,-75.36 558.73,-68.16 553.69,-68.16"/>
+<g id="a_edge18"><a xlink:title="review.evidence_id → evidence.id">
+<path fill="none" stroke="#314e85" stroke-width="1.45" d="M186.85,-36.25C186.85,-45.7 186.85,-57.63 186.85,-68.26"/>
+<polygon fill="#314e85" stroke="#314e85" stroke-width="1.45" points="184.33,-68.16 186.85,-75.36 189.37,-68.16 184.33,-68.16"/>
 </a>
 </g>
 </g>
 <!-- node -->
-<g id="node15" class="node">
+<g id="node14" class="node">
 <title>node</title>
-<g id="a_node15"><a href="#node" xlink:title="graph.node">
-<path fill="#a03d25" stroke="#a03d25" d="M353.96,-270C353.96,-270 316.45,-270 316.45,-270 310.45,-270 304.45,-264 304.45,-258 304.45,-258 304.45,-246 304.45,-246 304.45,-240 310.45,-234 316.45,-234 316.45,-234 353.96,-234 353.96,-234 359.96,-234 365.96,-240 365.96,-246 365.96,-246 365.96,-258 365.96,-258 365.96,-264 359.96,-270 353.96,-270"/>
-<text xml:space="preserve" text-anchor="middle" x="335.21" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">node</text>
+<g id="a_node14"><a href="#node" xlink:title="graph.node">
+<path fill="#a03d25" stroke="#a03d25" d="M409.61,-270C409.61,-270 372.09,-270 372.09,-270 366.09,-270 360.09,-264 360.09,-258 360.09,-258 360.09,-246 360.09,-246 360.09,-240 366.09,-234 372.09,-234 372.09,-234 409.61,-234 409.61,-234 415.61,-234 421.61,-240 421.61,-246 421.61,-246 421.61,-258 421.61,-258 421.61,-264 415.61,-270 409.61,-270"/>
+<text xml:space="preserve" text-anchor="middle" x="390.85" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">node</text>
 </a>
 </g>
 </g>
 <!-- node&#45;&gt;type -->
-<g id="edge20" class="edge">
+<g id="edge19" class="edge">
 <title>node&#45;&gt;type</title>
-<g id="a_edge20"><a xlink:title="node.type_id → type.id">
-<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M346.1,-270.25C352.37,-280.18 360.38,-292.85 367.34,-303.88"/>
-<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="365.04,-304.96 371.02,-309.7 369.31,-302.27 365.04,-304.96"/>
+<g id="a_edge19"><a xlink:title="node.type_id → type.id">
+<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M388.81,-270.25C387.69,-279.7 386.28,-291.63 385.02,-302.26"/>
+<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="382.52,-301.93 384.17,-309.38 387.52,-302.53 382.52,-301.93"/>
 </a>
 </g>
 </g>
 <!-- match -->
-<g id="node16" class="node">
+<g id="node15" class="node">
 <title>match</title>
-<g id="a_node16"><a href="#match" xlink:title="graph.match">
-<path fill="#a03d25" stroke="#a03d25" d="M296.95,-192C296.95,-192 251.46,-192 251.46,-192 245.46,-192 239.46,-186 239.46,-180 239.46,-180 239.46,-168 239.46,-168 239.46,-162 245.46,-156 251.46,-156 251.46,-156 296.95,-156 296.95,-156 302.95,-156 308.95,-162 308.95,-168 308.95,-168 308.95,-180 308.95,-180 308.95,-186 302.95,-192 296.95,-192"/>
-<text xml:space="preserve" text-anchor="middle" x="274.21" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">match</text>
+<g id="a_node15"><a href="#match" xlink:title="graph.match">
+<path fill="#a03d25" stroke="#a03d25" d="M491.6,-192C491.6,-192 446.11,-192 446.11,-192 440.11,-192 434.11,-186 434.11,-180 434.11,-180 434.11,-168 434.11,-168 434.11,-162 440.11,-156 446.11,-156 446.11,-156 491.6,-156 491.6,-156 497.6,-156 503.6,-162 503.6,-168 503.6,-168 503.6,-180 503.6,-180 503.6,-186 497.6,-192 491.6,-192"/>
+<text xml:space="preserve" text-anchor="middle" x="468.85" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">match</text>
 </a>
 </g>
 </g>
 <!-- match&#45;&gt;mention -->
-<g id="edge21" class="edge">
+<g id="edge20" class="edge">
 <title>match&#45;&gt;mention</title>
-<g id="a_edge21"><a xlink:title="match.mention_id → mention.id">
-<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M309.44,-192.06C332.33,-203.13 362.35,-217.67 386.86,-229.53"/>
-<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="385.72,-231.78 393.3,-232.65 387.92,-227.24 385.72,-231.78"/>
+<g id="a_edge20"><a xlink:title="match.mention_id → mention.id">
+<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M433.64,-190.38C407.61,-201.75 371.85,-217.37 343.16,-229.9"/>
+<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="342.48,-227.45 336.89,-232.64 344.5,-232.07 342.48,-227.45"/>
 </a>
 </g>
 </g>
 <!-- match&#45;&gt;node -->
-<g id="edge22" class="edge">
+<g id="edge21" class="edge">
 <title>match&#45;&gt;node</title>
-<g id="a_edge22"><a xlink:title="match.node_id → node.id">
-<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M288.05,-192.25C296.18,-202.38 306.59,-215.35 315.56,-226.52"/>
-<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="313.36,-227.81 319.83,-231.85 317.29,-224.66 313.36,-227.81"/>
+<g id="a_edge21"><a xlink:title="match.node_id → node.id">
+<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M451.15,-192.25C440.56,-202.57 426.93,-215.84 415.32,-227.16"/>
+<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="413.72,-225.2 410.32,-232.03 417.24,-228.81 413.72,-225.2"/>
 </a>
 </g>
 </g>
 <!-- edge -->
-<g id="node17" class="node">
+<g id="node16" class="node">
 <title>edge</title>
-<g id="a_node17"><a href="#edge" xlink:title="graph.edge">
-<path fill="#a03d25" stroke="#a03d25" d="M382.96,-192C382.96,-192 345.45,-192 345.45,-192 339.45,-192 333.45,-186 333.45,-180 333.45,-180 333.45,-168 333.45,-168 333.45,-162 339.45,-156 345.45,-156 345.45,-156 382.96,-156 382.96,-156 388.96,-156 394.96,-162 394.96,-168 394.96,-168 394.96,-180 394.96,-180 394.96,-186 388.96,-192 382.96,-192"/>
-<text xml:space="preserve" text-anchor="middle" x="364.21" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">edge</text>
+<g id="a_node16"><a href="#edge" xlink:title="graph.edge">
+<path fill="#a03d25" stroke="#a03d25" d="M397.61,-192C397.61,-192 360.09,-192 360.09,-192 354.09,-192 348.09,-186 348.09,-180 348.09,-180 348.09,-168 348.09,-168 348.09,-162 354.09,-156 360.09,-156 360.09,-156 397.61,-156 397.61,-156 403.61,-156 409.61,-162 409.61,-168 409.61,-168 409.61,-180 409.61,-180 409.61,-186 403.61,-192 397.61,-192"/>
+<text xml:space="preserve" text-anchor="middle" x="378.85" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">edge</text>
 </a>
 </g>
 </g>
 <!-- edge&#45;&gt;claim -->
-<g id="edge23" class="edge">
+<g id="edge22" class="edge">
 <title>edge&#45;&gt;claim</title>
-<g id="a_edge23"><a xlink:title="edge.claim_id → claim.id">
-<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M395.44,-189.47C421.75,-201.66 459.54,-219.18 488.09,-232.41"/>
-<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="486.67,-234.53 494.26,-235.27 488.79,-229.95 486.67,-234.53"/>
+<g id="a_edge22"><a xlink:title="edge.claim_id → claim.id">
+<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M347.74,-188.06C317.49,-200.77 271.39,-220.12 238.31,-234.01"/>
+<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="237.46,-231.63 231.8,-236.75 239.41,-236.28 237.46,-231.63"/>
 </a>
 </g>
 </g>
 <!-- edge&#45;&gt;node -->
-<g id="edge24" class="edge">
+<g id="edge23" class="edge">
 <title>edge&#45;&gt;node</title>
-<g id="a_edge24"><a xlink:title="edge.from_node, to_node → node.id">
-<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M357.63,-192.25C353.94,-201.89 349.28,-214.12 345.16,-224.91"/>
-<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="342.86,-223.88 342.64,-231.51 347.56,-225.68 342.86,-223.88"/>
+<g id="a_edge23"><a xlink:title="edge.from_node, to_node → node.id">
+<path fill="none" stroke="#a03d25" stroke-width="1.45" d="M381.57,-192.25C383.08,-201.8 384.99,-213.87 386.68,-224.59"/>
+<polygon fill="#a03d25" stroke="#a03d25" stroke-width="1.45" points="384.14,-224.67 387.75,-231.39 389.12,-223.89 384.14,-224.67"/>
 </a>
 </g>
 </g>
 <!-- chunk -->
-<g id="node18" class="node">
+<g id="node17" class="node">
 <title>chunk</title>
-<g id="a_node18"><a href="#chunk" xlink:title="vector.chunk">
-<path fill="#695188" stroke="#695188" d="M185.51,-270C185.51,-270 140.9,-270 140.9,-270 134.9,-270 128.9,-264 128.9,-258 128.9,-258 128.9,-246 128.9,-246 128.9,-240 134.9,-234 140.9,-234 140.9,-234 185.51,-234 185.51,-234 191.51,-234 197.51,-240 197.51,-246 197.51,-246 197.51,-258 197.51,-258 197.51,-264 191.51,-270 185.51,-270"/>
-<text xml:space="preserve" text-anchor="middle" x="163.21" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">chunk</text>
+<g id="a_node17"><a href="#chunk" xlink:title="vector.chunk">
+<path fill="#695188" stroke="#695188" d="M645.16,-348C645.16,-348 600.54,-348 600.54,-348 594.54,-348 588.54,-342 588.54,-336 588.54,-336 588.54,-324 588.54,-324 588.54,-318 594.54,-312 600.54,-312 600.54,-312 645.16,-312 645.16,-312 651.16,-312 657.16,-318 657.16,-324 657.16,-324 657.16,-336 657.16,-336 657.16,-342 651.16,-348 645.16,-348"/>
+<text xml:space="preserve" text-anchor="middle" x="622.85" y="-325.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">chunk</text>
 </a>
 </g>
 </g>
-<!-- chunk&#45;&gt;field -->
-<g id="edge25" class="edge">
-<title>chunk&#45;&gt;field</title>
-<g id="a_edge25"><a xlink:title="chunk.field_id → field.id">
-<path fill="none" stroke="#695188" stroke-width="1.45" d="M184.54,-270.25C197.54,-280.76 214.34,-294.34 228.5,-305.79"/>
-<polygon fill="#695188" stroke="#695188" stroke-width="1.45" points="226.75,-307.61 233.93,-310.18 229.91,-303.69 226.75,-307.61"/>
+<!-- chunk&#45;&gt;version -->
+<g id="edge24" class="edge">
+<title>chunk&#45;&gt;version</title>
+<g id="a_edge24"><a xlink:title="chunk.version_id → version.id">
+<path fill="none" stroke="#695188" stroke-width="1.45" d="M588.15,-343.04C551.29,-355.83 492.78,-376.14 451.59,-390.43"/>
+<polygon fill="#695188" stroke="#695188" stroke-width="1.45" points="450.87,-388.01 444.9,-392.76 452.52,-392.78 450.87,-388.01"/>
 </a>
 </g>
 </g>
 <!-- embedding -->
-<g id="node19" class="node">
+<g id="node18" class="node">
 <title>embedding</title>
-<g id="a_node19"><a href="#embedding" xlink:title="vector.embedding">
-<path fill="#695188" stroke="#695188" d="M203.75,-192C203.75,-192 122.66,-192 122.66,-192 116.66,-192 110.66,-186 110.66,-180 110.66,-180 110.66,-168 110.66,-168 110.66,-162 116.66,-156 122.66,-156 122.66,-156 203.75,-156 203.75,-156 209.75,-156 215.75,-162 215.75,-168 215.75,-168 215.75,-180 215.75,-180 215.75,-186 209.75,-192 203.75,-192"/>
-<text xml:space="preserve" text-anchor="middle" x="163.21" y="-169.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">embedding</text>
+<g id="a_node18"><a href="#embedding" xlink:title="vector.embedding">
+<path fill="#695188" stroke="#695188" d="M671.4,-270C671.4,-270 590.3,-270 590.3,-270 584.3,-270 578.3,-264 578.3,-258 578.3,-258 578.3,-246 578.3,-246 578.3,-240 584.3,-234 590.3,-234 590.3,-234 671.4,-234 671.4,-234 677.4,-234 683.4,-240 683.4,-246 683.4,-246 683.4,-258 683.4,-258 683.4,-264 677.4,-270 671.4,-270"/>
+<text xml:space="preserve" text-anchor="middle" x="630.85" y="-247.2" font-family="Helvetica,sans-Serif" font-size="16.00" fill="white">embedding</text>
 </a>
 </g>
 </g>
 <!-- embedding&#45;&gt;chunk -->
-<g id="edge26" class="edge">
+<g id="edge25" class="edge">
 <title>embedding&#45;&gt;chunk</title>
-<g id="a_edge26"><a xlink:title="embedding.chunk_id → chunk.id">
-<path fill="none" stroke="#695188" stroke-width="1.45" d="M163.21,-192.25C163.21,-201.7 163.21,-213.63 163.21,-224.26"/>
-<polygon fill="#695188" stroke="#695188" stroke-width="1.45" points="160.69,-224.16 163.21,-231.36 165.73,-224.16 160.69,-224.16"/>
+<g id="a_edge25"><a xlink:title="embedding.chunk_id → chunk.id">
+<path fill="none" stroke="#695188" stroke-width="1.45" d="M629.04,-270.25C628.04,-279.7 626.78,-291.63 625.66,-302.26"/>
+<polygon fill="#695188" stroke="#695188" stroke-width="1.45" points="623.16,-301.95 624.92,-309.38 628.18,-302.48 623.16,-301.95"/>
 </a>
 </g>
 </g>
 </g>
 </svg>
+
 </div>
 <div class="walk"><h2>Volg één voorbeeld</h2>
-<p>Het fictieve artikel <a href="#version-11">Het eerste veld</a> krijgt later OCR. <a href="#version-12">Versie 12</a> bevat nu de volledige tekst. <a href="#run-41">Lezing 41</a> levert een <a href="#summary-51">samenvatting</a> en onder meer <a href="#claim-72">bewering 72</a> over de opening van een clubhuis. Via <a href="#evidence-112">bewijs 112</a> en <a href="#passage-102">passage 102</a> kun je terug naar het <a href="#field-23">origineel</a>.</p>
+<p>Het fictieve artikel <a href="#version-11">Het eerste veld</a> krijgt later OCR. <a href="#version-12">Versie 12</a> bevat nu de volledige tekst. <a href="#run-41">Lezing 41</a> levert een <a href="#summary-51">samenvatting</a> en onder meer <a href="#claim-72">bewering 72</a> over de opening van een clubhuis. Via <a href="#evidence-112">bewijs 112</a> en <a href="#passage-102">passage 102</a> kun je terug naar het <a href="#version-12-ocr">originele OCR-veld</a>.</p>
 <p>Een tweede Jan de Wit wordt pas in 1960 geboren. Bekijk de <a href="#match-145">afgewezen koppeling</a>. Ook binnen één artikel is een gelijke naam hooguit een aanwijzing. De <a href="#edge">graph</a> laat alleen de bevestigde koppelingen zien.</p>
 <p><strong>Leestip</strong> · Elke rij is één record. Klik op een onderstreepte waarde om de bijbehorende rij te markeren. Gebruik de terugknop om terug te keren. Een streepje betekent NULL. Brede tabellen kun je horizontaal schuiven.</p></div>
 <div class="group" id="source" style="--accent:#00675e"><small>source · Bronnen</small><h2>Wat stond er precies in de export?</h2>
 <article id="document"><a class="up" href="#kaart">↑ Overzicht</a><h3>source.document</h3>
-<p>Eén stabiele sleutel per combinatie van collectie en nummer. Bewaar voorloopnullen. Een ontbrekende rij in een export is geen bewijs van verwijdering.</p>
+<p>Eén stabiele sleutel per combinatie van collectie en nummer. Bewaar voorloopnullen. Bestandsnaam en regelnummer maken geen deel uit van de identiteit. Een ontbrekende rij in een export is geen bewijs van verwijdering.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="document"><table aria-label="source.document"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">collection<span></span></th><th scope="col">number<span></span></th></tr></thead>
 <tbody>
 <tr id="document-1"><td>1</td><td>artikelen</td><td>0017</td></tr>
 <tr id="document-2"><td>2</td><td>artikelen</td><td>0032</td></tr>
 <tr id="document-3"><td>3</td><td>beeldbank</td><td>0017</td></tr>
+<tr id="document-4"><td>4</td><td>bidprent</td><td>0008</td></tr>
 </tbody></table></div></article>
 <article id="version"><a class="up" href="#kaart">↑ Overzicht</a><h3>source.version</h3>
-<p>Onveranderlijke versie. Bewaar ook de originele kopregel, volledige rij, OCR-bestandspad en tekencodering. Die lange velden zijn hier weggelaten. De laatste geslaagde revisie per document is actueel. Veld 34 bepaalt de nieuwste rij, bij gelijke tijd wint de laatste update. Vergelijk beide hashes. Verdwenen OCR vraagt controle.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="version"><table aria-label="source.version"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">revision<span></span></th><th scope="col">title<span></span></th><th scope="col">author<span></span></th><th scope="col">published<span></span></th><th scope="col">origin<span></span></th><th scope="col">line<span></span></th><th scope="col">modified<span></span></th><th scope="col">metadata_hash<span></span></th><th scope="col">ocr_hash<span></span></th><th scope="col">imported<span></span></th></tr></thead>
+<p>Eén brede rij per versie, met vaste kolommen voor alle collecties. De voorbeelden tonen een selectie. Titel, beschrijving, auteur en OCR staan in dezelfde rij. Een foto kan een fotograaf hebben en een bidprent de naam van de overledene. Ongebruikte kolommen blijven NULL.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="version"><table aria-label="source.version"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">document_id<span><a href="#document">↗ document.id</a></span></th><th scope="col">revision<span></span></th><th scope="col">title<span></span></th><th scope="col">description<span></span></th><th scope="col">ocr<span></span></th><th scope="col">author<span></span></th><th scope="col">publication_year<span></span></th><th scope="col">photographer<span></span></th><th scope="col">photo_date<span></span></th><th scope="col">surname<span></span></th><th scope="col">first_names<span></span></th><th scope="col">birth_date<span></span></th><th scope="col">origin<span></span></th><th scope="col">modified<span></span></th><th scope="col">metadata_hash<span></span></th><th scope="col">ocr_hash<span></span></th><th scope="col">imported_at<span></span></th></tr></thead>
 <tbody>
-<tr id="version-11"><td>11</td><td><a href="#document-1">1</a></td><td>1</td><td>Het eerste veld</td><td>L. Vos</td><td>1935</td><td>artikelen.txt</td><td>18</td><td>261101-11:00</td><td>ab12…</td><td>—</td><td>01-11-2026</td></tr>
-<tr id="version-12"><td>12</td><td><a href="#document-1">1</a></td><td>2</td><td>Het eerste veld</td><td>L. Vos</td><td>1935</td><td>artikelen.txt</td><td>18</td><td>261101-11:00</td><td>ab12…</td><td>de34…</td><td>02-11-2026</td></tr>
-<tr id="version-13"><td>13</td><td><a href="#document-2">2</a></td><td>1</td><td>Het jubileum</td><td>A. Vis</td><td>2005</td><td>updates.txt</td><td>7</td><td>261102-08:25</td><td>ce45…</td><td>331f…</td><td>02-11-2026</td></tr>
-<tr id="version-14"><td>14</td><td><a href="#document-3">3</a></td><td>1</td><td>Het clubhuis</td><td>Onbekend</td><td>ca. 1911</td><td>beeldbank.txt</td><td>18</td><td>261102-08:26</td><td>dc89…</td><td>—</td><td>02-11-2026</td></tr>
-</tbody></table></div></article>
-<article id="field"><a class="up" href="#kaart">↑ Overzicht</a><h3>source.field</h3>
-<p>Eén veld per versie en positie. In werkelijkheid alle 35 velden, ook lege. Hier alleen een selectie. Positie 35 bevat de volledige OCR als die beschikbaar is. Publicatie vereist ook toestemming op documentniveau. Bewaar paginagrenzen in de OCR als die bekend zijn.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="field"><table aria-label="source.field"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">version_id<span><a href="#version">↗ version.id</a></span></th><th scope="col">ordinal<span></span></th><th scope="col">label<span></span></th><th scope="col">text<span></span></th><th scope="col">public<span></span></th></tr></thead>
-<tbody>
-<tr id="field-21"><td>21</td><td><a href="#version-11">11</a></td><td>6</td><td>Beschrijving</td><td class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td><td>ja</td></tr>
-<tr id="field-22"><td>22</td><td><a href="#version-12">12</a></td><td>6</td><td>Beschrijving</td><td class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td><td>ja</td></tr>
-<tr id="field-23"><td>23</td><td><a href="#version-12">12</a></td><td>35</td><td>OCR</td><td class="long">Op 3 mei 1911 opende Jan de Wit het clubhuis. De sleutel hing aan een klomp.</td><td>ja</td></tr>
-<tr id="field-24"><td>24</td><td><a href="#version-13">13</a></td><td>35</td><td>OCR</td><td class="long">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind. De bal kwam per roeiboot.</td><td>ja</td></tr>
-<tr id="field-25"><td>25</td><td><a href="#version-14">14</a></td><td>6</td><td>Beschrijving</td><td class="long">Bij de opening in 1911 hing de sleutel aan een klomp.</td><td>ja</td></tr>
-<tr id="field-26"><td>26</td><td><a href="#version-12">12</a></td><td>34</td><td>Wijziging</td><td>261101-11:00</td><td>nee</td></tr>
-</tbody></table></div></article>
+<tr id="version-11"><td id="version-11-id">11</td><td id="version-11-document_id"><a href="#document-1">1</a></td><td id="version-11-revision">1</td><td id="version-11-title">Het eerste veld</td><td id="version-11-description" class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td><td id="version-11-ocr" class="long">—</td><td id="version-11-author">L. Vos</td><td id="version-11-publication_year">1935</td><td id="version-11-photographer">—</td><td id="version-11-photo_date">—</td><td id="version-11-surname">—</td><td id="version-11-first_names">—</td><td id="version-11-birth_date">—</td><td id="version-11-origin">artikelen.txt</td><td id="version-11-modified">261101-11:00</td><td id="version-11-metadata_hash">ab12…</td><td id="version-11-ocr_hash">—</td><td id="version-11-imported_at">01-11-2026</td></tr>
+<tr id="version-12"><td id="version-12-id">12</td><td id="version-12-document_id"><a href="#document-1">1</a></td><td id="version-12-revision">2</td><td id="version-12-title">Het eerste veld</td><td id="version-12-description" class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td><td id="version-12-ocr" class="long">Op 3 mei 1911 opende Jan de Wit het clubhuis. De sleutel hing aan een klomp.</td><td id="version-12-author">L. Vos</td><td id="version-12-publication_year">1935</td><td id="version-12-photographer">—</td><td id="version-12-photo_date">—</td><td id="version-12-surname">—</td><td id="version-12-first_names">—</td><td id="version-12-birth_date">—</td><td id="version-12-origin">artikelen.txt</td><td id="version-12-modified">261101-11:00</td><td id="version-12-metadata_hash">ab12…</td><td id="version-12-ocr_hash">de34…</td><td id="version-12-imported_at">02-11-2026</td></tr>
+<tr id="version-13"><td id="version-13-id">13</td><td id="version-13-document_id"><a href="#document-2">2</a></td><td id="version-13-revision">1</td><td id="version-13-title">Het jubileum</td><td id="version-13-description" class="long">—</td><td id="version-13-ocr" class="long">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind. De bal kwam per roeiboot.</td><td id="version-13-author">A. Vis</td><td id="version-13-publication_year">2005</td><td id="version-13-photographer">—</td><td id="version-13-photo_date">—</td><td id="version-13-surname">—</td><td id="version-13-first_names">—</td><td id="version-13-birth_date">—</td><td id="version-13-origin">updates.txt</td><td id="version-13-modified">261102-08:25</td><td id="version-13-metadata_hash">ce45…</td><td id="version-13-ocr_hash">331f…</td><td id="version-13-imported_at">02-11-2026</td></tr>
+<tr id="version-14"><td id="version-14-id">14</td><td id="version-14-document_id"><a href="#document-3">3</a></td><td id="version-14-revision">1</td><td id="version-14-title">Het clubhuis</td><td id="version-14-description" class="long">Bij de opening in 1911 hing de sleutel aan een klomp.</td><td id="version-14-ocr" class="long">—</td><td id="version-14-author">—</td><td id="version-14-publication_year">—</td><td id="version-14-photographer">B. Smit</td><td id="version-14-photo_date">ca. 1911</td><td id="version-14-surname">—</td><td id="version-14-first_names">—</td><td id="version-14-birth_date">—</td><td id="version-14-origin">beeldbank.txt</td><td id="version-14-modified">261102-08:26</td><td id="version-14-metadata_hash">dc89…</td><td id="version-14-ocr_hash">—</td><td id="version-14-imported_at">02-11-2026</td></tr>
+<tr id="version-15"><td id="version-15-id">15</td><td id="version-15-document_id"><a href="#document-4">4</a></td><td id="version-15-revision">1</td><td id="version-15-title">—</td><td id="version-15-description" class="long">—</td><td id="version-15-ocr" class="long">—</td><td id="version-15-author">—</td><td id="version-15-publication_year">—</td><td id="version-15-photographer">—</td><td id="version-15-photo_date">—</td><td id="version-15-surname">Tuin</td><td id="version-15-first_names">Roos</td><td id="version-15-birth_date">12-03-1890</td><td id="version-15-origin">bidprent.txt</td><td id="version-15-modified">261102-09:00</td><td id="version-15-metadata_hash">aa21…</td><td id="version-15-ocr_hash">—</td><td id="version-15-imported_at">02-11-2026</td></tr>
+</tbody></table></div>
+<p><strong>Wat maakt een nieuwe versie?</strong> Vergelijk de inhoud van de metadata en de OCR afzonderlijk. Versie 12 krijgt OCR bij dezelfde metadata. Een verplaatsing van updates.txt naar het hoofdbestand of een andere regelvolgorde verandert de versie niet. <code>origin</code> vermeldt waar de rij bij het maken van de versie stond. Een regelnummer slaan we niet op.</p>
+<p>Per document is <code>revision</code> uniek. Kies bij import de nieuwste rij op wijzigingstijd uit veld 34. Bij gelijke tijd wint de laatste update. Bewaar eerdere versies, ook als OCR later ontbreekt. Controleer onverwachte verdwijningen eerst.</p>
+<h4>Welke kolommen horen bij welke collectie?</h4>
+<p>In de zeven kopregels onderscheiden we 90 ZCBS-kolommen voor deze tabel, naast de OCR en technische kolommen. De veldnummers beginnen bij nul. Bewaar oorspronkelijke schrijfwijzen, ook bij datums zoals “ca. 1911”.</p>
+<p>Gemeenschappelijk zijn 0 → <code>zcbs_id1</code>, 1 → <code>zcbs_id2</code>, 2 → <code>document.number</code>, 19 → <code>internal_notes</code>, 21 → <code>internet_publication</code>, 32 → <code>new_date</code>, 33 → <code>desc_date</code>, 34 → <code>modified</code>. Nummer 2 staat uitsluitend in <code>source.document</code>. Veld 7 betekent per collectie iets anders.</p>
+<details><summary>archief · 20 specifieke veldtoewijzingen</summary><ul>
+<li>3:Type publicatie → <code>publication_type</code></li>
+<li>4:Trefwoord → <code>keyword</code></li>
+<li>5:Titel → <code>title</code></li>
+<li>6:Omschrijving → <code>description</code></li>
+<li>7:Auteur(s) → <code>author</code></li>
+<li>8:Datum → <code>document_date</code></li>
+<li>9:Uitgever → <code>publisher</code></li>
+<li>10:Conditie → <code>condition_text</code></li>
+<li>11:Totaal aantal pagina&#x27;s dit document → <code>page_count</code></li>
+<li>12:Verwerving → <code>acquisition</code></li>
+<li>13:Eigenaar → <code>owner</code></li>
+<li>14:ZCBS inv.nr. → <code>inventory_number</code></li>
+<li>15:Map nummer → <code>folder_number</code></li>
+<li>16:Doos nummer → <code>box_number</code></li>
+<li>18:Aanvullend beschikbaar materiaal → <code>additional_material</code></li>
+<li>22:Oorspronkelijk archief → <code>original_archive</code></li>
+<li>24:Thema → <code>theme</code></li>
+<li>25:Plaats → <code>place</code></li>
+<li>26:Straatnaam? → <code>street</code></li>
+<li>27:Locatie op PC → <code>local_path</code></li>
+</ul></details>
+<details><summary>artikelen · 13 specifieke veldtoewijzingen</summary><ul>
+<li>3:Rubriek → <code>category</code></li>
+<li>4:Subrubriek → <code>subcategory</code></li>
+<li>5:Titel artikel → <code>title</code></li>
+<li>6:Beschrijving → <code>description</code></li>
+<li>7:Auteur(s) → <code>author</code></li>
+<li>8:Verschijningsjaar → <code>publication_year</code></li>
+<li>15:Standplaats → <code>shelf_location</code></li>
+<li>17:Bijzonderheden → <code>notes</code></li>
+<li>22:Medium → <code>medium</code></li>
+<li>23:Afleveringsnummer of -datum → <code>issue</code></li>
+<li>24:Uitgever → <code>publisher</code></li>
+<li>25:Paginanummer → <code>page_number</code></li>
+<li>26:Aantal pagina&#x27;s → <code>page_count</code></li>
+</ul></details>
+<details><summary>beeldbank · 16 specifieke veldtoewijzingen</summary><ul>
+<li>5:Titel → <code>title</code></li>
+<li>6:Beschrijving → <code>description</code></li>
+<li>7:Fotograaf → <code>photographer</code></li>
+<li>8:Datum opname → <code>photo_date</code></li>
+<li>9:Techn. Bijzonderh. → <code>technical_notes</code></li>
+<li>12:Plaats/dorp → <code>place</code></li>
+<li>13:Buurtschap/wijk → <code>district</code></li>
+<li>14:Straatnaam → <code>street</code></li>
+<li>15:Fotonummer ZCBS → <code>photo_number</code></li>
+<li>18:Standplaats → <code>shelf_location</code></li>
+<li>22:Uit Map of Album → <code>album</code></li>
+<li>23:Fotonummer in het album → <code>album_number</code></li>
+<li>24:Thema → <code>theme</code></li>
+<li>29:Verwerving → <code>acquisition</code></li>
+<li>30:Verwerving van → <code>acquired_from</code></li>
+<li>31:Extra afbeeldingen → <code>extra_images</code></li>
+</ul></details>
+<details><summary>bidprent · 18 specifieke veldtoewijzingen</summary><ul>
+<li>3:Crematorium of laatste rustplaats → <code>resting_place</code></li>
+<li>4:Geslacht → <code>gender</code></li>
+<li>5:Achternaam overledene → <code>surname</code></li>
+<li>6:Geboren te → <code>birth_place</code></li>
+<li>7:Voorna(a)m(en) overledene → <code>first_names</code></li>
+<li>8:Geboren op → <code>birth_date</code></li>
+<li>9:Leeftijd → <code>age</code></li>
+<li>11:Voorna(a)m(en) echtgeno(o)t(e) → <code>spouse_first_names</code></li>
+<li>12:Geschonken door → <code>donor</code></li>
+<li>13:Afstandsverklaring d.d. → <code>waiver_date</code></li>
+<li>15:Archiveringsplaats → <code>storage_location</code></li>
+<li>22:Overleden op → <code>death_date</code></li>
+<li>23:Overleden te → <code>death_place</code></li>
+<li>24:Gezindte → <code>religion</code></li>
+<li>25:Origineel aanwezig → <code>original_present</code></li>
+<li>26:Bijzonderheden → <code>notes</code></li>
+<li>28:Achternaam echtgeno(o)t(e) → <code>spouse_surname</code></li>
+<li>31:Extra afbeeldingen → <code>extra_images</code></li>
+</ul></details>
+<details><summary>library · 18 specifieke veldtoewijzingen</summary><ul>
+<li>3:Genre → <code>genre</code></li>
+<li>4:Boekcode → <code>book_code</code></li>
+<li>5:Titel → <code>title</code></li>
+<li>6:Beschrijving → <code>description</code></li>
+<li>7:Auteur(s) → <code>author</code></li>
+<li>8:Verschijningsjaar → <code>publication_year</code></li>
+<li>9:Uitgever → <code>publisher</code></li>
+<li>11:Afmetingen → <code>dimensions</code></li>
+<li>12:Verwerving → <code>acquisition</code></li>
+<li>13:Eigenaar → <code>owner</code></li>
+<li>15:Planknummer → <code>shelf_number</code></li>
+<li>16:Kastnummer → <code>cabinet_number</code></li>
+<li>22:Medium → <code>medium</code></li>
+<li>23:Aantal delen → <code>volume_count</code></li>
+<li>24:Taal → <code>language</code></li>
+<li>25:Druk → <code>edition</code></li>
+<li>26:ISBN/ISSN → <code>isbn_issn</code></li>
+<li>28:Aantal pagina&#x27;s → <code>page_count</code></li>
+</ul></details>
+<details><summary>objecten · 18 specifieke veldtoewijzingen</summary><ul>
+<li>3:Thema object → <code>theme</code></li>
+<li>5:Titel → <code>title</code></li>
+<li>6:Beschrijving → <code>description</code></li>
+<li>7:Gemaakt door → <code>maker</code></li>
+<li>8:Datering → <code>dating</code></li>
+<li>9:Materiaal → <code>material</code></li>
+<li>10:Evt.nummer(s) in fotobeeldbank → <code>photo_references</code></li>
+<li>11:Afmetingen → <code>dimensions</code></li>
+<li>12:Verwerving → <code>acquisition</code></li>
+<li>13:Ontvangen van → <code>acquired_from</code></li>
+<li>14:Datum → <code>object_date</code></li>
+<li>15:Oude locatieaanduiding → <code>old_location</code></li>
+<li>16:Depot → <code>depot</code></li>
+<li>18:Expositiegebruik → <code>exhibition_use</code></li>
+<li>27:Vaste standplaats elders → <code>permanent_location</code></li>
+<li>29:Nummer → <code>object_number</code></li>
+<li>30:Planknummer → <code>shelf_number</code></li>
+<li>31:Doosnummer → <code>box_number</code></li>
+</ul></details>
+<details><summary>transcripties · 12 specifieke veldtoewijzingen</summary><ul>
+<li>3:Transactiesoort → <code>transaction_kind</code></li>
+<li>4:Transactiedatum (dd-mm-jjjj) → <code>transaction_date</code></li>
+<li>5:Titel → <code>title</code></li>
+<li>6:Gegevens ligging of lening → <code>property_or_loan</code></li>
+<li>7:Koper(s) of geldnemer(s) → <code>buyers_or_borrowers</code></li>
+<li>8:Verkoper(s) of geldgever(s) → <code>sellers_or_lenders</code></li>
+<li>17:Perceelsgrootte → <code>parcel_size</code></li>
+<li>18:Relatie perceel Kadaster → <code>cadastre_reference</code></li>
+<li>25:Relatie perceel Meeuwis → <code>meeuwis_reference</code></li>
+<li>26:Relatie perceel Groenlandt → <code>groenlandt_reference</code></li>
+<li>28:Jaartal (tbv sortering) → <code>sort_year</code></li>
+<li>31:Prijs of leningsbedrag → <code>price_or_loan</code></li>
+</ul></details>
+<p>Bewaar ook de originele kopregel en rij in <code>raw_header</code> en <code>raw_line</code> binnen dezelfde versie. Zo blijven zelfs waarden in velden met alleen een nummer of “Empty” behouden. Bewaar bij OCR het bestandspad, de tekencodering en waar bekend de paginagrenzen. Alleen expliciet vrijgegeven kolommen van openbare documenten mogen naar een model.</p>
+<p><strong>Terug naar de tekst.</strong> Een verwijzing gebruikt <code>version_id</code>, een vaste kolomnaam en twee tekenposities. Klik bijvoorbeeld op <a href="#version-12-ocr">versie 12 · ocr</a>. Laat de bronmodule de naam toetsen aan toegestane kolommen.</p>
+</article>
 </div>
 <div class="group" id="ontology" style="--accent:#785419"><small>ontology · Typen</small><h2>Welke begrippen herkennen we?</h2>
 <article id="type"><a class="up" href="#kaart">↑ Overzicht</a><h3>ontology.type</h3>
@@ -520,15 +631,15 @@
 <tr id="summary-52"><td>52</td><td><a href="#run-42">42</a></td><td class="long">Het artikel noemt een nieuw lid in 1980 en een bal die per roeiboot kwam.</td></tr>
 </tbody></table></div></article>
 <article id="mention"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.mention</h3>
-<p>Eén vermelding per vindplaats. Twee identieke namen blijven apart totdat er voldoende aanwijzingen voor een koppeling zijn. Posities tellen vanaf nul in UTF-16, het einde telt niet mee.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="mention"><table aria-label="extraction.mention"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">name<span></span></th><th scope="col">field_id<span><a href="#field">↗ field.id</a></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>
+<p>Eén vermelding per vindplaats. Twee identieke namen blijven apart totdat er voldoende aanwijzingen voor een koppeling zijn. De versie moet overeenkomen met die van de lezing. Posities tellen vanaf nul in UTF-16, het einde telt niet mee.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="mention"><table aria-label="extraction.mention"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">run_id<span><a href="#run">↗ run.id</a></span></th><th scope="col">type_id<span><a href="#type">↗ type.id</a></span></th><th scope="col">name<span></span></th><th scope="col">version_id<span><a href="#version">↗ version.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>
 <tbody>
-<tr id="mention-61"><td>61</td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#field-22">22</a></td><td>0</td><td>10</td></tr>
-<tr id="mention-62"><td>62</td><td><a href="#run-41">41</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#field-22">22</a></td><td>31</td><td>41</td></tr>
-<tr id="mention-63"><td>63</td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#field-23">23</a></td><td>21</td><td>31</td></tr>
-<tr id="mention-64"><td>64</td><td><a href="#run-41">41</a></td><td><a href="#type-E157">E157</a></td><td>clubhuis</td><td><a href="#field-23">23</a></td><td>36</td><td>44</td></tr>
-<tr id="mention-65"><td>65</td><td><a href="#run-42">42</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#field-24">24</a></td><td>0</td><td>10</td></tr>
-<tr id="mention-66"><td>66</td><td><a href="#run-42">42</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#field-24">24</a></td><td>50</td><td>60</td></tr>
+<tr id="mention-61"><td>61</td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#version-12">12</a></td><td><a href="#version-12-description">description</a></td><td>0</td><td>10</td></tr>
+<tr id="mention-62"><td>62</td><td><a href="#run-41">41</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#version-12">12</a></td><td><a href="#version-12-description">description</a></td><td>31</td><td>41</td></tr>
+<tr id="mention-63"><td>63</td><td><a href="#run-41">41</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#version-12">12</a></td><td><a href="#version-12-ocr">ocr</a></td><td>21</td><td>31</td></tr>
+<tr id="mention-64"><td>64</td><td><a href="#run-41">41</a></td><td><a href="#type-E157">E157</a></td><td>clubhuis</td><td><a href="#version-12">12</a></td><td><a href="#version-12-ocr">ocr</a></td><td>36</td><td>44</td></tr>
+<tr id="mention-65"><td>65</td><td><a href="#run-42">42</a></td><td><a href="#type-E358">E358</a></td><td>Jan de Wit</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>0</td><td>10</td></tr>
+<tr id="mention-66"><td>66</td><td><a href="#run-42">42</a></td><td><a href="#type-E511">E511</a></td><td>VV Zeewind</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>50</td><td>60</td></tr>
 </tbody></table></div></article>
 <article id="claim"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.claim</h3>
 <p>Eén bewering. Een gebeurtenis krijgt een G-code, een relatie een R-code. Een losse waarde kan in een extra literal-kolom. De datumgrenzen beschrijven precisie, geen duur. Bewaar ook ontkenning, voornemen en overlevering. De zekerheid van het model staat los van de inhoudelijke controle.</p>
@@ -558,14 +669,14 @@
 <tr id="anecdote-93"><td>93</td><td><a href="#run-43">43</a></td><td>—</td><td>Sleutel op de foto</td><td class="long">Het bijschrift noemt de klomp bij de opening.</td></tr>
 </tbody></table></div></article>
 <article id="passage"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.passage</h3>
-<p>Eén letterlijk fragment binnen één versieveld. De tekst vóór en na het fragment blijft via dat veld beschikbaar. Controleer bij opslag dat de selectie exact overeenkomt met het citaat.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="passage"><table aria-label="extraction.passage"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">field_id<span><a href="#field">↗ field.id</a></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th><th scope="col">quote<span></span></th></tr></thead>
+<p>Eén letterlijk fragment binnen één kolom van één versie. De tekst vóór en na het fragment blijft via dat veld beschikbaar. Controleer bij opslag dat de selectie exact overeenkomt met het citaat.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="passage"><table aria-label="extraction.passage"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">version_id<span><a href="#version">↗ version.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th><th scope="col">quote<span></span></th></tr></thead>
 <tbody>
-<tr id="passage-101"><td>101</td><td><a href="#field-22">22</a></td><td>0</td><td>42</td><td class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td></tr>
-<tr id="passage-102"><td>102</td><td><a href="#field-23">23</a></td><td>0</td><td>76</td><td class="long">Op 3 mei 1911 opende Jan de Wit het clubhuis. De sleutel hing aan een klomp.</td></tr>
-<tr id="passage-103"><td>103</td><td><a href="#field-24">24</a></td><td>0</td><td>61</td><td class="long">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind.</td></tr>
-<tr id="passage-104"><td>104</td><td><a href="#field-24">24</a></td><td>62</td><td>87</td><td class="long">De bal kwam per roeiboot.</td></tr>
-<tr id="passage-105"><td>105</td><td><a href="#field-25">25</a></td><td>0</td><td>53</td><td class="long">Bij de opening in 1911 hing de sleutel aan een klomp.</td></tr>
+<tr id="passage-101"><td>101</td><td><a href="#version-12">12</a></td><td><a href="#version-12-description">description</a></td><td>0</td><td>42</td><td class="long">Jan de Wit was in 1910 lid van VV Zeewind.</td></tr>
+<tr id="passage-102"><td>102</td><td><a href="#version-12">12</a></td><td><a href="#version-12-ocr">ocr</a></td><td>0</td><td>76</td><td class="long">Op 3 mei 1911 opende Jan de Wit het clubhuis. De sleutel hing aan een klomp.</td></tr>
+<tr id="passage-103"><td>103</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>0</td><td>61</td><td class="long">Jan de Wit (geboren in 1960) werd in 1980 lid van VV Zeewind.</td></tr>
+<tr id="passage-104"><td>104</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>62</td><td>87</td><td class="long">De bal kwam per roeiboot.</td></tr>
+<tr id="passage-105"><td>105</td><td><a href="#version-14">14</a></td><td><a href="#version-14-description">description</a></td><td>0</td><td>53</td><td class="long">Bij de opening in 1911 hing de sleutel aan een klomp.</td></tr>
 </tbody></table></div></article>
 <article id="evidence"><a class="up" href="#kaart">↑ Overzicht</a><h3>extraction.evidence</h3>
 <p>Precies één doel per rij, een bewering óf een anekdote. Het fragment moet uit dezelfde bronversie komen. Meerdere citaten per doel zijn mogelijk. Eén citaat kan verschillende uitspraken dragen. Registreer ook twijfel en tegenspraak.</p>
@@ -621,11 +732,11 @@
 <div class="group" id="vector" style="--accent:#695188"><small>vector · Vector</small><h2>Hoe vinden we een passage terug?</h2>
 <article id="chunk"><a class="up" href="#kaart">↑ Overzicht</a><h3>vector.chunk</h3>
 <p>Een zoekfragment wijst naar de oorspronkelijke tekst. Ook een bron zonder feiten kan zo gevonden worden. Gebruik alleen vrijgegeven velden. De tekst is uit de posities terug te lezen.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="chunk"><table aria-label="vector.chunk"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">field_id<span><a href="#field">↗ field.id</a></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>
+<div class="scroll" tabindex="0" role="region" aria-label="chunk"><table aria-label="vector.chunk"><thead><tr><th scope="col">id<span>PK</span></th><th scope="col">version_id<span><a href="#version">↗ version.id</a></span></th><th scope="col">column_name<span></span></th><th scope="col">start<span></span></th><th scope="col">end<span></span></th></tr></thead>
 <tbody>
-<tr id="chunk-161"><td>161</td><td><a href="#field-23">23</a></td><td>0</td><td>76</td></tr>
-<tr id="chunk-162"><td>162</td><td><a href="#field-24">24</a></td><td>0</td><td>87</td></tr>
-<tr id="chunk-163"><td>163</td><td><a href="#field-25">25</a></td><td>0</td><td>53</td></tr>
+<tr id="chunk-161"><td>161</td><td><a href="#version-12">12</a></td><td><a href="#version-12-ocr">ocr</a></td><td>0</td><td>76</td></tr>
+<tr id="chunk-162"><td>162</td><td><a href="#version-13">13</a></td><td><a href="#version-13-ocr">ocr</a></td><td>0</td><td>87</td></tr>
+<tr id="chunk-163"><td>163</td><td><a href="#version-14">14</a></td><td><a href="#version-14-description">description</a></td><td>0</td><td>53</td></tr>
 </tbody></table></div></article>
 <article id="embedding"><a class="up" href="#kaart">↑ Overzicht</a><h3>vector.embedding</h3>
 <p>Eén vector per fragment en modelversie. Alleen vectoren van hetzelfde model en dezelfde dimensie vergelijken. De getallen zijn fictief en ingekort. Bij een nieuw model kunnen we de index opnieuw opbouwen.</p>
