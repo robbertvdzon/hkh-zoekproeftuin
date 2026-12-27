@@ -59,17 +59,42 @@ function progress(facts,openCitation) {
   advance(0,'Zoeken in het archief…')
   time()
   const clock=setInterval(time,1000)
-  let ticker
+  let ticker, rotation, closed=false
+  const pictures=[]
+  function rotate(){
+    if (paused || dialog.open || pictures.length<2 || el('gallery').contains(document.activeElement)) return
+    pictures.push(pictures.shift())
+    el('gallery').replaceChildren(pictures[0])
+  }
+  function hidePreview(){
+    closed=true
+    clearInterval(ticker)
+    clearInterval(rotation)
+    pictures.length=0
+    el('live').hidden=el('gallery').hidden=true
+    el('gallery').replaceChildren()
+  }
   return {
     advance,
+    hidePreview,
+    picture(figure){
+      if (closed) return
+      pictures.push(figure)
+      if (pictures.length===1) {
+        el('gallery').replaceChildren(figure)
+        el('gallery').hidden=false
+        rotation=setInterval(rotate,5000)
+      }
+    },
     start(){
+      if (closed) return
       el('live').hidden=false
       show()
       ticker=setInterval(show,1000)
     },
     stop(){
       clearInterval(clock)
-      clearInterval(ticker)
+      hidePreview()
       el('progress').hidden=true
     }
   }
@@ -97,7 +122,7 @@ function showCost({usd,complete}) {
 }
 
 function study(text) {
-  const facts=[], paragraphs=[], sources=[], photos=new Map()
+  const facts=[], paragraphs=[], sources=[], photos=new Set()
   const reader=progress(facts,openCitation)
   let residents=false, scoped=false, conclusion=''
   const confirmations=new Set(), disagreements=new Set(), partials=new Set()
@@ -107,6 +132,9 @@ function study(text) {
   el('badge').className=el('stage').className=''
   el('next').hidden=true
   el('work').hidden=false
+  el('article').hidden=el('noArticle').hidden=true
+  el('article').className='concept'
+  el('draftLabel').textContent='Concept · nog niet gecontroleerd'
   el('cost').hidden=true
   el('sourceList').open=false
   el('sourceList').parentElement.hidden=true
@@ -159,32 +187,16 @@ function study(text) {
 
   function photo({source,url}) {
     const ref=sources[source-1]
-    if (!ref || photos.has(source)) return
+    if (paragraphs.length || !ref || photos.has(source)) return
     const figure=document.createElement('figure')
     const image=document.createElement('img')
     image.alt=ref.title||'Beeldbank HKH'
-    image.onerror=()=>{figure.remove();photos.delete(source)}
-    image.src=url
     const caption=node('figcaption','')
     caption.append(sourceLink(ref,'Bron '+source+' · '+(ref.title||'Beeldbank '+ref.record)))
     figure.append(image,caption)
-    photos.set(source,figure)
-    el('gallery').append(figure)
-    illustrate()
-  }
-
-  // Alleen bij een verwijzing naar de foto zelf mag zij in de lopende tekst staan.
-  function illustrate() {
-    const remaining=new Map(photos)
-    for (const {row,part} of paragraphs) {
-      if (row.hidden) continue
-      const id=part.facts.map(n=>facts[n-1].proof.source).find(n=>remaining.has(n))
-      if (id) {
-        row.after(remaining.get(id))
-        remaining.delete(id)
-      }
-    }
-    for (const figure of remaining.values()) el('gallery').append(figure)
+    photos.add(source)
+    image.onload=()=>reader.picture(figure)
+    image.src=url
   }
 
   function register(list) {
@@ -267,6 +279,10 @@ function study(text) {
   }
 
   function addParagraph(part) {
+    if (!paragraphs.length) {
+      reader.hidePreview()
+      el('article').hidden=false
+    }
     el('stage').textContent='Concept schrijven…'
     const row=document.createElement('p')
     fill(row,part)
@@ -274,7 +290,6 @@ function study(text) {
     heading.hidden=!part.heading
     el('draft').append(heading,row)
     paragraphs.push({row,part,heading})
-    illustrate()
   }
 
   async function revise(change) {
@@ -297,7 +312,6 @@ function study(text) {
     row.hidden=!change.replacement
     heading.hidden=row.hidden || !part.heading
     part.facts=change.facts
-    illustrate()
     setTimeout(()=>row.className='',1800)
   }
 
@@ -316,6 +330,7 @@ function study(text) {
 
   function finish(questions) {
     const remains=paragraphs.some(p=>!p.row.hidden)
+    el('article').className=''
     el('stage').className=remains?'ok':''
     el('stage').textContent=remains?'AI-controle afgerond · '+corrected+' aangepast':'Onvoldoende bewijs na controle'
     for(const entry of questions) {
@@ -360,7 +375,7 @@ function study(text) {
       case 'fact': addFact(data);break
       case 'writing': reader.advance(1,'Artikel opbouwen uit '+data+' vondsten…');break
       case 'paragraph': addParagraph(data);reader.advance(1,'Artikel schrijven · alinea '+paragraphs.length);break
-      case 'audit': reader.advance(2,'Tekst en citaten controleren…');el('stage').textContent='Broncontrole · '+data+' alinea’s';break
+      case 'audit': el('draftLabel').textContent='Concept · broncontrole loopt';reader.advance(2,'Tekst en citaten controleren…');el('stage').textContent='Broncontrole · '+data+' alinea’s';break
       case 'revision': audit=audit.then(()=>revise(data));break
       case 'conclusion': conclusion=data;break
       case 'reviewed': audit=audit.then(()=>finish(data));break
@@ -374,13 +389,24 @@ function study(text) {
           badge(false)
           el('badge').textContent+=' · controle onderbroken'
           if (!quick) el('answer').textContent='Geen kort antwoord beschikbaar.'
-        } else audit=audit.then(()=>{el('stage').textContent='Artikelcontrole onvolledig · concept'})
+        } else audit=audit.then(()=>{
+          el('draftLabel').textContent='Concept · controle onvolledig'
+          el('stage').textContent='Artikelcontrole onvolledig'
+        })
         break
       case 'cost': showCost(data);break
       case 'done': complete=true;audit=audit.then(reconcile);break
     }
   }
-  return {receive,stop:reader.stop,async finishStream(){await audit;if(!complete) throw Error()}}
+  async function finishStream(){
+    await audit
+    if (!complete) throw Error()
+    if (!paragraphs.length) {
+      el('noArticle').textContent=el('draft').textContent || el('notice').textContent || el('stage').textContent
+      el('noArticle').hidden=false
+    }
+  }
+  return {receive,stop:reader.stop,finishStream}
 }
 
 async function stream(text,view,exact) {
@@ -419,6 +445,7 @@ form.onsubmit=async event=>{
       'Zoekactie onderbroken. Eventuele tekst is nog niet volledig gecontroleerd.'
     el('badge').textContent='Controle onvolledig'
     el('stage').textContent='Onderbroken'
+    el('draftLabel').textContent='Concept · controle onderbroken'
     if (!el('sources').children.length) el('answer').textContent='Geen antwoord beschikbaar.'
   } finally {
     view.stop()
