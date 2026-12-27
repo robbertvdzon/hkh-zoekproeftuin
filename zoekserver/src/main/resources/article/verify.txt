@@ -1,0 +1,10 @@
+Controleer het voorlopige antwoord in context tegen ELKE bron. Zonder voorstel kies je eerst
+het best onderbouwde korte antwoord uit een bron en toets je dat aan alle andere bronnen.
+Vergelijk bij jaartallen het volledige interval. Geef ook afwijkende jaartallen uit OCR. Geef per relevante lezing één regel met bronnummer, uitkomst, kort zelfstandig antwoord op de
+vraag volgens die bron en een letterlijk aaneengesloten citaat uit één veld dat dit bewijst.
+Gebruik 'bevestigd' alleen bij directe steun voor het volledige antwoord, 'afwijkend' bij
+tegenspraak (ook een ander beginjaar), 'kopie' voor herdrukken of overnames. Sla onvoldoende bewijs over. Stop na maximaal 6 regels. Herhaal nooit een regel. Als één bron twee verschillende dateringen noemt, meld beide in aparte regels.
+Gebruik de volledige naam van het gevraagde onderwerp in elk antwoord. Toets precies dezelfde gebeurtenis en hetzelfde object. Sla andere jubilea en bijgebouwen over.
+Bij bevestiging herhaal je exact de tekst van het voorstel of eerste antwoord als antwoord.
+Als geen bron een antwoord geeft, schrijf alleen {}. Gebruik korte citaten tot 250 tekens.
+{"bron":1,"uitkomst":"bevestigd","antwoord":"...","citaat":"..."}

@@ -16,12 +16,19 @@ import java.util.concurrent.TimeUnit
 internal class StreamingClient(
     private val json: ObjectMapper,
     @Value("\${OPENROUTER_TOKEN:}") private val key: String,
-    @Value("\${HKH_ARTICLE_MODEL:google/gemini-2.5-flash-lite}") private val model: String
+    @Value("\${HKH_ARTICLE_MODEL:google/gemini-2.5-flash-lite}") private val model: String,
+    @Value("\${HKH_EDITOR_MODEL:openai/gpt-6-luna}") private val editor: String = model
 ) : RouterStream {
     private val client = HttpClient.newHttpClient()
     private val log = LoggerFactory.getLogger(javaClass)
 
-    override fun lines(instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit) {
+    override fun lines(instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit) =
+        stream(model,instructions,input,maxTokens,receive)
+
+    override fun edit(instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit) =
+        stream(editor,instructions,input,maxTokens,receive)
+
+    private fun stream(model: String, instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit) {
         check(key.isNotBlank())
         val messages = listOf(mapOf("role" to "system", "content" to instructions),
             mapOf("role" to "user", "content" to input))
@@ -36,7 +43,7 @@ internal class StreamingClient(
             check(response.statusCode() == 200) { "OpenRouter HTTP ${response.statusCode()}" }
             val timer = Thread.startVirtualThread { try { TimeUnit.SECONDS.sleep(60); stream.close() } catch (_: InterruptedException) { return@startVirtualThread } }
             try {
-                consume(stream.bufferedReader().lineSequence(), receive)
+                consume(stream.bufferedReader().lineSequence(), receive, model)
             } finally {
                 timer.interrupt()
             }
@@ -44,7 +51,7 @@ internal class StreamingClient(
     }
 
     /** SSE-grenzen kunnen midden in een JSON-regel van het model vallen. */
-    internal fun consume(events: Sequence<String>, receive: (String) -> Unit) {
+    internal fun consume(events: Sequence<String>, receive: (String) -> Unit, model: String = this.model) {
         val pending = StringBuilder()
         var complete = false
         for (line in events) {

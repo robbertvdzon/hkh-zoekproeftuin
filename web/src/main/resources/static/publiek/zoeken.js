@@ -5,7 +5,9 @@ const el = id => document.getElementById(id)
 const node = (tag,text) => Object.assign(document.createElement(tag),{textContent:text})
 const delay = ms => new Promise(resolve=>setTimeout(resolve,ms))
 
-function ask(text) {
+let literal=false
+function ask(text,exact=false) {
+  literal=exact
   question.value=text
   form.requestSubmit()
 }
@@ -18,15 +20,18 @@ function details(label) {
 }
 
 function study(text) {
-  const facts=[], paragraphs=[]
+  const facts=[], paragraphs=[], sources=[], photos=new Map()
+  const started=performance.now()
+  let residents=false
   const confirmations=new Set(), disagreements=new Set(), partials=new Set()
   let confirmed=0, disputed=0, partial=0, corrected=0, reviewed=0
   let quick='', audit=Promise.resolve(), complete=false
-  for (const id of ['checks','draft','changes','facts','sources','questions','hits']) el(id).replaceChildren()
+  for (const id of ['correction','gallery','notice','checks','draft','changes','facts','sources','questions','hits']) el(id).replaceChildren()
   el('badge').className=el('stage').className=''
   el('next').hidden=true
   el('work').hidden=false
   el('count').textContent='0'
+  el('timing').textContent=''
   el('title').textContent=text
   el('answer').textContent='De graph wordt doorzocht…'
   el('badge').textContent='Ongeverifieerd'
@@ -34,19 +39,86 @@ function study(text) {
 
   function cite(label,proof) {
     const box=details(label)
-    box.append(node('blockquote',proof.quote),node('small','Bron '+proof.source+' · '+proof.field))
+    box.append(node('blockquote',proof.quote),sourceLink(sources[proof.source-1],'Bron '+proof.source+' · '+proof.field))
     return box
+  }
+
+  function topic(data) {
+    residents=data.residents
+    if (!data.alternatives.length) return
+    const box=el('correction')
+    if (data.alternatives.length>1) {
+      el('answer').textContent='Welke straat bedoel je?'
+      el('badge').textContent='Meerdere mogelijkheden'
+      el('stage').textContent='Kies een straat'
+      for (const name of data.alternatives) {
+        const button=node('button',name)
+        button.onclick=()=>ask(text.replace(data.name,name),true)
+        box.append(button)
+      }
+    } else {
+      el('title').textContent=data.question
+      box.append(node('strong','Gezocht op ‘'+data.question+'’ '))
+    }
+    const undo=node('button','Toch letterlijk zoeken')
+    undo.onclick=()=>ask(text,true)
+    undo.disabled=question.disabled
+    box.append(undo)
+  }
+
+  function sourceLink(source,label) {
+    if (!source) return node('small',label)
+    const link=node('a',label)
+    link.href='https://hkh.vdzonsoftware.nl/#/objecten/'+encodeURIComponent(source.collection)+'/'+encodeURIComponent(source.record)
+    link.target='_blank'
+    link.rel='noopener noreferrer'
+    return link
+  }
+
+  function photo({source,url}) {
+    const ref=sources[source-1]
+    if (!ref || photos.has(source)) return
+    const figure=document.createElement('figure')
+    const image=document.createElement('img')
+    image.alt=ref.title||'Beeldbank HKH'
+    image.onerror=()=>{figure.remove();photos.delete(source)}
+    image.src=url
+    const caption=node('figcaption','')
+    caption.append(sourceLink(ref,'Bron '+source+' · '+(ref.title||'Beeldbank '+ref.record)))
+    figure.append(image,caption)
+    photos.set(source,figure)
+    el('gallery').append(figure)
+    illustrate()
+  }
+
+  // Alleen bij een verwijzing naar de foto zelf mag zij in de lopende tekst staan.
+  function illustrate() {
+    const remaining=new Map(photos)
+    for (const {row,part} of paragraphs) {
+      if (row.hidden) continue
+      const id=part.facts.map(n=>facts[n-1].proof.source).find(n=>remaining.has(n))
+      if (id) {
+        row.after(remaining.get(id))
+        remaining.delete(id)
+      }
+    }
+    for (const figure of remaining.values()) el('gallery').append(figure)
   }
 
   function register(list) {
 
     for (const source of list) {
-      const row=node('li',source.collection+' / '+source.record+' · '+(source.title||'Zonder titel'))
+      sources.push(source)
+      const row=node('li','')
+      row.append(sourceLink(source,source.collection+' / '+source.record+' · '+(source.title||'Zonder titel')))
       row.id='source-'+source.number
       el('sources').append(row)
     }
-    el('stage').textContent=list.length?'Bronnen lezen…':'Geen artikel mogelijk'
-    if (!list.length) el('badge').textContent='Geen bronnen gevonden'
+    el('stage').textContent=list.length?list.length+' bronnen lezen…':'Geen artikel mogelijk'
+    if (!list.length) {
+      el('badge').textContent='Geen bronnen gevonden'
+      el('answer').textContent='Geen passende bron in het onderzochte deel van het archief.'
+    }
   }
 
   function badge(running) {
@@ -86,6 +158,7 @@ function study(text) {
   function addFact(fact) {
     facts.push(fact)
     el('count').textContent=facts.length
+    if (facts.length===1) el('timing').textContent='Eerste feit na '+((performance.now()-started)/1000).toFixed(1)+' s'
     const box=cite(facts.length+'. '+fact.text,fact.proof)
     box.id='fact-'+facts.length
     el('facts').append(box)
@@ -107,12 +180,15 @@ function study(text) {
     el('stage').textContent='Concept schrijven…'
     const row=document.createElement('p')
     fill(row,part)
-    el('draft').append(row)
-    paragraphs.push({row,part})
+    const heading=node('h3',part.heading||'')
+    heading.hidden=!part.heading
+    el('draft').append(heading,row)
+    paragraphs.push({row,part,heading})
+    illustrate()
   }
 
   async function revise(change) {
-    const {row,part}=paragraphs[change.paragraph-1]
+    const {row,part,heading}=paragraphs[change.paragraph-1]
     el('stage').textContent='Broncontrole · '+(++reviewed)+' van '+paragraphs.length
     const changed=change.replacement!==part.text || String(change.facts)!==String(part.facts)
     const box=details('Alinea '+change.paragraph+(changed?' · aangepast':' · nagekeken'))
@@ -128,6 +204,9 @@ function study(text) {
     fill(row,{text:change.replacement,facts:change.facts})
     row.className='after'
     row.hidden=!change.replacement
+    heading.hidden=row.hidden || !part.heading
+    part.facts=change.facts
+    illustrate()
     setTimeout(()=>row.className='',1800)
   }
 
@@ -145,6 +224,13 @@ function study(text) {
 
   function receive({event,data}) {
     switch(event) {
+      case 'topic': topic(data);break
+      case 'photo': photo(data);break
+      case 'partial': el('notice').textContent='Een deel van de bronnen kon niet volledig worden gelezen.';break
+      case 'scope':
+        el('answer').textContent=data
+        el('badge').textContent='Historische bronnen'
+        break
       case 'quick':
         quick=data
         el('answer').textContent=quick||'Geen direct antwoord uit de graph. We lezen de bronnen.'
@@ -161,7 +247,11 @@ function study(text) {
       case 'audit': el('stage').textContent='Broncontrole · '+data+' alinea’s';break
       case 'revision': audit=audit.then(()=>revise(data));break
       case 'reviewed': audit=audit.then(()=>finish(data));break
-      case 'empty': el('stage').textContent='Onvoldoende onderbouwing voor een artikel';break
+      case 'excerpts': el('stage').textContent='Historische citaten · controleer de bron';break
+      case 'empty':
+        el('stage').textContent='Onvoldoende onderbouwing voor een artikel'
+        if(residents) el('draft').append(node('p','In deze selectie vonden we geen bewoners die we met een citaat aan dit adres of deze straat kunnen koppelen. Een foto van de straat bewijst op zichzelf niet wie er woonde.'))
+        break
       case 'failed':
         if (data==='verification') {
           badge(false)
@@ -175,8 +265,8 @@ function study(text) {
   return {receive,async finishStream(){await audit;if(!complete) throw Error()}}
 }
 
-async function stream(text,view) {
-  const response=await fetch(searchUrl+'/stream',{method:'POST',headers:{'Content-Type':'application/json'},
+async function stream(text,view,exact) {
+  const response=await fetch(searchUrl+'/stream'+(exact?'?literal=true':''),{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({text})})
   if (!response.ok) throw Error(String(response.status))
   const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
@@ -202,7 +292,9 @@ form.onsubmit=async event=>{
   el('examples').hidden=true
   statusText.textContent='Onderzoek loopt…'
   try {
-    await stream(text,view)
+    const exact=literal
+    literal=false
+    await stream(text,view,exact)
     statusText.textContent=''
   } catch(error) {
     statusText.textContent=error.message==='429'?'De zoekserver is bezet. Probeer het straks opnieuw.':
@@ -210,5 +302,8 @@ form.onsubmit=async event=>{
     el('badge').textContent='Controle onvolledig'
     el('stage').textContent='Onderbroken'
     if (!el('sources').children.length) el('answer').textContent='Geen antwoord beschikbaar.'
-  } finally {button.disabled=question.disabled=false}
+  } finally {
+    button.disabled=question.disabled=false
+    for(const action of el('correction').children) action.disabled=false
+  }
 }

@@ -16,7 +16,8 @@ internal class AnswerController(private val answers: ArchiveAnswer, private val 
 
     @CrossOrigin(origins=["\${HKH_WEB_ORIGIN:http://localhost:8600}", "http://127.0.0.1:8600"])
     @PostMapping("/api/search/stream",produces=["application/x-ndjson"])
-    fun stream(@RequestBody request: SearchRequest, response: HttpServletResponse) {
+    fun stream(@RequestBody request: SearchRequest, response: HttpServletResponse,
+               @RequestParam(defaultValue="false") literal: Boolean) {
         val question = request.text.trim()
         if (question.length !in 1..200 || question.none { it.isLetterOrDigit() }) throw ResponseStatusException(BAD_REQUEST)
         if (!available.tryAcquire()) throw ResponseStatusException(TOO_MANY_REQUESTS)
@@ -31,7 +32,7 @@ internal class AnswerController(private val answers: ArchiveAnswer, private val 
                 response.flushBuffer()
             }
             send(Update("start",true))
-            answers.answer(question,::send)
+            answers.answer(question,literal,::send)
             send(Update("done",true))
         } finally {
             available.release()

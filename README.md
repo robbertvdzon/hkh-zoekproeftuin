@@ -30,13 +30,23 @@ De pagina post bijvoorbeeld `{"text":"Wanneer opende de club haar zaal?"}` naar
 van de reverse proxy uit. De bestaande lijst blijft beschikbaar op `/api/search`.
 
 De eerste kandidaat komt uit een actuele, onderbouwde lezing bij een graphknoop.
-De zoekserver selecteert maximaal zes volledige openbare documenten binnen 60.000 tekens.
+De zoekserver selecteert maximaal 28 volledige openbare documenten binnen 120.000 tekens.
 Het artikel en de broncontrole kunnen dus relevante bronnen missen.
 De broncontrole en de feitenselectie lopen parallel. De schrijver krijgt genummerde feiten met
 letterlijke citaten. Daarna krijgt een nieuwe modelaanroep de alinea’s en de originele documenten.
 Alleen een volledige reeks controles krijgt de status afgerond. Elke controle blijft een AI-oordeel.
-Per zoekactie zijn er maximaal vier tekstaanroepen via OpenRouter met HKH_ARTICLE_MODEL
-(standaard google/gemini-2.5-flash-lite) en optioneel één embedding. De server verwerkt
+Bij een vermoedelijke straatnaamfout kan de gebruiker de correctie terugdraaien met
+`POST /api/search/stream?literal=true`. Een bewonersvraag toont alleen historische citaten
+met een naam en een aanwijzing voor bewoning. Bekijk de gebeurtenissen in de NDJSON-respons
+en open het genummerde feit bij de alinea om het citaat te controleren.
+De openbare HKH-beeldbank levert per zoekactie voor maximaal acht fotonummers een medialink.
+De browser laadt de foto's rechtstreeks bij HKH.
+
+Per zoekactie zijn er maximaal zeven tekstaanroepen via OpenRouter en optioneel één embedding.
+`HKH_ARTICLE_MODEL` (standaard `google/gemini-2.5-flash-lite`) leest maximaal vier groepen
+parallel en controleert het korte antwoord afzonderlijk. `HKH_EDITOR_MODEL` (standaard
+`openai/gpt-6-luna`) schrijft en controleert het artikel in twee aparte aanroepen.
+De [opdrachten](zoekserver/src/main/resources/article) staan per stap bij elkaar. De server verwerkt
 hoogstens twee artikelvragen tegelijk. Regel voor internetgebruik ook authenticatie waar nodig,
 aanvraaglimieten en een uitgavenplafond. Zet nooit een token in de HTML of in config.js.
 

@@ -11,6 +11,13 @@ import org.springframework.stereotype.Component
 @Component
 internal class QuickAnswer(private val graph: GraphIndex, private val steps: SearchSteps,
                            private val readings: ReadingIndex, private val sources: TrialSources) {
+    fun topic(question: String, literal: Boolean): nl.vdzon.hkh.zoekproeftuin.article.model.Topic {
+        val labels = graph.evidence().map { it.label }.distinct()
+        val resolved = Topics.resolve(question,labels,literal)
+        val focus = Topics.focus(resolved,steps.terms(resolved.question))
+        return resolved.copy(name=focus?.takeIf { resolved.residents || labels.any { label -> Topics.mentions(label,it) } })
+    }
+
     fun find(question: String): Proposal? {
         val terms = steps.terms(question).filterNot { it in setOf("wanneer","jaar","welk","door","geschiedenis") }
         val subject = terms.filterNot { it in events }

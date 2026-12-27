@@ -6,5 +6,5 @@ import nl.vdzon.hkh.zoekproeftuin.article.model.Update
  * vervolgens onafhankelijke updates voor verificatie en artikel. Een fout beëindigt alleen
  * de betreffende taak. Een afgebroken controle geeft nooit de status gecontroleerd. */
 interface ArchiveAnswer {
-    fun answer(question: String, send: (Update) -> Unit)
+    fun answer(question: String, literal: Boolean, send: (Update) -> Unit)
 }
