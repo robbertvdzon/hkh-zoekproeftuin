@@ -19,6 +19,20 @@ function details(label) {
   return box
 }
 
+function showReviews(rows, editing=false) {
+  const panel=el('reviewSummary')
+  if(rows) {
+    panel.open=false
+    el('changes').replaceChildren(...rows)
+  }
+  const count=el('changes').childElementCount
+  panel.hidden=!count
+  const corrected=el('changes').querySelectorAll('[data-corrected]').length
+  const checked=count+(count===1?' alinea':' alinea’s')+' gecontroleerd'
+  el('reviewCount').textContent=editing?checked+' bij deze wijziging':
+    checked+' · '+(corrected?corrected+' aangepast':'geen aanpassingen')
+}
+
 // Toon één feit per seconde. Alleen de lezer pauzeert, het onderzoek loopt door.
 function progress(facts,openCitation) {
   const started=performance.now()
@@ -141,6 +155,7 @@ function study(text) {
   let confirmed=0, disputed=0, partial=0, corrected=0, reviewed=0
   let quick='', audit=Promise.resolve(), complete=false
   for (const id of ['correction','gallery','notice','checks','draft','changes','sources','questions','hits']) el(id).replaceChildren()
+  showReviews([])
   el('badge').className=el('stage').className=''
   el('next').hidden=true
   el('work').hidden=false
@@ -336,15 +351,20 @@ function study(text) {
     el('stage').textContent='Broncontrole · '+(++reviewed)+' van '+paragraphs.length
     reader.advance(2,el('stage').textContent,reviewed,paragraphs.length)
     const changed=change.replacement!==part.text || String(change.facts)!==String(part.facts)
-    const box=details('Alinea '+change.paragraph+(changed?' · aangepast':' · nagekeken'))
+    const box=node('div','')
+    box.append(node('strong','Alinea '+change.paragraph),node('span',change.reason))
     if (changed) {
       corrected++
-      box.append(node('del',part.text),node('p',change.replacement||'Geschrapt'))
+      box.dataset.corrected=''
+      const diff=details(change.replacement?'Bekijk de aanpassing':'Bekijk de geschrapte tekst')
+      diff.append(node('del',part.text))
+      if(change.replacement) diff.append(node('ins',change.replacement))
+      box.append(diff)
       row.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
       row.className='before'
     }
-    box.append(node('p',change.reason))
     el('changes').append(box)
+    showReviews()
     if (!changed) return
     await delay(1100)
     fill(row,{text:change.replacement,facts:change.facts})

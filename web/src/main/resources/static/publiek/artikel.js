@@ -70,7 +70,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
     register(version.references,true)
     facts.splice(0,facts.length,...current.edition.facts)
     render(version,draft)
-    el('changes').replaceChildren(...version.changes)
+    showReviews(version.changes,!!version.changes[0]?.dataset.edit)
     el('stage').textContent=version.stage
   }
 
@@ -118,7 +118,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
     current=version
     register(version.references,true)
     facts.splice(0,facts.length,...version.edition.facts)
-    el('changes').replaceChildren(...version.changes)
+    showReviews(version.changes,!!version.changes[0]?.dataset.edit)
     el('stage').textContent=version.stage
     input.value=''
     bar.dataset.state='done'
@@ -219,7 +219,10 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
       if(event==='revision') {
         if(!data.replacement) record.issues.push('Alinea '+data.paragraph+' · '+data.reason)
         record.review.push(data)
-        changes.push(node('p','Alinea '+data.paragraph+' · '+data.reason))
+        const row=node('div','')
+        row.dataset.edit='true'
+        row.append(node('strong','Alinea '+data.paragraph),node('span',data.reason))
+        changes.push(row)
         message('Stap 2 van 3 · Broncontrole · '+changes.length+' van '+count+' alinea’s',changes.length,count)
       }
       if(event==='edition') edition=data
