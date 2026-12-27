@@ -16,7 +16,8 @@ internal data class Story(val title: String, val text: String, val quotes: List<
 internal data class LocatedQuote(val column_name: String, val start: Int, val end: Int, val quote: String)
 internal data class Proof(val passages: List<LocatedQuote>, val status: String)
 internal data class CheckedReading(
-    val reading: Reading, val proof: Map<List<String>,Proof>, val types: Map<String,String>
+    val reading: Reading, val proof: Map<List<String>,Proof>, val types: Map<String,String>,
+    val claimProof: List<Proof> = reading.claims.map { proof.getValue(it.quotes) }
 )
 internal data class Attempt(
     val documentId: Long, val model: String, val prompt: String, val input: String, val raw: String?,

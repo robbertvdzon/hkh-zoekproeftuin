@@ -70,7 +70,7 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
     }
 
     private fun insertClaim(result: CheckedReading, run: Long, fact: Assertion, index: Int): Long {
-        val proof = result.proof.getValue(fact.quotes)
+        val proof = result.claimProof[index]
         val type = result.types[fact.type]?.takeUnless { it.startsWith("E") }
         val kind = when {
             type?.startsWith("G") == true -> "gebeurtenis"

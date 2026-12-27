@@ -52,4 +52,19 @@ class EvidenceTest {
         assertEquals("bewijs ontbreekt, zekerheid laag, nieuw typevoorstel, modaliteit onzeker",
             reviewReason("ontbreekt","laag",true,"onzeker"))
     }
+
+    @Test fun equalPlacesNeedTheCorrectDateAndEvent() {
+        val reader = Evidence(mapOf("birth_place" to "Lentedorp","death_place" to "Lentedorp",
+            "birth_date" to "1910","death_date" to "1990"))
+        val person = NamedEntity("p","E358","Jan",listOf("Lentedorp"))
+        fun claim(type: String,date: String) = Assertion(type,"Jan in Lentedorp",
+            mapOf("p" to "persoon"),listOf(date,"Lentedorp"),time=date)
+        val facts = listOf(claim("G078","1910"),claim("G164","1990"),claim("G164","1910"))
+        val result = reader.check(Reading(1,"Jan","Jan",listOf(person),facts),
+            listOf("E358","G078","G164").associateWith { it })
+        assertEquals("birth_place", result.claimProof[0].passages.last().column_name)
+        assertEquals("death_place", result.claimProof[1].passages.last().column_name)
+        assertEquals("onvolledig",result.claimProof[2].status)
+        assertEquals("ontbreekt",result.proof.getValue(person.quotes).status)
+    }
 }

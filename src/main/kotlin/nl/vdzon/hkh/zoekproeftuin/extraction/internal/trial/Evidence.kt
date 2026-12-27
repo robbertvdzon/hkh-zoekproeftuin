@@ -25,7 +25,30 @@ internal class Evidence(private val fields: Map<String,String>) {
             require(it.quotes.any(String::isNotBlank))
         }
         val quotes = reading.entities.map { it.quotes } + reading.claims.map { it.quotes } + reading.stories.map { it.quotes }
-        return CheckedReading(reading, quotes.distinct().associateWith(::checkQuotes), types)
+        val proofs = quotes.distinct().associateWith(::checkQuotes)
+        return CheckedReading(reading, proofs, types, reading.claims.map { claim ->
+            val proof = proofs.getValue(claim.quotes)
+            if (proof.status == "volledig") proof else checkEvent(claim,proof)
+        })
+    }
+
+    /** Een gedeelde geboorte- en overlijdensplaats is alleen eenduidig voor een
+     * gedateerde gebeurtenis. Entiteiten en andere beweringen houden hun eigen bewijs. */
+    private fun checkEvent(claim: Assertion, original: Proof): Proof {
+        val prefix = when (claim.type) {
+            "G078" -> "birth"
+            "G164" -> "death"
+            else -> return original
+        }
+        val place = fields["birth_place"]?.takeIf { it.isNotBlank() } ?: return original
+        if (fields["death_place"] != place || place !in claim.quotes) return original
+        val date = fields["${prefix}_date"]?.takeIf { it.isNotBlank() } ?: return original
+        if (claim.time != date || original.passages.none {
+            it.column_name == "${prefix}_date" && it.quote == date
+        }) return original
+        return locateAll(claim.quotes) { quote ->
+            if (quote == place) LocatedQuote("${prefix}_place",0,place.length,place) else locate(quote)
+        }
     }
 
     // Een nieuw tekstlabel blijft een voorstel. Een code moet in de juiste lijst staan.
@@ -36,9 +59,11 @@ internal class Evidence(private val fields: Map<String,String>) {
         if (allowed == "E") require(!type.startsWith("@") && type != "Gaat over")
     }
 
-    fun checkQuotes(quotes: List<String>): Proof {
+    fun checkQuotes(quotes: List<String>): Proof = locateAll(quotes,::locate)
+
+    private fun locateAll(quotes: List<String>, locator: (String) -> LocatedQuote?): Proof {
         val fragments = quotes.flatMap(::splitName)
-        val passages = fragments.mapNotNull(::locate)
+        val passages = fragments.mapNotNull(locator)
         val state = when {
             passages.isEmpty() -> "ontbreekt"
             passages.size == fragments.size -> "volledig"
