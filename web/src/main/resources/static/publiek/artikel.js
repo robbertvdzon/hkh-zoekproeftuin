@@ -131,7 +131,7 @@ function articleEditor({text, photos, fill, facts, charge}) {
     const picture=/\b(foto|afbeelding|illustratie|beeldmateriaal)/i.test(adjustment) &&
         !/\b(beschrijf|vertel|uitleg|uitbreiden|schrijf|paragraaf)\b/i.test(adjustment)
     const list=/\b(lijst(je)?|opsomming|opsommen|op een rij)\b/i.test(adjustment)
-    record={time:Date.now(),question:text,request:adjustment,changes:[],review:[]}
+    record={time:Date.now(),question:text,request:adjustment,changes:[],review:[],issues:[]}
     el('editRequest').textContent='Je verzoek · '+adjustment
     bar.dataset.state='busy'
     lock(true)
@@ -156,6 +156,8 @@ function articleEditor({text, photos, fill, facts, charge}) {
       meter.hidden=true
       clock.textContent=''
       lock(false)
+      if(record.issues.length && bar.dataset.state==='done')
+        message(status.textContent+' · '+record.issues.length+' overgeslagen, zie wijzigingslog')
       logEdit({...record,result:status.textContent})
     }
   }
@@ -166,6 +168,9 @@ function articleEditor({text, photos, fill, facts, charge}) {
     const instruction=list && adjustment.length+guidance.length<=600?adjustment+guidance:adjustment
     let edition, done=false, failure='', changes=[], count=0
     await stream(text,{receive({event,data}) {
+      if(event==='proposed') message('Stap 1 van 3 · '+data+' wijzigingen voorgesteld')
+      if(event==='rejected') record.issues.push(data)
+      if(event==='incomplete') record.issues.push('Controle ontbreekt voor '+data+' alinea’s')
       if(event==='audit') {
         count=data
         message('Stap 2 van 3 · Broncontrole · 0 van '+count+' alinea’s',0,count)
@@ -181,7 +186,7 @@ function articleEditor({text, photos, fill, facts, charge}) {
       if(event==='unchanged') failure=count
         ?'Na de broncontrole bleef geen wijziging over. Het artikel is ongewijzigd.'
         :'Geen onderbouwde wijziging gevonden in de geselecteerde bronnen. Het artikel is ongewijzigd.'
-      if(event==='failed') failure='De aanpassing kon niet volledig worden gecontroleerd. De vorige versie blijft staan.'
+      if(event==='failed') failure=(record.issues[0] || (count?'Broncontrole mislukt':'Wijzigingsvoorstel mislukt'))+'. De vorige versie blijft staan.'
       if(event==='done') done=true
     },finishStream(){}},false,current.edition.key,instruction)
     if(failure) return message(failure)

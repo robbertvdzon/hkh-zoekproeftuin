@@ -171,4 +171,20 @@ class ArticleTest {
         assertTrue(service.checkedArticle.isEmpty())
         assertTrue(events.isEmpty())
     }
+    @Test
+    fun `verkeerd feitnummer blokkeert geen andere gecontroleerde toevoeging`() {
+        val spaced = fact.replace("zaal in", "zaal   in")
+        val service = research("""
+            {"na":1,"alinea":"Ongeldig","feiten":[999]}
+            {"na":1,"alinea":"In 1911.","feiten":[],"nieuw":$spaced}
+        """, """
+            {"nummer":1,"ongewijzigd":true,"reden":"Juist."}
+            {"nummer":2,"ongewijzigd":true,"reden":"Juist."}
+        """)
+        service.adjust(saved, known, "Meer uitleg")
+        assertEquals(2, service.checkedArticle.size)
+        assertEquals("In 1911.", service.checkedArticle.last().text)
+        assertEquals(known.single().proof, service.articleFacts.last().proof)
+        assertEquals("rejected", events.first().event)
+    }
 }

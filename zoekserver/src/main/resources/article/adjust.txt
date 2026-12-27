@@ -3,3 +3,5 @@ Geef alleen wijzigingen, één JSON-object per regel. Alle posities zijn nummers
 {"na":2,"alinea":"Nieuwe alinea met aanvullende informatie.","feiten":[3],"nieuw":{"bron":1,"citaat":"Letterlijk fragment uit het veld","feit":"Wat het fragment aantoont."}}
 {"vervang":3,"alinea":"Nieuwe versie van alleen deze alinea.","feiten":[2,5]}
 Als de wens niet uitvoerbaar is met deze bronnen geef alleen {"onvoldoende":true}.
+
+Verwar feitnummers nooit met bronnummers. Gebruik bij uitsluitend nieuw bewijs "feiten":[] en één object "nieuw". Nummer nieuwe feiten niet zelf. Laat "nieuw" geheel weg bij gebruik van eerdere feiten. Geef ieder lijstpunt een eigen regel met een alinea die begint met •. Gebruik voor alle punten dezelfde positie "na". Geef alleen punten met een eigen aantoonbaar verband. Meld beperkingen bij een onvolledige lijst. Overschrijd het totaal van 24 alinea’s niet.

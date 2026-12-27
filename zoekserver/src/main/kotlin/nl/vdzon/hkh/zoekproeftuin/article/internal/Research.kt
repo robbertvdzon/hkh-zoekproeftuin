@@ -114,18 +114,48 @@ internal class Research(
         val input = mapOf("wijziging" to request,
             "artikel" to paragraphs.mapIndexed { i, p -> mapOf("nummer" to i+1, "inhoud" to p) },
             "feiten" to previous.mapIndexed { i, f -> mapOf("nummer" to i+1, "inhoud" to f) })
+        var rejected = 0
+        var accepted = 0
         generate(instructions("adjust"), input, 4200, edit = true) { row ->
-            val extra = row.path("nieuw")
-            val fact = if (row.has("nieuw")) {
-                val passage = requireNotNull(proof(extra))
-                val text = extra.path("feit").asString("").trim()
-                require(text.length in 1..600)
-                Fact(text, passage)
-            } else null
-            changes.apply(row, fact)
+            // Eén ongeldig voorstel mag de stream en de kostenregistratie niet afbreken.
+            try {
+                changes.apply(row, additionalFact(row))
+            } catch (error: IllegalArgumentException) {
+                rejected++
+                send(Update("rejected", error.message ?: "Ongeldige wijziging"))
+                return@generate
+            }
+            if (!row.path("onvoldoende").asBoolean(false)) send(Update("proposed", ++accepted))
         }
         val draft = changes.result()
-        if (draft != paragraphs) audit(changes.facts, draft)
+        if (draft != paragraphs) audit(changes.facts, draft, request)
+        else require(rejected == 0) { "Geen geldige wijzigingen" }
+    }
+
+    private fun additionalFact(row: JsonNode): Fact? {
+        val extra = row.path("nieuw")
+        if (extra.isMissingNode || extra.isNull) return null
+        val text = extra.path("feit").asString("").trim()
+        require(text.length in 1..600) { "Nieuw feit ontbreekt of is te lang" }
+        val passage = proof(extra) ?: requireNotNull(originalSpacing(extra)) {
+            "Citaat niet letterlijk gevonden in de opgegeven bron"
+        }
+        return Fact(text, passage)
+    }
+
+    /** Herstel alleen witruimte uit de bron. Bewaar altijd de letterlijke passage. */
+    private fun originalSpacing(extra: JsonNode): Passage? {
+        val number = extra.path("bron").asInt(0)
+        val fields = documents.getOrNull(number - 1)?.fields ?: return null
+        val quote = extra.path("citaat").asString("").trim()
+        if (quote.length !in 10..500) return null
+        val whitespace = Regex("""[\s\p{Z}]+""")
+        val pattern = Regex(quote.split(whitespace).joinToString(whitespace.pattern) { Regex.escape(it) })
+        for ((key, value) in fields) {
+            val literal = pattern.find(value)?.value ?: continue
+            if (literal.length in 10..500) return Passage(number, key, literal)
+        }
+        return null
     }
 
     fun write(previous: List<Fact> = emptyList()) {
@@ -221,15 +251,20 @@ internal class Research(
         return draft
     }
 
-    private fun audit(facts: List<Fact>, draft: List<Paragraph>) {
+    private fun audit(facts: List<Fact>, draft: List<Paragraph>, request: String? = null) {
         send(Update("audit",draft.size))
         val checked = mutableSetOf<Int>()
         val reviewed = draft.toMutableList()
         val prompt = instructions("audit").replace("{count}",draft.size.toString()) +
-            if (plan.concrete) "\n" + instructions("short-review") else ""
+            when {
+                request != null -> "\n" + instructions("edit-review")
+                plan.concrete -> "\n" + instructions("short-review")
+                else -> ""
+            }
         var short: String? = null
         val input = mapOf(
             "feiten" to facts.mapIndexed { i,f -> mapOf("feitnummer" to i+1, "inhoud" to f) },
+            "redactiewens" to request,
             "concept" to draft.mapIndexed { i,p -> mapOf("nummer" to i+1, "kop" to p.heading, "tekst" to p.text, "feiten" to p.facts) }
         )
         var questions = emptyList<String>()
@@ -249,6 +284,7 @@ internal class Research(
             reviewed[index] = draft[index].copy(text = change.replacement, facts = change.facts)
             send(Update("revision",change))
         }
+        if (request != null && checked.size != draft.size) send(Update("incomplete", draft.size - checked.size))
         check(checked.size == draft.size)
         checkedArticle = reviewed.filter { it.text.isNotBlank() }
         articleFacts = facts.toList()
