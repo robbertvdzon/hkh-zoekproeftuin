@@ -802,3 +802,10 @@ De identiteit van iedere bronvermelding blijft in de actieve database intact. De
 - Controleer de hulpmiddelen met `python3 -m unittest discover -s tools/identities`.
   Deze bewerkingen werken offline en wijzigen de database niet. Bij een gewijzigde bron of
   graph horen nieuwe metingen. Gebruik de lokale koppelingen nooit blind op een nieuwere versie.
+
+## Proef 58 · Directe antwoorden
+
+[Vergelijking op 100 vragen](docs/proef58.html). De proef leest de bestaande graph en vergelijkt
+losse feiten, gecombineerde feiten, bewijsfragmenten en de volledige eerste bron. De lokale
+beoordeling in `prive/p58/vragen.html` bevat echte bronteksten en blijft buiten Git.
+De experimentele selecties zijn niet geactiveerd in de zoekserver.

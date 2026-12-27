@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 58 · Directe antwoorden</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+<style>
+main .chart {box-sizing:border-box;max-width:65rem;width:100%;margin-inline:auto}
+.chart td, .chart th {font-size: .92rem; white-space:nowrap}
+.chart tbody th {font-weight:normal}
+.chart td b {color:var(--teal)}
+.chart td:last-child {font-weight:400;color:inherit}
+.chart tr:nth-child(even) {background:#075e5409}
+
+</style></head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 58 · 27 december 2026 · Afgerond</small>
+<h1>Geeft de graph meteen <em>antwoord?</em></h1>
+<p class="lead">Bij 100 concrete vragen leverde één geselecteerd feit vier volledige antwoorden op. Met meerdere feiten uit dezelfde bron waren dat er 19. Daarvan kwamen er 13 uit de bidprentjes.</p>
+<p>Ik verwachtte dat vraaganalyse met de eigen typenlijst zou helpen om direct het juiste feit te vinden. De meeste winst kwam bij het combineren van gegevens. De eerste gevonden bron in haar geheel lezen gaf bij een vraag over een verbouwing zelfs een ander bouwdeel als antwoord. Dat klopte wél met de referentie.</p>
+</div><div class="chart">
+<h2>Hoe vaak klopt het antwoord?</h2>
+<p>Elke rij gaat over dezelfde 100 vragen. Een leeg resultaat betekent dat de methode geen antwoord gaf of dat de controle op een letterlijk citaat mislukte. De beoordeling is voorlopig.</p>
+<table><thead><tr><th>Informatie voor het antwoord</th><th>Volledig</th><th>Gedeeltelijk</th><th>Onjuist</th><th>Leeg</th></tr></thead>
+<tbody>
+<tr><th>Huidige functie QuickAnswer.find</th><td>0</td><td>0</td><td>0</td><td>100</td></tr>
+<tr><th>Eén feit uit de eerste tien</th><td>4</td><td>3</td><td>1</td><td>92</td></tr>
+<tr><th>Maximaal vier feiten uit één bron</th><td>19</td><td>1</td><td>1</td><td>79</td></tr>
+<tr><th>Eén passage uit de eerste vijf treffers</th><td>12</td><td>1</td><td>3</td><td>84</td></tr>
+<tr><th>Volledige eerste bron</th><td><b>40</b></td><td>1</td><td>1</td><td>58</td></tr>
+<tr><th>Bij leeg resultaat alsnog feiten combineren</th><td><b>42</b></td><td>1</td><td>1</td><td>56</td></tr>
+</tbody></table>
+<p>De laatste rij is achteraf berekend met de eerder gegeven antwoorden. Eén documentantwoord viel af doordat het citaat afweek van de brontekst. De bestaande functie deed er gemiddeld 197 ms per vraag over. Dat meet uitsluitend de eerste poging vanuit de graph. De zoekpagina kan via andere routes alsnog antwoord geven. De experimentele varianten zijn in groepen via Codex uitgevoerd. Daarmee is de wachttijd voor één bezoeker nog onbekend.</p>
+<h2>Waar komt de winst vandaan?</h2>
+<p>Volledige antwoorden per collectie. Een vraag over iemands geboorteplaats en ouders vraagt bijvoorbeeld om meerdere feiten. Bij een lang artikel kan één losse zin precies de verkeerde gebeurtenis beschrijven.</p>
+<table><thead><tr><th>Collectie</th><th>Vragen</th><th>Eén feit</th><th>Feiten samen</th><th>Passage</th><th>Document</th></tr></thead>
+<tbody>
+<tr><th>Archief</th><td>13</td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
+<tr><th>Artikelen</th><td>12</td><td>0</td><td>0</td><td>2</td><td>7</td></tr>
+<tr><th>Beeldbank</th><td>20</td><td>1</td><td>4</td><td>3</td><td>5</td></tr>
+<tr><th>Bidprentjes</th><td>15</td><td>2</td><td>13</td><td>3</td><td>13</td></tr>
+<tr><th>Bibliotheek</th><td>12</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
+<tr><th>Objecten</th><td>15</td><td>0</td><td>1</td><td>2</td><td>4</td></tr>
+<tr><th>Transcripties</th><td>13</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table>
+<h2>Vindt de graph de juiste bron?</h2>
+<p>Ik heb de actieve graph gebruikt zonder de tijdelijke koppelingen uit <a href="proef57.html">proef 57</a>. Uit 2.465 documenten bleven 5.350 getypeerde beweringen over die als gesteld waren gemarkeerd en een citaat hadden. Voor 81 vragen zat er minstens één zo’n bewering uit de verwachte bron bij.</p>
+<table><thead><tr><th>Verwachte bron bij de eerste feiten</th><th>Eerste</th><th>Top vijf</th><th>Top tien</th></tr></thead>
+<tbody><tr><th>Woorden uit de vraag</th><td>40</td><td>50</td><td>57</td></tr>
+<tr><th>Met vraaganalyse en typenlijst</th><td>43</td><td>49</td><td>58</td></tr></tbody></table>
+<p>Een document kan meerdere plekken bezetten. De vraaganalyse leverde netto één extra treffer in de top tien op. Een andere bron kan hetzelfde antwoord bevatten. Deze telling meet alleen het terugvinden van de vooraf gekozen bron.</p>
+<h2>Besluit voor de zoekpagina</h2>
+<p>Ik zou de graph gebruiken om snel bronnen en kandidaatfeiten te vinden. Laat bij een concrete vraag de oorspronkelijke bron controleren of persoon, plaats, tijd én gebeurtenis kloppen. Bij twijfel kan de pagina alvast laten zien welke bronnen worden onderzocht. De experimentele selecties zijn niet aangezet voor bezoekers.</p>
+<p>De eerstvolgende controle hoort bij de gemiste vragen. Bij 19 vragen viel de verwachte bron al vóór het rangschikken buiten de selectie. Zoek daarvoor ook op tekst in de oorspronkelijke velden. Toets een nieuwe combinatie op andere vragen om te voorkomen dat we alleen deze honderd beter beantwoorden.</p>
+<details><summary>Hoe is dit gemeten?</summary>
+<p>Uit de eerdere 160 vragen koos ik 100 concrete vragen met één verwachte bron, verspreid over zeven collecties met voorkeur voor korte vragen. Dit is geen representatieve steekproef van bezoekers. Voor 99 vragen had het referentieantwoord een letterlijk teruggevonden fragment. Bij één vraag ontbrak een onderbouwd antwoord. Een citaat bewijst op zichzelf niet dat het hele antwoord klopt.</p>
+<p>GPT-6 Astra kreeg voor de vraaganalyse alleen vragen en de lijst met gebruikte beweringstypen. De rangschikking woog zeldzame woorden, namen, synoniemen, type en datum. Voor de combinatie keek het model naar maximaal tien feiten uit elk van de eerste vier verschillende documenten. De documentvariant kreeg alle beschikbare publieke velden van de bron bij het eerste feit. Een antwoord moest daarbij een letterlijk teruggevonden citaat bevatten.</p>
+<p>Afzonderlijke sessies met hetzelfde model maakten de referenties, kozen de antwoorden zonder de referenties te zien en beoordeelden de antwoorden zonder de naam van de methode. Dezelfde modelfouten kunnen terugkomen. Een onafhankelijke menselijke beoordeling ontbreekt. De varianten verschillen ook in de hoeveelheid aangeboden tekst.</p>
+<p>Via het Codex-abonnement zijn 34 aanroepen geregistreerd met 743.698 invoertokens en 16.887 uitvoertokens. Er zijn geen betaalde API-aanroepen gedaan.</p></details>
+</div><footer><a href="index.html#proef-58">← Terug naar de proeven</a></footer></main></body></html>
