@@ -87,6 +87,12 @@ zijn. Controleer `collections.artikelen` en de logregel `collectie klaar`.
 Bij een ontbrekend Codex-antwoord probeert de bewaker één document opnieuw
 binnen de selectie. Bij herhaling stopt hij.
 
+Bij de omschakeling waren 241 van de 499 artikelen verwerkt en 633 van de
+1.880 archiefstukken. Bij de start met 14 lezers op Java 21 bleef de
+databasepool wachten. De lokale startregel in `prive/full/server` gebruikt
+daarom `-Djdk.virtualThreadScheduler.parallelism=32`. Controleer na opstarten
+zowel de REST-status als de groei van het aantal verwerkte artikelen.
+
 ## Aantal parallelle lezers
 
 De bewaker leest vóór elke nieuwe groep `prive/full/readers.json`. Zonder bestand
