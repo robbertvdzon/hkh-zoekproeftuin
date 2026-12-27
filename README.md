@@ -121,6 +121,9 @@ De voortgang blijft de aantallen van alle collecties tonen.
 Gebruik bij de volledige import uitsluitend de [bewaker](OVERDRACHT-ARCHIEF.md)
 voor groepsgrootte, kwaliteitscontroles en de abonnementsgrens. Bij 5% of minder
 resterend budget pauzeert de bewaker tot handmatige hervatting.
+Met één collectienaam per regel in `prive/full/collection` werkt de bewaker
+deze collecties op volgorde af en stopt na de laatste. Controleer het plan
+bij de start in `prive/full/progress.log`.
 Draai na voltooiing `python3 tools/check_trial.py` vanuit de projectmap. Dit controleert
 de modelinvoer tegen de publieke bronvelden, de twee samenvattingsteksten per
 document en de UTF-16-posities van alle bewaarde citaten. In de bronviewer kun je

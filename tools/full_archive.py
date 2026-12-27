@@ -177,26 +177,37 @@ def reader_count(path):
     return readers
 
 
-def selected_collection(path):
+def selected_collections(path):
+    """Eén collectie per regel, in verwerkingsvolgorde. Alleen zonder bestand geldt het hele archief."""
     if not path.exists():
-        return None
-    name = path.read_text().strip()
-    if not name.isascii() or not name.isalpha():
-        raise ValueError("Ongeldige collectie")
-    return name
+        return []
+    names = path.read_text().split()
+    if not names or any(not name.isascii() or not name.isalpha() for name in names):
+        raise ValueError("Ongeldige collectieselectie")
+    return names
 
 
 def run():
-    collection = selected_collection(ROOT / "collection")
+    plan = selected_collections(ROOT / "collection")
+    log(plan=plan or "alle collecties")
     retried = False
     while True:
         wait_for_group()
         verify()
         state, windows = status(save=True)
-        selection = state["collections"][collection] if collection else state
-        if collection and selection["processed"] == selection["total"]:
-            log(stop="collectie klaar", collection=collection, processed=selection["processed"])
-            return
+        if plan:
+            collections = state["collections"]
+            if any(name not in collections for name in plan):
+                raise ValueError("Onbekende collectie in de selectie")
+            collection = next((name for name in plan
+                               if collections[name]["processed"] < collections[name]["total"]), None)
+            if collection is None:
+                log(stop="selectie klaar", plan=plan)
+                return
+            selection = collections[collection]
+        else:
+            collection = None
+            selection = state
         if state["state"] == "DONE":
             documents = audit.current_documents()
             counts = Counter(documents=len(documents))
