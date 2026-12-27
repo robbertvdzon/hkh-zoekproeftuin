@@ -124,6 +124,12 @@ resterend budget pauzeert de bewaker tot handmatige hervatting.
 Met één collectienaam per regel in `prive/full/collection` werkt de bewaker
 deze collecties op volgorde af en stopt na de laatste. Controleer het plan
 bij de start in `prive/full/progress.log`.
+Voor [proef 65](OVERDRACHT-ARCHIEF.md#bundelproef) start de lokale trial-app op
+127.0.0.1 met `--hkh.trial.bundles=true`. `python3 tools/bundle_trial.py` vergelijkt
+via Codex al gelezen bronnen zonder databasewijzigingen. Alleen met `--run`
+worden na voltooiing van Artikelen en Archief nieuwe bronnen verwerkt.
+Controleer de tests met `PYTHONPATH=tools python3 -m unittest test_bundle_trial test_full_archive`.
+
 Draai na voltooiing `python3 tools/check_trial.py` vanuit de projectmap. Dit controleert
 de modelinvoer tegen de publieke bronvelden, de twee samenvattingsteksten per
 document en de UTF-16-posities van alle bewaarde citaten. In de bronviewer kun je

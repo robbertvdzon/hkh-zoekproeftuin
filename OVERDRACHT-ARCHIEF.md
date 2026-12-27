@@ -76,7 +76,7 @@ Op 27 december om 16.46 uur waren 2.565 documenten gekozen. De honderd nieuwe do
 6. Nieuwe `mention_count`-waarden zijn een ondergrens uit letterlijke naamvermeldingen in uniek gelokaliseerde bewijsfragmenten. NULL betekent onbekend. Oude tellingen blijven ongewijzigd. Na de eerste honderd nieuwe documenten is een correctie geactiveerd voor bidprentjes met dezelfde geboorte- en overlijdensplaats. Alleen een passende gebeurteniscode én een letterlijk bewezen datum uit het juiste veld lossen de dubbelzinnigheid op. Bestaande beoordelingen blijven behouden. Controleer bij beoordeling ook de reden en alle deelnemende entiteiten.
 7. Na DONE voert de bewaker een volledige controle uit en vraagt hij een graph-herbouw aan op 8875. Controleer in progress.log zowel `final` als `graph=rebuilt`. Controleer daarna zelf de graph. Er is geen automatische omschakeling van de zoeksite en geen uitbreiding van de vectorindex.
 
-## Eerst Artikelen, daarna Archief, dan stoppen
+## Eerst Artikelen, daarna Archief
 
 Het lokale bestand `prive/full/collection` bevat twee regels, eerst `artikelen`
 en daarna `archief`. Laat dit bestand bij hervatten staan. Zonder dit bestand
@@ -93,6 +93,49 @@ Bij de omschakeling waren 241 van de 499 artikelen verwerkt en 633 van de
 databasepool wachten. De lokale startregel in `prive/full/server` gebruikt
 daarom `-Djdk.virtualThreadScheduler.parallelism=32`. Controleer na opstarten
 zowel de REST-status als de groei van het aantal verwerkte artikelen.
+
+## Bundelproef
+
+De volgende stap betreft alleen Beeldbank en Bibliotheek. Bidprentjes en
+Transcripties blijven staan. Objecten is al klaar. De 95%-grens geldt voor
+alle stappen samen. Gebruik alleen de bestaande Codex-login. Geen nieuwe
+bronnen verwerken voordat de twee eerste collecties klaar en gecontroleerd zijn.
+
+De lokale taken op de Mac zijn te controleren met `launchctl list | grep hkh.full`.
+Naast `watch` leest `pilot` met zeven lezers een vaste steekproef van 100 foto's
+en 40 bibliotheekrecords. De referenties blijven intact. `guided` wacht tot die
+eerste proef stopt en probeert bij onvoldoende dekking een uitgebreidere
+instructie op dezelfde selectie. Na de proef gaat het aantal lezers terug naar 14.
+De aanvullende proefserver op 8876 is alleen voor de extra instructie tijdens deze
+overgang. De nieuwste build kan beide instructies op 8875 uitvoeren.
+
+- Bekijk `prive/full/pilot.log` en `prive/full/bundles/<collectie>/scores.json`.
+  Het bestand bevat per variant de metingen. De tijd per document omvat de
+  gemeten individuele tijden voor bronnen die een herlezing zouden vereisen.
+  De ideale uren zijn resterend aantal maal seconden gedeeld door 14 en 3600.
+  Wachttijd tussen groepen en kwaliteitscontroles komen erbij.
+- De proef vergelijkt 5, 10 en 20 documenten. Bij onvoldoende kwaliteit volgen
+  5 en 2 met expliciete controle per ID en eventueel een aparte proef op korte
+  records. Iedere invoer blijft volledig. Een pilotresultaat met dezelfde ID's en
+  instelling wordt uit de lokale map hergebruikt. Verplaats die map bij een
+  gewijzigde prompt of populatie eerst naar een aparte lokale bewaarmap.
+- De keuze vereist minimaal 85% direct bruikbaar, 90% van het aantal claims
+  op die bronnen, volledig gelokaliseerde claimcitaten, 80% naamwoorddekking,
+  70% woorddekking in de compacte tekst en 50% in de samenvatting. Het zijn
+  technische indicatoren, geen inhoudelijke factcheck. De relatieve kosten
+  wegen uitvoer vijfmaal zo zwaar als invoer en rekenen zonder cachekorting.
+- `follow` controleert de eindstatus van de eerste selectie en wacht op de
+  proeven. Zie `prive/full/bundle.log` en `prive/full/bundle.err`. De opdracht
+  `python3 tools/bundle_trial.py --run` controleert ook zelf de actuele aantallen,
+  het slot, de pauzemarkering en het abonnement. Bij geen geschikte variant
+  blijft de betreffende collectie staan. Resultaten worden per document
+  gevalideerd en opgeslagen. Een afgekeurde bron gaat los terug naar de lezer.
+  Controleer per groep de deelnemers, bewijsplaatsen en volledige invoer.
+  Bij hervatten worden gekozen documentversies overgeslagen.
+- Gebruik voor een handmatige stop `touch prive/full/pause`. Laat lopende
+  aanroepen uitlopen. De status van /readings alleen toont geen losse
+  bundelaanroepen. Controleer ook de taken en logs. Bij tijdelijk falen
+  van een taak eerst de oorzaak onderzoeken en nooit dezelfde taak dubbel starten.
 
 ## Aantal parallelle lezers
 

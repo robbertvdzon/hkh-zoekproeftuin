@@ -38,7 +38,7 @@ internal class DocumentReader(
         require(method in setOf("Codex", "OpenAI"))
         if (method == "Codex" && isLongOcr(doc)) return readLong(doc) { false }
         val model = if (method == "Codex") "gpt-6.1-terra" else "gpt-4.1-mini"
-        val prompt = if (method == "Codex") instructions else instructions +
+        val prompt = if (method == "Codex") retryInstructions(doc.id, model) else instructions +
             "\nGeef voor dit ene document alleen het JSON-object terug, zonder de buitenste array."
         val input = modelInput(json,doc)
         val start = TimeSource.Monotonic.markNow()
@@ -54,6 +54,33 @@ internal class DocumentReader(
             answer?.outputTokens,start.elapsedNow().inWholeMilliseconds,issue,method)
         return save(attempt,checked)
     }
+
+    /** Geef bij een herlezing alleen afgekeurde codes terug, nooit de eerdere modeltekst. */
+    private fun retryInstructions(id: Long, model: String): String {
+        val previous = db.partial(id, model, VERSION) ?: return instructions
+        val unknown = Regex("""\b[EGR]\d{3,5}\b""").findAll(previous).map { it.value }
+            .filterNot { it in codes }.distinct().take(12).toList()
+        if (unknown.isEmpty()) return instructions
+        return instructions + "\nDe vorige lezing gebruikte ongeldige codes: " + unknown.joinToString() +
+            ". Gebruik die nergens. Gebruik bij twijfel een gewoon Nederlands tekstlabel zonder nummer."
+    }
+
+    fun bundle(docs: List<TrialDocument>, pilot: Boolean, guided: Boolean): BundleResult =
+        BundleReader(json, codex, ::decode, ::save).read(docs,
+            if (guided && docs.size > 1) instructions + bundleGuidance else instructions, pilot, guided)
+
+    private val bundleGuidance = "\n" + """
+
+        Controleer elk ID als een zelfstandig document, ook het laatste. Gebruik geen gegevens uit andere IDs.
+        Neem per bron in compressed alle inhoudelijke velden mee, met alle namen, locaties, jaren, nummers,
+        makers, onderwerpen en bijzonderheden. Behoud de oorspronkelijke bewoording waar mogelijk.
+        Loop voor elk ID de afzonderlijke zinnen én de metadata langs. Splits verschillende relaties en
+        gebeurtenissen uit. Controleer expliciet wie of wat is afgebeeld, waar het ligt, wie er woonde,
+        wanneer iets veranderde, maker en datering, en bij boeken auteur, onderwerp, uitgave en jaar.
+        Alleen wat letterlijk is onderbouwd. Geen opvulling. Citeer precies uit één veld per citaat.
+        Voor iedere naam en iedere bewering moet het citaat uniek terug te vinden zijn in dit ID.
+        Gebruik bij een herhaald woord de hele unieke zin of de exacte volledige veldwaarde.
+    """.trimIndent()
 
     fun readLong(doc: TrialDocument, pause: () -> Boolean): String? {
         val reader = LongOcrReader(json,db,sources,codex,codes,::decode)

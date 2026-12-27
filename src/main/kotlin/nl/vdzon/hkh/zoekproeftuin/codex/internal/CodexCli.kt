@@ -84,7 +84,7 @@ internal class CodexCli(
                 "turn.completed" -> {
                     val usage = event.path("usage")
                     return CodexAnswer(answer ?: return null, usage.get("input_tokens")?.asLong(),
-                        usage.get("output_tokens")?.asLong())
+                        usage.get("output_tokens")?.asLong(), usage.get("cached_input_tokens")?.asLong())
                 }
             }
         }
