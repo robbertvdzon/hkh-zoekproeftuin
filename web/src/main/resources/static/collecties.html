@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:8598; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>HKH · Actief beheer</title>
+<link rel="stylesheet" href="workbench/style.css">
+<main><small>01 / BRONCONTROLE</small><h1>Collecties</h1>
+<nav><select id="collection" aria-label="Collectie"></select><button id="prev">←</button><select id="doc" aria-label="Document"></select><button id="next">→</button>
+<a id="rows">Alle bijbehorende records ↗</a><a href="tabellen.html#table=extraction.assessment">Beoordelingen ↗</a></nav>
+<p id="status" role="status"></p><div id="metrics"></div>
+<div class="compare"><section id="source"></section><section id="review"></section></div></main>
+<script src="backend.js" data-port="8598"></script><script src="workbench/focus.js"></script>
+<script src="workbench/records.js"></script><script src="workbench/collection.js"></script></html>

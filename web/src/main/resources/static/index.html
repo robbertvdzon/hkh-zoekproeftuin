@@ -1,9 +1,14 @@
 <!doctype html>
-<html lang="nl"><meta charset="utf-8"><title>HKH · Actief beheer</title>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:8598; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>HKH · Actief beheer</title>
 <link rel="stylesheet" href="workbench/style.css">
-<main><header><small>HKH · LOKALE OMGEVING</small><a href="publiek/index.html">Publieke zoekpagina ↗</a></header>
+<main><small>HKH · LOKALE OMGEVING</small>
 <h1>Actief beheer</h1>
-<a class="line" href="kwaliteit.html">Archiefkwaliteit en correcties →</a>
-<a class="line" href="werkbank.html">Werkbank · import, tabellen, modelaanroepen en zoekstappen →</a>
-<a class="line" href="proeftuin.html">Proeftuin · bronnen, feiten en graph →</a>
-</main></html>
+<div id="focus"></div>
+<h2>Gereedschap</h2>
+<nav class="line"><a href="werkbank.html">Bestanden en import</a><a href="werkbank.html?tab=calls">AI-aanroepen</a>
+<a href="werkbank.html?tab=search">Zoekstappen en SQL</a><a href="proeftuin.html">Proeftuin</a><a href="publiek/index.html">Publieke zoekpagina ↗</a></nav></main>
+<script src="backend.js" data-port="8598"></script><script src="workbench/focus.js"></script></html>

@@ -261,6 +261,8 @@ for (const [id,action] of Object.entries({filter:()=>list(),lookup:()=>show($('d
 }
 run(async () => {
   tables = (await (await hkhFetch('/api/inspection/data')).json()).tables
-  tab('files')
+  const query = new URLSearchParams(location.search)
+  await tab(['search','calls','imports'].includes(query.get('tab')) ? query.get('tab') : 'files')
   await collections()
+  if (query.get('doc')) await show(query.get('doc'))
 })

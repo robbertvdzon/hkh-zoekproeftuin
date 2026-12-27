@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:8598; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>HKH · Actief beheer</title>
+<link rel="stylesheet" href="workbench/style.css">
+<main><small id="number"></small><h1 id="heading"></h1>
+<div id="metrics"></div>
+<article id="graph">
+<nav><label>Graph <select id="version"><option value="active">Actief</option><option value="preview">Proef · opnieuw afleiden</option><option value="relations">Proef · alleen relaties</option></select></label>
+<button id="rebuild">Actieve graph opnieuw opbouwen</button><a href="graph25.html">Verbindingen bekijken ↗</a></nav>
+<p>Proefversies worden per vraag opgebouwd met de bestaande identiteitskoppelingen. Alleen de standaardopbouw kan de actieve graph vervangen.</p>
+</article>
+<article id="vector">
+<nav><label>Vector zoeken <select id="seeds"><option value="0">Opgeslagen vraagvector · proef 43</option><option value="1">Eén startfragment</option><option value="3">Gemiddelde van drie</option></select></label>
+<button id="restore">Index herstellen uit cache</button><a href="tabellen.html#table=vector.chunk">Fragmenten ↗</a><a href="tabellen.html#table=vector.embedding">Vectoren ↗</a></nav>
+<p>Bij proef 43 kun je de oorspronkelijke vraagvector gebruiken. De andere varianten zoeken eerst fragmenten met woorden uit de vraag. Hun opgeslagen BGE-M3-vectoren leveren de zoekrichting. Zonder woordtreffer blijven die varianten leeg.</p>
+</article>
+<h2>Zoektest</h2>
+<nav><select id="set" aria-label="Vraagset"><option value="43">Proef 43 · vraagvectoren</option><option value="45">Proef 45 · controlevragen</option></select>
+<select id="cases" aria-label="Controlevragen"><option value="">Eigen vraag</option></select>
+<button id="batch">Test vijf opeenvolgende vragen</button><a href="werkbank.html?tab=search">Zoekstappen en SQL ↗</a></nav>
+<form id="test"><input id="question" placeholder="Stel een vraag" required maxlength="200"><input id="expected" placeholder="Verwachte document-ID’s" pattern="[0-9, ]*"><button class="active">Zoeken</button></form>
+<p>De score telt hoeveel verwachte documenten bij de eerste tien staan. Zonder verwachte ID’s zie je alleen de ranglijst. Alle tests draaien lokaal zonder nieuwe modelaanroepen.</p>
+<p id="status" role="status"></p><div id="comparison"></div><div id="results"></div></main>
+<script src="backend.js" data-port="8598"></script><script src="workbench/focus.js"></script><script src="workbench/lab.js"></script></html>

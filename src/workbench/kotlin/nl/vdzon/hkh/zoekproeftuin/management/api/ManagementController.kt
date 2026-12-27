@@ -12,9 +12,9 @@ import org.springframework.web.server.ResponseStatusException
 @RequestMapping("/api/management")
 internal class ManagementController(private val service: ArchiveManagement) {
     @GetMapping
-    fun overview(@RequestParam kind: String, @RequestParam(defaultValue="0") offset: Int): Map<String, Any> {
-        if (kind !in setOf("entity", "pending", "claim") || offset < 0) throw ResponseStatusException(BAD_REQUEST)
-        return service.overview(kind, offset)
+    fun overview(@RequestParam kind: String, @RequestParam(defaultValue="") collection: String, @RequestParam(defaultValue="0") offset: Int): Map<String, Any> {
+        if (kind !in setOf("entity", "pending", "claim", "all") || offset < 0) throw ResponseStatusException(BAD_REQUEST)
+        return service.overview(kind, offset, collection)
     }
 
     @PostMapping("/claim/{id}/advice", headers=["X-HKH=local"])

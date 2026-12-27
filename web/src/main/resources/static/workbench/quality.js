@@ -78,9 +78,9 @@ function editor(item,types,entity) {
 }
 function card(item,types) {
   const row=node('article')
-  const entity=type.value==='entity'
+  const entity=['entity','all'].includes(type.value)
   const source=node('a','Document '+item.documentId+' ↗')
-  source.href='/tabellen.html#table=source.document&field=id&value='+item.documentId
+  source.href='/collecties.html?doc='+item.documentId
   source.target='_blank'
   source.rel='noopener'
   row.append(source,node('span',' · #'+item.id+' · '+(item.originalType||'onbekend')+' · '+item.status+' · bewijs '+item.proof+' · zekerheid '+item.confidence),
@@ -88,21 +88,21 @@ function card(item,types) {
   if (!entity) row.append(advisor(item))
   const edit=node('details')
   edit.append(node('summary',entity?'Entiteit indelen':'Bewering corrigeren'),editor(item,types,entity))
-  row.append(edit)
+  if (!entity || item.status==='zonder type') row.append(edit)
   return row
 }
 async function load() {
-  const result=await request('?kind='+type.value+'&offset='+offset)
+  const result=await request('?kind='+type.value+'&offset='+offset+'&collection='+el('collection').value)
   const {documents,counts,items,types}=result
   metrics(documents,counts)
-  const total={claim:counts.claims,pending:counts.pending,entity:counts.untyped}[type.value]
+  const total={all:counts.entities,claim:counts.claims,pending:counts.pending,entity:counts.untyped}[type.value]
   if (!items.length && offset) {offset=0;return load()}
   el('position').textContent=total?(offset+1)+'–'+(offset+items.length)+' van '+total:'Geen records'
   el('prev').disabled=!offset
   el('next').disabled=offset+20>=total
   el('items').replaceChildren(...items.map(item=>card(item,types)))
 }
-type.onchange=()=>{offset=0;run(load)}
+el('collection').onchange=type.onchange=()=>{offset=0;run(load)}
 el('prev').onclick=()=>{offset-=20;run(load)}
 el('next').onclick=()=>{offset+=20;run(load)}
 run(load)

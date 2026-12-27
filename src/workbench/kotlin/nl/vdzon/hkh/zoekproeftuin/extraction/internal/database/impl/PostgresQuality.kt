@@ -11,11 +11,22 @@ import org.springframework.stereotype.Repository
 internal class PostgresQuality(private val db: JdbcClient) : QualityRepository {
     private val current = "select id from extraction.run where status='gekozen' and document_id in (:docs)"
 
+    override fun assess(review: Assessment) = db.sql("""
+        insert into extraction.assessment(document_id,run_id,claim_id,subject,reviewer,verdict,note,input_snapshot)
+        select r.document_id,r.id,cast(:claim as bigint),:subject,:reviewer,:verdict,:note,:input
+        from extraction.run r where r.document_id=:doc and r.id=:run and r.status='gekozen'
+          and (cast(:claim as bigint) is null or exists (
+              select 1 from extraction.claim c where c.run_id=r.id and c.id=:claim))
+    """).param("doc",review.documentId).param("run",review.runId).param("claim",review.claimId)
+        .param("subject",review.subject).param("reviewer",review.reviewer).param("verdict",review.verdict)
+        .param("note",review.note).param("input",review.input).update() == 1
+
     override fun counts(documents: List<Long>): QualityCounts {
         if (documents.isEmpty()) return QualityCounts(0,0,0,0,0)
         return db.sql("""
             with chosen as ($current)
             select (select count(*) from chosen) readings,
+                   (select count(*) from extraction.entity where run_id in (select id from chosen)) entities,
                    (select count(*) from extraction.entity where run_id in (select id from chosen) and type_id is null) untyped,
                    count(*) claims, count(*) filter(where status='te beoordelen') pending,
                    count(*) filter(where proof_status<>'volledig') incomplete
@@ -28,14 +39,15 @@ internal class PostgresQuality(private val db: JdbcClient) : QualityRepository {
         from extraction.claim where run_id in ($current)
     """
     private val entities = """
-        select id,document_id,name as text,original_type,proof_status as proof,confidence,passages::text,'zonder type' as status
-        from extraction.entity where type_id is null and run_id in ($current)
+        select id,document_id,name as text,original_type,proof_status as proof,confidence,passages::text,coalesce(type_id,'zonder type') as status
+        from extraction.entity where run_id in ($current)
     """
 
     override fun list(documents: List<Long>, kind: String, offset: Int): List<CheckItem> {
         if (documents.isEmpty()) return emptyList()
         val sql = when (kind) {
-            "entity" -> entities
+            "all" -> entities
+            "entity" -> "$entities and type_id is null"
             "pending" -> "$claims and status='te beoordelen'"
             "claim" -> claims
             else -> error("Onbekende lijst")

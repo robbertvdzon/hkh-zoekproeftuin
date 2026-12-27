@@ -30,7 +30,7 @@ function selectDiagram() {
   })
   document.querySelector("#schema h2").textContent = title
   document.querySelector("#info").textContent = description
-  image.src = "schema/" + name + ".svg?v=47"
+  image.src = "schema/" + name + ".svg?v=48"
   image.alt = "Tabellen en kolommen van " + title
   document.querySelector("#open").href = image.src
   scale(false)

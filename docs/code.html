@@ -141,12 +141,17 @@
   </figure>
   <figure id="management">
     <h2>Actief beheer · management</h2>
-    <p>GET /api/management toont twintig entiteiten zonder type of twintig feiten per pagina. Bij een entiteit kan de beheerder één bestaand type kiezen. Bij een feit kan Astra via Codex een tweede oordeel geven op basis van de volledige openbare bron. Alleen de gebruiker slaat een correctie op.</p>
+    <p>GET /api/management toont twintig entiteiten of twintig feiten per pagina. Bij een entiteit zonder type kan de beheerder één bestaand type kiezen. Bij een feit kan Astra via Codex een tweede oordeel geven op basis van de volledige openbare bron. Alleen de gebruiker slaat een correctie op.</p>
+    <p>De lokale startpagina op poort 8600 heeft vijf ingangen. Bij Collecties staan alle lokale metadata en het origineel naast de twee afgeleide teksten en de feiten. Bewaar een handmatig oordeel per onderdeel of vraag Astra via Codex om een tweede lezing van de openbare velden. Beide blijven gekoppeld aan document en lezing. Onder Entiteiten staan de werklijsten en de correcties.</p>
+    <p>Graph, Vectorindex en Gecombineerd zoeken gebruiken dezelfde controlevragen. Kijk per methode welke verwachte documenten in de top tien staan. Een proefopbouw in het geheugen laat de actieve graph intact. De vectorproef gebruikt opgeslagen vraagvectoren van proef 43 of zoekt vergelijkbare fragmenten vanaf één of drie woordtreffers. De tweede aanpak hangt dus af van de trefwoorden.</p>
     <div class="lane">
       <a href="#source"><small>management → source</small><b>TrialSources</b>Actuele openbare bronnen.</a>
       <a href="#ontology"><small>management → ontology</small><b>Ontology</b>Controleer het gekozen type.</a>
       <a href="#codex"><small>management → codex</small><b>Codex</b>Vraag advies met bewijs.</a>
       <a href="#extraction"><small>management → extraction</small><b>QualityControl</b>Bewaar de oude en nieuwe waarde en de reden.</a>
+      <a href="#summary"><small>management → summary</small><b>Digests</b>Lees de twee teksten.</a>
+      <a href="#search"><small>management → search</small><b>SearchSteps</b>Combineer de ranglijsten.</a>
+      <a href="#vector"><small>management → vector</small><b>IndexLab</b>Meet dekking en herstel de index.</a>
       <a href="#graph"><small>management → graph</small><b>TrialGraph</b>Herbouw bij opslaan.</a>
     </div>
     <p>Een gecorrigeerde bewering blijft ter beoordeling en verdwijnt uit de graph. De oorspronkelijke lezing blijft bewaard. Een gelijktijdige wijziging wordt geweigerd. Als de graph niet kan worden opgebouwd, wordt de correctie teruggedraaid.</p>
@@ -169,7 +174,7 @@
     </svg>
     <figcaption>POST /api/trial/trace voert drie zoekroutes achter elkaar uit. SearchSteps levert de zoekwoorden, graphscore, versiefilter en rangschikking. De werkbank toont per stap invoer, uitvoer en duur. QueryObserver ontvangt de uitgevoerde SQL, de parameters en de door de repository gelezen rijen. De registratie stopt bij het einde van de aanvraag.</figcaption>
     <p>Optioneel leest Luna via Codex de drie hoogst gerangschikte documenten. Dit is een concept zonder de tweede controle uit <a href="proef46.html">proef 46</a>. De werkbank gebruikt geen vectorroute. De zoekaanroepen blijven in het geopende tabblad. Voor de blijvende geschiedenis van documentlezingen gebruikt de werkbank extraction.run.</p>
-    <p>Voor één bron kopieert de werkbank de actuele exportregel en eventuele OCR naar de proefselectie. De importknop roept achtereenvolgens de bestaande REST-routes van source, extraction en graph aan. De lezer kiest Codex of één betaalde OpenAI-aanroep. De weergave van de zeventien tabellen volgt de verwijzingen van het document, ook naar gedeelde typen en knopen.</p>
+    <p>Voor één bron kopieert de werkbank de actuele exportregel en eventuele OCR naar de proefselectie. De importknop roept achtereenvolgens de bestaande REST-routes van source, extraction en graph aan. De lezer kiest Codex of één betaalde OpenAI-aanroep. De weergave van de achttien tabellen volgt de verwijzingen van het document, ook naar gedeelde typen en knopen.</p>
   </figure>
   <div id="processen">
     <small>Architectuur · gegevensstromen</small>

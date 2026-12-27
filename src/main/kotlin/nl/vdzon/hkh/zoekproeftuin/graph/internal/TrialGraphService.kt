@@ -26,6 +26,26 @@ internal class TrialGraphService(
         return publish(projection)
     }
 
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    override fun preview(relationsOnly: Boolean): List<GraphEvidence> {
+        val input = facts.graphInput()
+        val projection = TrialProjection(if (relationsOnly) input.filter { it.typeId.startsWith("R") } else input)
+        val identities = projection.identities()
+        val assignments = identities.associate { it.entityId to it.entityId } + repository.assignments()
+        val labels = repository.evidence().associate { it.nodeId to it.label }
+        val nodes = identities.map {
+            val node = assignments.getValue(it.entityId)
+            GraphEvidence(it.documentId, node, labels[node] ?: it.name, it.claimId, null)
+        }
+        val byId = nodes.associate { it.nodeId to it.label }
+        val links = projection.connections(assignments).flatMap { row ->
+            listOf(row.fromNode, row.toNode).map { node ->
+                GraphEvidence(row.documentId, node, byId.getValue(node), row.claimId, row.description)
+            }
+        }
+        return (nodes + links).sortedWith(compareBy({ it.documentId }, { it.claimId }, { it.nodeId }))
+    }
+
     @Transactional
     override fun decide(matchId: Long, decision: GraphDecision): GraphBuild? {
         require(decision.decision in setOf("bevestigd", "afgewezen"))

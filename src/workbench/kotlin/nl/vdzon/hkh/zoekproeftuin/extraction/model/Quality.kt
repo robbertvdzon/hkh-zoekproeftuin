@@ -2,7 +2,7 @@ package nl.vdzon.hkh.zoekproeftuin.extraction.model
 
 /** Tellingen binnen de gekozen lezingen van de aangeleverde documentversies. */
 data class QualityCounts(
-    val readings: Long, val untyped: Long, val claims: Long, val pending: Long, val incomplete: Long
+    val readings: Long, val untyped: Long, val claims: Long, val pending: Long, val incomplete: Long, val entities: Long = 0
 )
 
 /** Eén lokale entiteit of bewering. Het bewijs verwijst naar de ongewijzigde bron. */
@@ -13,3 +13,9 @@ data class CheckItem(
 
 /** De oude tekst voorkomt dat een gebruiker ongemerkt een andere wijziging overschrijft. */
 data class Correction(val previous: String, val replacement: String, val reason: String)
+
+/** Alleen de actieve lezing mag een oordeel ontvangen. Een beoordeling verandert geen feit. */
+data class Assessment(
+    val documentId: Long, val runId: Long, val claimId: Long?, val subject: String,
+    val reviewer: String, val verdict: String, val note: String, val input: String? = null
+)

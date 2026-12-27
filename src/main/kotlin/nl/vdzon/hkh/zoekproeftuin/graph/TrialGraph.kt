@@ -7,6 +7,9 @@ interface TrialGraph {
     /** Vervang de projectie atomair. Eerdere beoordelingen blijven bewaard. Geen modelaanroep. */
     fun rebuild(): GraphBuild
 
+    /** Bereken een alternatieve projectie in het geheugen. Bewaar bestaande koppelingen en wijzig geen tabel. */
+    fun preview(relationsOnly: Boolean): List<GraphEvidence>
+
     /**
      * Zoek in namen zonder onderscheid in hoofdletters, spaties en leestekens.
      * 'ado20' vindt ook 'ADO ’20'. Exacte namen eerst, daarna op naam en ID, zonder score.

@@ -33,7 +33,15 @@ Alle schermen staan onder web. De browser leest de lokale API’s via expliciet 
 ### Lokale bediening en publicatie
 
 - [Werkbank](http://localhost:8600/werkbank.html) voor import, modelinvoer en SQL.
-- [Archiefkwaliteit](http://localhost:8600/kwaliteit.html) voor ongetypeerde entiteiten en claims.
+- [Collecties](http://localhost:8600/collecties.html) toont metadata, brontekst, afgeleide teksten en feiten.
+  Handmatige oordelen en Astra-adviezen komen in extraction.assessment. Alleen openbare bronvelden gaan naar Codex.
+- [Graph](http://localhost:8600/meten.html?mode=graph), [vectorindex](http://localhost:8600/meten.html?mode=vector) en
+  [combinatie](http://localhost:8600/meten.html?mode=combined) vergelijken ranglijsten per vraag of per vijf.
+  De vorige meting blijft per scherm in deze browser staan. Gebruik alleen een lokale, vertrouwde browser.
+  De optionele lokale proefbestanden zijn prive/p45/cases.json en prive/p43/{questions,qN.json,chunks.json,cN.json}.
+  Alleen proef 43 heeft opgeslagen vraagvectoren. Eigen vragen gebruiken één of drie teksttreffers als uitgangspunt.
+  Herstel leest de bestaande OpenRouter-vectoren voor identieke fragmenten. Er zijn geen betaalde zoekacties in deze drie schermen.
+- [Entiteiten en feiten](http://localhost:8600/kwaliteit.html) voor ongetypeerde entiteiten en claims.
   Een typekeuze geldt voor één lokale entiteit. Astra leest bij een handmatige controle de volledige openbare bron via Codex.
   Advies verandert niets. Bij opslaan wordt een tekstwijziging gemarkeerd voor beoordeling.
   De vorige waarde en reden staan in extraction.adjustment. De graph wordt in dezelfde transactie vernieuwd.

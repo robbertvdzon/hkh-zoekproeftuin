@@ -4,6 +4,9 @@ import nl.vdzon.hkh.zoekproeftuin.extraction.model.*
 
 /** Handmatige correcties gelden steeds voor één record in de gekozen lezing. */
 interface QualityControl {
+    /** Append-only. False als de gekozen lezing of bewering niet meer bij dit document hoort. */
+    fun assess(review: Assessment): Boolean
+
     fun counts(documents: List<Long>): QualityCounts
 
     /** entity = zonder type, pending = te beoordelen, claim = alle feiten. Nieuwste eerst, 20 per pagina. */

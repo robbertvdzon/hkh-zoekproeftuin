@@ -17,8 +17,8 @@ internal class ArchiveManagement(
     private val sources: TrialSources, private val quality: QualityControl, private val graph: TrialGraph,
     private val types: Ontology, private val codex: Codex, private val json: ObjectMapper
 ) {
-    fun overview(kind: String, offset: Int): Map<String, Any> {
-        val ids = sources.currentIds()
+    fun overview(kind: String, offset: Int, collection: String): Map<String, Any> {
+        val ids = if (collection.isBlank()) sources.currentIds() else sources.current(collection)
         return mapOf("documents" to ids.size, "counts" to quality.counts(ids),
             "items" to quality.list(ids, kind, offset),
             "types" to types.entityTypes().associate { it.id to it.name })
