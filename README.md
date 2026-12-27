@@ -707,3 +707,16 @@ De tabellen tonen alle huidige en eerdere pogingen per document en de gedeelde r
 Een afgewezen of afgeschermde bron mag nooit naar het model. Gebruik voor een losse herbouw van de graph de proeftuin.
 Zoekstappen gebruikt drie routes zonder vectoren. SQL, parameters en gemapte resultaten staan alleen in het antwoord
 op de lokale aanvraag. De optionele Luna-aanroepen blijven zichtbaar zolang de pagina open is.
+
+### Tijdelijk meekijken via thuiswifi
+
+Start de drie lokale diensten. Voer op een vertrouwd thuisnetwerk bijvoorbeeld
+`python3 tools/wifi.py 192.168.1.20/24` uit met het eigen wifi-adres en subnet van de Mac.
+Open het getoonde adres op je telefoon en voer de tijdelijke code in. Sluit af met Ctrl+C.
+Na twee uur stopt de toegang automatisch. De code wijzigt bij elke start.
+
+De tijdelijke server op de wifi-interface geeft na aanmelding leesverzoeken, de lokale zoektests
+en de publieke zoekopdracht door. Een publieke zoekopdracht kan de ingestelde OpenRouter-route gebruiken.
+Import, aanpassingen en AI-beoordelingen blijven op de Mac. HTTP is onversleuteld en beheer bevat
+interne gegevens. Gebruik dit uitsluitend op vertrouwde wifi, zonder port forwarding.
+Controleer de toegestane routes met `python3 tools/test_wifi.py`.
