@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Zoeken · Historische Kring Heemskerk</title>
-<link rel="stylesheet" href="archief.css?v=59">
+<link rel="stylesheet" href="archief.css?v=62">
 </head>
 <body>
 <header><strong><i>HKH</i> Historische Kring Heemskerk</strong><small>Zoekproeftuin</small></header>
@@ -39,11 +39,25 @@
 <h2 id="title"></h2>
 <div id="notice"></div><div id="draft"></div><div id="changes"></div>
 </article>
+<section id="editor" hidden>
+<div class="row"><small>Artikel aanpassen</small><button id="undoEdit" hidden>Vorige versie herstellen</button></div>
+<div id="editControls">
+<label for="instruction">Wat wil je veranderen?</label>
+<textarea id="instruction" rows="2" maxlength="600" placeholder="Bijvoorbeeld ‘Vertel meer over de bouw van de kerk’"></textarea>
+<div class="row"><button id="editSubmit">Maak een voorstel</button><button id="extraPhoto">Meer foto’s tussen de alinea’s</button></div>
+<p class="hint">Tekstwijzigingen gebruiken dezelfde bronnen via OpenRouter. De versie blijft maximaal 15 minuten beschikbaar. Foto’s invoegen kost geen AI-tokens.</p>
+</div>
+<p id="editStatus" aria-live="polite"></p>
+<div id="decision" hidden>
+<small>Voorgestelde versie</small><div id="preview"></div>
+<div class="row"><button id="acceptEdit">Aanpassing overnemen</button><button id="cancelEdit">Huidige versie houden</button></div>
+</div>
+</section>
 <div id="cost" hidden></div>
 <section id="next" hidden><small>Verder zoeken</small><div id="questions"></div></section>
 <section><details id="sourceList"><summary id="sourceCount">Geselecteerde bronnen</summary><ol id="sources"></ol></details></section>
 </div>
 <div id="hits"></div>
 </main>
-<script src="config.js"></script><script src="zoeken.js?v=59b"></script>
+<script src="config.js"></script><script src="artikel.js?v=62"></script><script src="zoeken.js?v=62"></script>
 </body></html>

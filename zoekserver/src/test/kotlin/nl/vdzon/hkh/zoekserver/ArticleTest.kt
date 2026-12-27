@@ -2,7 +2,7 @@ package nl.vdzon.hkh.zoekserver
 
 import nl.vdzon.hkh.zoekproeftuin.article.internal.Research
 import nl.vdzon.hkh.zoekproeftuin.article.internal.JsonRecords
-import nl.vdzon.hkh.zoekproeftuin.article.model.Update
+import nl.vdzon.hkh.zoekproeftuin.article.model.*
 import nl.vdzon.hkh.zoekproeftuin.openrouter.RouterStream
 import nl.vdzon.hkh.zoekproeftuin.openrouter.internal.StreamingClient
 import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
@@ -130,5 +130,45 @@ class ArticleTest {
         StreamingClient(json,"","test").consume(events, records::append, fragments = true)
         records.finish()
         assertEquals(listOf("Gebouw }","Twee"), received)
+    }
+
+    private val saved = listOf(Paragraph("De zaal ging open.", listOf(1), "Opening"))
+    private val known = listOf(Fact("Opening", Passage(1, "ocr", "De club opende de zaal in 1911.")))
+
+    @Test
+    fun `uitbreiding bewaart oude alinea en gebruikt alleen de nagekeken toevoeging`() {
+        val service = research("""{"na":1,"alinea":"In 1910.","feiten":[],"nieuw":$fact}""", """
+            {"nummer":1,"ongewijzigd":true,"reden":"Juist."}
+            {"nummer":2,"tekst":"In 1911.","feiten":[2],"reden":"Datum hersteld."}
+        """)
+        service.adjust(saved, known, "Vertel meer over de opening")
+        assertEquals(saved.first(), service.checkedArticle.first())
+        assertEquals(Paragraph("In 1911.", listOf(2)), service.checkedArticle.last())
+        assertEquals(known.single().proof, service.articleFacts.last().proof)
+        assertEquals(1, saved.size)
+    }
+
+    @Test
+    fun `onjuiste verwijzingen of ontbrekende controle leveren geen nieuwe versie`() {
+        for (row in listOf(
+            """{"na":1,"alinea":"Test","feiten":[99]}""",
+            """{"vervang":2,"alinea":"Test","feiten":[1]}""",
+            """{"na":1,"alinea":"Test","nieuw":${fact.replace("1911","1920")}}"""
+        )) {
+            val service = research(row)
+            assertThrows(IllegalArgumentException::class.java) { service.adjust(saved, known, "Meer uitleg") }
+            assertTrue(service.checkedArticle.isEmpty())
+        }
+        val service = research("""{"vervang":1,"alinea":"Nieuwe tekst","feiten":[1]}""","")
+        assertThrows(IllegalStateException::class.java) { service.adjust(saved, known, "Korter") }
+        assertTrue(service.checkedArticle.isEmpty())
+    }
+
+    @Test
+    fun `onvoldoende informatie verbruikt geen tweede beoordeling`() {
+        val service = research("""{"onvoldoende":true}""")
+        service.adjust(saved, known, "Noem alle bezoekers")
+        assertTrue(service.checkedArticle.isEmpty())
+        assertTrue(events.isEmpty())
     }
 }

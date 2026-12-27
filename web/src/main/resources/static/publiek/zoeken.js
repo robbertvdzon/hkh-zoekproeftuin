@@ -122,7 +122,7 @@ function showCost({usd,complete}) {
 }
 
 function study(text) {
-  const facts=[], paragraphs=[], sources=[], photos=new Set()
+  const facts=[], paragraphs=[], sources=[], photos=new Map()
   let reader=progress(facts,openCitation)
   let brief=false, continuation='', total=0, priced=true, expanding=false
   const more=el('more')
@@ -197,15 +197,17 @@ function study(text) {
 
   function photo({source,url}) {
     const ref=sources[source-1]
-    if (paragraphs.length || !ref || photos.has(source)) return
+    if (!ref || photos.has(source)) return
     const figure=document.createElement('figure')
     const image=document.createElement('img')
     image.alt=ref.title||'Beeldbank HKH'
     const caption=node('figcaption','')
     caption.append(sourceLink(ref,'Bron '+source+' · '+(ref.title||'Beeldbank '+ref.record)))
     figure.append(image,caption)
-    photos.add(source)
-    image.onload=()=>reader.picture(figure)
+    image.onload=()=>{
+      photos.set(source,figure)
+      if (!paragraphs.length) reader.picture(figure)
+    }
     image.src=url
   }
 
@@ -279,8 +281,8 @@ function study(text) {
     el('checks').prepend(group)
   }
 
-  function openCitation(number) {
-    const fact=facts[number-1]
+  function openCitation(number,entries=facts) {
+    const fact=entries[number-1]
     const box=cite(fact.text,fact.proof)
     box.open=true
     el('citation').replaceChildren(box)
@@ -294,13 +296,13 @@ function study(text) {
     el('stage').textContent='Feiten verzamelen…'
   }
 
-  function fill(row,part) {
+  function fill(row,part,entries=facts) {
     row.replaceChildren(part.text+' ')
     for(const n of part.facts) {
       const link=node('button','['+n+']')
       link.setAttribute('aria-label','Open citaat bij feit '+n)
-      link.title=facts[n-1].text
-      link.onclick=()=>openCitation(n)
+      link.title=entries[n-1].text
+      link.onclick=()=>openCitation(n,entries)
       row.append(link,' ')
     }
   }
@@ -368,6 +370,13 @@ function study(text) {
     el('next').hidden=!questions.length
   }
 
+  function charge(data) {
+    total+=data.usd
+    priced=priced && data.complete
+    showCost({usd:total,complete:priced})
+  }
+  let edition
+  const edit=articleEditor({text,photos,fill,facts,charge})
   function receive({event,data}) {
     switch(event) {
       case 'topic': topic(data);break
@@ -440,17 +449,15 @@ function study(text) {
           el('stage').textContent='Artikelcontrole onvolledig'
         })
         break
-      case 'cost':
-        total+=data.usd
-        priced=priced && data.complete
-        showCost({usd:total,complete:priced})
-        break
+      case 'edition': edition=data;break
+      case 'cost': charge(data);break
       case 'done': complete=true;audit=audit.then(reconcile);break
     }
   }
   async function finishStream(){
     await audit
     if (!complete) throw Error()
+    if (edition) edit(edition)
     if (brief) {
       if (continuation) {
         more.textContent=moreLabel(text)+' →'
@@ -499,9 +506,9 @@ function moreLabel(text) {
   return 'Meer over '+action[match[2].toLowerCase()]+' van '+match[1]
 }
 
-async function stream(text,view,exact,continuation) {
+async function stream(text,view,exact,continuation,adjustment) {
   const response=await fetch(searchUrl+'/stream'+(exact?'?literal=true':''),{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({text,continuation})})
+    body:JSON.stringify({text,continuation,adjustment})})
   if (!response.ok) throw Error(String(response.status))
   const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
   let pending=''

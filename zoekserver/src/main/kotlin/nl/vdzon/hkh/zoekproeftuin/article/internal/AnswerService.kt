@@ -20,7 +20,8 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
 
     private val recent = RecentReadings()
 
-    override fun answer(question: String, literal: Boolean, continuation: String?, send: (Update) -> Unit) {
+    override fun answer(question: String, literal: Boolean, continuation: String?, adjustment: String?, send: (Update) -> Unit) {
+        if (adjustment != null) return adjust(question, requireNotNull(continuation), adjustment, send)
         if (continuation != null) return expand(question, continuation, send)
         val start = System.nanoTime()
         val topic = quick.topic(question,literal)
@@ -61,24 +62,55 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
                 return
             }
             val checks = pool.submit { guard("verification",send) { research.verify(proposal?.text) } }
-            refs.filter { it.collection=="beeldbank" }.take(8).forEach { ref ->
-                pool.submit { runCatching { photos.find(ref) }.getOrNull()?.let { send(Update("photo",it)) } }
-            }
+            loadPhotos(pool, refs, send)
             guard("article",send) { research.write() }
             checks.get()
             send(Update("cost",research.cost(result.vectorCostUsd)))
+            saveArticle(Reading(question, topic, plan, docs.map { it.id }, emptyList()), research, send)
         }
     }
 
     private fun expand(question: String, key: String, send: (Update) -> Unit) {
         val reading = recent.lookup(key, question) ?: return send(Update("expired", true))
         val current = sources.currentIds().toSet()
-        if (!current.containsAll(reading.ids)) return send(Update("expired", true))
+        if (reading.paragraphs.isNotEmpty() || !current.containsAll(reading.ids)) return send(Update("expired", true))
         val docs = reading.ids.map { sources.find(it) ?: return send(Update("expired", true)) }
         val plan = reading.plan.copy(concrete = false)
         val research = Research(question, docs, router, json, send, reading.topic, plan, expanded = true)
         send(Update("plan", plan))
-        guard("article", send) { research.write(reading.facts) }
+        Executors.newVirtualThreadPerTaskExecutor().use { pool ->
+            loadPhotos(pool, docs.mapIndexed { i, d -> Reference(i+1, d.collection, d.number, d.title) }, send)
+            guard("article", send) { research.write(reading.facts) }
+        }
+        saveArticle(reading.copy(plan = plan), research, send)
+        send(Update("cost", research.cost(java.math.BigDecimal.ZERO)))
+    }
+
+    private fun loadPhotos(pool: ExecutorService, refs: List<Reference>, send: (Update) -> Unit) {
+        refs.filter { it.collection == "beeldbank" }.take(8).forEach { ref ->
+            pool.submit { runCatching { photos.find(ref) }.getOrNull()?.let { send(Update("photo", it)) } }
+        }
+    }
+
+    private fun saveArticle(reading: Reading, research: Research, send: (Update) -> Unit) {
+        if (research.checkedArticle.isEmpty()) return
+        val version = reading.copy(facts = research.articleFacts, paragraphs = research.checkedArticle,
+            created = System.nanoTime())
+        send(Update("edition", Edition(recent.remember(version), version.paragraphs, version.facts)))
+    }
+
+    private fun adjust(question: String, key: String, request: String, send: (Update) -> Unit) {
+        val reading = recent.lookup(key, question)
+        if (reading == null || reading.paragraphs.isEmpty() || !sources.currentIds().containsAll(reading.ids))
+            return send(Update("expired", true))
+        val docs = reading.ids.map { sources.find(it) ?: return send(Update("expired", true)) }
+        val research = Research(question, docs, router, json, send, reading.topic, reading.plan)
+        guard("adjustment", send) {
+            research.adjust(reading.paragraphs, reading.facts, request)
+            if (research.checkedArticle.isEmpty() || research.checkedArticle == reading.paragraphs)
+                send(Update("unchanged", true))
+            else saveArticle(reading, research, send)
+        }
         send(Update("cost", research.cost(java.math.BigDecimal.ZERO)))
     }
 

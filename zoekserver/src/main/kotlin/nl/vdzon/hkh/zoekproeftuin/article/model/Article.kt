@@ -15,6 +15,7 @@ data class Topic(
     val history: Boolean, val alternatives: List<String> = emptyList(), val office: String? = null
 )
 data class RankedSource(val document: nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument, val score: Int)
+data class Edition(val key: String, val paragraphs: List<Paragraph>, val facts: List<Fact>)
 data class Photo(val source: Int, val url: String)
 
 data class SearchCost(val usd: java.math.BigDecimal, val complete: Boolean)

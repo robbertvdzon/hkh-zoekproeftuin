@@ -69,3 +69,12 @@ main{max-width:880px;margin:auto}
 #more:hover{background:#004f49}
 #phases.brief{grid-template-columns:repeat(2,1fr)}
 #phases.brief li:last-child{display:none}
+#editor{border-top:4px solid var(--green)}
+#editor label{display:block;font:600 23px Georgia;margin:20px 0 10px}
+#instruction{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px;resize:vertical;margin-bottom:12px}
+#editSubmit,#acceptEdit{background:var(--green);color:white}
+#editStatus{color:var(--green);font-weight:600}
+#preview p{font:20px/1.65 Georgia;white-space:pre-line}
+#preview h3{font:600 24px/1.2 Georgia;color:var(--green)}
+#preview .newText{background:#e2f2eb;padding:12px;border-left:3px solid var(--green)}
+#preview button{padding:1px 5px;color:var(--green);font:600 14px system-ui}

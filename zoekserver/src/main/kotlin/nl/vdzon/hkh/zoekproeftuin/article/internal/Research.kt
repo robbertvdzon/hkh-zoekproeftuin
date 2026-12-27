@@ -104,6 +104,30 @@ internal class Research(
     internal fun compareYears(baseline: String, answer: String, quote: String, verdict: String) =
         EvidenceRules.compare(baseline,answer,quote,verdict)
 
+    var checkedArticle: List<Paragraph> = emptyList()
+        private set
+    var articleFacts: List<Fact> = emptyList()
+        private set
+
+    fun adjust(paragraphs: List<Paragraph>, previous: List<Fact>, request: String) {
+        val changes = ArticleChanges(paragraphs, previous)
+        val input = mapOf("wijziging" to request,
+            "artikel" to paragraphs.mapIndexed { i, p -> mapOf("nummer" to i+1, "inhoud" to p) },
+            "feiten" to previous.mapIndexed { i, f -> mapOf("nummer" to i+1, "inhoud" to f) })
+        generate(instructions("adjust"), input, 4200, edit = true) { row ->
+            val extra = row.path("nieuw")
+            val fact = if (row.has("nieuw")) {
+                val passage = requireNotNull(proof(extra))
+                val text = extra.path("feit").asString("").trim()
+                require(text.length in 1..600)
+                Fact(text, passage)
+            } else null
+            changes.apply(row, fact)
+        }
+        val draft = changes.result()
+        if (draft != paragraphs) audit(changes.facts, draft)
+    }
+
     fun write(previous: List<Fact> = emptyList()) {
         val facts = extract(previous)
         if (facts.isNotEmpty()) send(Update("writing",facts.size))
@@ -200,6 +224,7 @@ internal class Research(
     private fun audit(facts: List<Fact>, draft: List<Paragraph>) {
         send(Update("audit",draft.size))
         val checked = mutableSetOf<Int>()
+        val reviewed = draft.toMutableList()
         val prompt = instructions("audit").replace("{count}",draft.size.toString()) +
             if (plan.concrete) "\n" + instructions("short-review") else ""
         var short: String? = null
@@ -220,9 +245,13 @@ internal class Research(
                 // Geen nieuwe bewering naast het gecontroleerde artikel.
                 if (lead.length in 12..350 && change.replacement.startsWith(lead) && lead.last() in ".!?") short = lead
             }
+            val index = change.paragraph - 1
+            reviewed[index] = draft[index].copy(text = change.replacement, facts = change.facts)
             send(Update("revision",change))
         }
         check(checked.size == draft.size)
+        checkedArticle = reviewed.filter { it.text.isNotBlank() }
+        articleFacts = facts.toList()
         short?.let { send(Update("conclusion", it)) }
         send(Update("reviewed",questions))
     }

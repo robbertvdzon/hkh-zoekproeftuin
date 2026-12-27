@@ -845,3 +845,12 @@ voor de vervolgcontrole. Voor een offline test van de paden en foutgevallen vols
 `mvn -pl zoekserver -Dtest=GraphPathTest test`. Bekijk in beheer de relaties R012 en
 G164 en controleer of dezelfde persoon de twee stappen verbindt. Bij twee exacte
 bronnen geeft de gerichte functie geen voorstel. [Metingen en grenzen](docs/proef61.html).
+
+### Een artikel aanpassen
+
+Kies onder een gecontroleerd artikel **Artikel aanpassen**. De browser bewaart de eerdere
+versies zolang deze vraag openstaat. Foto’s invoegen gebruikt de beschikbare beeldbankfoto’s.
+Tekstwijzigingen sturen de oorspronkelijke vraag, de tijdelijke versiesleutel en de wijzigingswens
+naar dezelfde streamingroute. De server herleest dezelfde openbare documentversies, controleert
+nieuwe citaten en laat het concept nakijken. Een verlopen versie start geen nieuwe zoekactie.
+Test de redactie offline met `mvn -pl zoekserver -Dtest=ArticleTest test`.

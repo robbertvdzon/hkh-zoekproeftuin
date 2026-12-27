@@ -20,6 +20,9 @@ internal class AnswerController(private val answers: ArchiveAnswer, private val 
                @RequestParam(defaultValue="false") literal: Boolean) {
         val question = request.text.trim()
         if (question.length !in 1..200 || question.none { it.isLetterOrDigit() }) throw ResponseStatusException(BAD_REQUEST)
+        val adjustment = request.adjustment?.trim()
+        if (adjustment != null && (adjustment.length !in 1..600 || request.continuation == null))
+            throw ResponseStatusException(BAD_REQUEST)
         if (!available.tryAcquire()) throw ResponseStatusException(TOO_MANY_REQUESTS)
         try {
             response.contentType = "application/x-ndjson"
@@ -32,7 +35,7 @@ internal class AnswerController(private val answers: ArchiveAnswer, private val 
                 response.flushBuffer()
             }
             send(Update("start",true))
-            answers.answer(question,literal,request.continuation,::send)
+            answers.answer(question,literal,request.continuation,adjustment,::send)
             send(Update("done",true))
         } finally {
             available.release()
