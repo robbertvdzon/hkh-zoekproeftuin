@@ -34,4 +34,4 @@ Geef het model een gerichte selectie met een korte reden per gekozen bron, origi
 
 Vergelijk bij dezelfde ruimte voor brontekst een selectie op alleen het aantal unieke feiten met een selectie die ook nieuwe details en ontbrekende perioden zoekt. Laat een lezer beide artikelen beoordelen op samenhang, relevante verrassingen en herleidbaarheid. Controleer of een korte bron met één goed onderbouwd detail de selectie kan halen, of tien kopieën van een bericht de rangorde onterecht bepalen en of iedere historische uitspraak naar de juiste passage terugleidt.
 
-Dit is een ontwerpdoel. Bronselectie en artikelgeneratie zijn nog niet geïmplementeerd.
+De publieke zoekserver heeft een eerste implementatie van bronselectie en artikelgeneratie. De systematische vergelijking van selectiemethoden en de herkenning van herdrukken blijven onderzoeksvragen.

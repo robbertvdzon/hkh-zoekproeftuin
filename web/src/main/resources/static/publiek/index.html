@@ -1,17 +1,37 @@
 <!doctype html>
-<html lang="nl"><meta charset="utf-8">
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Zoeken · Historische Kring Heemskerk</title>
-<style>
-body{max-width:860px;margin:6rem auto;background:#f8f6ef;color:#143231;font:17px/1.6 system-ui}
-small{font:bold 13px monospace;letter-spacing:.08em;color:#00665d}
-h1,h2{font:normal 48px Georgia}h2{font-size:26px;margin:0 0 10px}
-form{display:flex;gap:12px}button,input{font:inherit;border:1px solid #b2c7bf;padding:12px}
-input{flex:1}button{background:#00665d;color:white;cursor:pointer}
-article{background:white;border-left:3px solid #00665d;margin:15px 0;padding:24px;overflow-wrap:anywhere}
-</style>
-<main><small>HISTORISCHE KRING HEEMSKERK</small>
-<h1>Zoek in het archief</h1>
-<form><input aria-label="Zoekvraag" placeholder="Naam, plaats of gebeurtenis" maxlength="200" required><button>Zoeken</button></form>
-<p role="status"></p><div id="hits"></div></main>
-<script src="config.js"></script><script src="zoeken.js"></script></html>
+<link rel="stylesheet" href="archief.css">
+</head>
+<body>
+<header><strong><i>HKH</i> Historische Kring Heemskerk</strong><small>Zoekproeftuin</small></header>
+<main>
+<h1>Vraag het <em>archief</em></h1>
+<form><input aria-label="Zoekvraag" placeholder="Stel een historische vraag…" maxlength="200" required><button>Zoeken</button></form>
+<div id="examples"><button>Wanneer is de Laurentiuskerk gebouwd?</button><button>Wat is de geschiedenis van ADO ’20?</button></div>
+<p class="hint">De proef doorzoekt een deel van het archief. AI leest de geselecteerde bronnen via OpenRouter. Controleer de citaten bij het antwoord.</p>
+<p role="status"></p>
+<div id="work" hidden>
+<section class="quick">
+<div class="row"><small>Kort antwoord</small><span id="badge"></span></div>
+<p id="answer"></p><div id="checks"></div>
+</section>
+<div class="columns">
+<article>
+<div class="row"><small>Artikel</small><span id="stage"></span></div>
+<h2 id="title"></h2>
+<div id="draft"></div><div id="changes"></div>
+</article>
+<aside><div class="row"><small>Feiten uit de bronnen</small><strong id="count">0</strong></div>
+<div id="facts"></div></aside>
+</div>
+<section id="next" hidden><small>Verder zoeken</small><div id="questions"></div></section>
+<section><small>Geselecteerde bronnen</small><ol id="sources"></ol></section>
+</div>
+<div id="hits"></div>
+</main>
+<script src="config.js"></script><script src="zoeken.js"></script>
+</body></html>

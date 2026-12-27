@@ -93,13 +93,14 @@
 <dt>Langere samenvatting · digest</dt><dd>433 artikelen hebben ook een samenvatting per onderwerp. De eerdere onderzoeksroute kan daar passende alinea’s uit selecteren en de korte samenvatting meewegen. De actieve OpenRouter-route laadt dit langere veld niet.</dd>
 </dl>
 </div></section>
-<section id="voorstel"><small>04 · Voorstel POC</small><div>
+<section id="voorstel"><small>04 · Publieke zoekproef</small><div>
 <h3>Drie processen voor één vraag</h3>
-<p><a href="antwoord.html">Bekijk de simulatie met de Laurentiuskerk →</a> De timing en inhoud zijn fictief. De publieke zoekserver levert nu zoekresultaten.</p>
+<p><a href="antwoord.html">Bekijk de simulatie met de Laurentiuskerk →</a> De timing en inhoud zijn fictief. De lokale zoekpagina gebruikt inmiddels echte archiefbronnen. Deze demo op GitHub Pages blijft een simulatie.</p>
 <p>Start de graph, de bronzoekactie en de artikelvoorbereiding tegelijk. De graph geeft direct een ongeverifieerd antwoord als de identiteit en de gevraagde gebeurtenis duidelijk zijn. Maak onderscheid tussen bouwstart, voltooiing en inwijding. Toon bij twijfel de mogelijke interpretaties.</p>
 <p>Controleer het voorlopige antwoord tegen originele passages. Elke onafhankelijke bevestiging verhoogt de teller. Tel een kopie, herdruk of meerdere citaten uit dezelfde bron eenmaal. Toon afwijkende bronnen direct naast de bevestigingen. Als het antwoord verandert, start de telling voor die versie opnieuw.</p>
 <p>Stuur onder één vraag-ID de feiten, tekstfragmenten en controles via een doorlopende HTTP-verbinding naar de browser. Nummer de berichten om na een onderbreking verder te gaan. Controleer het volledige concept per bewering. Markeer een wijziging eerst in de oude alinea, vervang die daarna en bewaar het verschil. Toon dan vervolgvragen. Als een proces uitvalt, blijven de resultaten van de andere processen zichtbaar.</p>
-<p>De POC kan al feiten, bewijs, documenten en verbanden opzoeken. Proef 27 combineert graph, exacte woorden, fuzzy en lokale vectoren. De automatische artikelschrijver blijft een voorstel.</p>
+<p><b>Huidige uitvoering.</b> De <a href="code.html#article">zoekserver</a> stuurt een voorlopige bewering uit een lezing bij een gevonden graphknoop. De broncontrole en de feitenselectie gebruiken maximaal zes volledige openbare documenten binnen 60.000 tekens. Een te groot document valt buiten de selectie. De schrijver gebruikt de gevonden feiten met letterlijke citaten. De eindcontrole vergelijkt de alinea’s met de originelen. Feiten en alinea’s verschijnen zodra ze beschikbaar zijn.</p>
+<p><b>Grenzen van de proef.</b> De teller telt documenten met een passend citaat. Dezelfde citaten tellen eenmaal. Herdrukken, naamsverwarring en gedeeltelijke tegenspraak blijven lastig. Een AI-controle kan fouten missen. Bij onderbreking moet de lezer opnieuw zoeken. Hervatten en de fijnere bronselectie hieronder zijn nog ontwerpdoelen.</p>
 <ol>
 <li><b>Bij import.</b> Bewaar per versie de volledige bron, metadata en beschikbare OCR. Lees voor extractie het hele document. Koppel ieder feit en elke anekdote aan vindplaats, citaat, zekerheid en bronversie. Herzie de afgeleide gegevens bij nieuwe OCR of gewijzigde tekst.</li>
 <li><b>Bij de vraag.</b> Zoek parallel in namen en relaties van de graph, letterlijk in de bronnen en straks semantisch in tekstpassages. Toon snel een voorlopige vondst met doorklikbaar bewijs. Bij twijfel over naamgenoten blijven de kandidaten apart.</li>

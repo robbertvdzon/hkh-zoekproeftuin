@@ -1,30 +1,214 @@
 const form = document.querySelector('form')
+const question = form.querySelector('input')
 const statusText = document.querySelector('[role=status]')
-const results = document.querySelector('#hits')
-function add(parent, tag, text) {
-  const item = document.createElement(tag)
-  item.textContent = text
-  parent.append(item)
-  return item
+const el = id => document.getElementById(id)
+const node = (tag,text) => Object.assign(document.createElement(tag),{textContent:text})
+const delay = ms => new Promise(resolve=>setTimeout(resolve,ms))
+
+function ask(text) {
+  question.value=text
+  form.requestSubmit()
 }
-form.onsubmit = async event => {
-  event.preventDefault()
-  const button = form.querySelector('button')
-  button.disabled = true
-  results.replaceChildren()
-  statusText.textContent = 'Zoeken…'
-  try {
-    const response = await fetch(searchUrl, {method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({text:form.querySelector('input').value.trim()})})
-    if (!response.ok) throw Error()
-    const {hits} = await response.json()
-    statusText.textContent = hits.length ? hits.length+' beste resultaten' : 'Geen resultaten gevonden.'
-    for (const hit of hits) {
-      const row = add(results,'article','')
-      add(row,'small',hit.collection+' · '+hit.number)
-      add(row,'h2',hit.title || 'Zonder titel')
-      add(row,'div',hit.snippet)
+for (const button of el('examples').children) button.onclick=()=>ask(button.textContent)
+
+function details(label) {
+  const box=document.createElement('details')
+  box.append(node('summary',label))
+  return box
+}
+
+function study(text) {
+  const facts=[], paragraphs=[]
+  const confirmations=new Set(), disagreements=new Set(), partials=new Set()
+  let confirmed=0, disputed=0, partial=0, corrected=0, reviewed=0
+  let quick='', audit=Promise.resolve(), complete=false
+  for (const id of ['checks','draft','changes','facts','sources','questions','hits']) el(id).replaceChildren()
+  el('badge').className=el('stage').className=''
+  el('next').hidden=true
+  el('work').hidden=false
+  el('count').textContent='0'
+  el('title').textContent=text
+  el('answer').textContent='De graph wordt doorzocht…'
+  el('badge').textContent='Ongeverifieerd'
+  el('stage').textContent='Bronnen zoeken…'
+
+  function cite(label,proof) {
+    const box=details(label)
+    box.append(node('blockquote',proof.quote),node('small','Bron '+proof.source+' · '+proof.field))
+    return box
+  }
+
+  function register(list) {
+
+    for (const source of list) {
+      const row=node('li',source.collection+' / '+source.record+' · '+(source.title||'Zonder titel'))
+      row.id='source-'+source.number
+      el('sources').append(row)
     }
-  } catch { statusText.textContent = 'De zoekdienst is niet bereikbaar of de vraag is ongeldig.' }
-  finally {button.disabled=false}
+    el('stage').textContent=list.length?'Bronnen lezen…':'Geen artikel mogelijk'
+    if (!list.length) el('badge').textContent='Geen bronnen gevonden'
+  }
+
+  function badge(running) {
+    const parts=[]
+    if (confirmed) {
+      const label=disputed?'Bevestigd door ':'Geverifieerd op '
+      parts.push(label+confirmed+(confirmed===1?' bron':' bronnen'))
+    } else parts.push('Ongeverifieerd')
+    if (disputed) parts.unshift('Tegenspraak · '+disputed+' afwijkend')
+    if (partial) parts.push(partial+' gedeeltelijk')
+    if (running) parts.push('controle loopt…')
+    el('badge').className=confirmed && !disputed?'ok':''
+    el('badge').textContent=parts.join(' · ')
+  }
+
+  function check(item) {
+    const {answer,proof,verdict}=item
+    if (verdict==='bevestigd') {
+      confirmations.add(proof.source)
+      if (!quick) {
+        quick=answer
+        el('answer').textContent=answer
+      }
+    } else if (verdict==='afwijkend') disagreements.add(proof.source)
+    else partials.add(proof.source)
+    for (const id of disagreements) {confirmations.delete(id);partials.delete(id)}
+    for (const id of confirmations) partials.delete(id)
+    confirmed=confirmations.size
+    disputed=disagreements.size
+    partial=partials.size
+    const box=cite('Bron '+proof.source+' · '+verdict+' — '+answer,proof)
+    box.open=verdict==='afwijkend'
+    el('checks').append(box)
+    badge(true)
+  }
+
+  function addFact(fact) {
+    facts.push(fact)
+    el('count').textContent=facts.length
+    const box=cite(facts.length+'. '+fact.text,fact.proof)
+    box.id='fact-'+facts.length
+    el('facts').append(box)
+    el('stage').textContent='Feiten verzamelen…'
+  }
+
+  function fill(row,part) {
+    row.replaceChildren(part.text+' ')
+    for(const n of part.facts) {
+      const link=node('a','['+n+']')
+      link.href='#fact-'+n
+      link.title=facts[n-1].text
+      link.onclick=()=>{el('fact-'+n).open=true}
+      row.append(link,' ')
+    }
+  }
+
+  function addParagraph(part) {
+    el('stage').textContent='Concept schrijven…'
+    const row=document.createElement('p')
+    fill(row,part)
+    el('draft').append(row)
+    paragraphs.push({row,part})
+  }
+
+  async function revise(change) {
+    const {row,part}=paragraphs[change.paragraph-1]
+    el('stage').textContent='Broncontrole · '+(++reviewed)+' van '+paragraphs.length
+    const changed=change.replacement!==part.text || String(change.facts)!==String(part.facts)
+    const box=details('Alinea '+change.paragraph+(changed?' · aangepast':' · nagekeken'))
+    if (changed) {
+      corrected++
+      box.append(node('del',part.text),node('p',change.replacement||'Geschrapt'))
+      row.className='before'
+    }
+    box.append(node('p',change.reason))
+    el('changes').append(box)
+    if (!changed) return
+    await delay(1100)
+    fill(row,{text:change.replacement,facts:change.facts})
+    row.className='after'
+    row.hidden=!change.replacement
+    setTimeout(()=>row.className='',1800)
+  }
+
+  function finish(questions) {
+    const remains=paragraphs.some(p=>!p.row.hidden)
+    el('stage').className=remains?'ok':''
+    el('stage').textContent=remains?'AI-controle afgerond · '+corrected+' aangepast':'Onvoldoende bewijs na controle'
+    for(const entry of questions) {
+      const button=node('button',entry)
+      button.onclick=()=>{ask(entry);form.scrollIntoView()}
+      el('questions').append(button)
+    }
+    el('next').hidden=!questions.length
+  }
+
+  function receive({event,data}) {
+    switch(event) {
+      case 'quick':
+        quick=data
+        el('answer').textContent=quick||'Geen direct antwoord uit de graph. We lezen de bronnen.'
+        badge(true)
+        break
+      case 'sources': register(data);break
+      case 'check': check(data);break
+      case 'verified':
+        badge(false)
+        if (!quick) el('answer').textContent='Geen eenduidig antwoord in de onderzochte bronnen.'
+        break
+      case 'fact': addFact(data);break
+      case 'paragraph': addParagraph(data);break
+      case 'audit': el('stage').textContent='Broncontrole · '+data+' alinea’s';break
+      case 'revision': audit=audit.then(()=>revise(data));break
+      case 'reviewed': audit=audit.then(()=>finish(data));break
+      case 'empty': el('stage').textContent='Onvoldoende onderbouwing voor een artikel';break
+      case 'failed':
+        if (data==='verification') {
+          badge(false)
+          el('badge').textContent+=' · controle onderbroken'
+          if (!quick) el('answer').textContent='Geen kort antwoord beschikbaar.'
+        } else audit=audit.then(()=>{el('stage').textContent='Artikelcontrole onvolledig · concept'})
+        break
+      case 'done': complete=true;break
+    }
+  }
+  return {receive,async finishStream(){await audit;if(!complete) throw Error()}}
+}
+
+async function stream(text,view) {
+  const response=await fetch(searchUrl+'/stream',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({text})})
+  if (!response.ok) throw Error(String(response.status))
+  const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
+  let pending=''
+  while(true) {
+    const {done,value}=await reader.read()
+    if (done) break
+    const lines=(pending+value).split('\n')
+    pending=lines.pop()
+    for (const line of lines) if (line.trim()) view.receive(JSON.parse(line))
+  }
+  if (pending.trim()) view.receive(JSON.parse(pending))
+  await view.finishStream()
+}
+
+form.onsubmit=async event=>{
+  event.preventDefault()
+  const text=question.value.trim()
+  const button=form.querySelector('button')
+  if (button.disabled || !text) return
+  const view=study(text)
+  button.disabled=question.disabled=true
+  el('examples').hidden=true
+  statusText.textContent='Onderzoek loopt…'
+  try {
+    await stream(text,view)
+    statusText.textContent=''
+  } catch(error) {
+    statusText.textContent=error.message==='429'?'De zoekserver is bezet. Probeer het straks opnieuw.':
+      'Zoekactie onderbroken. Eventuele tekst is nog niet volledig gecontroleerd.'
+    el('badge').textContent='Controle onvolledig'
+    el('stage').textContent='Onderbroken'
+    if (!el('sources').children.length) el('answer').textContent='Geen antwoord beschikbaar.'
+  } finally {button.disabled=question.disabled=false}
 }

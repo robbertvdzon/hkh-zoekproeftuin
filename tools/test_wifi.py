@@ -7,6 +7,7 @@ class WifiTest(unittest.TestCase):
         self.assertEqual(8600, destination("GET", "/collecties.html"))
         self.assertEqual(8598, destination("GET", "/api/management"))
         self.assertEqual(8599, destination("POST", "/api/search"))
+        self.assertEqual(8599, destination("POST", "/api/search/stream"))
         self.assertEqual(8598, destination("POST", "/api/management/lab/test"))
 
     def test_no_changes(self):

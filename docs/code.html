@@ -136,8 +136,20 @@
       <a href="#search"><rect x="375" y="152" width="294" height="106" rx="9"/><text x="393" y="195" class="module">zoekserver · REST</text><text x="393" y="225" class="api">Windows · poort 8599</text></a>
       <a href="databases.html"><rect x="755" y="152" width="275" height="106" rx="9"/><text x="770" y="195" class="module">PostgreSQL</text><text x="770" y="225" class="api">Alleen lezen</text></a>
     </svg>
-    <figcaption>Beide routes zijn lokaal getest. De toekomstige FTP-site krijgt uitsluitend de publieke bestanden. De browser stuurt de vraag naar POST /api/search. De zoekserver kan alleen OpenRouter gebruiken. De beheer-API kan ook Codex via het abonnement gebruiken.</figcaption>
+    <figcaption>Beide routes zijn lokaal getest. De toekomstige FTP-site krijgt uitsluitend de publieke bestanden. De publieke pagina leest POST /api/search/stream. POST /api/search blijft beschikbaar voor alleen een ranglijst. De zoekserver kan alleen OpenRouter gebruiken. De beheer-API kan ook Codex via het abonnement gebruiken.</figcaption>
     <p>De lokale proef gebruikt dezelfde PostgreSQL-database. Publicatie op Windows en overdracht van data volgen later. Het beheer blijft op de Mac zonder externe toegang. Google-login en controle van beheerrechten zijn nog niet actief.</p>
+  </figure>
+  <figure id="article">
+    <h2>Publiek antwoord · article</h2>
+    <p>De module draait alleen in de zoekserver. <code>ArchiveAnswer.answer</code> geeft per vraag een stroom berichten aan de browser. De controller schrijft elke update meteen als één JSON-regel naar de verbinding.</p>
+    <div class="lane">
+      <a href="#graph"><small>article → graph</small><b>GraphIndex</b>Vind knopen bij de vraag.</a>
+      <a href="#extraction"><small>article → extraction</small><b>ReadingIndex</b>Zoek een voorlopige bewering met bewijs.</a>
+      <a href="#search"><small>article → search</small><b>Search</b>Combineer de zoekmethoden.</a>
+      <a href="#source"><small>article → source</small><b>TrialSources</b>Lees de openbare originelen.</a>
+      <a href="#openrouter"><small>article → openrouter</small><b>RouterStream</b>Lees feiten, tekst en controles per regel.</a>
+    </div>
+    <p><a href="zoeken.html#voorstel">Hoe de broncontrole en het schrijven samenwerken →</a></p>
   </figure>
   <figure id="management">
     <h2>Actief beheer · management</h2>

@@ -17,7 +17,7 @@ def destination(method, path):
     if not re.fullmatch(r"/[a-zA-Z0-9_./-]*", path) or ".." in path or "//" in path:
         return None
     if method == "POST":
-        return {"/api/search": 8599, "/api/management/lab/test": 8598}.get(path)
+        return {"/api/search": 8599, "/api/search/stream": 8599, "/api/management/lab/test": 8598}.get(path)
     if method != "GET":
         return None
     return 8598 if path.startswith("/api/") else PORT
@@ -71,13 +71,20 @@ class Viewer(BaseHTTPRequestHandler):
         port = destination(self.command, path)
         if not port:
             return self.reply(403, b"Deze handeling is alleen beschikbaar op de Mac.")
-        upstream = http.client.HTTPConnection("127.0.0.1", port, timeout=90)
+        upstream = http.client.HTTPConnection("127.0.0.1", port, timeout=160)
         try:
             headers = {"Content-Type": self.headers.get("Content-Type", "text/plain")}
             if self.command == "POST" and port == 8598:
                 headers["X-HKH"] = "local"
             upstream.request(self.command, self.path, body, headers)
             response = upstream.getresponse()
+            if path == "/api/search/stream" and response.status == 200:
+                self.reply(200, mime="application/x-ndjson")
+                self.close_connection = True
+                while line := response.readline():
+                    self.wfile.write(line)
+                    self.wfile.flush()
+                return
             data = response.read()
             if port == PORT:
                 data = local_links(path, data)

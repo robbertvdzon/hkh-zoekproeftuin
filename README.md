@@ -11,7 +11,7 @@ Voor de eerste installatie van de lokale database zie proef 25 hieronder.
 |---|---|---|
 | [web](web) | [Startpagina](http://localhost:8600/) | HTML, CSS en JavaScript. Deze server heeft geen database of modelsleutels. |
 | [beheer](beheer) | 127.0.0.1:8598 | REST voor import, extractie, zoeken, inspectie en actief beheer. De bestaande jarnaam blijft behouden. |
-| [zoekserver](zoekserver) | 127.0.0.1:8599 | Alleen POST /api/search. Geen schrijfroute, Flyway, CLI of directe OpenAI-client. |
+| [zoekserver](zoekserver) | 127.0.0.1:8599 | POST /api/search en POST /api/search/stream. Geen schrijfroute, Flyway, CLI of directe OpenAI-client. |
 
 ```sh
 java -jar web/target/hkh-web-0.0.1-SNAPSHOT.jar
@@ -24,6 +24,22 @@ Gebruik voor HKH een databaseaccount met uitsluitend leesrechten op de benodigde
 De zoekserver opent verbindingen read-only. Zonder volledig geïndexeerd HKH_SEARCH_EMBEDDING_MODEL
 zijn exact, fuzzy en graph beschikbaar. Alleen een bijpassende volledige index met 1024 dimensies
 activeert een betaalde vraagvector via OPENROUTER_TOKEN. Er is geen terugval naar een andere aanbieder.
+Open [de publieke zoekpagina](http://localhost:8600/publiek/index.html) en stel een vraag.
+De pagina post bijvoorbeeld `{"text":"Wanneer opende de club haar zaal?"}` naar
+`/api/search/stream`. Lees het antwoord als NDJSON met één update per regel. Schakel buffering
+van de reverse proxy uit. De bestaande lijst blijft beschikbaar op `/api/search`.
+
+De eerste kandidaat komt uit een actuele, onderbouwde lezing bij een graphknoop.
+De zoekserver selecteert maximaal zes volledige openbare documenten binnen 60.000 tekens.
+Het artikel en de broncontrole kunnen dus relevante bronnen missen.
+De broncontrole en de feitenselectie lopen parallel. De schrijver krijgt genummerde feiten met
+letterlijke citaten. Daarna krijgt een nieuwe modelaanroep de alinea’s en de originele documenten.
+Alleen een volledige reeks controles krijgt de status afgerond. Elke controle blijft een AI-oordeel.
+Per zoekactie zijn er maximaal vier tekstaanroepen via OpenRouter met HKH_ARTICLE_MODEL
+(standaard google/gemini-2.5-flash-lite) en optioneel één embedding. De server verwerkt
+hoogstens twee artikelvragen tegelijk. Regel voor internetgebruik ook authenticatie waar nodig,
+aanvraaglimieten en een uitgavenplafond. Zet nooit een token in de HTML of in config.js.
+
 De Mac en de Windows-server hebben nog geen automatische gegevensoverdracht.
 
 Beide API’s compileren dezelfde [zoekcode](src/search/kotlin/nl/vdzon/hkh/zoekproeftuin).
