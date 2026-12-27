@@ -121,7 +121,9 @@ function showCost({usd,complete}) {
     node('div','OpenRouter · inclusief vraagvector indien gebruikt · vaste ECB-koers van 24 december 2026 · € 1 = US$ 1,0695 · exclusief toeslagen'))
 }
 
+let activeStudy=0
 function study(text) {
+  const studyId=++activeStudy
   const facts=[], paragraphs=[], sources=[], photos=new Map()
   let reader=progress(facts,openCitation)
   let brief=false, continuation='', total=0, priced=true, expanding=false
@@ -205,8 +207,10 @@ function study(text) {
     caption.append(sourceLink(ref,'Bron '+source+' · '+(ref.title||'Beeldbank '+ref.record)))
     figure.append(image,caption)
     image.onload=()=>{
+      if(studyId!==activeStudy) return
       photos.set(source,figure)
       if (!paragraphs.length) reader.picture(figure)
+      else if(edition) edit.refreshPhotos()
     }
     image.src=url
   }
@@ -330,6 +334,7 @@ function study(text) {
     if (changed) {
       corrected++
       box.append(node('del',part.text),node('p',change.replacement||'Geschrapt'))
+      row.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
       row.className='before'
     }
     box.append(node('p',change.reason))
@@ -340,6 +345,10 @@ function study(text) {
     row.className='after'
     row.hidden=!change.replacement
     heading.hidden=row.hidden || !part.heading
+    if(!row.hidden) {
+      row.scrollIntoView({block:'center',behavior:'instant'})
+      await delay(850)
+    }
     part.facts=change.facts
     setTimeout(()=>row.className='',1800)
   }
@@ -457,7 +466,7 @@ function study(text) {
   async function finishStream(){
     await audit
     if (!complete) throw Error()
-    if (edition) edit(edition)
+    if (edition) edit.start(edition)
     if (brief) {
       if (continuation) {
         more.textContent=moreLabel(text)+' →'

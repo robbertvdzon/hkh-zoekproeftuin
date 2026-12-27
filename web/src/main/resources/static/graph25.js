@@ -32,6 +32,11 @@ function nodeUrl(id) {
   return address({ node: id, group:'' })
 }
 
+// Een buur wordt het middelpunt van hetzelfde netwerk. De hash bewaart de terugweg.
+function networkUrl(label,id) {
+  return address({q:label.slice(0,200),offset:0,node:'',group:id})
+}
+
 async function get(path, options) {
   const response = await hkhFetch(api + path, options)
   if (response.status === 404) throw Error('Deze knoop is niet meer actief. Kies een zoekresultaat.')
@@ -185,8 +190,12 @@ async function load() {
   const explicit=Number(params.get('node'))
   const focus=explicit || Number(params.get('group')) || results[0]?.id
   $('#results').replaceChildren()
-  const overview=groupedResults(results.slice(0,size),focus,explicit)
+  let overview=groupedResults(results.slice(0,size),focus,explicit)
     || (!explicit && q && results.find(n=>n.id===focus))
+  if (!explicit && params.get('group') && !overview) {
+    // De aangeklikte vermelding kan buiten de eerste pagina vallen.
+    overview=(await get('/nodes/'+focus,options)).node
+  }
   if (!results.length) $('#results').textContent = 'Geen resultaten. Controleer de zoekterm of bouw de graph opnieuw op.'
   $('#prev').disabled = !offset
   $('#next').disabled = results.length <= size
@@ -204,7 +213,9 @@ async function load() {
     $('#events').replaceChildren()
     $('#networkProof').hidden=true
     const network=get('/groups/'+overview.id,options).then(group=>{
-      if (!options.signal.aborted) drawGroup(overview,group)
+      if (options.signal.aborted) return
+      drawGroup(overview,group)
+      if (params.get('group')) $('#detail').scrollIntoView({block:'start'})
     })
     return Promise.all([network,showClaims({node:overview,sources:[]},options,true)])
   }
@@ -238,7 +249,7 @@ function groupedResults(nodes, focus, explicit) {
       const selected=group.some(n=>n.id===focus)
       if (selected && !explicit) {
         main.className='selectedGroup'
-        overview=first
+        overview=group.find(n=>n.id===focus)
       }
       box=make('details','')
       box.open=selected
@@ -246,7 +257,7 @@ function groupedResults(nodes, focus, explicit) {
       $('#results').append(main,box)
     }
     for (const node of group) {
-      const entry=link(node.label,nodeUrl(node.id))
+      const entry=link(node.label,group.length===1?networkUrl(node.label,node.id):nodeUrl(node.id))
       entry.append(make('small',(names[node.typeId]||node.typeId)+' · #'+node.id))
       if (group.length>1 && node.example) entry.append(make('span',node.example))
       if (node.id===focus && (!overview || group.length===1)) entry.setAttribute('aria-current','true')
@@ -332,7 +343,7 @@ function showSubjects({members,neighborhood,candidates}) {
       const entry=make('article','')
       entry.append(make('p',first.description),link('Bron '+first.documentId,'collecties.html?doc='+first.documentId),
         record('extraction.claim',first.claimId))
-      for(const row of rows) entry.append(' · ',link(row.label,nodeUrl(row.nodeId)))
+      for(const row of rows) entry.append(' · ',link(row.label,networkUrl(row.label,row.nodeId)))
       box.append(entry)
     }
     bar.append(box)
@@ -362,12 +373,31 @@ function drawGroup(focus,group) {
   const drawn=new Set(links.map(e=>e.claimId))
   const extra=[...claims.values()].filter(rows=>!drawn.has(rows[0].claimId))
   const count=links.length+extra.length
-  $('#networkNote').textContent=members.length+' knopen · '+claims.size+' beweringen · '+new Set(group.neighborhood.map(r=>r.documentId)).size+' bronnen.'+(members.length>1?' Naamgenoten kunnen verschillende identiteiten zijn.':'')
+  const sources=new Set(group.neighborhood.map(r=>r.documentId)).size
+  const amount=(n,one,many)=>n+' '+(n===1?one:many)
+  $('#networkNote').textContent=[
+    amount(members.length,'knoop','knopen'),
+    amount(links.length,'directe verbinding','directe verbindingen'),
+    amount(claims.size,'bewering','beweringen'),
+    amount(sources,'bron','bronnen')
+  ].join(' · ')+'.'+(members.length>1?' Naamgenoten kunnen verschillende identiteiten zijn.':'')
   canvas.toggleAttribute('hidden',!count)
   const proof=$('#networkProof')
-  proof.hidden=!links.length
+  proof.hidden=!count
   proof.open=false
-  $('#networkCards').replaceChildren(...links.map(evidence))
+  const cards=$('#networkCards')
+  cards.replaceChildren(...links.map(evidence))
+  for(const rows of extra) {
+    const row=rows[0]
+    const entry=make('article','')
+    entry.id='claim-'+row.claimId
+    entry.append(make('strong',names[row.claimType]||row.claimType),make('p',row.description),
+      link('Bron '+row.documentId,'collecties.html?doc='+row.documentId),record('extraction.claim',row.claimId))
+    for(const person of rows) {
+      if(!ids.has(person.nodeId)) entry.append(' · ',link(person.label,networkUrl(person.label,person.nodeId)))
+    }
+    cards.append(entry)
+  }
   if (!count) return
   const height=Math.max(150,Math.ceil(count/2)*83)
   canvas.setAttribute('viewBox','0 0 1000 '+height)
@@ -388,6 +418,14 @@ function drawGroup(focus,group) {
     if(edge.rows) {
       const row=edge.rows[0]
       const card=svg('a',{href:'collecties.html?doc='+row.documentId})
+      card.addEventListener('click',event=>{
+        if(event.metaKey || event.ctrlKey || event.shiftKey) return
+        event.preventDefault()
+        proof.open=true
+        const entry=$('#claim-'+row.claimId)
+        entry.scrollIntoView({block:'center'})
+        entry.animate([{backgroundColor:'#ffe4b2'},{backgroundColor:'transparent'}],1800)
+      })
       const x=left?2:704
       card.append(svg('title',{},row.description+' · '+edge.rows.map(r=>r.label).join(', ')),
         svg('rect',{x,y:y-35,width:294,height:70,rx:7,fill:'#fff3df',stroke:'#c99650'}),
@@ -404,7 +442,7 @@ function drawGroup(focus,group) {
   center.append(svg('rect',{x:382,y:height/2-40,width:236,height:80,rx:10,fill:'#00675e'}))
   center.append(svg('title',{},focus.label))
   center.append(svg('text',{x:500,y:height/2-4,'text-anchor':'middle',fill:'white'},shortLabel(focus.label,22)),
-    svg('text',{x:500,y:height/2+20,'text-anchor':'middle',fill:'white'},members.length+' knopen'))
+    svg('text',{x:500,y:height/2+20,'text-anchor':'middle',fill:'white'},members.length+(members.length===1?' knoop':' knopen')))
   canvas.append(center)
 }
 
@@ -413,7 +451,7 @@ function shortLabel(text,length) {
 }
 
 function neighbor(edge,node,x,y) {
-  const card=svg('a',{href:nodeUrl(node.id)})
+  const card=svg('a',{href:networkUrl(node.label,node.id)})
   const relation=names[edge.typeId]||edge.typeId
   card.append(svg('title',{},node.label+' · '+edge.description+' · bron '+edge.documentId))
   card.append(svg('rect',{x,y:y-35,width:294,height:70,rx:7,fill:'#f1f6ef',stroke:'#9cafaa'}))

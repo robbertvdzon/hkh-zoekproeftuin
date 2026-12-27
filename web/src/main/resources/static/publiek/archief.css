@@ -81,3 +81,12 @@ main{max-width:880px;margin:auto}
 #draft .after{box-shadow:0 0 0 6px #c9ecdc}
 #draft figure.after,#draft figure.before{border-radius:3px}
 #draft>*{scroll-margin-top:100px}
+
+#editRequest{font:italic 17px/1.4 Georgia;color:#554b3c;overflow-wrap:anywhere;max-height:4.2em;overflow:auto}
+#editHistory li{margin:12px 0;overflow-wrap:anywhere}
+#editProgress[data-state="warning"] #editStatus{color:#953d12}
+#editProgress[data-state="busy"]{border-bottom:3px solid var(--green)}
+#editHistory{margin:22px 0;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+#editHistory ins,#editHistory del{display:block;white-space:pre-line;padding:8px 12px;margin:6px 0;background:#dff1e7;text-decoration:none}
+#editHistory del{background:#ffebe3;text-decoration:line-through}
+#editHistory summary{overflow-wrap:anywhere}

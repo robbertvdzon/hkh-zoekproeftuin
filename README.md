@@ -854,3 +854,23 @@ Tekstwijzigingen sturen de oorspronkelijke vraag, de tijdelijke versiesleutel en
 naar dezelfde streamingroute. De server herleest dezelfde openbare documentversies, controleert
 nieuwe citaten en laat het concept nakijken. Een verlopen versie start geen nieuwe zoekactie.
 Test de redactie offline met `mvn -pl zoekserver -Dtest=ArticleTest test`.
+
+### Foto’s en wijzigingslog in de zoekpagina
+
+Open lokaal `/publiek/index.html`. Na de controle vergelijkt de browser elke alinea
+met de titels en feiten van geladen beeldbankfoto’s. Een geciteerde foto krijgt voorrang.
+Het maximum is het aantal alinea’s gedeeld door drie, naar boven afgerond, tot vijf.
+Er blijft een alinea tussen foto’s. Expliciet meer foto’s vragen kan die grenzen verruimen.
+De browser beoordeelt tekst en bronverwijzingen, geen pixels. Test met
+`node --test web/src/test/fotos.test.cjs`.
+
+Onder **Wijzigingslog** staan de laatste twintig wijzigingsverzoeken in dit tabblad
+met de uitkomst, gewijzigde passages en ontvangen controlebeslissingen. Het log
+gebruikt sessionStorage en kan gewist worden. De serverlog bevat deze teksten niet.
+Bij een lijst vraagt de pagina om losse punten met bewijs uit de bestaande selectie.
+Ontbreekt een herkenbare opsomming, dan blijft de vorige versie staan.
+
+Open `/graph25.html` en zoek een naam. Klik een groene buur aan om het netwerk
+rond die naam en dat type te openen. Ga met de browser terug naar het vorige netwerk.
+Een oranje kaart toont de hele bewering en de bron. Gelijke namen in dit overzicht
+zijn geen bevestigde koppeling tussen documenten.
