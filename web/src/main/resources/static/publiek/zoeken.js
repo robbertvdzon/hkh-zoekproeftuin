@@ -112,9 +112,11 @@ function study(text) {
   el('sourceList').parentElement.hidden=true
 
   el('title').textContent=text
-  el('answer').textContent='De graph wordt doorzocht…'
+  el('shortAnswer').hidden=true
+  el('articleKind').textContent='Artikel'
+  el('answer').textContent=''
   el('badge').textContent='Ongeverifieerd'
-  el('stage').textContent='Bronnen zoeken…'
+  el('stage').textContent='Vraag analyseren en bronnen zoeken…'
 
   function cite(label,proof) {
     const box=details(label)
@@ -127,6 +129,7 @@ function study(text) {
     if (!data.alternatives.length) return
     const box=el('correction')
     if (data.alternatives.length>1) {
+      el('shortAnswer').hidden=false
       el('answer').textContent='Welke straat bedoel je?'
       el('badge').textContent='Meerdere mogelijkheden'
       el('stage').textContent='Kies een straat'
@@ -197,6 +200,7 @@ function study(text) {
     }
     el('stage').textContent=list.length?list.length+' bronnen lezen…':'Geen artikel mogelijk'
     if (!list.length) {
+      el('notice').textContent='Geen passende bron in het onderzochte deel van het archief.'
       el('badge').textContent='Geen bronnen gevonden'
       el('answer').textContent='Geen passende bron in het onderzochte deel van het archief.'
     }
@@ -312,13 +316,20 @@ function study(text) {
   function receive({event,data}) {
     switch(event) {
       case 'topic': topic(data);break
+      case 'plan':
+        el('articleKind').textContent=data.concrete?'Gericht artikel':'Uitgebreid artikel'
+        el('stage').textContent=data.concrete?'Antwoord en bronnen zoeken…':'Bronnen voor het artikel zoeken…'
+        reader.advance(0,data.concrete?'Concrete vraag · graph en bronnen doorzoeken':'Open vraag · bronnen verzamelen')
+        break
       case 'photo': photo(data);break
       case 'partial': el('notice').textContent='Een deel van de bronnen kon niet volledig worden gelezen.';break
       case 'scope':
+        el('shortAnswer').hidden=false
         el('answer').textContent=data
         el('badge').textContent='Historische bronnen'
         break
       case 'quick':
+        el('shortAnswer').hidden=false
         quick=data
         el('answer').textContent=quick||'Geen direct antwoord uit de graph. We lezen de bronnen.'
         badge(true)
@@ -328,6 +339,9 @@ function study(text) {
       case 'verified':
         badge(false)
         if (!quick) el('answer').textContent='Geen eenduidig antwoord in de onderzochte bronnen.'
+        else if (!confirmed || disputed) {
+          el('answer').textContent=disputed?'De bronnen spreken elkaar tegen. Bekijk de verschillende lezingen hieronder.':'Het voorlopige antwoord kon niet worden bevestigd.'
+        }
         break
       case 'fact': addFact(data);break
       case 'writing': reader.advance(1,'Artikel opbouwen uit '+data+' vondsten…');break

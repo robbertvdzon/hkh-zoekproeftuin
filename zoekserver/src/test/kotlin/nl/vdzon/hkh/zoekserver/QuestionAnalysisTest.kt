@@ -1,0 +1,74 @@
+package nl.vdzon.hkh.zoekserver
+
+import nl.vdzon.hkh.zoekproeftuin.article.internal.*
+import nl.vdzon.hkh.zoekproeftuin.article.model.*
+import nl.vdzon.hkh.zoekproeftuin.openrouter.RouterStream
+import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Test
+import tools.jackson.databind.ObjectMapper
+
+class QuestionAnalysisTest {
+    private val json = ObjectMapper()
+    private val events = mutableListOf<Update>()
+    private val price = "0.001".toBigDecimal()
+    private val doc = TrialDocument(1, "test", "1", "Zaal", mapOf("ocr" to "De zaal opende in 1911."))
+
+    private fun router(vararg replies: String) = object : RouterStream {
+        val lines = replies.iterator()
+        override fun lines(instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit) =
+            price.also { receive(lines.next()) }
+    }
+
+    private fun topic(text: String) = Topics.resolve(text, emptyList(), true)
+
+    @Test
+    fun `alleen enkelvoudige datumvragen krijgen voorrang op de modelanalyse`() {
+        assertTrue(QuestionAnalysis.directDate(topic("Wanneer is de zaal gebouwd?")))
+        assertFalse(QuestionAnalysis.directDate(topic("Wanneer en waarom is de zaal gebouwd?")))
+        assertFalse(QuestionAnalysis.directDate(topic("Vertel hoe de zaal is gebouwd")))
+        assertFalse(QuestionAnalysis.directDate(topic("Wanneer was de burgemeester in functie?")))
+    }
+
+    @Test
+    fun `de analyse mag geen naam uitvinden of een verhaal tot een feit reduceren`() {
+        val model = router("""{"soort":"concreet","naam":"Andere zaal"}""")
+        val analysis = QuestionAnalysis(model,json).analyse(topic("Vertel over de zaal"))
+        assertEquals(QuestionPlan(false),analysis.plan)
+        assertEquals(price,analysis.cost)
+    }
+
+    @Test
+    fun `alleen vraagwoorden sturen de rangschikking en ongeldige JSON houdt zoeken mogelijk`() {
+        val model = router("""{"soort":"concreet","naam":"Zaal","relatie":"opende","tijd":"1911"}""","ongeldig")
+        val analyser = QuestionAnalysis(model,json)
+        val question = topic("Wanneer opende Zaal?")
+        assertEquals(QuestionPlan(true,"Zaal","opende"),analyser.analyse(question).plan)
+        assertTrue(analyser.analyse(question).plan.concrete)
+        assertFalse(QuestionAnalysis.fallback(topic("De Zaal")).concrete)
+        assertTrue(QuestionAnalysis.fallback(topic("Vanaf wanneer was de zaal open?")).concrete)
+        assertFalse(QuestionAnalysis.fallback(topic("Wanneer en hoe is de zaal gebouwd?")).concrete)
+    }
+
+    @Test
+    fun `een open vraag krijgt een gecontroleerd artikel zonder korte verificatie`() {
+        val model = router(
+            """{"bron":1,"feit":"De zaal opende in 1911.","citaat":"De zaal opende in 1911."}""",
+            """{"alinea":"De zaal opende in 1911.","feiten":[1]}""",
+            """{"nummer":1,"ongewijzigd":true,"reden":"Gedekt."}"""
+        )
+        val research = Research("Vertel over de zaal", listOf(doc), model, json, events::add, analysisCost = price)
+        research.verify(null)
+        research.write()
+        assertEquals(listOf("fact","writing","paragraph","audit","revision","reviewed"),events.map { it.event })
+        assertEquals("0.004".toBigDecimal(),research.cost(java.math.BigDecimal.ZERO).usd)
+    }
+
+    @Test
+    fun `citaat over een andere zaak bevestigt geen antwoord`() {
+        val model = router("""{"bron":1,"uitkomst":"bevestigd","antwoord":"Club Vlam opende in 1911.","citaat":"De zaal opende in 1911."}""")
+        Research("Wanneer opende Club Vlam?",listOf(doc),model,json,events::add,
+            plan = QuestionPlan(true,"Club Vlam")).verify(null)
+        assertEquals(listOf("verified"),events.map { it.event })
+    }
+}

@@ -14,15 +14,23 @@ internal class SourceSelection(private val sources: TrialSources) {
     /** Deze volledige tekstscan kan al lopen terwijl de gecombineerde ranglijst wordt gemaakt. */
     fun named(topic: Topic) = topic.name?.let { sources.search(it,0) }.orEmpty()
 
-    fun select(topic: Topic, result: SearchResult, first: Long?, named: List<TrialDocument>): List<TrialDocument> {
+    fun select(topic: Topic, result: SearchResult, first: Long?, named: List<TrialDocument>,
+               plan: QuestionPlan = QuestionPlan(false)): List<TrialDocument> {
         val ids = result.rankings.first { it.method=="combined" }.hits.take(32).map { it.documentId }
         val current = sources.currentIds().toSet()
         val primary = (listOfNotNull(first)+ids).distinct().filter { it in current }.mapNotNull(sources::find)
         val ranked = (primary+named).distinctBy { it.id }.filter { it.id in current }.mapNotNull { doc ->
             val weight = if (doc.id == first) 200 else 32-ids.indexOf(doc.id).let { if (it < 0) 32 else it }
-            rank(doc,topic,weight,result.documents[doc.id]?.claims?.size ?: 0)
+            rank(doc,topic,weight + relevance(doc, plan),result.documents[doc.id]?.claims?.size ?: 0)
         }.sortedByDescending { it.score }
         return spread(ranked.map { it.document })
+    }
+
+    /** Beloon de gevraagde naam, handeling en periode zonder alternatieve spellingen uit te sluiten. */
+    private fun relevance(doc: TrialDocument, plan: QuestionPlan): Int {
+        val text = doc.fields.values.joinToString(" ")
+        fun bonus(term: String?, points: Int) = if (term != null && Topics.mentions(text, term)) points else 0
+        return bonus(plan.subject, 30) + bonus(plan.relation, 10) + bonus(plan.period, 8)
     }
 
     internal fun rank(doc: TrialDocument, topic: Topic, weight: Int, claims: Int): RankedSource? {

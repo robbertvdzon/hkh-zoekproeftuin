@@ -8,7 +8,7 @@ import nl.vdzon.hkh.zoekproeftuin.search.model.*
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import tools.jackson.databind.ObjectMapper
-import java.util.concurrent.Executors
+import java.util.concurrent.*
 
 @Service
 internal class AnswerService(private val quick: QuickAnswer, private val search: Search,
@@ -22,16 +22,26 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
         send(Update("topic",topic))
         if (topic.alternatives.size > 1) return
         Executors.newVirtualThreadPerTaskExecutor().use { pool ->
+            val analysis = pool.submit<Analysis> { QuestionAnalysis(router, json).analyse(topic) }
             val found = pool.submit<SearchResult> { search.search(SearchQuery(topic.question)) }
-            val named = pool.submit(java.util.concurrent.Callable { selection.named(topic) })
-            val proposal = if (topic.residents || topic.office != null) null else runCatching { quick.find(topic.question) }.getOrNull()
-            send(Update("quick",proposal?.text.orEmpty()))
-            log.info("stap=eerste_antwoord duurMs={} beschikbaar={}",(System.nanoTime()-start)/1000000,proposal!=null)
+            val named = pool.submit(Callable { selection.named(topic) })
+            val graph = pool.submit<Proposal?> {
+                if (topic.residents || topic.office != null) null else quick.find(topic.question)
+            }
+
+            val early = QuestionAnalysis.directDate(topic)
+            val immediate = if (early) publishProposal(graph, send) else null
+            val (plan, cost) = classify(analysis, topic)
+            send(Update("plan", plan))
+            val proposal = if (plan.concrete && !early) publishProposal(graph, send) else immediate
+            log.info("stap=vraaganalyse concreet={} duurMs={} voorstel={}", plan.concrete,
+                (System.nanoTime() - start) / 1000000, proposal != null)
+
             val result = found.get()
-            val docs = selection.select(topic,result,proposal?.documentId,named.get())
+            val docs = selection.select(topic, result, proposal?.documentId, named.get(), plan)
             val refs = docs.mapIndexed { i,d -> Reference(i+1,d.collection,d.number,d.title) }
             send(Update("sources",refs))
-            val research = Research(topic.question,docs,router,json,send,topic)
+            val research = Research(topic.question, docs, router, json, send, topic, plan, cost)
             if (docs.isEmpty()) return send(Update("cost",research.cost(result.vectorCostUsd)))
             val checks = pool.submit { guard("verification",send) { research.verify(proposal?.text) } }
             refs.filter { it.collection=="beeldbank" }.take(8).forEach { ref ->
@@ -40,6 +50,22 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
             guard("article",send) { research.write() }
             checks.get()
             send(Update("cost",research.cost(result.vectorCostUsd)))
+        }
+    }
+
+    private fun publishProposal(graph: Future<Proposal?>, send: (Update) -> Unit): Proposal? {
+        val proposal = runCatching { graph.get() }.getOrNull()
+        send(Update("quick", proposal?.text.orEmpty()))
+        return proposal
+    }
+
+    private fun classify(task: Future<Analysis>, topic: Topic): Analysis {
+        return try {
+            task.get(1800, TimeUnit.MILLISECONDS)
+        } catch (failure: Exception) {
+            task.cancel(true)
+            log.warn("stap=vraaganalyse terugval={}", failure.javaClass.simpleName)
+            Analysis(QuestionAnalysis.fallback(topic), null)
         }
     }
 

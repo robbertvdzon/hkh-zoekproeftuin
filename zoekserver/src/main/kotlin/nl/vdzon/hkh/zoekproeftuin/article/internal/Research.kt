@@ -11,9 +11,11 @@ import tools.jackson.databind.ObjectMapper
 internal class Research(
     private val question: String, private val documents: List<TrialDocument>,
     private val router: RouterStream, private val json: ObjectMapper, private val send: (Update) -> Unit,
-    private val topic: Topic = Topics.resolve(question,emptyList(),true)
+    private val topic: Topic = Topics.resolve(question,emptyList(),true),
+    private val plan: QuestionPlan = QuestionAnalysis.fallback(topic),
+    analysisCost: java.math.BigDecimal? = java.math.BigDecimal.ZERO
 ) {
-    private val costs = mutableListOf<java.math.BigDecimal?>()
+    private val costs = mutableListOf(analysisCost)
 
     /** Alle leestaken en de eindredactie zijn klaar vóór deze optelling. */
     fun cost(vector: java.math.BigDecimal?): SearchCost {
@@ -53,10 +55,7 @@ internal class Research(
             send(Update("scope", "Het archief toont historische bewoning. Wie er nu woont is hiermee niet vast te stellen."))
             return
         }
-        if (topic.history && proposal == null) {
-            send(Update("verified",true))
-            return
-        }
+        if (!plan.concrete) return
         if (topic.office != null && documents.none { doc ->
                 doc.fields.values.any { Tenure.interval(it) != null && Tenure.mentions(topic,it) }
             }) return noTerm()
@@ -70,6 +69,7 @@ internal class Research(
             val answer = row.path("antwoord").asString("").trim()
             if (result !in setOf("bevestigd","afwijkend") || answer.isEmpty()) return@generate
             if (topic.office != null && !Tenure.supports(topic,evidence.quote,answer)) return@generate
+            if (plan.subject != null && !Topics.mentions(evidence.quote, plan.subject)) return@generate
             if (!EvidenceRules.relevant(topic,baseline,answer,evidence.quote)) return@generate
             if (baseline == null && result != "bevestigd") return@generate
             if (!quotes.add(evidence.quote.lowercase().filter { it.isLetterOrDigit() })) return@generate
@@ -90,26 +90,20 @@ internal class Research(
 
     fun write() {
         val facts = extract()
-        if (topic.residents && facts.isNotEmpty()) {
-            facts.forEachIndexed { index, fact ->
-                send(Update("paragraph",Paragraph(fact.proof.quote,listOf(index+1),"Letterlijk uit bron ${fact.proof.source}")))
-            }
-            send(Update("excerpts",true))
-            return
-        }
         if (facts.isNotEmpty()) send(Update("writing",facts.size))
         val draft = if (facts.isEmpty()) emptyList() else compose(facts)
         if (draft.isEmpty()) send(Update("empty",true)) else audit(facts,draft)
     }
 
-    // Een gerichte vraag kan naast een kort antwoord ook een rijk achtergrondartikel opleveren.
-    private val extensive = !topic.residents && (topic.history || documents.size >= 6)
+    // Alleen een open vraag met genoeg bewijs krijgt een lang artikel.
+    private val extensive = !topic.residents && !plan.concrete
 
     private val factLimit = if (extensive) 16 else 10
 
     private val guidance = when {
         topic.office != null -> instructions("tenure")
         topic.residents -> instructions("residents")
+        plan.concrete -> instructions("focused")
         topic.history -> "Vertel de ontwikkeling door de tijd in duidelijke perioden. Vermijd sprongen terug in de tijd. Zoek keerpunten, jaartallen, betrokkenen en verrassende details."
         extensive -> instructions("background")
         else -> "Beantwoord de precieze vraag eerst. Kies daarna alleen achtergrond die het antwoord verduidelijkt."
@@ -137,7 +131,7 @@ internal class Research(
     }
 
     private fun readGroup(group: List<Int>, facts: MutableList<Fact>) {
-        val prompt = instructions("facts").replace("{focus}",guidance)
+        val prompt = instructions("facts").replace("{focus}", guidance)
             .replace("{limit}", factLimit.toString())
         generate(prompt,emptyList<String>(),if (extensive) 4400 else 3000,group) { row ->
             val text = row.path("feit").asString("").trim()
@@ -165,8 +159,13 @@ internal class Research(
         val draft = mutableListOf<Paragraph>()
         val sources = facts.map { it.proof.source }.distinct().size
         val format = if (extensive && supportsLongArticle(facts.size,sources)) "chronicle" else "compose"
-        val focus = if (topic.office == null) guidance else instructions("office-article")
-        val prompt = instructions(format).replace("{focus}",focus)
+        val focus = when {
+            topic.office != null -> instructions("office-article")
+            topic.residents -> "Beschrijf uitsluitend gedocumenteerde historische bewoning. Trek geen conclusies over huidige bewoners."
+            else -> guidance
+        }
+        val prompt = instructions(format).replace("{focus}", focus) +
+            if (plan.concrete) "\nSchrijf twee tot vier korte alinea’s. Beantwoord de vraag direct." else ""
         val numbered = facts.mapIndexed { i,fact -> mapOf("nummer" to i+1, "feit" to fact) }
         generate(prompt,numbered,5200,indices=emptyList(),edit=true) { row ->
             val text = row.path("alinea").asString("").trim()

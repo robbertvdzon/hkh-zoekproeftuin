@@ -18,3 +18,13 @@ data class RankedSource(val document: nl.vdzon.hkh.zoekproeftuin.source.model.Tr
 data class Photo(val source: Int, val url: String)
 
 data class SearchCost(val usd: java.math.BigDecimal, val complete: Boolean)
+
+/** Zoekaanwijzingen uit de vraag. Ze zijn nooit bewijs voor een historisch antwoord. */
+data class QuestionPlan(
+    val concrete: Boolean,
+    val subject: String? = null,
+    val relation: String? = null,
+    val period: String? = null
+)
+
+data class Analysis(val plan: QuestionPlan, val cost: java.math.BigDecimal?)
