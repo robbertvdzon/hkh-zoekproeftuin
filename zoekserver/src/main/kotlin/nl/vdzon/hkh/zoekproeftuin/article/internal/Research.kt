@@ -31,10 +31,9 @@ internal class Research(
     private fun generate(prompt: String, additional: Any, limit: Int, indices: List<Int> = documents.indices.toList(), edit: Boolean = false, accept: (JsonNode) -> Unit) {
         val input = mapOf("vraag" to question, "bronnen" to indices.map { originals[it] }, "context" to additional)
         val records = JsonRecords(json,accept)
-        val request = if (edit) router::edit else router::lines
         var price: java.math.BigDecimal? = null
         try {
-            price = request(rules+"\n"+prompt, json.writeValueAsString(input), limit, records::line)
+            price = router.fragments(rules+"\n"+prompt, json.writeValueAsString(input), limit, edit, records::append)
         } finally {
             synchronized(costs) { costs.add(price) }
         }

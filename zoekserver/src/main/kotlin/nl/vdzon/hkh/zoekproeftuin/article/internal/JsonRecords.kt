@@ -10,9 +10,13 @@ internal class JsonRecords(private val json: ObjectMapper, private val accept: (
     private var quoted = false
     private var escaped = false
 
-    fun line(value: String) {
+    fun append(value: String) {
         for (c in value) {
             if (depth == 0 && c != '{') continue
+            if (quoted && (c == '\n' || c == '\r')) {
+                pending.append(' ')
+                continue
+            }
             pending.append(c)
             when {
                 escaped -> escaped = false
@@ -29,7 +33,6 @@ internal class JsonRecords(private val json: ObjectMapper, private val accept: (
                 }
             }
         }
-        if (depth > 0) pending.append(if (quoted) " " else "\n")
     }
 
     fun finish() = check(depth == 0)

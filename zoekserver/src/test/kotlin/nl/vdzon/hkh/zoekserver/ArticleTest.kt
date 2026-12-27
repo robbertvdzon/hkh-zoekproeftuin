@@ -1,6 +1,7 @@
 package nl.vdzon.hkh.zoekserver
 
 import nl.vdzon.hkh.zoekproeftuin.article.internal.Research
+import nl.vdzon.hkh.zoekproeftuin.article.internal.JsonRecords
 import nl.vdzon.hkh.zoekproeftuin.article.model.Update
 import nl.vdzon.hkh.zoekproeftuin.openrouter.RouterStream
 import nl.vdzon.hkh.zoekproeftuin.openrouter.internal.StreamingClient
@@ -109,5 +110,25 @@ class ArticleTest {
         val cost = service.cost("0.00001".toBigDecimal())
         assertFalse(cost.complete)
         assertEquals("0.00001".toBigDecimal(),cost.usd)
+    }
+
+    @Test
+    fun `eerste alinea komt voor het regeleinde zonder woorden te splitsen`() {
+        val received = mutableListOf<String>()
+        val records = JsonRecords(json) { received.add(it.path("alinea").asString()) }
+        fun event(text: String) = "data: " + json.writeValueAsString(
+            mapOf("choices" to listOf(mapOf("delta" to mapOf("content" to text))))
+        )
+        val events = sequence {
+            yield(event("""[{"alinea":"Ge"""))
+            assertTrue(received.isEmpty())
+            yield(event("""bouw }"}, """))
+            assertEquals(listOf("Gebouw }"), received)
+            yield(event("""{"alinea":"Twee"}]"""))
+            yield("""data: {"choices":[{"finish_reason":"stop"}]}""")
+        }
+        StreamingClient(json,"","test").consume(events, records::append, fragments = true)
+        records.finish()
+        assertEquals(listOf("Gebouw }","Twee"), received)
     }
 }

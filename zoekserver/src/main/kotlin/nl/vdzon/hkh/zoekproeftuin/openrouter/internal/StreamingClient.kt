@@ -28,7 +28,12 @@ internal class StreamingClient(
     override fun edit(instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit) =
         stream(editor,instructions,input,maxTokens,receive)
 
-    private fun stream(model: String, instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit): java.math.BigDecimal? {
+    override fun fragments(instructions: String, input: String, maxTokens: Int, editorial: Boolean,
+                           receive: (String) -> Unit) =
+        stream(if (editorial) editor else model, instructions, input, maxTokens, receive, fragments = true)
+
+    private fun stream(model: String, instructions: String, input: String, maxTokens: Int,
+                       receive: (String) -> Unit, fragments: Boolean = false): java.math.BigDecimal? {
         check(key.isNotBlank())
         val messages = listOf(mapOf("role" to "system", "content" to instructions),
             mapOf("role" to "user", "content" to input))
@@ -43,7 +48,7 @@ internal class StreamingClient(
             check(response.statusCode() == 200) { "OpenRouter HTTP ${response.statusCode()}" }
             val timer = Thread.startVirtualThread { try { TimeUnit.SECONDS.sleep(60); stream.close() } catch (_: InterruptedException) { return@startVirtualThread } }
             try {
-                return consume(stream.bufferedReader().lineSequence(), receive, model)
+                return consume(stream.bufferedReader().lineSequence(), receive, model, fragments)
             } finally {
                 timer.interrupt()
             }
@@ -51,7 +56,7 @@ internal class StreamingClient(
     }
 
     /** SSE-grenzen kunnen midden in een JSON-regel van het model vallen. */
-    internal fun consume(events: Sequence<String>, receive: (String) -> Unit, model: String = this.model): java.math.BigDecimal? {
+    internal fun consume(events: Sequence<String>, receive: (String) -> Unit, model: String = this.model, fragments: Boolean = false): java.math.BigDecimal? {
         var cost: java.math.BigDecimal? = null
         val pending = StringBuilder()
         var complete = false
@@ -67,7 +72,9 @@ internal class StreamingClient(
                 usage.path("prompt_tokens"),usage.path("completion_tokens"),usage.path("cost"))
             val choice = event.path("choices").path(0)
             val delta = choice.path("delta").path("content")
-            if (delta.isString) pending.append(delta.asString())
+            if (delta.isString) {
+                if (fragments) receive(delta.asString()) else pending.append(delta.asString())
+            }
             while ('\n' in pending) {
                 val end = pending.indexOf("\n")
                 pending.substring(0,end).trim().takeIf { it.isNotEmpty() }?.let(receive)
