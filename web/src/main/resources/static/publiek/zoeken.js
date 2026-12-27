@@ -99,7 +99,7 @@ function showCost({usd,complete}) {
 function study(text) {
   const facts=[], paragraphs=[], sources=[], photos=new Map()
   const reader=progress(facts,openCitation)
-  let residents=false, conclusion=''
+  let residents=false, scoped=false, conclusion=''
   const confirmations=new Set(), disagreements=new Set(), partials=new Set()
   let confirmed=0, disputed=0, partial=0, corrected=0, reviewed=0
   let quick='', audit=Promise.resolve(), complete=false
@@ -303,7 +303,7 @@ function study(text) {
 
   // De korte controle en het schrijven lopen parallel. Pas na beide telt de eindredactie.
   function reconcile() {
-    if (!conclusion || residents || conclusion===quick) return
+    if (!conclusion || scoped || residents || conclusion===quick) return
     if (quick && confirmed) {
       const earlier=details('Eerste lezing · '+confirmed+(confirmed===1?' bron':' bronnen'))
       earlier.append(node('p',quick))
@@ -337,6 +337,7 @@ function study(text) {
       case 'photo': photo(data);break
       case 'partial': el('notice').textContent='Een deel van de bronnen kon niet volledig worden gelezen.';break
       case 'scope':
+        scoped=true
         el('shortAnswer').hidden=false
         el('answer').textContent=data
         el('badge').textContent='Historische bronnen'
