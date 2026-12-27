@@ -619,3 +619,17 @@ python3 -B tools/relevance/quality42.py
 Open `prive/p42/rapport.html` voor de zoekplannen, typecodes, ranglijsten,
 scores en oordelen per vraag. De losse ranglijsten zonder typebonus staan
 in `plain1.json` tot en met `plain100.json`. De normale zoekapp is ongewijzigd.
+
+### Proeven 44–46 · Van bronselectie naar controleerbaar antwoord
+
+De proeven draaien lokaal op de afgeschermde selectie van 2.465 documenten. De openbare repository bevat alleen de meetcode, instructies en geaggregeerde uitkomsten. De opgeslagen proefbestanden blijven onder `prive/`. Voer de rapportage uit vanuit de projectmap met de lokale resultaten aanwezig.
+
+```sh
+python3 -B -m unittest discover -s tools/relevance
+python3 -B tools/relevance/quality44.py
+python3 -B tools/relevance/quality45.py
+```
+
+- Proef 44 gebruikt de ranglijsten van C uit proef 43. `quality44.py` maakt vier selecties, met per vraag en document één gedeeld Luna-oordeel. `Subscription.java` gebruikt de bestaande Codex-module met ChatGPT-login. De adapter ontvangt één JSON-regel per taak met de velden `prompt` en `data` en retourneert het antwoord en de duur in milliseconden.
+- Proef 45 leest met `ArchiveSearch.java` de vragen uit `prive/p45/questions`. Alleen de zoektekst gaat naar de zoekroutes. De proef gebruikt de opgeslagen fragmentvectoren van proef 43 voor feedback op basis van de eerste teksttreffers. Geef bij het starten `-Dhkh.search.folder=prive/p43 -Dhkh.search.documents=2465` mee. De uitvoer per vraag staat in `prive/p45/rN.json`. Gebruik voor een andere vraagset een lege uitvoermap zonder oude ranglijsten.
+- Proef 46 gebruikt `quality45.candidates` om de volledige openbare bronvelden van de geselecteerde documenten te verzamelen. `quality46.sections` splitst elk veld zonder verlies op in genummerde fragmenten. `resolve` koppelt de uitvoer van `answer46.txt` terug aan de bron. `supported` controleert de tekst. Een volgende aanroep met `check46.txt` beoordeelt ondersteunend bewijs in context. Dezelfde modelfamilie kan dezelfde interpretatiefout maken.
