@@ -48,3 +48,23 @@ class ReserveTest(unittest.TestCase):
             archive.wait_for_group()
             post.assert_called_once_with("readings/pause")
             self.assertTrue((Path(folder) / "pause").exists())
+
+
+class CollectionTest(unittest.TestCase):
+    def test_only_remaining_articles_then_stop(self):
+        import full_archive as archive
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        def status(count):
+            return dict(state="PAUSED", processed=20+count, total=100, issue=None, failed=0,
+                        collections={"artikelen": dict(processed=count, total=5)}), [{"usedPercent": 50}]
+
+        with TemporaryDirectory() as folder, patch.object(archive, "ROOT", Path(folder)), \
+                patch.object(archive, "verify"), patch.object(archive, "wait_for_group", return_value=status(5)[0]), \
+                patch.object(archive, "status", side_effect=[status(3), status(5)]), \
+                patch.object(archive.audit, "rows", return_value=iter([23])), patch.object(archive, "post") as post:
+            (Path(folder) / "collection").write_text("artikelen")
+            archive.run()
+            post.assert_called_once_with("readings?limit=2&readers=7&collection=artikelen")

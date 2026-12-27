@@ -116,6 +116,8 @@ Iedere lezer start bij de eigen collectie en helpt daarna bij de langste wachtri
 Standaard start de app zeven lezers. Met `POST /api/trial/readings?readers=14&limit=100`
 en de header `X-HKH: local` starten per collectie twee Codex-lezers die de grens van
 100 documenten met elkaar delen. Een lopende groep blijft ongewijzigd.
+Voeg `&collection=artikelen` toe om alle lezers tot die ene collectie te beperken.
+De voortgang blijft de aantallen van alle collecties tonen.
 Gebruik bij de volledige import uitsluitend de [bewaker](OVERDRACHT-ARCHIEF.md)
 voor groepsgrootte, kwaliteitscontroles en de abonnementsgrens. Bij 5% of minder
 resterend budget pauzeert de bewaker tot handmatige hervatting.

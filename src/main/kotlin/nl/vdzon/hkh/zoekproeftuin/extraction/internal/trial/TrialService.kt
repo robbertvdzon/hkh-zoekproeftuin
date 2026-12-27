@@ -73,12 +73,14 @@ internal class TrialService(
     }
 
     @Synchronized
-    fun start(limit: Int? = null, readers: Int = 7): Progress {
+    fun start(limit: Int? = null, readers: Int = 7, collection: String? = null): Progress {
+        require(collection == null || collection in collections)
         require(readers == collections.size || readers == 2 * collections.size)
         check(!closing)
         if (running) return progress()
         val done = db.completed()
-        val pending = ReadingQueue(collections.map { sources.current(it).filterNot(done::contains) }, limit)
+        val selected = collection?.let { listOf(it) } ?: collections
+        val pending = ReadingQueue(selected.map { sources.current(it).filterNot(done::contains) }, limit)
         failed.set(0)
         issue = null
         pause = false
@@ -88,7 +90,7 @@ internal class TrialService(
                 Executors.newVirtualThreadPerTaskExecutor().use { executor ->
                     log.info("stap=lezers_starten aantal={} limiet={}", readers, limit)
                     repeat(readers) { worker ->
-                        val preferred = worker % collections.size
+                        val preferred = worker % selected.size
                         executor.execute { MDC.putCloseable("queryId", trace).use { process(pending, preferred) } }
                     }
                 }

@@ -18,13 +18,18 @@ internal class TrialReadingController(private val service: TrialService, private
     fun read(@PathVariable id: Long, @RequestParam method: String) = service.readOne(id, method)
 
     @GetMapping fun status() = service.progress()
-    /** Lees hoogstens limit nieuwe documenten. Zonder grens wordt de hele wachtrij verwerkt. */
+    /** Lees hoogstens limit nieuwe documenten. Met collection blijven alle lezers binnen die collectie. */
     @PostMapping(headers=["X-HKH=local"])
     fun start(@RequestParam(required = false) limit: Int? = null,
-              @RequestParam(defaultValue = "7") readers: Int = 7): Progress {
+              @RequestParam(defaultValue = "7") readers: Int = 7,
+              @RequestParam(required = false) collection: String? = null): Progress {
         if (readers != 7 && readers != 14) throw ResponseStatusException(HttpStatus.BAD_REQUEST)
         if (limit != null && limit <= 0) throw ResponseStatusException(HttpStatus.BAD_REQUEST)
-        return service.start(limit, readers)
+        return try {
+            service.start(limit, readers, collection)
+        } catch (e: IllegalArgumentException) {
+            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Onbekende collectie", e)
+        }
     }
     @PostMapping("/pause", headers=["X-HKH=local"]) fun pause() = service.requestPause()
     @PostMapping("/claims/{id}/flag", headers=["X-HKH=local"], consumes=["text/plain"])

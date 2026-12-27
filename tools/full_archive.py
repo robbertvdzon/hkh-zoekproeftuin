@@ -24,6 +24,16 @@ def log(**fields):
 
 
 def limits():
+    for attempt in range(3):
+        try:
+            return read_limits()
+        except RuntimeError:
+            if attempt == 2:
+                raise
+            time.sleep(2)
+
+
+def read_limits():
     # Alleen de twee limietvensters, nooit inloggegevens of modelberichten.
     with subprocess.Popen(["codex", "app-server"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL, text=True) as proc:
@@ -37,6 +47,8 @@ def limits():
                     for line in proc.stdout:
                         reply = json.loads(line)
                         if reply.get("id") == number:
+                            if "result" not in reply:
+                                raise RuntimeError("Geen limietgegevens")
                             return reply["result"]
                     raise RuntimeError("Geen limietgegevens")
             call("initialize", {"clientInfo": {"name": "hkh_monitor", "version": "1.0"}}, 1)
@@ -165,11 +177,26 @@ def reader_count(path):
     return readers
 
 
+def selected_collection(path):
+    if not path.exists():
+        return None
+    name = path.read_text().strip()
+    if not name.isascii() or not name.isalpha():
+        raise ValueError("Ongeldige collectie")
+    return name
+
+
 def run():
+    collection = selected_collection(ROOT / "collection")
+    retried = False
     while True:
         wait_for_group()
         verify()
         state, windows = status(save=True)
+        selection = state["collections"][collection] if collection else state
+        if collection and selection["processed"] == selection["total"]:
+            log(stop="collectie klaar", collection=collection, processed=selection["processed"])
+            return
         if state["state"] == "DONE":
             documents = audit.current_documents()
             counts = Counter(documents=len(documents))
@@ -183,7 +210,8 @@ def run():
             return
         if stop_for_budget(windows):
             return
-        if state["issue"] and not state["issue"].startswith("Ongeldige"):
+        retry = state["issue"] == "Codex heeft geen antwoord gegeven" and not retried
+        if not retry and state["issue"] and not state["issue"].startswith("Ongeldige"):
             log(stop="Controleer de laatste lezing of de Codex-login")
             return
         if state["failed"] > 10:
@@ -191,14 +219,16 @@ def run():
         if state["processed"] != next(audit.rows("SELECT count(*) FROM extraction.run WHERE status='gekozen'")):
             raise RuntimeError("Controleer database en versie van de invoer")
         before = state["processed"]
-        target = min(BATCH, state["total"] - before)
+        retried = retry
+        target = min(1 if retry else BATCH, selection["total"] - selection["processed"])
         if target <= 0:
             raise RuntimeError("Controleer de status van de selectie")
         readers = reader_count(ROOT / "readers.json")
         if remaining(windows) <= RESERVE + 1:
             target = min(target, readers)
-        log(readers=readers, limit=target, before=before)
-        post(f"readings?limit={target}&readers={readers}")
+        log(readers=readers, limit=target, before=before, collection=collection)
+        query = f"readings?limit={target}&readers={readers}"
+        post(query + (f"&collection={collection}" if collection else ""))
         current = wait_for_group()
         if current["processed"] == before and (current["issue"] or "").startswith("Ongeldige"):
             log(stop="herhaalde ongeldige lezing")

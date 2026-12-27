@@ -76,6 +76,19 @@ class TrialServiceTest {
         assertEquals(ids,seen.sorted())
     }
 
+    @Test
+    fun `alle lezers blijven binnen de gekozen collectie ook als de rij leeg is`() {
+        val article = current.copy(collection = "artikelen")
+        `when`(sources.current("artikelen")).thenReturn(listOf(3L))
+        `when`(sources.current("archief")).thenReturn(listOf(4L))
+        `when`(sources.findCurrent(3L)).thenReturn(article)
+        assertThrows(IllegalArgumentException::class.java) { service.start(collection = "onbekend") }
+        service.start(limit = 100, readers = 14, collection = "artikelen")
+        awaitStop()
+        verify(reader).read(article, "Codex")
+        verify(sources, never()).findCurrent(4L)
+    }
+
     private fun awaitStop() {
         repeat(300) {
             if (service.progress().state != "RUNNING") return

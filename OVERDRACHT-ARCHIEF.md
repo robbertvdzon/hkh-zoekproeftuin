@@ -76,6 +76,17 @@ Op 27 december om 16.46 uur waren 2.565 documenten gekozen. De honderd nieuwe do
 6. Nieuwe `mention_count`-waarden zijn een ondergrens uit letterlijke naamvermeldingen in uniek gelokaliseerde bewijsfragmenten. NULL betekent onbekend. Oude tellingen blijven ongewijzigd. Na de eerste honderd nieuwe documenten is een correctie geactiveerd voor bidprentjes met dezelfde geboorte- en overlijdensplaats. Alleen een passende gebeurteniscode én een letterlijk bewezen datum uit het juiste veld lossen de dubbelzinnigheid op. Bestaande beoordelingen blijven behouden. Controleer bij beoordeling ook de reden en alle deelnemende entiteiten.
 7. Na DONE voert de bewaker een volledige controle uit en vraagt hij een graph-herbouw aan op 8875. Controleer in progress.log zowel `final` als `graph=rebuilt`. Controleer daarna zelf de graph. Er is geen automatische omschakeling van de zoeksite en geen uitbreiding van de vectorindex.
 
+## Alleen Artikelen
+
+Op verzoek van Robbert gaat alleen de collectie `artikelen` verder.
+Het lokale bestand `prive/full/collection` bevat die naam. De bewaker leest
+de keuze bij het starten en stopt na de laatste gecontroleerde groep.
+Laat dit bestand bij hervatten staan. Zonder dit bestand verwerkt een nieuwe
+bewaker weer alle collecties. De globale status kan na afloop IDLE of PAUSED
+zijn. Controleer `collections.artikelen` en de logregel `collectie klaar`.
+Bij een ontbrekend Codex-antwoord probeert de bewaker één document opnieuw
+binnen de selectie. Bij herhaling stopt hij.
+
 ## Aantal parallelle lezers
 
 De bewaker leest vóór elke nieuwe groep `prive/full/readers.json`. Zonder bestand
