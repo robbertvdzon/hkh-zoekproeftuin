@@ -57,15 +57,19 @@ internal class Research(
             send(Update("verified",true))
             return
         }
+        if (topic.office != null && documents.none { doc ->
+                doc.fields.values.any { Tenure.interval(it) != null && Tenure.mentions(topic,it) }
+            }) return noTerm()
         var baseline = proposal
         val seen = mutableSetOf<Pair<Int,String>>()
         val quotes = mutableSetOf<String>()
-        val prompt = instructions("verify")
+        val prompt = instructions("verify") + if (topic.office != null) "\n"+instructions("verify-tenure") else ""
         generate(prompt,proposal.orEmpty(),2500) { row ->
             val evidence = proof(row) ?: return@generate
             val result = row.path("uitkomst").asString("")
             val answer = row.path("antwoord").asString("").trim()
             if (result !in setOf("bevestigd","afwijkend") || answer.isEmpty()) return@generate
+            if (topic.office != null && !Tenure.supports(topic,evidence.quote,answer)) return@generate
             if (!EvidenceRules.relevant(topic,baseline,answer,evidence.quote)) return@generate
             if (baseline == null && result != "bevestigd") return@generate
             if (!quotes.add(evidence.quote.lowercase().filter { it.isLetterOrDigit() })) return@generate
@@ -74,8 +78,12 @@ internal class Research(
             if (!seen.add(evidence.source to verdict)) return@generate
             send(Update("check",mapOf("verdict" to verdict,"answer" to answer,"proof" to evidence)))
         }
+        if (topic.office != null && baseline == null) return noTerm()
         send(Update("verified", true))
     }
+
+    private fun noTerm() = send(Update("scope",
+        "In deze selectie is geen volledige ambtsperiode aangetoond. Een vermelding op één datum bewijst alleen dat moment."))
 
     internal fun compareYears(baseline: String, answer: String, quote: String, verdict: String) =
         EvidenceRules.compare(baseline,answer,quote,verdict)
@@ -100,6 +108,7 @@ internal class Research(
     private val factLimit = if (extensive) 16 else 10
 
     private val guidance = when {
+        topic.office != null -> instructions("tenure")
         topic.residents -> instructions("residents")
         topic.history -> "Vertel de ontwikkeling door de tijd in duidelijke perioden. Vermijd sprongen terug in de tijd. Zoek keerpunten, jaartallen, betrokkenen en verrassende details."
         extensive -> instructions("background")
@@ -134,6 +143,7 @@ internal class Research(
             val text = row.path("feit").asString("").trim()
             val evidence = proof(row) ?: return@generate
             if (text.isEmpty() || evidence.source-1 !in group) return@generate
+            if (topic.office != null && !Tenure.mentions(topic,evidence.quote)) return@generate
             if (topic.residents) {
                 val street = documents[evidence.source-1].fields["street"].orEmpty()
                 val person = row.path("persoon").asString("").trim()
@@ -155,7 +165,8 @@ internal class Research(
         val draft = mutableListOf<Paragraph>()
         val sources = facts.map { it.proof.source }.distinct().size
         val format = if (extensive && supportsLongArticle(facts.size,sources)) "chronicle" else "compose"
-        val prompt = instructions(format).replace("{focus}",guidance)
+        val focus = if (topic.office == null) guidance else instructions("office-article")
+        val prompt = instructions(format).replace("{focus}",focus)
         val numbered = facts.mapIndexed { i,fact -> mapOf("nummer" to i+1, "feit" to fact) }
         generate(prompt,numbered,5200,indices=emptyList(),edit=true) { row ->
             val text = row.path("alinea").asString("").trim()

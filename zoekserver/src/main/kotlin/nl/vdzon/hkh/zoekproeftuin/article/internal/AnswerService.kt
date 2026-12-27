@@ -24,7 +24,7 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
         Executors.newVirtualThreadPerTaskExecutor().use { pool ->
             val found = pool.submit<SearchResult> { search.search(SearchQuery(topic.question)) }
             val named = pool.submit(java.util.concurrent.Callable { selection.named(topic) })
-            val proposal = if (topic.residents) null else runCatching { quick.find(topic.question) }.getOrNull()
+            val proposal = if (topic.residents || topic.office != null) null else runCatching { quick.find(topic.question) }.getOrNull()
             send(Update("quick",proposal?.text.orEmpty()))
             log.info("stap=eerste_antwoord duurMs={} beschikbaar={}",(System.nanoTime()-start)/1000000,proposal!=null)
             val result = found.get()

@@ -148,7 +148,7 @@ function study(text) {
   function sourceLink(source,label) {
     if (!source) return node('small',label)
     const link=node('a',label)
-    link.href='https://hkh.vdzonsoftware.nl/#/objecten/'+encodeURIComponent(source.collection)+'/'+encodeURIComponent(source.record)
+    link.href='https://hkh.vdzonsoftware.nl/archief/#/objecten/'+encodeURIComponent(source.collection)+'/'+encodeURIComponent(source.record)
     link.target='_blank'
     link.rel='noopener noreferrer'
     return link

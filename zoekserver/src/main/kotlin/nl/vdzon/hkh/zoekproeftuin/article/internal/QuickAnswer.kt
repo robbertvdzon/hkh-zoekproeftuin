@@ -14,6 +14,7 @@ internal class QuickAnswer(private val graph: GraphIndex, private val steps: Sea
     fun topic(question: String, literal: Boolean): nl.vdzon.hkh.zoekproeftuin.article.model.Topic {
         val labels = graph.evidence().map { it.label }.distinct()
         val resolved = Topics.resolve(question,labels,literal)
+        if (resolved.office != null) return resolved
         val focus = Topics.focus(resolved,steps.terms(resolved.question))
         return resolved.copy(name=focus?.takeIf { resolved.residents || labels.any { label -> Topics.mentions(label,it) } })
     }

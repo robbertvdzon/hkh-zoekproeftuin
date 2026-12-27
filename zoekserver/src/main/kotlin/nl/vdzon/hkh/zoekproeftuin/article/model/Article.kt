@@ -12,7 +12,7 @@ data class Revision(val paragraph: Int, val replacement: String, val reason: Str
 /** Zoek op de herkende naam, behoud de oorspronkelijke invoer voor de terugweg. */
 data class Topic(
     val question: String, val name: String?, val residents: Boolean, val present: Boolean,
-    val history: Boolean, val alternatives: List<String> = emptyList()
+    val history: Boolean, val alternatives: List<String> = emptyList(), val office: String? = null
 )
 data class RankedSource(val document: nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument, val score: Int)
 data class Photo(val source: Int, val url: String)

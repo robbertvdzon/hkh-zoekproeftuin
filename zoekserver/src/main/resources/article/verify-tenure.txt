@@ -1,0 +1,4 @@
+De vraag gaat over de ambtsperiode van de genoemde persoon in de gevraagde functie.
+Bij het controleren van het korte antwoord geldt alleen een expliciete ambtsperiode met beide jaren
+in hetzelfde citaat. Formuleer de uitkomst met naam, functie en "van JJJJ tot JJJJ".
+Een levensduur, jubileum, straatnaam of gedateerde handeling bewijst geen ambtsperiode.

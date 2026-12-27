@@ -29,10 +29,12 @@ internal class SourceSelection(private val sources: TrialSources) {
         val text = doc.fields.values.joinToString(" ")
         val name = topic.name
         if (name != null && !Topics.mentions(text,name)) return null
+        if (topic.office != null && !Tenure.mentions(topic,text)) return null
         val street = doc.fields["street"].orEmpty()
         var score = weight + claims.coerceAtMost(6)*2
         if (name != null && Topics.mentions(street,name)) score += 16
         if (name != null && Topics.mentions(doc.title.orEmpty(),name)) score += 12
+        if (topic.office != null && Tenure.interval(text) != null) score += 40
         if (topic.residents && dwelling.containsMatchIn(text)) score += 40
         if (topic.history && !doc.fields["ocr"].isNullOrBlank()) score += 22
         if (topic.history && !doc.fields["photo_date"].isNullOrBlank()) score += 6

@@ -14,6 +14,7 @@ internal object Topics {
         "aan","van","wonen","woonde","woonden","woont","bewoners","huidige","vroeger","deze","heeft","daar")
 
     fun resolve(input: String, labels: List<String>, literal: Boolean): Topic {
+        Tenure.detect(input)?.let { return it }
         val residents = residence.containsMatchIn(input)
         val history = chronicle.containsMatchIn(input)
         val streets = labels.flatMap { street.findAll(it).map { m -> m.value } }.distinctBy { it.lowercase() }

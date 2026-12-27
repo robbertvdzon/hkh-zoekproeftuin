@@ -2,6 +2,7 @@ package nl.vdzon.hkh.zoekserver
 
 import nl.vdzon.hkh.zoekproeftuin.article.internal.EvidenceRules
 import nl.vdzon.hkh.zoekproeftuin.article.internal.Topics
+import nl.vdzon.hkh.zoekproeftuin.article.internal.Tenure
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 
@@ -52,5 +53,19 @@ class EvidenceTest {
         assertTrue(Topics.mentions("VV ’20","vv20"))
         assertTrue(Topics.mentions("De Test Kerk","testkerk"))
         assertFalse(Topics.mentions("Andere Testkerklaan","testkerk"))
+    }
+
+    @Test
+    fun `de naam van een plein bewijst geen ambtsperiode`() {
+        val topic = Topics.resolve("Wanneer was burgemeester voorbeeld burgemeester",emptyList(),false)
+        assertEquals("voorbeeld", topic.name)
+        assertEquals("burgemeester", topic.office)
+        assertFalse(Tenure.mentions(topic,"In 1983 veranderde de naam in Burgemeester Voorbeeldplein."))
+        assertTrue(Tenure.mentions(topic,"Burgemeester A. Voorbeeld opende de school."))
+        val answer = "A. Voorbeeld was burgemeester van 1930 tot 1950."
+        assertTrue(Tenure.supports(topic,"Voorbeeld, burgemeester van Testdorp van 1930 tot 1950.",answer))
+        assertFalse(Tenure.supports(topic,"Burgemeester Voorbeeld opende in 1930 de school.",answer))
+        assertFalse(Tenure.supports(topic,"Burgemeester Voorbeeld (1930-1950).",answer))
+        assertFalse(Tenure.supports(topic,"Voorbeeld, burgemeester van Testdorp van 1931 tot 1950.",answer))
     }
 }
