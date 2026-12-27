@@ -16,6 +16,7 @@ audit.BASE = "http://127.0.0.1:8875/api/trial/"
 ROOT = Path("prive/full")
 MARK = ROOT / "verified"
 BATCH = 100
+RESERVE = 5
 
 
 def log(**fields):
@@ -56,7 +57,7 @@ def forecast(window, processed, total, history):
         if count >= 200 and delta >= 2:
             needed = (total - processed) * delta / count
             return dict(sample=count, estimatedPercentNeeded=round(needed, 1),
-                        fits=needed <= 100 - window["usedPercent"])
+                        fits=needed <= 100 - RESERVE - window["usedPercent"])
     return None
 
 
@@ -121,12 +122,34 @@ def post(path):
         return json.load(response)
 
 
+def remaining(windows):
+    """Gebruik de kleinste resterende ruimte van alle gemelde Codex-vensters."""
+    return 100 - max(w["usedPercent"] for w in windows)
+
+
+def stop_for_budget(windows):
+    if remaining(windows) > RESERVE:
+        return False
+    (ROOT / "pause").touch()
+    log(stop="abonnementsreserve", remaining=remaining(windows))
+    return True
+
+
 def wait_for_group():
+    stopping = False
     while True:
         state = audit.get("readings")
         if state["state"] != "RUNNING":
             return state
-        time.sleep(20)
+        if not stopping:
+            try:
+                stopping = stop_for_budget(limits())
+            except Exception:
+                post("readings/pause")
+                raise
+            if stopping:
+                post("readings/pause")
+        time.sleep(10)
 
 
 def reader_count(path):
@@ -143,8 +166,6 @@ def reader_count(path):
 
 
 def run():
-    exhausted_before = False
-    status(save=True)
     while True:
         wait_for_group()
         verify()
@@ -160,17 +181,11 @@ def run():
         if (ROOT / "pause").exists():
             log(stop="handmatig")
             return
-        exhausted = [w for w in windows if w["usedPercent"] >= 100]
-        if exhausted:
-            exhausted_before = True
-            wake = max(w["resetsAt"] for w in exhausted)
-            log(waitUntil=wake)
-            time.sleep(max(60, wake - time.time() + 60))
-            continue
+        if stop_for_budget(windows):
+            return
         if state["issue"] and not state["issue"].startswith("Ongeldige"):
-            if not (state["issue"].startswith("Codex") and exhausted_before):
-                log(stop="Controleer de laatste lezing of de Codex-login")
-                return
+            log(stop="Controleer de laatste lezing of de Codex-login")
+            return
         if state["failed"] > 10:
             raise RuntimeError("Te veel ongeldige lezingen")
         if state["processed"] != next(audit.rows("SELECT count(*) FROM extraction.run WHERE status='gekozen'")):
@@ -179,8 +194,9 @@ def run():
         target = min(BATCH, state["total"] - before)
         if target <= 0:
             raise RuntimeError("Controleer de status van de selectie")
-        exhausted_before = False
         readers = reader_count(ROOT / "readers.json")
+        if remaining(windows) <= RESERVE + 1:
+            target = min(target, readers)
         log(readers=readers, limit=target, before=before)
         post(f"readings?limit={target}&readers={readers}")
         current = wait_for_group()

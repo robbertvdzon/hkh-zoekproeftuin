@@ -92,7 +92,7 @@ het actuele tempo en het weekverbruik bij overdracht.
 
 ## Abonnement en stoppen
 
-`usedPercent` is het verbruik. Trek het af van 100. `resetsAt` is Unix-tijd. Bekijk op de Mac met `date -r GETAL`. De eerste meting liet alleen een weekvenster zien. Na ten minste 200 extra documenten en twee procentpunten verschil geeft de bewaker een grove prognose voor het resterende werk. Ook ander accountgebruik telt mee. Bij een gemeten 100% wacht de bewaker tot de reset. Bij een eerdere CLI-fout kan hij gestopt zijn. Controleer de echte toestand voordat je hervat.
+`usedPercent` is het verbruik. Trek het af van 100. `resetsAt` is Unix-tijd. Bekijk op de Mac met `date -r GETAL`. De eerste meting liet alleen een weekvenster zien. Na ten minste 200 extra documenten en twee procentpunten verschil geeft de bewaker een grove prognose voor het resterende werk. Ook ander accountgebruik telt mee. Bij 5% of minder resterend budget in een van de vensters schrijft de bewaker `prive/full/pause` en stopt hij de import. Ook tijdens een groep controleert hij ongeveer elke tien seconden. Lopende aanroepen kunnen nog verbruik opleveren. Na een reset is handmatig hervatten nodig. Bij een eerdere CLI-fout kan hij gestopt zijn. Controleer de echte toestand voordat je hervat.
 
 Voor een bewuste pauze eerst de volgende groep blokkeren en daarna de huidige groep laten uitlopen.
 

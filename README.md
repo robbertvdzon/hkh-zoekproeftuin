@@ -117,7 +117,8 @@ Standaard start de app zeven lezers. Met `POST /api/trial/readings?readers=14&li
 en de header `X-HKH: local` starten per collectie twee Codex-lezers die de grens van
 100 documenten met elkaar delen. Een lopende groep blijft ongewijzigd.
 Gebruik bij de volledige import uitsluitend de [bewaker](OVERDRACHT-ARCHIEF.md)
-om de groepsgrootte en de kwaliteitscontroles te behouden.
+voor groepsgrootte, kwaliteitscontroles en de abonnementsgrens. Bij 5% of minder
+resterend budget pauzeert de bewaker tot handmatige hervatting.
 Draai na voltooiing `python3 tools/check_trial.py` vanuit de projectmap. Dit controleert
 de modelinvoer tegen de publieke bronvelden, de twee samenvattingsteksten per
 document en de UTF-16-posities van alle bewaarde citaten. In de bronviewer kun je

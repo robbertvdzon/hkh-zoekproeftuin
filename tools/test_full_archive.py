@@ -30,3 +30,21 @@ class ReaderTest(unittest.TestCase):
             path.write_text('{"readers":21}')
             with self.assertRaises(ValueError):
                 reader_count(path)
+
+
+class ReserveTest(unittest.TestCase):
+    def test_limit_during_group_stops_once_and_blocks_restart(self):
+        import full_archive as archive
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        running = {"state": "RUNNING"}
+        with TemporaryDirectory() as folder, patch.object(archive, "ROOT", Path(folder)), \
+                patch.object(archive.audit, "get", side_effect=[running]*3 + [{"state": "PAUSED"}]), \
+                patch.object(archive.time, "sleep"), patch.object(archive, "post") as post, \
+                patch.object(archive, "limits", side_effect=[
+                    [{"usedPercent": 94}], [{"usedPercent": 10}, {"usedPercent": 95}]
+                ]):
+            archive.wait_for_group()
+            post.assert_called_once_with("readings/pause")
+            self.assertTrue((Path(folder) / "pause").exists())
