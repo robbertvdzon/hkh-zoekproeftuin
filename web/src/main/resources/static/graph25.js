@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector)
 const api = '/api/trial/graph'
-const size = 12
+const size = 99
 const perPage = 6
 let names = {}
 let request
@@ -183,18 +183,16 @@ async function load() {
   const results = await get('?' + new URLSearchParams({q,offset,limit:size+1}), options)
   const focus = Number(params.get('node')) || results[0]?.id
   $('#results').replaceChildren()
-  for (const node of results.slice(0,size)) {
-    const entry = link(node.label,nodeUrl(node.id))
-    entry.append(make('small',(names[node.typeId] || node.typeId) + ' · #' + node.id))
-    if (node.id === focus) entry.setAttribute('aria-current','true')
-    $('#results').append(entry)
-  }
+  groupedResults(results.slice(0,size),focus)
   if (!results.length) $('#results').textContent = 'Geen resultaten. Controleer de zoekterm of bouw de graph opnieuw op.'
   $('#prev').disabled = !offset
   $('#next').disabled = results.length <= size
   $('#prev').onclick = () => { location.hash = address({offset:Math.max(0,offset-size),node:''}) }
   $('#next').onclick = () => { location.hash = address({offset:offset+size,node:''}) }
-  if (focus) render(await get('/nodes/'+focus,options))
+  if (!focus) return
+  const view=await get('/nodes/'+focus,options)
+  render(view)
+  await showClaims(view,options)
 }
 
 $('#build').onclick = () => update('/rebuild')
@@ -204,3 +202,71 @@ $('#search').onsubmit = event => {
 }
 window.addEventListener('hashchange', () => load().catch(errorMessage))
 get('/types').then(types => { names = types; return load() }).catch(errorMessage)
+
+function groupedResults(nodes, focus) {
+  const groups=new Map()
+  for (const node of nodes) {
+    const key=node.typeId+' '+node.label.toLowerCase()
+    if (!groups.has(key)) groups.set(key,[])
+    groups.get(key).push(node)
+  }
+  for (const group of groups.values()) {
+    let box=$('#results')
+    if (group.length>1) {
+      const first=group[0]
+      box=make('details','')
+      box.open=group.some(n=>n.id===focus)
+      box.append(make('summary',first.label+' · '+(names[first.typeId]||first.typeId)+' · '+group.length+' op deze pagina'))
+      $('#results').append(box)
+    }
+    for (const node of group) {
+      const entry=link(group.length>1?'#'+node.id:node.label,nodeUrl(node.id))
+      if (group.length===1) entry.append(make('small',(names[node.typeId]||node.typeId)+' · #'+node.id))
+      if (node.id===focus) entry.setAttribute('aria-current','true')
+      box.append(entry)
+    }
+  }
+}
+
+function claimCard(c) {
+  const card=make('article','')
+  card.append(make('strong',c.name+' · '+(names[c.typeId]||c.typeId||'Zonder type')),
+    make('p',c.description),make('small',c.status+' · bewijs '+c.proof),
+    link('Bron '+c.documentId,'collecties.html?doc='+c.documentId),record('extraction.claim',c.id))
+  return card
+}
+
+async function showClaims({node,sources},options) {
+  const panel=$('#claims')
+  panel.textContent='Beweringen ophalen…'
+  const ids=new Set(sources.map(s=>s.entityId))
+  const query=new URLSearchParams({name:node.label.slice(0,200),selected:sources[0]?.entityId||node.id})
+  try {
+    const response=await hkhFetch('/api/management/types/'+node.typeId+'/claims?'+query,options)
+    if (!response.ok) throw Error()
+    const rows=await response.json()
+    if (options.signal.aborted) return
+    const hits=rows.slice(0,100)
+    const own=hits.filter(c=>ids.has(c.entityId))
+    panel.replaceChildren(make('h3','Beweringen bij deze knoop'),...own.map(claimCard))
+    if (!own.length) panel.append(make('p','Geen bewering gevonden in de getoonde selectie.'))
+    if (rows.length>100) panel.append(make('p','Alleen de eerste 100 vermeldingen worden getoond.'))
+    const groups=new Map()
+    for (const c of hits.filter(c=>!ids.has(c.entityId))) {
+      const title=names[c.typeId]||c.typeId||'Zonder type'
+      if (!groups.has(title)) groups.set(title,[])
+      groups.get(title).push(c)
+    }
+    if (!groups.size) return
+    panel.append(make('h3','Vergelijkbare namen in de extractie'),
+      make('p','Zelfde type met ‘'+node.label+'’ in de naam. Controleer per bron of het om dezelfde identiteit gaat.'))
+    for (const title of [...groups.keys()].sort((a,b)=>a.localeCompare(b,'nl'))) {
+      const group=groups.get(title)
+      const box=make('details','')
+      box.append(make('summary',title+' · '+group.length),...group.map(claimCard))
+      panel.append(box)
+    }
+  } catch {
+    if (!options.signal.aborted) panel.textContent='Beweringen konden niet worden opgehaald.'
+  }
+}

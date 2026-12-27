@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:8598; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>HKH · Typenlijst</title>
+<link rel="stylesheet" href="workbench/style.css">
+<main><small>ACTIEF BEHEER · GEKOZEN LEZINGEN</small>
+<h1>Typenlijst</h1>
+<nav id="tabs"></nav>
+<div class="line"><input type="search" id="q" placeholder="Naam, code of zoekterm" aria-label="Zoek een type">
+<select id="usage" aria-label="Gebruik"><option value="">Alle typen</option><option value="used">In gebruik</option><option value="empty">Geen voorbeelden</option><option value="shared">Gedeelde zoekterm</option></select>
+<a href="kwaliteit.html">Entiteiten en feiten corrigeren ↗</a></div>
+<p id="status" role="status"></p>
+<div class="compare">
+<section><table><thead><tr><th>Type</th><th>Zoektermen</th><th>Records</th><th>Bronnen</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section id="detail"></section></div></main>
+<script src="backend.js" data-port="8598"></script>
+<script src="workbench/focus.js"></script>
+<script src="workbench/types.js"></script></html>

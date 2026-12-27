@@ -32,3 +32,7 @@ article p{margin-top:0}
 #q{min-width:0;margin:0}
 #search div{margin-top:5px}
 button{white-space:nowrap}
+summary{cursor:pointer;color:#00665f;font-weight:600;padding:.45rem 0}
+#results details a{display:inline-block;padding:.35rem .5rem}
+#claims details{border-top:1px solid #cbd5cd}
+#claims details article{padding:.75rem 1rem;background:#f4f4ed;margin:0}

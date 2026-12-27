@@ -19,3 +19,11 @@ data class Assessment(
     val documentId: Long, val runId: Long, val claimId: Long?, val subject: String,
     val reviewer: String, val verdict: String, val note: String, val input: String? = null
 )
+
+data class EntityClaim(
+    val id: Long, val documentId: Long, val entityId: Long, val name: String,
+    val typeId: String?, val description: String, val status: String, val proof: String
+)
+
+data class TypeUsage(val typeId: String, val records: Long, val documents: Long)
+data class TypeExample(val id: Long, val documentId: Long, val label: String, val confidence: String)

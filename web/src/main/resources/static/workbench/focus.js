@@ -1,6 +1,6 @@
 const focus = [
   ['Collecties','collecties.html','Leg de bron naast de samenvatting, compacte tekst en feiten. Beoordeel zelf of vraag Astra om advies.'],
-  ['Entiteiten','kwaliteit.html','Bekijk typen, deel onbekende entiteiten in en corrigeer beweringen.'],
+  ['Typenlijst','typen.html','Vergelijk typen, synoniemen en voorbeelden in de huidige bronnen.'],
   ['Graph','meten.html?mode=graph','Test verbindingen met een controlevraag en vergelijk een nieuwe opbouw met de actieve graph.'],
   ['Vectorindex','meten.html?mode=vector','Controleer de dekking en zoek vergelijkbare fragmenten vanuit één of drie treffers.'],
   ['Gecombineerd zoeken','meten.html?mode=combined','Vergelijk de gezamenlijke top tien met de resultaten van elke zoekmethode.']

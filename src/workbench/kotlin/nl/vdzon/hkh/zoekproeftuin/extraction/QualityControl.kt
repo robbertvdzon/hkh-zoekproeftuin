@@ -7,6 +7,15 @@ interface QualityControl {
     /** Append-only. False als de gekozen lezing of bewering niet meer bij dit document hoort. */
     fun assess(review: Assessment): Boolean
 
+    /** Aantallen lokale records en aparte bronnen per type in de gekozen lezingen. */
+    fun usage(documents: List<Long>): List<TypeUsage>
+
+    /** Twintig lokale entiteiten of beweringen van dit type, vanaf offset nul. */
+    fun examples(documents: List<Long>, type: String, offset: Int): List<TypeExample>
+
+    /** Ook beweringen zonder lijn. Geef de geselecteerde entiteit voorrang boven naamgenoten. */
+    fun linkedClaims(documents: List<Long>, type: String, name: String, selected: Long): List<EntityClaim>
+
     fun counts(documents: List<Long>): QualityCounts
 
     /** entity = zonder type, pending = te beoordelen, claim = alle feiten. Nieuwste eerst, 20 per pagina. */

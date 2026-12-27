@@ -17,6 +17,21 @@ internal class ArchiveManagement(
     private val sources: TrialSources, private val quality: QualityControl, private val graph: TrialGraph,
     private val types: Ontology, private val codex: Codex, private val json: ObjectMapper
 ) {
+    /** Houd ook ongebruikte typen zichtbaar. De inventarisatie kan meer bronnen omvatten. */
+    fun catalog(): Map<String, Any> = mapOf(
+        "types" to types.entityTypes() + types.eventTypes() + types.relationTypes(),
+        "usage" to quality.usage(sources.currentIds())
+    )
+
+    fun linkedClaims(type: String, name: String, selected: Long) =
+        quality.linkedClaims(sources.currentIds(), type, name, selected)
+
+    fun examples(type: String, offset: Int) =
+        quality.examples(sources.currentIds(), type, offset).mapNotNull { item ->
+            val doc = sources.find(item.documentId) ?: return@mapNotNull null
+            mapOf("item" to item, "source" to "${doc.collection}/${doc.number}", "title" to doc.title)
+        }
+
     fun overview(kind: String, offset: Int, collection: String): Map<String, Any> {
         val ids = if (collection.isBlank()) sources.currentIds() else sources.current(collection)
         return mapOf("documents" to ids.size, "counts" to quality.counts(ids),

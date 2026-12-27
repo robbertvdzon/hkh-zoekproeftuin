@@ -18,6 +18,7 @@ class ModuleApiConventionTest {
             "vector.model.VectorHit", "vector.model.IndexState", "source.model.TextHit", "graph.model.GraphEvidence", "search.model.SearchQuery", "search.model.SearchResult", "search.model.Ranking", "search.model.Hit", "search.model.Contribution", "search.model.DocumentInfo",
             "source.model.TrialDocument", "summary.model.Digest", "summary.model.DigestInput",
             "extraction.model.Assessment", "extraction.model.CheckItem", "extraction.model.QualityCounts", "extraction.model.Correction",
+            "extraction.model.EntityClaim", "extraction.model.TypeUsage", "extraction.model.TypeExample",
             "extraction.model.GraphFact", "extraction.model.GraphParticipant", "extraction.model.ReadingHit",
             "graph.model.RelatedSource","graph.model.GraphQuery","graph.model.GraphNode","graph.model.GraphView","graph.model.GraphBuild",
             "graph.model.GraphCandidate","graph.model.GraphDecision","graph.model.GraphLink","graph.model.GraphSource",

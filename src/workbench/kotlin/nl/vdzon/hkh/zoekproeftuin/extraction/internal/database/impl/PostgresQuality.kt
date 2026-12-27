@@ -21,6 +21,49 @@ internal class PostgresQuality(private val db: JdbcClient) : QualityRepository {
         .param("subject",review.subject).param("reviewer",review.reviewer).param("verdict",review.verdict)
         .param("note",review.note).param("input",review.input).update() == 1
 
+    override fun usage(documents: List<Long>): List<TypeUsage> {
+        if (documents.isEmpty()) return emptyList()
+        return db.sql("""
+            with chosen as ($current), typed as (
+                select type_id,document_id from extraction.entity where run_id in (select id from chosen)
+                union all
+                select type_id,document_id from extraction.claim where run_id in (select id from chosen)
+            )
+            select type_id, count(*) as records, count(distinct document_id) as documents
+            from typed where type_id is not null group by type_id
+        """).param("docs", documents).query(TypeUsage::class.java).list().requireNoNulls()
+    }
+
+    override fun examples(documents: List<Long>, type: String, offset: Int): List<TypeExample> {
+        if (documents.isEmpty()) return emptyList()
+        val rows = if (type.startsWith("E")) {
+            "select id, document_id, name as label, confidence from extraction.entity"
+        } else {
+            "select id, document_id, description as label, confidence from extraction.claim"
+        }
+        return db.sql("""
+            $rows where run_id in ($current) and type_id = :type
+            order by label, id limit 20 offset :offset
+        """).param("docs", documents).param("type", type).param("offset", offset)
+            .query(TypeExample::class.java).list().requireNoNulls()
+    }
+
+    override fun linkedClaims(documents: List<Long>, type: String, name: String, selected: Long): List<EntityClaim> {
+        if (documents.isEmpty()) return emptyList()
+        return db.sql("""
+            select c.id, c.document_id, e.id as entity_id, e.name, c.type_id,
+                   c.description, c.status, c.proof_status as proof
+            from extraction.entity e
+            join extraction.participant p on p.entity_id = e.id
+            join extraction.claim c on c.id = p.claim_id and c.run_id = e.run_id
+            where e.run_id in ($current) and e.type_id = :type
+              and (e.id = :selected or strpos(lower(replace(e.name,' ','')), lower(replace(:name,' ',''))) > 0)
+            order by (e.id = :selected) desc, c.type_id, c.id, e.id
+            limit 101
+        """).param("docs", documents).param("type", type).param("name", name).param("selected", selected)
+            .query(EntityClaim::class.java).list().requireNoNulls()
+    }
+
     override fun counts(documents: List<Long>): QualityCounts {
         if (documents.isEmpty()) return QualityCounts(0,0,0,0,0)
         return db.sql("""

@@ -11,6 +11,20 @@ import org.springframework.web.server.ResponseStatusException
 @Profile("trial")
 @RequestMapping("/api/management")
 internal class ManagementController(private val service: ArchiveManagement) {
+    @GetMapping("/types")
+    fun catalog() = service.catalog()
+
+    @GetMapping("/types/{type}/claims")
+    fun linkedClaims(@PathVariable type: String, @RequestParam name: String, @RequestParam selected: Long) =
+        if (type.matches(Regex("E[0-9]+")) && name.isNotBlank() && name.length <= 200)
+            service.linkedClaims(type, name, selected)
+        else throw ResponseStatusException(BAD_REQUEST)
+
+    @GetMapping("/types/{type}")
+    fun examples(@PathVariable type: String, @RequestParam(defaultValue="0") offset: Int) =
+        if (type.matches(Regex("[EGR][0-9]+")) && offset >= 0) service.examples(type, offset)
+        else throw ResponseStatusException(BAD_REQUEST)
+
     @GetMapping
     fun overview(@RequestParam kind: String, @RequestParam(defaultValue="") collection: String, @RequestParam(defaultValue="0") offset: Int): Map<String, Any> {
         if (kind !in setOf("entity", "pending", "claim", "all") || offset < 0) throw ResponseStatusException(BAD_REQUEST)
