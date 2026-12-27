@@ -37,7 +37,7 @@ figcaption{font-size:14px;line-height:1.45;margin:8px 0}
 #gallery figure{margin:0 auto 20px;max-width:680px;text-align:center}
 #gallery img{height:clamp(230px,36vh,380px);border-radius:6px}
 #article{transition:background-color .45s,border-color .45s}
-#article.concept{background-color:#fffaed;border-color:#e4cca1;border-left:4px solid #cb8522}
+#article.concept{background:#fffaed url("concept.svg") repeat;border-color:#e4cca1;border-left:4px solid #cb8522}
 #draftLabel{display:none}
 .concept #draftLabel{display:inline-block;margin-bottom:16px;border:1px solid #e6c482;border-radius:20px;padding:4px 12px;color:#754407;background:#fff0cd;font-size:14px;font-weight:600}
 @media(prefers-reduced-motion:no-preference){
