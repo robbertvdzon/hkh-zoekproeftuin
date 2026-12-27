@@ -24,15 +24,16 @@ internal class QuestionAnalysis(private val router: RouterStream, private val js
         require(kind in setOf("open", "concreet"))
         val concrete = when {
             topic.residents || overview.containsMatchIn(topic.question) -> false
-            topic.office != null || directDate(topic) -> true
+            fallback(topic).concrete -> true
             else -> kind == "concreet"
         }
-        return QuestionPlan(concrete, extract("naam"), extract("relatie"), extract("tijd"))
+        val period = extract("tijd")?.takeUnless { it.lowercase() in setOf("wanneer", "jaar", "welk jaar", "welke datum") }
+        return QuestionPlan(concrete, extract("naam"), extract("relatie"), period)
     }
 
     companion object {
         private val overview = Regex("""(?i)\b(vertel|geschiedenis van|overzicht|biografie|wat weet je|schrijf)\b""")
-        private val specific = Regex("""(?i)^\s*(wanneer|vanaf wanneer|sinds wanneer|tot wanneer|in welk jaar|op welke datum|hoeveel|waar ligt|wie bouwde)\b""")
+        private val specific = Regex("""(?i)^\s*(wanneer|vanaf wanneer|sinds wanneer|tot wanneer|in welk jaar|op welke datum|hoeveel|waar ligt|wie bouwde|wie (was|is) (de |het )?(architect|ontwerper|auteur|oprichter|voorzitter|eigenaar|maker) van)\b""")
 
         private val simpleDate = Regex("""(?i)^(wanneer|in welk jaar|op welke datum)\b[^?!.]{1,90}\b(gebouwd|opgericht|geopend|geboren|overleden|getrouwd)\s*\??$""")
         private val combined = Regex("""(?i)\b(en|of|waarom|hoe|ook)\b""")

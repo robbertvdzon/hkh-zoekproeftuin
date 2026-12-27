@@ -31,6 +31,13 @@ class QuestionAnalysisTest {
     }
 
     @Test
+    fun `de naam van een architect is een concreet antwoord en een biografie is open`() {
+        val analyser = QuestionAnalysis(router("""{"soort":"open"}""", """{"soort":"open"}"""), json)
+        assertTrue(analyser.analyse(topic("Wie was de architect van de zaal?")).plan.concrete)
+        assertFalse(analyser.analyse(topic("Wie was Jan Voorbeeld?")).plan.concrete)
+    }
+
+    @Test
     fun `de analyse mag geen naam uitvinden of een verhaal tot een feit reduceren`() {
         val model = router("""{"soort":"concreet","naam":"Andere zaal"}""")
         val analysis = QuestionAnalysis(model,json).analyse(topic("Vertel over de zaal"))
@@ -70,5 +77,19 @@ class QuestionAnalysisTest {
         Research("Wanneer opende Club Vlam?",listOf(doc),model,json,events::add,
             plan = QuestionPlan(true,"Club Vlam")).verify(null)
         assertEquals(listOf("verified"),events.map { it.event })
+    }
+
+    @Test
+    fun `alleen de gecontroleerde eerste zinnen mogen het snelle antwoord bijwerken`() {
+        for (lead in listOf("De zaal opende in 1911.", "De zaal opende in 1922.")) {
+            events.clear()
+            val model = router(
+                """{"bron":1,"feit":"De zaal opende in 1911.","citaat":"De zaal opende in 1911."}""",
+                """{"alinea":"De zaal opende in 1911.","feiten":[1]}""",
+                """{"nummer":1,"kern":"$lead","ongewijzigd":true,"reden":"Gedekt."}"""
+            )
+            Research("Wanneer opende de zaal?",listOf(doc),model,json,events::add).write()
+            assertEquals(lead.contains("1911"), events.any { it.event == "conclusion" })
+        }
     }
 }

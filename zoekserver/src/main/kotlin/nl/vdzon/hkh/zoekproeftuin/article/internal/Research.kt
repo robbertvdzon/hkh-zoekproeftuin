@@ -181,7 +181,9 @@ internal class Research(
     private fun audit(facts: List<Fact>, draft: List<Paragraph>) {
         send(Update("audit",draft.size))
         val checked = mutableSetOf<Int>()
-        val prompt = instructions("audit").replace("{count}",draft.size.toString())
+        val prompt = instructions("audit").replace("{count}",draft.size.toString()) +
+            if (plan.concrete) "\n" + instructions("short-review") else ""
+        var short: String? = null
         val input = mapOf(
             "feiten" to facts.mapIndexed { i,f -> mapOf("feitnummer" to i+1, "inhoud" to f) },
             "concept" to draft.mapIndexed { i,p -> mapOf("nummer" to i+1, "kop" to p.heading, "tekst" to p.text, "feiten" to p.facts) }
@@ -193,9 +195,16 @@ internal class Research(
                 return@generate
             }
             val change = revision(row,draft,facts.size) ?: return@generate
-            if (checked.add(change.paragraph)) send(Update("revision",change))
+            if (!checked.add(change.paragraph)) return@generate
+            if (plan.concrete && change.paragraph == 1) {
+                val lead = row.path("kern").asString("").trim()
+                // Geen nieuwe bewering naast het gecontroleerde artikel.
+                if (lead.length in 12..350 && change.replacement.startsWith(lead) && lead.last() in ".!?") short = lead
+            }
+            send(Update("revision",change))
         }
         check(checked.size == draft.size)
+        short?.let { send(Update("conclusion", it)) }
         send(Update("reviewed",questions))
     }
 

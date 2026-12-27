@@ -37,8 +37,11 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
             log.info("stap=vraaganalyse concreet={} duurMs={} voorstel={}", plan.concrete,
                 (System.nanoTime() - start) / 1000000, proposal != null)
 
+            val subject = if (topic.name == null && plan.subject != null)
+                topic.copy(name = plan.subject) else topic
+            val extra = if (subject != topic) selection.named(subject) else named.get()
             val result = found.get()
-            val docs = selection.select(topic, result, proposal?.documentId, named.get(), plan)
+            val docs = selection.select(topic, result, proposal?.documentId, extra, plan)
             val refs = docs.mapIndexed { i,d -> Reference(i+1,d.collection,d.number,d.title) }
             send(Update("sources",refs))
             val research = Research(topic.question, docs, router, json, send, topic, plan, cost)

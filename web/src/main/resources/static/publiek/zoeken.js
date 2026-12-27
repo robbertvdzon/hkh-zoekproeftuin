@@ -99,7 +99,7 @@ function showCost({usd,complete}) {
 function study(text) {
   const facts=[], paragraphs=[], sources=[], photos=new Map()
   const reader=progress(facts,openCitation)
-  let residents=false
+  let residents=false, conclusion=''
   const confirmations=new Set(), disagreements=new Set(), partials=new Set()
   let confirmed=0, disputed=0, partial=0, corrected=0, reviewed=0
   let quick='', audit=Promise.resolve(), complete=false
@@ -301,6 +301,19 @@ function study(text) {
     setTimeout(()=>row.className='',1800)
   }
 
+  // De korte controle en het schrijven lopen parallel. Pas na beide telt de eindredactie.
+  function reconcile() {
+    if (!conclusion || residents || conclusion===quick) return
+    if (quick && confirmed) {
+      const earlier=details('Eerste lezing · '+confirmed+(confirmed===1?' bron':' bronnen'))
+      earlier.append(node('p',quick))
+      el('checks').prepend(earlier)
+    }
+    el('answer').textContent=conclusion
+    el('badge').className=''
+    el('badge').textContent=disputed?'Afwijkende bronnen · zie artikel':'Volgens het nagekeken artikel · zie bronnen'
+  }
+
   function finish(questions) {
     const remains=paragraphs.some(p=>!p.row.hidden)
     el('stage').className=remains?'ok':''
@@ -348,6 +361,7 @@ function study(text) {
       case 'paragraph': addParagraph(data);reader.advance(1,'Artikel schrijven · alinea '+paragraphs.length);break
       case 'audit': reader.advance(2,'Tekst en citaten controleren…');el('stage').textContent='Broncontrole · '+data+' alinea’s';break
       case 'revision': audit=audit.then(()=>revise(data));break
+      case 'conclusion': conclusion=data;break
       case 'reviewed': audit=audit.then(()=>finish(data));break
       case 'excerpts': el('stage').textContent='Historische citaten · controleer de bron';break
       case 'empty':
@@ -362,7 +376,7 @@ function study(text) {
         } else audit=audit.then(()=>{el('stage').textContent='Artikelcontrole onvolledig · concept'})
         break
       case 'cost': showCost(data);break
-      case 'done': complete=true;break
+      case 'done': complete=true;audit=audit.then(reconcile);break
     }
   }
   return {receive,stop:reader.stop,async finishStream(){await audit;if(!complete) throw Error()}}

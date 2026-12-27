@@ -23,7 +23,18 @@ internal class SourceSelection(private val sources: TrialSources) {
             val weight = if (doc.id == first) 200 else 32-ids.indexOf(doc.id).let { if (it < 0) 32 else it }
             rank(doc,topic,weight + relevance(doc, plan),result.documents[doc.id]?.claims?.size ?: 0)
         }.sortedByDescending { it.score }
-        return spread(ranked.map { it.document })
+        val candidates = ranked.map { it.document }
+        return spread(focusOnSubject(candidates, topic, plan))
+    }
+
+    /** Gebruik bij een nieuw herkende eigennaam alleen directe treffers wanneer die bestaan.
+     * Als er geen zijn, blijven de kandidaten met een afwijkende schrijfwijze beschikbaar. */
+    private fun focusOnSubject(docs: List<TrialDocument>, topic: Topic, plan: QuestionPlan): List<TrialDocument> {
+        val subject = plan.subject ?: return docs
+        if (topic.name != null || subject.length < 3) return docs
+        return docs.filter { doc ->
+            doc.fields.values.any { Topics.mentions(it, subject) }
+        }.ifEmpty { docs }
     }
 
     /** Beloon de gevraagde naam, handeling en periode zonder alternatieve spellingen uit te sluiten. */
