@@ -389,6 +389,25 @@ function study(text) {
     showCost({usd:total,complete:priced})
   }
   let edition
+  const resume=el('resumeAudit')
+  resume.hidden=true
+  function offerResume(key) {
+    resume.hidden=false
+    resume.onclick=async()=>{
+      if(question.disabled) return
+      const submit=form.querySelector('button')
+      question.disabled=submit.disabled=resume.hidden=true
+      complete=false
+      try {
+        await stream(text,{receive,finishStream},false,key)
+      } catch {
+        el('stage').textContent='Controle onderbroken. Probeer het opnieuw.'
+        resume.hidden=false
+      } finally {
+        question.disabled=submit.disabled=false
+      }
+    }
+  }
   const edit=articleEditor({text,photos,fill,facts,charge,sources,register})
   function receive({event,data}) {
     switch(event) {
@@ -444,6 +463,8 @@ function study(text) {
       case 'writing': reader.advance(1,'Artikel opbouwen uit '+data+' vondsten…');break
       case 'paragraph': addParagraph(data);reader.advance(1,'Artikel schrijven · alinea '+paragraphs.length);break
       case 'audit': el('draftLabel').textContent='Concept · broncontrole loopt';reader.advance(2,'Tekst en citaten controleren…');el('stage').textContent='Broncontrole · '+data+' alinea’s';break
+      case 'retry': audit=audit.then(()=>{el('stage').textContent='Ontbrekende alinea’s opnieuw controleren…'});break
+      case 'resume': audit=audit.then(()=>offerResume(data));break
       case 'revision': audit=audit.then(()=>revise(data));break
       case 'conclusion': conclusion=data;break
       case 'reviewed': audit=audit.then(()=>finish(data));break
@@ -459,7 +480,7 @@ function study(text) {
           if (!quick) el('answer').textContent='Geen kort antwoord beschikbaar.'
         } else audit=audit.then(()=>{
           el('draftLabel').textContent='Concept · controle onvolledig'
-          el('stage').textContent='Artikelcontrole onvolledig'
+          el('stage').textContent='Controle gestopt · '+reviewed+' van '+paragraphs.length+' alinea’s gecontroleerd'
         })
         break
       case 'edition': edition=data;break

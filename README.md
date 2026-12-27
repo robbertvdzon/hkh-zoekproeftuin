@@ -896,3 +896,18 @@ Eerdere bronnummers blijven gelijk. Maximaal zes extra hele documenten per
 wijziging passen binnen 160.000 tekens aan bronvelden. Alleen een geslaagde
 bewerking krijgt een nieuwe versie met de uitgebreide selectie. De kosten van
 de extra zoekvector tellen mee. Na controle keert de browser terug naar het artikelbegin.
+
+### Broncontrole hervatten
+
+Bij een artikel of een tekstwijziging controleert de zoekserver maximaal vijf alinea’s per aanroep.
+Elke groep krijgt de bronvelden en feiten met de oorspronkelijke nummers. Als een antwoord
+afbreekt, vraagt de server één keer alleen de ontbrekende oordelen van die groep op.
+Blijft een oordeel uit, dan levert de stream een `resume`-sleutel. Stuur dezelfde vraag met
+deze `continuation` zonder `adjustment` naar `POST /api/search/stream`. De webpagina doet dit
+via **Controle hervatten**. De sleutel verwijst naar de tijdelijke versie in geheugen en
+vervalt uiterlijk na 24 uur. Een herstart, verlopen bronversie of verdringing kan eerder
+een nieuwe zoekactie nodig maken. De controle gebruikt opnieuw modeltokens per groep.
+Test dit zonder provider via `mvn -pl zoekserver -am test -Dtest=ArticleTest -Dsurefire.failIfNoSpecifiedTests=false`.
+
+[Proef 63](docs/proef63.html) vergelijkt een geïsoleerde simulatie met de bestaande graph.
+De beoordelingen van het model zijn geen redactionele beslissingen.

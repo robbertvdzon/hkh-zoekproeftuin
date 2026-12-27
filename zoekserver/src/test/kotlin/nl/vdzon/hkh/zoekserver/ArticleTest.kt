@@ -27,6 +27,23 @@ class ArticleTest {
         return Research("Wanneer ging de zaal open?",listOf(doc),fake,json,events::add)
     }
 
+    private fun accepted(number: Int) = """{"nummer":$number,"ongewijzigd":true,"reden":"Juist"}"""
+
+    @Test
+    fun `hervatting behoudt eerdere oordelen en negeert regels buiten de groep`() {
+        val parts = (1..6).map { Paragraph("Zin $it", listOf(1)) }
+        val state = nl.vdzon.hkh.zoekproeftuin.article.internal.model.PendingAudit(parts, emptyList(), null)
+        val first = research(accepted(6) + accepted(1) + "{", (2..5).joinToString("") { accepted(it) }, "", "")
+        assertThrows(IllegalStateException::class.java) { first.resume(state) }
+        assertEquals(5, first.pending!!.checked.size)
+        assertTrue(first.checkedArticle.isEmpty())
+        val second = research(accepted(6))
+        second.resume(first.pending!!)
+        assertEquals(parts, second.checkedArticle)
+        assertEquals(6, events.count { it.event == "revision" })
+        assertEquals(1, events.count { it.event == "reviewed" })
+    }
+
     @Test
     fun `dezelfde bron telt eenmaal en een verzonnen citaat telt niet`() {
         val row = """{"bron":1,"citaat":"De club opende de zaal in 1911.","uitkomst":"bevestigd","antwoord":"In 1911."}"""

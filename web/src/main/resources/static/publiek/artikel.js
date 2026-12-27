@@ -127,13 +127,15 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
     return apply({...current,images,requested:images.length})
   }
 
-  async function submit(adjustment) {
+  async function submit(adjustment, pending=null) {
+    const resume=el('resumeAudit')
+    resume.hidden=true
     if(!current || busy) return
     if(!adjustment) return input.focus()
     const picture=/\b(foto|afbeelding|illustratie|beeldmateriaal)/i.test(adjustment) &&
         !/\b(beschrijf|vertel|uitleg|uitbreiden|schrijf|paragraaf)\b/i.test(adjustment)
     const list=/\b(lijst(je)?|opsomming|opsommen|op een rij)\b/i.test(adjustment)
-    record={time:Date.now(),question:text,request:adjustment,changes:[],review:[],issues:[]}
+    record=pending?.record || {time:Date.now(),question:text,request:adjustment,changes:[],review:[],issues:[]}
     el('editRequest').textContent='Je verzoek · '+adjustment
     bar.dataset.state='busy'
     lock(true)
@@ -148,7 +150,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
       if(picture) {
         await delay(reduced?100:750)
         await illustrate(adjustment)
-      } else await editText(adjustment,list)
+      } else await editText(adjustment,list,pending)
     } catch {
       display(current)
       message('Wijzigen is niet gelukt. Je artikel is bewaard. Probeer het opnieuw.')
@@ -165,12 +167,12 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
     }
   }
 
-  async function editText(adjustment,list) {
+  async function editText(adjustment,list,pending) {
     // Dezelfde versie en dezelfde bronnen. Geef elk lijstpunt zijn eigen bewijs.
     const guidance=' Zet elk punt in een aparte nieuwe alinea die begint met • en een eigen bronverwijzing heeft. Geef ook een gedeeltelijke lijst als alleen die aantoonbaar is. Benoem de beperking.'
     const instruction=list && adjustment.length+guidance.length<=600?adjustment+guidance:adjustment
     let references=current.references
-    let edition, done=false, failure='', changes=[], count=0
+    let edition, done=false, failure='', changes=pending?.changes || [], count=0
     await stream(text,{receive({event,data}) {
       if(event==='searching') message('Stap 1 van 3 · Extra bronnen zoeken naast de '+data+' eerdere bronnen…')
       if(event==='additional') {
@@ -183,8 +185,16 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
       if(event==='incomplete') record.issues.push('Controle ontbreekt voor '+data+' alinea’s')
       if(event==='audit') {
         count=data
-        message('Stap 2 van 3 · Broncontrole · 0 van '+count+' alinea’s',0,count)
+        message('Stap 2 van 3 · Broncontrole · '+changes.length+' van '+count+' alinea’s',changes.length,count)
       }
+      if(event==='resume') {
+        const resume=el('resumeAudit')
+        const saved={key:data,changes,record:structuredClone(record)}
+        resume.onclick=()=>submit(adjustment,saved)
+        resume.hidden=false
+        failure='Controle gestopt · '+changes.length+' van '+count+' alinea’s gecontroleerd. De vorige versie blijft staan.'
+      }
+      if(event==='retry') message('Ontbrekende alinea’s opnieuw controleren…')
       if(event==='revision') {
         record.review.push(data)
         changes.push(node('p','Alinea '+data.paragraph+' · '+data.reason))
@@ -198,7 +208,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
         :'Geen onderbouwde wijziging gevonden in de geselecteerde bronnen. Het artikel is ongewijzigd.'
       if(event==='failed') failure=(record.issues[0] || (count?'Broncontrole mislukt':'Wijzigingsvoorstel mislukt'))+'. De vorige versie blijft staan.'
       if(event==='done') done=true
-    },finishStream(){}},false,current.edition.key,instruction)
+    },finishStream(){}},false,pending?.key || current.edition.key,pending?undefined:instruction)
     if(failure) return message(failure)
     if(!done || !edition?.paragraphs?.length) throw Error()
     if(list) {
@@ -214,6 +224,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
   el('extraPhoto').onclick=()=>submit('Meer foto’s')
   restore.onclick=undo.onclick=()=>{
     if(!busy && history.length) {
+      el('resumeAudit').hidden=true
       display(history.pop())
       undo.hidden=restore.hidden=!history.length
       bar.dataset.state='done'

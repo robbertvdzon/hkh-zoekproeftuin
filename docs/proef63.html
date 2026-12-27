@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 63 · Welke koppelingen houden stand?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+<style>
+main .chart {box-sizing:border-box;max-width:65rem;width:100%;margin-inline:auto}
+.chart td, .chart th {font-size: .92rem; white-space:nowrap}
+.chart tbody th {font-weight:normal}
+.chart td b {color:var(--teal)}
+.chart td:last-child {font-weight:400;color:inherit}
+.chart tr:nth-child(even) {background:#075e5409}
+
+</style></head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 63 · 27 december 2026 · Afgerond</small>
+<h1>Welke koppelingen <em>houden stand?</em></h1>
+<p class="lead">Met alle positieve modeladviezen in een kopie van de graph konden we bij 159 van 160 vragen naar andere bronnen doorklikken. De gecombineerde zoekactie vond bij dezelfde 154 vragen een verwachte bron in de top tien, even vaak als voorheen.</p>
+<p>Ons vermoeden was dat meer gedeelde identiteiten ook meer verwachte bronnen bovenaan zouden brengen. We toetsten dit op de 2.465 documenten van de bestaande 10%-set. De gebruikelijke lokale graph bleef ongewijzigd.</p>
+</div><div class="chart">
+<h2>1. Alle 3.858 openstaande voorstellen</h2>
+<p>GPT-6 Astra beoordeelde via het Codex-abonnement twaalf groepen van maximaal 350 paren. Per paar kreeg het model het type, de doelnaam, documentnummers en aan beide kanten een kort fragment met beweringen en citaten van samen maximaal 380 tekens per kant. De zoeknaam kwam al overeen. De vraag was of de context dezelfde historische identiteit aannemelijk maakt. Elk voorstel kreeg precies één oordeel.</p>
+<table><thead><tr><th>Oordeel</th><th>Alle voorstellen</th><th>Waarvan personen</th></tr></thead><tbody>
+<tr><th>Waarschijnlijk dezelfde identiteit</th><td>1.985</td><td>348</td></tr>
+<tr><th>Twijfel</th><td>1.556</td><td>887</td></tr>
+<tr><th>Waarschijnlijk verschillend</th><td>317</td><td>17</td></tr>
+</tbody></table>
+<p>Bijna de helft van de positieve adviezen ging over plaatsen (989). Bij foto’s wees het model 289 voorstellen af. Twee foto’s met dezelfde straatnaam als titel kunnen heel verschillende opnamen zijn.</p>
+<h2>2. Hoe stabiel is het oordeel?</h2>
+<p>We kozen willekeurig 25 paren per uitkomst plus 25 extra positief beoordeelde persoonsparen. Hetzelfde model kreeg deze 100 paren in een andere volgorde, zonder de eerdere uitkomst, met een strengere instructie en meer redeneerruimte.</p>
+<table><thead><tr><th>Eerste oordeel</th><th>Opnieuw positief</th><th>Nu twijfel</th><th>Nu negatief</th></tr></thead><tbody>
+<tr><th>Positief (50)</th><td>45</td><td>5</td><td>0</td></tr>
+<tr><th>Twijfel (25)</th><td>4</td><td>19</td><td>2</td></tr>
+<tr><th>Negatief (25)</th><td>0</td><td>0</td><td>25</td></tr>
+</tbody></table>
+<p>Alle vijf teruggevallen positieve adviezen betroffen personen. Van de 29 positieve persoonsparen in deze steekproef hielden er 24 stand. Dit meet de overeenstemming tussen twee beoordelingen. Voor een uitspraak over juistheid is een onafhankelijke historische toets nodig.</p>
+<h2>3. Wat als we alle positieve adviezen volgen?</h2>
+<p>We verwerkten de 1.985 positieve adviezen in een aparte database en bouwden de graph opnieuw op. Het aantal knopen daalde van 10.281 naar 8.310. Bij 14 voorstellen bleven andere vermeldingen nog naar de oude knoop verwijzen. Ook vonden we één geval waarin twee lokale personen uit hetzelfde document op één knoop belandden. Dat vraagt om controle van de hele groep.</p>
+<table><thead><tr><th>Vragen van 160</th><th>Proef 62</th><th>Simulatie</th></tr></thead><tbody>
+<tr><th>Andere bronnen via een gedeelde knoop</th><td>88</td><td>159</td></tr>
+<tr><th>Graph · top 10</th><td>101</td><td>101</td></tr>
+<tr><th>Gecombineerd · eerste resultaat</th><td>117</td><td>117</td></tr>
+<tr><th>Gecombineerd · top 10</th><td>154</td><td>154</td></tr>
+<tr><th>Gecombineerd · eindselectie</th><td>127</td><td>127</td></tr>
+</tbody></table>
+<p>Een treffer vereist minstens één verwachte bron. We berekenden de graph en combinatie opnieuw en hergebruikten de eerdere trefwoord-, fuzzy- en vectorresultaten. Bij twaalf vragen veranderde de top 50 van de graph. De mediane rekentijd zonder database ging van 63,1 naar 62,6 ms. De 297 aparte controles voor korte antwoorden gaven dezelfde voorstellen en bronverwijzingen. Bij 36 negatieve controles bleef een voorstel uit.</p>
+<p>De modelbeoordelingen kostten volgens de CLI samen 570.375 tokens via het abonnement. Voor deze graphproef gebruikten we geen betaalde API.</p>
+<h2>Besluit</h2>
+<p>Houd de modeladviezen apart. Een gedeelde plaats kan heel veel bronnen opleveren zonder de vraag beter te beantwoorden. Vergelijk bij een volgende proef een hele naamgroep met een goed gedocumenteerde vermelding. Controleer persoonsparen met onafhankelijke levensgegevens en laat een lezer beoordelen welke extra bronnen echt helpen.</p>
+<p><a href="proef62.html">← Proef 62</a> · <a href="index.html#proef-63">Alle experimenten</a></p></div></main></body></html>

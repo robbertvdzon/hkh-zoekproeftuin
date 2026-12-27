@@ -4,6 +4,7 @@ import nl.vdzon.hkh.zoekproeftuin.article.model.*
 import nl.vdzon.hkh.zoekproeftuin.openrouter.RouterStream
 import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
 import java.util.concurrent.Executors
+import nl.vdzon.hkh.zoekproeftuin.article.internal.model.PendingAudit
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
@@ -251,45 +252,74 @@ internal class Research(
         return draft
     }
 
-    private fun audit(facts: List<Fact>, draft: List<Paragraph>, request: String? = null) {
-        send(Update("audit",draft.size))
-        val checked = mutableSetOf<Int>()
-        val reviewed = draft.toMutableList()
-        val prompt = instructions("audit").replace("{count}",draft.size.toString()) +
-            when {
-                request != null -> "\n" + instructions("edit-review")
-                plan.concrete -> "\n" + instructions("short-review")
-                else -> ""
-            }
-        var short: String? = null
-        val input = mapOf(
-            "feiten" to facts.mapIndexed { i,f -> mapOf("feitnummer" to i+1, "inhoud" to f) },
-            "redactiewens" to request,
-            "concept" to draft.mapIndexed { i,p -> mapOf("nummer" to i+1, "kop" to p.heading, "tekst" to p.text, "feiten" to p.facts) }
-        )
+    var pending: PendingAudit? = null
+        private set
+
+    private fun audit(facts: List<Fact>, draft: List<Paragraph>, request: String? = null) =
+        resume(PendingAudit(draft, facts, request))
+
+    internal fun resume(state: PendingAudit) {
+        val (draft, facts, request) = state
+        send(Update("audit", draft.size))
+        val checked = state.checked.toMutableMap()
+        var short = state.short
         var questions = emptyList<String>()
-        generate(prompt,input,6500,edit=true) { row ->
-            if (row.has("vragen") && !row.has("nummer")) {
-                questions = row.path("vragen").toList().map { it.asString("") }.filter { it.length in 4..200 }.take(3)
-                return@generate
+        val remaining = (1..draft.size).filterNot(checked::containsKey)
+        for (group in remaining.chunked(5)) {
+            for (attempt in 1..2) {
+                val missing = group.filterNot(checked::containsKey)
+                if (missing.isEmpty()) break
+                if (attempt == 2) send(Update("retry", missing.size))
+                try {
+                    reviewGroup(state, missing) { row ->
+                        if (row.has("vragen") && !row.has("nummer")) {
+                            questions = row.path("vragen").toList().map { it.asString("") }.filter { it.length in 4..200 }.take(3)
+                            return@reviewGroup
+                        }
+                        val change = revision(row, draft, facts.size) ?: return@reviewGroup
+                        if (change.paragraph !in missing || checked.putIfAbsent(change.paragraph, change) != null) return@reviewGroup
+                        if (plan.concrete && change.paragraph == 1) {
+                            val lead = row.path("kern").asString("").trim()
+                            if (lead.length in 12..350 && change.replacement.startsWith(lead) && lead.last() in ".!?") short = lead
+                        }
+                        send(Update("revision", change))
+                    }
+                } catch (failure: Exception) {
+                    if (failure is InterruptedException || Thread.currentThread().isInterrupted) throw failure
+                    org.slf4j.LoggerFactory.getLogger(javaClass).warn("stap=broncontrole poging={} fout={}", attempt, failure.javaClass.simpleName)
+                }
             }
-            val change = revision(row,draft,facts.size) ?: return@generate
-            if (!checked.add(change.paragraph)) return@generate
-            if (plan.concrete && change.paragraph == 1) {
-                val lead = row.path("kern").asString("").trim()
-                // Geen nieuwe bewering naast het gecontroleerde artikel.
-                if (lead.length in 12..350 && change.replacement.startsWith(lead) && lead.last() in ".!?") short = lead
+            if (!group.all(checked::containsKey)) {
+                pending = state.copy(checked = checked.toMap(), short = short)
+                send(Update("incomplete", draft.size - checked.size))
+                error("Onvolledige broncontrole")
             }
-            val index = change.paragraph - 1
-            reviewed[index] = draft[index].copy(text = change.replacement, facts = change.facts)
-            send(Update("revision",change))
         }
-        if (request != null && checked.size != draft.size) send(Update("incomplete", draft.size - checked.size))
-        check(checked.size == draft.size)
-        checkedArticle = reviewed.filter { it.text.isNotBlank() }
-        articleFacts = facts.toList()
+        pending = null
+        checkedArticle = draft.mapIndexed { i, part ->
+            val change = checked.getValue(i+1)
+            part.copy(text = change.replacement, facts = change.facts)
+        }.filter { it.text.isNotBlank() }
+        articleFacts = facts
         short?.let { send(Update("conclusion", it)) }
-        send(Update("reviewed",questions))
+        send(Update("reviewed", questions))
+    }
+
+    private fun reviewGroup(state: PendingAudit, numbers: List<Int>, accept: (JsonNode) -> Unit) {
+        val prompt = instructions("audit").replace("{count}", numbers.size.toString()) + when {
+            state.request != null -> "\n" + instructions("edit-review")
+            plan.concrete -> "\n" + instructions("short-review")
+            else -> ""
+        }
+        val input = mapOf(
+            "feiten" to state.facts.mapIndexed { i,f -> mapOf("feitnummer" to i+1, "inhoud" to f) },
+            "redactiewens" to state.request,
+            "concept" to numbers.map { number ->
+                val part = state.draft[number-1]
+                mapOf("nummer" to number, "kop" to part.heading, "tekst" to part.text, "feiten" to part.facts)
+            }
+        )
+        generate(prompt, input, 6500, edit = true, accept = accept)
     }
 
     private fun revision(row: JsonNode, draft: List<Paragraph>, count: Int): Revision? {

@@ -73,8 +73,19 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
     private fun expand(question: String, key: String, send: (Update) -> Unit) {
         val reading = recent.lookup(key, question) ?: return send(Update("expired", true))
         val current = sources.currentIds().toSet()
-        if (reading.paragraphs.isNotEmpty() || !current.containsAll(reading.ids)) return send(Update("expired", true))
+        if (!current.containsAll(reading.ids)) return send(Update("expired", true))
         val docs = reading.ids.map { sources.find(it) ?: return send(Update("expired", true)) }
+        reading.pending?.let { pending ->
+            val research = Research(question, docs, router, json, send, reading.topic, reading.plan)
+            guard("audit", send) { research.resume(pending) }
+            if (pending.request != null && research.pending == null) {
+                send(Update("references", docs.mapIndexed { i,d -> Reference(i+1,d.collection,d.number,d.title) }))
+            }
+            saveArticle(reading.copy(pending = null), research, send)
+            send(Update("cost", research.cost(java.math.BigDecimal.ZERO)))
+            return
+        }
+        if (reading.paragraphs.isNotEmpty()) return send(Update("expired", true))
         val plan = reading.plan.copy(concrete = false)
         val research = Research(question, docs, router, json, send, reading.topic, plan, expanded = true)
         send(Update("plan", plan))
@@ -93,6 +104,10 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
     }
 
     private fun saveArticle(reading: Reading, research: Research, send: (Update) -> Unit) {
+        research.pending?.let {
+            val key = recent.remember(reading.copy(pending = it, created = System.nanoTime()))
+            return send(Update("resume", key))
+        }
         if (research.checkedArticle.isEmpty()) return
         val version = reading.copy(facts = research.articleFacts, paragraphs = research.checkedArticle,
             created = System.nanoTime())
@@ -101,7 +116,7 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
 
     private fun adjust(question: String, key: String, request: String, send: (Update) -> Unit) {
         val reading = recent.lookup(key, question)
-        if (reading == null || reading.paragraphs.isEmpty() || !sources.currentIds().containsAll(reading.ids))
+        if (reading == null || reading.pending != null || reading.paragraphs.isEmpty() || !sources.currentIds().containsAll(reading.ids))
             return send(Update("expired", true))
         val docs = reading.ids.map { sources.find(it) ?: return send(Update("expired", true)) }
         send(Update("searching", docs.size))
@@ -123,6 +138,7 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
                 saveArticle(reading.copy(ids = expanded.map { it.id }), research, send)
             }
         }
+        if (research.pending != null) saveArticle(reading.copy(ids = expanded.map { it.id }), research, send)
         send(Update("cost", research.cost(result?.vectorCostUsd)))
     }
 
