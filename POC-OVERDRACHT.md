@@ -1,5 +1,8 @@
 # HKH · Vervolgonderzoek na module 3
 
+**Lopende volledige import** · [Overdracht, actuele status en veilig hervatten](OVERDRACHT-ARCHIEF.md)
+
+
 ## Startpunt voor een nieuwe chat
 
 Deze overdracht beschrijft de vervolg-POC voor de Historische Kring Heemskerk. Lees dit document, [ARCHITECTUUR.md](ARCHITECTUUR.md) en de [README](README.md). De oorspronkelijke Kotlin/Maven-proeftuin staat onder de tag `module-3-baseline`. De nieuwe implementatie volgt [AGENTS.md](AGENTS.md). De eerdere HKH-productie-POC leverde functionele specificaties en voorbeelden van de gewenste gebruikerservaring. We willen het definitieve zoekontwerp eerst experimenteel bewijzen en daarna pas integreren in de echte HKH-site. Deze overdracht is geen opdracht om productie te wijzigen.
