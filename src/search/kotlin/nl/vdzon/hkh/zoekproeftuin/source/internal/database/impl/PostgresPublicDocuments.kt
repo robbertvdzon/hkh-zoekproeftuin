@@ -1,0 +1,58 @@
+package nl.vdzon.hkh.zoekproeftuin.source.internal.database.impl
+
+import nl.vdzon.hkh.zoekproeftuin.source.internal.PublicColumns
+import nl.vdzon.hkh.zoekproeftuin.source.internal.database.PublicDocumentRepository
+import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
+import org.springframework.context.annotation.Profile
+import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.core.RowMapper
+import org.springframework.stereotype.Repository
+
+@Repository
+@Profile("server")
+internal class PostgresPublicDocuments(
+    private val db: JdbcTemplate,
+    private val observer: nl.vdzon.hkh.zoekproeftuin.inspection.QueryObserver? = null
+) : PublicDocumentRepository {
+    override fun current(collection: String): List<Long> {
+        val sql = "SELECT d.id $fromPublic WHERE $latest AND r.collection=? ORDER BY r.number"
+        return db.queryForList(sql, Long::class.java, collection)
+            .also { observer?.rows(sql, listOf(collection), it) }
+    }
+
+    override fun find(id: Long): TrialDocument? {
+        val sql = "SELECT d.id, $columns, r.collection, r.number $fromPublic WHERE d.id=?"
+        return db.query(sql, reader, id).also { observer?.rows(sql, listOf(id), it) }.singleOrNull()
+    }
+
+    override fun search(query: String, offset: Int) = db.query("""
+        SELECT d.id, $columns, r.collection, r.number $fromPublic WHERE $latest
+        AND public.hkh_contains(concat_ws(chr(31), r.number, $searchText), ?)
+        ORDER BY r.collection, r.number LIMIT 100 OFFSET ?
+    """, reader, query, offset)
+
+    companion object {
+        val columns = PublicColumns.publicNames.joinToString { "d.$it" }
+        val publicText = "concat_ws(' ', " + PublicColumns.publicNames.joinToString { "d.$it" } + ")"
+        // Een letter aan het einde van een veld mag geen clubnaam vormen met het volgende veld.
+        val searchText = "concat_ws(chr(31), " + PublicColumns.publicNames.joinToString { "d.$it" } + ")"
+        val fromPublic = """
+            FROM source.document d JOIN source.record r ON r.id=d.record_id
+            AND d.internet_publication ~ '^[1-9][0-9]{3,4}$'
+            AND $publicText !~* '@|https?://|www[.]'
+        """
+        const val latest = """
+            NOT EXISTS (SELECT 1 FROM source.document later
+                        WHERE later.record_id=d.record_id AND later.version>d.version)
+        """
+
+        val reader = RowMapper { row, _ ->
+            val fields = PublicColumns.publicNames.mapNotNull { name ->
+                row.getString(name)?.takeIf(String::isNotBlank)?.let { name to it }
+            }.toMap()
+            val title = fields["title"] ?: listOfNotNull(fields["first_names"], fields["surname"])
+                .joinToString(" ").ifBlank { null }
+            TrialDocument(row.getLong("id"), row.getString("collection"), row.getString("number"), title, fields)
+        }
+    }
+}

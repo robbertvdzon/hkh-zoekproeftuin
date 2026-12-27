@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://127.0.0.1:8598 http://127.0.0.1:8097; object-src 'none'; base-uri 'none'">
+<title>HKH · Typenlijst</title>
+<link rel="stylesheet" href="feiten.css">
+<script src="backend.js" data-port="8097"></script>
+<script defer src="ontologie.js"></script>
+<header><a href="/">← Lokale proeftuin</a><a href="/feiten.html">Feiten en graph →</a></header>
+<h1>Typen <em>in PostgreSQL</em></h1>
+<p>Zoek op naam, typecode of zoekterm. Bronaantallen komen uit de inventarisatie van het hele archief.</p>
+<form>
+<label>Soort <select id="kind"><option value="E">Entiteiten</option><option value="G">Gebeurtenissen</option><option value="R">Relaties</option></select></label>
+<label>Zoekterm <input type="search" maxlength="200" id="q" placeholder="bijvoorbeeld voorhamer"></label>
+<button>Zoeken</button>
+<button type="button" id="back">Vorige</button><button type="button" id="next">Volgende</button>
+</form>
+<p id="info" role="status"></p>
+<div id="items"></div>
+</html>

@@ -4,7 +4,7 @@ const uitleg = {
   "trial-source": ["source · Bronnen", "Een record houdt hetzelfde collectienummer. Een wijziging in metadata of OCR krijgt een nieuw document."],
   "trial-summary": ["summary · Twee teksten", "Elke gekozen run levert een korte samenvatting en een uitgebreide, ingekorte tekst voor bronselectie."],
   "trial-ontology": ["ontology · Typen", "Een code duidt een entiteit, gebeurtenis of relatie aan. Een alias geeft een andere zoekterm."],
-  "trial-extraction": ["extraction · Feiten", "Een deelnemer koppelt een lokale entiteit aan een bewering. De bewijsfragmenten verwijzen naar velden van dezelfde documentversie."],
+  "trial-extraction": ["extraction · Feiten", "Adjustment bewaart de handmatige wijzigingen. Een deelnemer koppelt een lokale entiteit aan een bewering. De bewijsfragmenten verwijzen naar velden van dezelfde documentversie."],
   "trial-graph": ["graph · Koppelingen", "Match legt beslissingen over identiteiten vast. Connection verbindt twee knopen via een bewering."],
   archive: ["archive · Feiten en bewijs", "Een document bevat lokale vermeldingen en beweringen. Een bewering verwijst naar een onderwerp en eventueel een tweede vermelding. Anders staat de waarde in literal. Bij bewijs koppelt de applicatie owner aan een vermelding of feit. De database bewaakt hier alleen de verwijzing naar het document."],
   graph: ["archive · Afgeleide graph", "Knopen en pijlen komen uit dezelfde gegevens als de feitenviewer. De module graph vraagt ze via FactArchive op. De view archive_catalog geeft daarnaast het overzicht van documenten. Voor de sleutels van de onderliggende tabellen zie Feiten en bewijs."],
@@ -30,7 +30,7 @@ function selectDiagram() {
   })
   document.querySelector("#schema h2").textContent = title
   document.querySelector("#info").textContent = description
-  image.src = "schema/" + name + ".svg?v=27"
+  image.src = "schema/" + name + ".svg?v=47"
   image.alt = "Tabellen en kolommen van " + title
   document.querySelector("#open").href = image.src
   scale(false)

@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository
 @Repository
 @Profile("trial")
 internal class PostgresExtractionTables(private val jdbc: JdbcClient) : ExtractionTablesRepository {
-    override val tables = setOf("extraction.run", "extraction.claim", "extraction.participant", "extraction.entity", "extraction.anecdote")
+    override val tables = setOf("extraction.run", "extraction.claim", "extraction.participant", "extraction.entity", "extraction.anecdote", "extraction.adjustment")
 
     override fun search(query: PageQuery): TablePage {
         require(query.table in tables)

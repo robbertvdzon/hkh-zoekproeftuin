@@ -1,5 +1,10 @@
 Object.assign(relaties, {
   "trial-extraction": [
+    "extraction_adjustment (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
+    "extraction_adjustment (claim_id) → extraction_claim (id)",
+    "extraction_adjustment (entity_id, document_id, run_id) → extraction_entity (id, document_id, run_id)",
+    "extraction_adjustment (entity_id) → extraction_entity (id)",
+    "extraction_adjustment (run_id) → extraction_run (id)",
     "extraction_anecdote (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
     "extraction_anecdote (run_id, document_id) → extraction_run (id, document_id)",
     "extraction_claim (run_id, document_id) → extraction_run (id, document_id)",
@@ -26,6 +31,12 @@ Object.assign(relaties, {
     "vector_embedding (chunk_id) → vector_chunk (id)"
   ],
   "trial-all": [
+    "extraction_adjustment (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
+    "extraction_adjustment (claim_id) → extraction_claim (id)",
+    "extraction_adjustment (document_id) → source_document (id)",
+    "extraction_adjustment (entity_id, document_id, run_id) → extraction_entity (id, document_id, run_id)",
+    "extraction_adjustment (entity_id) → extraction_entity (id)",
+    "extraction_adjustment (run_id) → extraction_run (id)",
     "extraction_anecdote (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
     "extraction_anecdote (document_id) → source_document (id)",
     "extraction_anecdote (run_id, document_id) → extraction_run (id, document_id)",

@@ -16,8 +16,9 @@ import org.springframework.transaction.annotation.Transactional
 @Profile("trial")
 internal class PostgresTrialDocuments(
     private val db: JdbcTemplate,
-    private val observer: nl.vdzon.hkh.zoekproeftuin.inspection.QueryObserver? = null
-) : TrialDocumentRepository {
+    observer: nl.vdzon.hkh.zoekproeftuin.inspection.QueryObserver? = null
+) : TrialDocumentRepository,
+    nl.vdzon.hkh.zoekproeftuin.source.internal.database.PublicDocumentRepository by PostgresPublicDocuments(db, observer) {
     override fun imported() = db.query("""
         select r.collection,r.number,max(d.id) from source.record r
         join source.document d on d.record_id=r.id group by r.collection,r.number
@@ -69,46 +70,5 @@ internal class PostgresTrialDocuments(
         val placeholders = fields.keys.joinToString { "?" }
         val sql = "INSERT INTO source.document ($columns) VALUES ($placeholders) RETURNING id"
         return db.queryForObject(sql, Long::class.java, *fields.values.toTypedArray())!!
-    }
-
-    override fun current(collection: String): List<Long> {
-        val sql = "SELECT d.id $fromPublic WHERE $latest AND r.collection=? ORDER BY r.number"
-        return db.queryForList(sql, Long::class.java, collection)
-            .also { observer?.rows(sql, listOf(collection), it) }
-    }
-
-    override fun find(id: Long): TrialDocument? {
-        val sql = "SELECT d.*, r.collection, r.number $fromPublic WHERE d.id=?"
-        return db.query(sql, reader, id).also { observer?.rows(sql, listOf(id), it) }.singleOrNull()
-    }
-
-    override fun search(query: String, offset: Int) = db.query("""
-        SELECT d.*, r.collection, r.number $fromPublic WHERE $latest
-        AND public.hkh_contains(concat_ws(chr(31), r.number, $searchText), ?)
-        ORDER BY r.collection, r.number LIMIT 100 OFFSET ?
-    """, reader, query, offset)
-
-    companion object {
-        val publicText = "concat_ws(' ', " + TrialColumns.publicNames.joinToString { "d.$it" } + ")"
-        // Een letter aan het einde van een veld mag geen clubnaam vormen met het volgende veld.
-        val searchText = "concat_ws(chr(31), " + TrialColumns.publicNames.joinToString { "d.$it" } + ")"
-        val fromPublic = """
-            FROM source.document d JOIN source.record r ON r.id=d.record_id
-            AND d.internet_publication ~ '^[1-9][0-9]{3,4}$'
-            AND $publicText !~* '@|https?://|www[.]'
-        """
-        const val latest = """
-            NOT EXISTS (SELECT 1 FROM source.document later
-                        WHERE later.record_id=d.record_id AND later.version>d.version)
-        """
-
-        val reader = RowMapper { row, _ ->
-            val fields = TrialColumns.publicNames.mapNotNull { name ->
-                row.getString(name)?.takeIf(String::isNotBlank)?.let { name to it }
-            }.toMap()
-            val title = fields["title"] ?: listOfNotNull(fields["first_names"], fields["surname"])
-                .joinToString(" ").ifBlank { null }
-            TrialDocument(row.getLong("id"), row.getString("collection"), row.getString("number"), title, fields)
-        }
     }
 }

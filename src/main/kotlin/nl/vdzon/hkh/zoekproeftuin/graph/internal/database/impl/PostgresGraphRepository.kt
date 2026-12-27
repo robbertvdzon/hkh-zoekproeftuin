@@ -14,20 +14,7 @@ internal class PostgresGraphRepository(
     private val db: JdbcTemplate,
     private val observer: nl.vdzon.hkh.zoekproeftuin.inspection.QueryObserver? = null
 ) : GraphRepository {
-    override fun evidence(): List<GraphEvidence> {
-        val sql = """
-        select m.document_id,n.id,n.label,m.claim_id,null::text
-        from graph.match m join graph.node n on n.id=m.node_id
-        where m.active and m.decision='bevestigd'
-        union all
-        select c.document_id,n.id,n.label,c.claim_id,c.description
-        from graph.connection c join graph.node n on n.id in (c.from_node,c.to_node)
-        order by 1,4,2
-    """
-        return db.query(sql) { row, _ ->
-            GraphEvidence(row.getLong(1), row.getLong(2), row.getString(3), row.getLong(4), row.getString(5))
-        }.also { observer?.rows(sql, emptyList(), it) }
-    }
+    override fun evidence() = GraphRows(db, observer).evidence()
 
     override fun lock() {
         db.execute("lock table graph.match in share row exclusive mode")

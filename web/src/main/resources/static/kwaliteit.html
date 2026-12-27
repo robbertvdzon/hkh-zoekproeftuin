@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:8598; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>HKH · Archiefkwaliteit</title>
+<link rel="stylesheet" href="workbench/style.css">
+<header><a href="/">← Actief beheer</a><a href="werkbank.html">Werkbank</a><a href="tabellen.html#table=extraction.adjustment">Wijzigingen ↗</a></header>
+<main><small>LOKALE DATABASE · ACTUELE OPENBARE DOCUMENTEN</small>
+<h1>Archiefkwaliteit</h1>
+<div id="metrics"></div>
+<p>Een compleet citaat bevestigt de vindplaats. Controleer ook of de bron de bewering ondersteunt. De aantallen kunnen overlappen.</p>
+<nav><select aria-label="Werklijst" id="kind">
+<option value="entity">Entiteiten zonder type</option>
+<option value="pending">Feiten ter beoordeling</option>
+<option value="claim">Alle feiten</option>
+</select><button id="prev">← Vorige</button><span id="position"></span><button id="next">Volgende →</button></nav>
+<p role="status" id="status"></p><div id="items"></div></main>
+<script src="backend.js" data-port="8598"></script>
+<script src="workbench/quality.js"></script></html>

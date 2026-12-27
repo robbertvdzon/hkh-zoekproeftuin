@@ -2,6 +2,51 @@
 
 [Onderzoeksverslag](https://robbertvdzon.github.io/hkh-zoekproeftuin/) · [Experimenten](https://robbertvdzon.github.io/hkh-zoekproeftuin/#experimenten)
 
+## Drie afzonderlijke Maven-applicaties
+
+Bouw met JDK 21 en `mvn clean verify` in de hoofdmap. Start elke opdracht in een eigen terminal vanuit diezelfde map.
+Voor de eerste installatie van de lokale database zie proef 25 hieronder.
+
+| Maven-module | Lokaal | Wat zit erin? |
+|---|---|---|
+| [web](web) | [Startpagina](http://localhost:8600/) | HTML, CSS en JavaScript. Deze server heeft geen database of modelsleutels. |
+| [beheer](beheer) | 127.0.0.1:8598 | REST voor import, extractie, zoeken, inspectie en actief beheer. De bestaande jarnaam blijft behouden. |
+| [zoekserver](zoekserver) | 127.0.0.1:8599 | Alleen POST /api/search. Geen schrijfroute, Flyway, CLI of directe OpenAI-client. |
+
+```sh
+java -jar web/target/hkh-web-0.0.1-SNAPSHOT.jar
+java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --spring.profiles.active=trial
+java -jar zoekserver/target/zoekserver-0.0.1-SNAPSHOT.jar
+```
+
+De laatste opdracht vereist HKH_SEARCH_URL (JDBC), HKH_SEARCH_USER en HKH_SEARCH_PASSWORD.
+Gebruik voor HKH een databaseaccount met uitsluitend leesrechten op de benodigde gegevens.
+De zoekserver opent verbindingen read-only. Zonder volledig geïndexeerd HKH_SEARCH_EMBEDDING_MODEL
+zijn exact, fuzzy en graph beschikbaar. Alleen een bijpassende volledige index met 1024 dimensies
+activeert een betaalde vraagvector via OPENROUTER_TOKEN. Er is geen terugval naar een andere aanbieder.
+De Mac en de Windows-server hebben nog geen automatische gegevensoverdracht.
+
+Beide API’s compileren dezelfde [zoekcode](src/search/kotlin/nl/vdzon/hkh/zoekproeftuin).
+De Maven-module beheer voegt de import uit src/main en de lokale hulpmiddelen uit src/workbench toe.
+Alle schermen staan onder web. De browser leest de lokale API’s via expliciet toegestane origins.
+
+### Lokale bediening en publicatie
+
+- [Werkbank](http://localhost:8600/werkbank.html) voor import, modelinvoer en SQL.
+- [Archiefkwaliteit](http://localhost:8600/kwaliteit.html) voor ongetypeerde entiteiten en claims.
+  Een typekeuze geldt voor één lokale entiteit. Astra leest bij een handmatige controle de volledige openbare bron via Codex.
+  Advies verandert niets. Bij opslaan wordt een tekstwijziging gemarkeerd voor beoordeling.
+  De vorige waarde en reden staan in extraction.adjustment. De graph wordt in dezelfde transactie vernieuwd.
+- [Zoekpagina](http://localhost:8600/publiek/index.html) gebruikt de lokale zoekserver.
+  Kopieer voor FTP uitsluitend de inhoud van [publiek](web/src/main/resources/static/publiek).
+  Vul daar in config.js het publieke HTTPS-adres van de API in. Stel op de zoekserver HKH_WEB_ORIGIN in op de HTTPS-origin van de website.
+  Regel voor publicatie HTTPS, toegangsbeleid en beperking van betaalde aanvragen. Publiceer nooit de lokale beheeromgeving.
+
+Google-login staat nog uit. De diensten luisteren op loopback. CORS en X-HKH zijn geen login.
+Bij externe toegang tot beheer moet de API eerst het Google-token valideren en daarna de gebruiker voor beheer autoriseren.
+Registreer voor de lokale Google-knop http://localhost en http://localhost:8600.
+De oudere pagina's voor profiel 8097 gebruiken dezelfde webserver via legacy.html.
+
 ## Proef 25 op poort 8598
 
 Gebruik een aparte, lege database naast het eerdere profiel. Laat de originele exports in
@@ -14,10 +59,11 @@ docker compose up -d database
 docker compose exec -T database createdb -U proeftuin hkh_trial25
 python3 tools/select_trial.py 7
 codex login status
-mvn spring-boot:run -Dspring-boot.run.profiles=trial
+mvn clean verify
+java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --spring.profiles.active=trial
 ```
 
-Open [de proeftuin](http://127.0.0.1:8598/proeftuin.html). Importeer, start de lezing met
+Open [de proeftuin](http://localhost:8600/proeftuin.html). Importeer, start de lezing met
 ChatGPT-login en bouw na afloop de graph. Alles gaat via [REST](proeftuin.http).
 Er is geen planning of betaalde terugvalroute. Bij pauzeren maken lopende lezers hun
 document af. Hervatten slaat geslaagde lezingen met dezelfde promptversie over.
@@ -30,8 +76,8 @@ Nieuwe metadata of latere OCR geeft een nieuwe versie. Genereer de selectie opni
 na een wijziging in de oorspronkelijke bestanden. Vergroot na controle van de kwaliteit
 van 7 naar 250, 750 of 2500. Het lokale manifest behoudt de eerdere selectie.
 
-Bekijk [bronnen](http://127.0.0.1:8598/lezingen.html), [tabellen](http://127.0.0.1:8598/tabellen.html)
-en [verbanden](http://127.0.0.1:8598/graph25.html). De graph is een momentopname.
+Bekijk [bronnen](http://localhost:8600/lezingen.html), [tabellen](http://localhost:8600/tabellen.html)
+en [verbanden](http://localhost:8600/graph25.html). De graph is een momentopname.
 Controleer kandidaten voor samenvoeging. Vindbare citaten bewijzen op zichzelf geen
 historische juistheid. De database bevat ook ruwe lokale velden. Deel de viewer niet.
 Genereer de schema’s met `python3 tools/schema.py --trial hkh_trial25` met
@@ -159,7 +205,7 @@ java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --logging.level.nl.vdzon.h
 
 ### Lokale tabelweergave van ontwerp 11
 
-Open [Tabellen bekijken](http://127.0.0.1:8097/tabellen.html) in een nieuw gestarte app.
+Open [Tabellen bekijken](http://localhost:8600/tabellen.html) in een nieuw gestarte app.
 Kies een tabel en filter exact op een ID of verwijzende sleutel, bijvoorbeeld
 `extraction.claim` met `type_id` gelijk aan `G078`. Klik op een vreemde sleutel voor
 de gekoppelde rij of op het eigen ID voor verwijzingen vanuit andere tabellen.
@@ -257,7 +303,7 @@ Gebruik in psql `\x auto` voor brede resultaten, `\timing on` voor de looptijd e
 
 ## Proef 19 · Feiten en verbanden
 
-Open [Feiten en verbanden](http://127.0.0.1:8097/feiten.html) na het starten. Kies **Nieuwe bronnen importeren**. De lokale invoer is het bestand `prive/p18/archief.sqlite` van proef 18. Stel een ander pad bij het starten in met `--hkh.archive.path=/pad/archief.sqlite`. De REST-call accepteert geen bestandspad.
+Open [Feiten en verbanden](http://localhost:8600/feiten.html) na het starten. Kies **Nieuwe bronnen importeren**. De lokale invoer is het bestand `prive/p18/archief.sqlite` van proef 18. Stel een ander pad bij het starten in met `--hkh.archive.path=/pad/archief.sqlite`. De REST-call accepteert geen bestandspad.
 
 De module [archive](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/FactArchive.kt) leest een consistente momentopname van de beschikbare lezingen. Elke groep van maximaal 40 bronnen wordt in één transactie opgeslagen. Bij een fout blijven eerdere groepen behouden. Opnieuw importeren verwerkt alleen nieuwe of gewijzigde versies op basis van versie, tijdstempel en selectie. Een ontbrekende bron wordt niet verwijderd. Er zijn geen modelaanroepen.
 
@@ -352,7 +398,7 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
 
 ## De gedeelde typenlijst
 
-[Typen op Pages](docs/typenlijst.html) · [Lokale viewer](http://127.0.0.1:8097/ontologie.html) · [Ontology.kt](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/Ontology.kt)
+[Typen op Pages](docs/typenlijst.html) · [Lokale viewer](http://localhost:8600/ontologie.html) · [Ontology.kt](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/Ontology.kt)
 
 V18 bewaart de eerdere proefgegevens in `ontology_history` en installeert drie tabellen in `ontology`.
 De historische code en instructies voor de typenproeven staan bij [versie d9b220c](https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/d9b220c/README.md).
@@ -415,7 +461,7 @@ sqlite3 -readonly prive/p18/archief.sqlite "select collection, count(r.key) as o
 
 ## Verwerkte bronnen
 
-Open [de bronviewer](http://127.0.0.1:8097/bronnen.html) na het starten van de app.
+Open [de bronviewer](http://localhost:8600/bronnen.html) na het starten van de app.
 [DocumentIndex](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/DocumentIndex.kt)
 zoekt in de bestaande import van proef 18. De lijst bevat ook bronnen zonder beweringen.
 Klik op een feit voor de gemarkeerde passages in de volledige beschikbare brontekst.
@@ -435,7 +481,7 @@ samengestelde invoer waarop de bewijsposities betrekking hebben. De kolom
 Start het profiel `trial` met dezelfde database als proef 25. Flyway V7 vereist
 pgvector en pg_trgm. Start Ollama op 127.0.0.1:11434 met `ollama serve` als het
 nog niet draait. Installeer zo nodig het model met `ollama pull bge-m3`.
-Open [de zoekproef](http://127.0.0.1:8598/zoekproef.html) en vul de index aan.
+Open [de zoekproef](http://localhost:8600/zoekproef.html) en vul de index aan.
 Dit is een expliciete actie. Al verwerkte documentversies worden overgeslagen.
 Gebruik steeds dezelfde modelgewichten bij indexeren en zoeken.
 
@@ -460,7 +506,7 @@ bronnen. Dit bestand bevat archiefgegevens en staat buiten Git.
 
 ### Proef 29 · Minder treffers tonen
 
-Open de [zoekproef](http://127.0.0.1:8598/zoekproef.html). In Gecombineerd
+Open de [zoekproef](http://localhost:8600/zoekproef.html). In Gecombineerd
 schakelt ‘Ook zwakkere treffers tonen’ tussen de selectie en de oorspronkelijke
 lijst. De vier losse routes blijven ongewijzigd. Het antwoord van
 `POST /api/trial/search` bevat naast de ranglijsten `selectedIds`. Die lijst
@@ -640,7 +686,7 @@ python3 -B tools/relevance/quality45.py
 |---|---|
 | Import | `source` leest de export en OCR. `extraction` kiest via `ontology` de typen, leest via `codex` of `openai` en levert beide teksten aan `summary`. Daarna bouwt `graph` de verbindingen. |
 | Zoeken | `search` gebruikt `source`, `graph`, `vector` en `extraction`. Voor afzonderlijke stappen is er `SearchSteps`. |
-| Inspectie | [Lokale werkbank](http://127.0.0.1:8598/werkbank.html) met de schermen in [src/workbench/resources/static](src/workbench/resources/static), de queryregistratie en inspectie in [src/workbench/kotlin](src/workbench/kotlin). |
+| Inspectie | [Lokale werkbank](http://localhost:8600/werkbank.html) met de schermen in [web/src/main/resources/static](web/src/main/resources/static), de queryregistratie en inspectie in [src/workbench/kotlin](src/workbench/kotlin). |
 
 De gebruikelijke code staat in [src/main/kotlin](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin).
 Maven compileert beide mappen in dezelfde applicatie. De kern importeert geen werkbankklassen.

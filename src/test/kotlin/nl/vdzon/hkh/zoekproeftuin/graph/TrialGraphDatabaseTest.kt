@@ -60,6 +60,32 @@ class TrialGraphDatabaseTest {
         }
     }
 
+    @Test
+    fun `correcties bewaren herkomst en weigeren vervangen of gelijktijdig gewijzigde gegevens`() {
+        Flyway.configure().locations("classpath:trial").dataSource(data).load().migrate()
+        TransactionTemplate(DataSourceTransactionManager(data)).executeWithoutResult { tx ->
+            tx.setRollbackOnly()
+            fixtures()
+            val quality = nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.impl.PostgresQuality(
+                org.springframework.jdbc.core.simple.JdbcClient.create(db))
+            val docs = listOf(1L)
+            db.update("update extraction.entity set type_id=null where id=1")
+            val type = Correction("Noor", "E358", "Persoonsnaam in de bron")
+            assertEquals(1L, quality.counts(docs).untyped)
+            assertFalse(quality.classify(listOf(2L), 1, type))
+            assertTrue(quality.classify(docs, 1, type))
+            assertFalse(quality.classify(docs, 1, type))
+            val text = Correction("Lid", "Mogelijk lid", "Datum onzeker")
+            assertTrue(quality.correct(docs, 1, text))
+            assertFalse(quality.correct(docs, 1, text))
+            assertEquals("te beoordelen", quality.claim(docs, 1)?.status)
+            assertEquals("Lid", db.queryForObject("select previous_value from extraction.adjustment where claim_id=1", String::class.java))
+            db.update("update extraction.run set status='vervangen' where id=1")
+            assertFalse(quality.correct(docs, 1, text.copy(previous="Mogelijk lid")))
+            assertEquals(0L, quality.counts(docs).readings)
+        }
+    }
+
     private fun fixtures() {
         db.execute("""
             insert into source.record(id,collection,number) select i,'test',i::text from generate_series(1,3) i;

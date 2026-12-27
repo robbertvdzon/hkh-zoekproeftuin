@@ -24,9 +24,12 @@
 <main>
   <div class="heading">
     <small>Kotlin · Spring Modulith</small>
-    <h1>De code <em>in dertien modules</em></h1>
+    <h1>De code <em>in drie applicaties</em></h1>
+    <p>De Maven-modules web, beheer en zoekserver leveren elk een eigen applicatie. De beheer-API bestaat uit veertien Spring Modulith-modules. De twee lokale hulpmiddelen staan apart onder de hoofdtekening.</p>
     <p>Een pijl wijst naar de module waarvan de aanroeper de interface of modeltypen gebruikt.
     Kies een blok voor de methoden, de verantwoordelijkheden en de Kotlin-code.</p>
+    <a href="#diensten">Webserver, beheer en zoeken ↓</a><br>
+    <a href="#management">Archiefkwaliteit en correcties ↓</a><br>
     <a href="#werkbank">Werkbank en inspectie ↓</a><br>
     <a href="#processen">Import, extractie, graph en zoeken ↓</a><br>
     <a href="#ontwerp">Drie modelmodules en eigen databasebeheer per module ↓</a>
@@ -119,9 +122,38 @@
     </svg>
     <figcaption>Toegestane afhankelijkheden in Spring Modulith. Proef 25 gebruikt Codex. De route via archive hoort bij het oude profiel. De zes eigenaren bieden hun tabellen via inspection aan.</figcaption>
   </figure>
+  <figure id="diensten">
+    <h2>Waar draait welke code?</h2>
+    <svg viewBox="0 0 1040 280" role="group" aria-label="De twee webpagina’s vragen elk hun eigen API om gegevens">
+      <path class="pijl" d="M669 205H755" marker-end="url(#punt)" marker-mid="url(#punt)"/>
+      <path class="pijl" d="M288 65H375" marker-end="url(#punt)"/>
+      <path class="pijl" d="M288 205H375" marker-end="url(#punt)"/>
+      <path class="pijl" d="M669 65H755" marker-end="url(#punt)"/>
+      <a href="#management"><rect x="10" y="12" width="278" height="106" rx="9"/><text x="27" y="55" class="module">web · beheer</text><text x="27" y="85" class="api">Mac · localhost:8600</text></a>
+      <a href="#werkbank"><rect x="375" y="12" width="294" height="106" rx="9"/><text x="393" y="55" class="module">beheer · REST</text><text x="393" y="85" class="api">Mac · poort 8598</text></a>
+      <a href="databases.html"><rect x="755" y="12" width="275" height="106" rx="9"/><text x="770" y="55" class="module">PostgreSQL</text><text x="770" y="85" class="api">Lezen en schrijven</text></a>
+      <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/web/src/main/resources/static/publiek"><rect x="10" y="152" width="278" height="106" rx="9"/><text x="27" y="195" class="module">web · publiek</text><text x="27" y="225" class="api">Statische site via FTP</text></a>
+      <a href="#search"><rect x="375" y="152" width="294" height="106" rx="9"/><text x="393" y="195" class="module">zoekserver · REST</text><text x="393" y="225" class="api">Windows · poort 8599</text></a>
+      <a href="databases.html"><rect x="755" y="152" width="275" height="106" rx="9"/><text x="770" y="195" class="module">PostgreSQL</text><text x="770" y="225" class="api">Alleen lezen</text></a>
+    </svg>
+    <figcaption>Beide routes zijn lokaal getest. De toekomstige FTP-site krijgt uitsluitend de publieke bestanden. De browser stuurt de vraag naar POST /api/search. De zoekserver kan alleen OpenRouter gebruiken. De beheer-API kan ook Codex via het abonnement gebruiken.</figcaption>
+    <p>De lokale proef gebruikt dezelfde PostgreSQL-database. Publicatie op Windows en overdracht van data volgen later. Het beheer blijft op de Mac zonder externe toegang. Google-login en controle van beheerrechten zijn nog niet actief.</p>
+  </figure>
+  <figure id="management">
+    <h2>Actief beheer · management</h2>
+    <p>GET /api/management toont twintig entiteiten zonder type of twintig feiten per pagina. Bij een entiteit kan de beheerder één bestaand type kiezen. Bij een feit kan Astra via Codex een tweede oordeel geven op basis van de volledige openbare bron. Alleen de gebruiker slaat een correctie op.</p>
+    <div class="lane">
+      <a href="#source"><small>management → source</small><b>TrialSources</b>Actuele openbare bronnen.</a>
+      <a href="#ontology"><small>management → ontology</small><b>Ontology</b>Controleer het gekozen type.</a>
+      <a href="#codex"><small>management → codex</small><b>Codex</b>Vraag advies met bewijs.</a>
+      <a href="#extraction"><small>management → extraction</small><b>QualityControl</b>Bewaar de oude en nieuwe waarde en de reden.</a>
+      <a href="#graph"><small>management → graph</small><b>TrialGraph</b>Herbouw bij opslaan.</a>
+    </div>
+    <p>Een gecorrigeerde bewering blijft ter beoordeling en verdwijnt uit de graph. De oorspronkelijke lezing blijft bewaard. Een gelijktijdige wijziging wordt geweigerd. Als de graph niet kan worden opgebouwd, wordt de correctie teruggedraaid.</p>
+  </figure>
   <figure id="werkbank">
     <h2>De lokale werkbank</h2>
-    <p>De kern van de import en de zoekfunctie staat in <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin">src/main/kotlin</a>. Alle schermen, de selectie van proefbestanden, de tabelviewer en de registratie van zoekstappen staan in <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/workbench">src/workbench</a>. Ze worden samen gebouwd. Geen enkele kernmodule roept workbench aan.</p>
+    <p>De import staat in <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/main/kotlin">src/main/kotlin</a>. Beide API’s compileren dezelfde zoekcode uit <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/search/kotlin">src/search/kotlin</a>. Alleen de Mac-app bevat de hulpmiddelen uit <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/workbench">src/workbench</a>. De HTML staat in de webmodule.</p>
     <svg viewBox="0 0 1040 230" role="group" aria-label="De vijf afhankelijkheden van de werkbank">
       <a href="#werkbank"><rect x="420" y="12" width="200" height="70" rx="9"/><text x="445" y="54" class="module">workbench</text></a>
       <path class="pijl" d="M520 82V114H110V144" marker-end="url(#punt)"/>
@@ -137,7 +169,7 @@
     </svg>
     <figcaption>POST /api/trial/trace voert drie zoekroutes achter elkaar uit. SearchSteps levert de zoekwoorden, graphscore, versiefilter en rangschikking. De werkbank toont per stap invoer, uitvoer en duur. QueryObserver ontvangt de uitgevoerde SQL, de parameters en de door de repository gelezen rijen. De registratie stopt bij het einde van de aanvraag.</figcaption>
     <p>Optioneel leest Luna via Codex de drie hoogst gerangschikte documenten. Dit is een concept zonder de tweede controle uit <a href="proef46.html">proef 46</a>. De werkbank gebruikt geen vectorroute. De zoekaanroepen blijven in het geopende tabblad. Voor de blijvende geschiedenis van documentlezingen gebruikt de werkbank extraction.run.</p>
-    <p>Voor één bron kopieert de werkbank de actuele exportregel en eventuele OCR naar de proefselectie. De importknop roept achtereenvolgens de bestaande REST-routes van source, extraction en graph aan. De lezer kiest Codex of één betaalde OpenAI-aanroep. De weergave van de zestien tabellen volgt de verwijzingen van het document, ook naar gedeelde typen en knopen.</p>
+    <p>Voor één bron kopieert de werkbank de actuele exportregel en eventuele OCR naar de proefselectie. De importknop roept achtereenvolgens de bestaande REST-routes van source, extraction en graph aan. De lezer kiest Codex of één betaalde OpenAI-aanroep. De weergave van de zeventien tabellen volgt de verwijzingen van het document, ook naar gedeelde typen en knopen.</p>
   </figure>
   <div id="processen">
     <small>Architectuur · gegevensstromen</small>
@@ -278,7 +310,7 @@
     <dl>
       <dt id="codex" style="scroll-margin-top:6rem"><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/codex/Codex.kt">Codex.kt ↗</a></dt><dd>Start de lokale CLI met ChatGPT-login en leest het gestructureerde antwoord terug.</dd>
       <dt id="openai" style="scroll-margin-top:6rem"><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/openai/OpenAi.kt">OpenAi.kt ↗</a></dt><dd>Verzorgt directe API-aanroepen naar OpenAI, inclusief eventuele embeddings voor de vectorindex.</dd>
-      <dt id="openrouter" style="scroll-margin-top:6rem"><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/openrouter/OpenRouter.kt">OpenRouter.kt ↗</a></dt><dd>Verzorgt alle aanvragen via OpenRouter. <code>embed</code> levert vectoren in invoervolgorde met tokens en kosten. <a href="proef39.html">Proef 39</a> gebruikt die vectoren in een aparte proefindex. Ook als je via OpenRouter een model van OpenAI kiest, gaat de aanvraag hierheen.</dd>
+      <dt id="openrouter" style="scroll-margin-top:6rem"><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/search/kotlin/nl/vdzon/hkh/zoekproeftuin/openrouter/OpenRouter.kt">OpenRouter.kt ↗</a></dt><dd>Verzorgt alle aanvragen via OpenRouter. <code>embed</code> levert vectoren in invoervolgorde met tokens en kosten. <a href="proef39.html">Proef 39</a> gebruikt die vectoren in een aparte proefindex. Ook als je via OpenRouter een model van OpenAI kiest, gaat de aanvraag hierheen.</dd>
     </dl>
     <p>De aanroeper bepaalt de prompt en controleert de inhoud. De gekozen module handelt de verbinding, authenticatie, foutafhandeling en rapportage van verbruik af.</p>
     <h3>Waar vind je de databasequeries?</h3>
