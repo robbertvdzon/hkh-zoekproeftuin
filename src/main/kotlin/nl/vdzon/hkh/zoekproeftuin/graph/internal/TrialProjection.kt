@@ -24,6 +24,8 @@ internal class TrialProjection(private val facts: List<GraphFact>) {
     }
 
     fun connections(assignments: Map<Long, Long>): List<ConnectionRow> = facts.mapNotNull { fact ->
+        // Twee overgebleven deelnemers kunnen bijvoorbeeld een getuige en een locatie zijn.
+        if (!fact.participantsComplete) return@mapNotNull null
         val pair = fact.participants.map { assignments.getValue(it.entityId) }
         // Zonder eenduidig paar zou een pijl een willekeurige rol suggereren.
         if (pair.size != 2 || pair.first() == pair.last()) return@mapNotNull null

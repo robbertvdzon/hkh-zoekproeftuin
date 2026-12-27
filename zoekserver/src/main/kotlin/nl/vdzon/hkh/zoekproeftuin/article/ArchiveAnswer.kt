@@ -2,9 +2,10 @@ package nl.vdzon.hkh.zoekproeftuin.article
 
 import nl.vdzon.hkh.zoekproeftuin.article.model.Update
 
-/** Zoek met één openbare vraag. De ontvanger krijgt het vraagtype, bij concrete vragen een eventueel graphantwoord, bronnen en
- * vervolgens onafhankelijke updates voor verificatie en artikel. Een fout beëindigt alleen
- * de betreffende taak. Een afgebroken controle geeft nooit de status gecontroleerd. */
+/** Een concrete vraag levert een kort antwoord met broncontrole en eventueel een vervolgsleutel.
+ * Open vragen leveren direct een artikel. Een vervolg gebruikt dezelfde vraag en bronnummers,
+ * zonder nieuwe zoekactie. Een verlopen of ongeldige sleutel geeft alleen het bericht expired.
+ * De kosten gelden per aanroep. */
 interface ArchiveAnswer {
-    fun answer(question: String, literal: Boolean, send: (Update) -> Unit)
+    fun answer(question: String, literal: Boolean, continuation: String?, send: (Update) -> Unit)
 }

@@ -28,6 +28,9 @@ internal object EvidenceRules {
         return year.findAll(expanded).map { it.value }.toSet()
     }
 
+    fun sameYears(summary: String, readings: List<String>) =
+        years(summary) == readings.flatMap { years(it) }.toSet()
+
     fun relevant(topic: Topic, baseline: String?, answer: String, quote: String): Boolean {
         if (topic.history) return baseline != null && same(baseline,answer) && years(quote).containsAll(years(baseline))
         if (!construction.containsMatchIn(topic.question)) return true

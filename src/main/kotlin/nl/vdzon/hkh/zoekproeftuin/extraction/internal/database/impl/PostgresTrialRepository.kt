@@ -110,8 +110,12 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
             fact to entity.takeIf { row.getBoolean(9) && it.typeId.isNotBlank() }
         }
         return records.groupBy({ it.first }, { it.second }).mapNotNull { (claim, participants) ->
-            if (claim.documentId !in current || null in participants) null
-            else claim.copy(participants = participants.filterNotNull())
+            val verified = participants.filterNotNull()
+            if (claim.documentId !in current || verified.isEmpty()) return@mapNotNull null
+            claim.copy(
+                participants = verified,
+                participantsComplete = verified.size == participants.size
+            )
         }
     }
 

@@ -64,3 +64,8 @@ main{max-width:880px;margin:auto}
 #cost div{width:100%;font-size:12px;color:#51625b}
 #sourceList{border:0;padding:0}
 #sourceCount{font-weight:600;cursor:pointer}
+
+#more{margin-top:20px;background:var(--green);color:white;text-align:left;font-weight:600}
+#more:hover{background:#004f49}
+#phases.brief{grid-template-columns:repeat(2,1fr)}
+#phases.brief li:last-child{display:none}

@@ -28,3 +28,6 @@ data class QuestionPlan(
 )
 
 data class Analysis(val plan: QuestionPlan, val cost: java.math.BigDecimal?)
+
+/** Letterlijk aangetroffen bouwdatering, zonder conclusie over begin of oplevering. */
+data class ConstructionDate(val date: String, val proof: Passage)

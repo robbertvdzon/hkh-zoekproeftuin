@@ -13,7 +13,8 @@ internal class Research(
     private val router: RouterStream, private val json: ObjectMapper, private val send: (Update) -> Unit,
     private val topic: Topic = Topics.resolve(question,emptyList(),true),
     private val plan: QuestionPlan = QuestionAnalysis.fallback(topic),
-    analysisCost: java.math.BigDecimal? = java.math.BigDecimal.ZERO
+    analysisCost: java.math.BigDecimal? = java.math.BigDecimal.ZERO,
+    private val expanded: Boolean = false
 ) {
     private val costs = mutableListOf(analysisCost)
 
@@ -49,6 +50,10 @@ internal class Research(
         return Passage(number,field.key,quote)
     }
 
+    private val confirmed = mutableListOf<Fact>()
+
+    fun confirmedFacts(): List<Fact> = confirmed.toList()
+
     fun verify(proposal: String?) {
         if (topic.residents) {
             send(Update("scope", "Het archief toont historische bewoning. Wie er nu woont is hiermee niet vast te stellen."))
@@ -61,8 +66,14 @@ internal class Research(
         var baseline = proposal
         val seen = mutableSetOf<Pair<Int,String>>()
         val quotes = mutableSetOf<String>()
+        val readings = mutableListOf<String>()
+        var summary = ""
         val prompt = instructions("verify") + if (topic.office != null) "\n"+instructions("verify-tenure") else ""
         generate(prompt,proposal.orEmpty(),2500) { row ->
+            if (row.has("kern")) {
+                summary = row.path("kern").asString("").trim()
+                return@generate
+            }
             val evidence = proof(row) ?: return@generate
             val result = row.path("uitkomst").asString("")
             val answer = row.path("antwoord").asString("").trim()
@@ -75,10 +86,16 @@ internal class Research(
             if (baseline == null && result == "bevestigd") baseline = answer
             val verdict = compareYears(baseline.orEmpty(),answer,evidence.quote,result)
             if (!seen.add(evidence.source to verdict)) return@generate
+            if (verdict != "gedeeltelijk") readings.add(answer)
+            if (verdict == "bevestigd" && answer.length <= 500) confirmed.add(Fact(answer, evidence))
             send(Update("check",mapOf("verdict" to verdict,"answer" to answer,"proof" to evidence)))
         }
         if (topic.office != null && baseline == null) return noTerm()
         send(Update("verified", true))
+        if (seen.any { it.second == "afwijkend" } && readings.distinct().size > 1 &&
+            summary.length in 12..500 && EvidenceRules.sameYears(summary, readings)) {
+            send(Update("summary", summary))
+        }
     }
 
     private fun noTerm() = send(Update("scope",
@@ -87,8 +104,8 @@ internal class Research(
     internal fun compareYears(baseline: String, answer: String, quote: String, verdict: String) =
         EvidenceRules.compare(baseline,answer,quote,verdict)
 
-    fun write() {
-        val facts = extract()
+    fun write(previous: List<Fact> = emptyList()) {
+        val facts = extract(previous)
         if (facts.isNotEmpty()) send(Update("writing",facts.size))
         val draft = if (facts.isEmpty()) emptyList() else compose(facts)
         if (draft.isEmpty()) send(Update("empty",true)) else audit(facts,draft)
@@ -103,6 +120,7 @@ internal class Research(
         topic.office != null -> instructions("tenure")
         topic.residents -> instructions("residents")
         plan.concrete -> instructions("focused")
+        expanded -> instructions("expand")
         topic.history -> "Vertel de ontwikkeling door de tijd in duidelijke perioden. Vermijd sprongen terug in de tijd. Zoek keerpunten, jaartallen, betrokkenen en verrassende details."
         extensive -> instructions("background")
         else -> "Beantwoord de precieze vraag eerst. Kies daarna alleen achtergrond die het antwoord verduidelijkt."
@@ -118,10 +136,11 @@ internal class Research(
         return groups.filter { it.isNotEmpty() }
     }
 
-    private fun extract(): List<Fact> {
-        val facts = mutableListOf<Fact>()
+    private fun extract(previous: List<Fact>): List<Fact> {
+        val facts = previous.toMutableList()
+        facts.forEach { send(Update("fact", it)) }
         Executors.newVirtualThreadPerTaskExecutor().use { pool ->
-            val tasks = groups().map { group -> pool.submit { readGroup(group,facts) } }
+            val tasks = groups().map { group -> pool.submit { readGroup(group,facts,previous) } }
             val failures = tasks.count { runCatching { it.get() }.isFailure }
             if (failures > 0) send(Update("partial",failures))
             check(failures < tasks.size)
@@ -129,10 +148,11 @@ internal class Research(
         return facts
     }
 
-    private fun readGroup(group: List<Int>, facts: MutableList<Fact>) {
+    private fun readGroup(group: List<Int>, facts: MutableList<Fact>, previous: List<Fact>) {
         val prompt = instructions("facts").replace("{focus}", guidance)
             .replace("{limit}", factLimit.toString())
-        generate(prompt,emptyList<String>(),if (extensive) 4400 else 3000,group) { row ->
+        val known = previous.filter { it.proof.source - 1 in group }
+        generate(prompt,known,if (extensive) 4400 else 3000,group) { row ->
             val text = row.path("feit").asString("").trim()
             val evidence = proof(row) ?: return@generate
             if (text.isEmpty() || evidence.source-1 !in group) return@generate

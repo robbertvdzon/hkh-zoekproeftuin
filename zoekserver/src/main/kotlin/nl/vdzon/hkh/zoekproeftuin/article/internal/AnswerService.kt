@@ -5,6 +5,8 @@ import nl.vdzon.hkh.zoekproeftuin.article.model.*
 import nl.vdzon.hkh.zoekproeftuin.openrouter.RouterStream
 import nl.vdzon.hkh.zoekproeftuin.search.Search
 import nl.vdzon.hkh.zoekproeftuin.search.model.*
+import nl.vdzon.hkh.zoekproeftuin.article.internal.model.Reading
+import nl.vdzon.hkh.zoekproeftuin.source.TrialSources
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import tools.jackson.databind.ObjectMapper
@@ -13,10 +15,13 @@ import java.util.concurrent.*
 @Service
 internal class AnswerService(private val quick: QuickAnswer, private val search: Search,
                              private val selection: SourceSelection, private val photos: PhotoLinks,
-                             private val router: RouterStream, private val json: ObjectMapper) : ArchiveAnswer {
+                             private val sources: TrialSources, private val router: RouterStream, private val json: ObjectMapper) : ArchiveAnswer {
     private val log = LoggerFactory.getLogger(javaClass)
 
-    override fun answer(question: String, literal: Boolean, send: (Update) -> Unit) {
+    private val recent = RecentReadings()
+
+    override fun answer(question: String, literal: Boolean, continuation: String?, send: (Update) -> Unit) {
+        if (continuation != null) return expand(question, continuation, send)
         val start = System.nanoTime()
         val topic = quick.topic(question,literal)
         send(Update("topic",topic))
@@ -46,6 +51,15 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
             send(Update("sources",refs))
             val research = Research(topic.question, docs, router, json, send, topic, plan, cost)
             if (docs.isEmpty()) return send(Update("cost",research.cost(result.vectorCostUsd)))
+            if (plan.concrete) {
+                guard("verification", send) { research.verify(proposal?.text) }
+                val dates = ConstructionDates.find(topic.question, docs)
+                if (dates.distinctBy { it.date }.size > 1) send(Update("dates", dates))
+                val reading = Reading(question, topic, plan, docs.map { it.id }, research.confirmedFacts())
+                send(Update("cost", research.cost(result.vectorCostUsd)))
+                send(Update("more", recent.remember(reading)))
+                return
+            }
             val checks = pool.submit { guard("verification",send) { research.verify(proposal?.text) } }
             refs.filter { it.collection=="beeldbank" }.take(8).forEach { ref ->
                 pool.submit { runCatching { photos.find(ref) }.getOrNull()?.let { send(Update("photo",it)) } }
@@ -54,6 +68,18 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
             checks.get()
             send(Update("cost",research.cost(result.vectorCostUsd)))
         }
+    }
+
+    private fun expand(question: String, key: String, send: (Update) -> Unit) {
+        val reading = recent.lookup(key, question) ?: return send(Update("expired", true))
+        val current = sources.currentIds().toSet()
+        if (!current.containsAll(reading.ids)) return send(Update("expired", true))
+        val docs = reading.ids.map { sources.find(it) ?: return send(Update("expired", true)) }
+        val plan = reading.plan.copy(concrete = false)
+        val research = Research(question, docs, router, json, send, reading.topic, plan, expanded = true)
+        send(Update("plan", plan))
+        guard("article", send) { research.write(reading.facts) }
+        send(Update("cost", research.cost(java.math.BigDecimal.ZERO)))
     }
 
     private fun publishProposal(graph: Future<Proposal?>, send: (Update) -> Unit): Proposal? {

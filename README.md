@@ -32,7 +32,7 @@ van de reverse proxy uit. De bestaande lijst blijft beschikbaar op `/api/search`
 De eerste kandidaat komt uit een actuele, onderbouwde lezing bij een graphknoop.
 De zoekserver selecteert maximaal 28 volledige openbare documenten binnen 120.000 tekens.
 Het artikel en de broncontrole kunnen dus relevante bronnen missen.
-De broncontrole en de feitenselectie lopen parallel. De schrijver krijgt genummerde feiten met
+Bij concrete vragen volgt na controle een knop voor een artikel. Open vragen starten het artikel direct. De schrijver krijgt genummerde feiten met
 letterlijke citaten. Daarna krijgt een nieuwe modelaanroep de alinea’s en de originele documenten.
 Alleen een volledige reeks controles krijgt de status afgerond. Elke controle blijft een AI-oordeel.
 Bij een vermoedelijke straatnaamfout kan de gebruiker de correctie terugdraaien met
@@ -809,3 +809,22 @@ De identiteit van iedere bronvermelding blijft in de actieve database intact. De
 losse feiten, gecombineerde feiten, bewijsfragmenten en de volledige eerste bron. De lokale
 beoordeling in `prive/p58/vragen.html` bevat echte bronteksten en blijft buiten Git.
 De experimentele selecties zijn niet geactiveerd in de zoekserver.
+
+## Proef 59 · Deelnemers, zoeken en optionele artikelen
+
+[Resultaten en beperkingen](docs/proef59.html). Kies bij een bestaande proefdatabase in de
+[graphviewer](http://localhost:8600/graph25.html) **Graph opnieuw opbouwen**. Dit kan ook
+via `POST /api/trial/graph/rebuild` met `X-HKH: local` op de beheer-API. Bij een onvolledige
+groep krijgt elke betrouwbare deelnemer een vindplaats in graph.fact. Er ontstaat geen
+verbinding tussen de overgebleven deelnemers. De graphzoekactie weegt zeldzame woorden
+per document en toont de bonus in de toelichting.
+
+Stel bijvoorbeeld de fictieve vraag ‘Wanneer is de Lentekerk gebouwd?’ op de
+[zoekpagina](http://localhost:8600/publiek/index.html). Controleer de citaten bij
+verschillende dateringen. Het bericht `dates` bevat aangetroffen passages. Het zijn geen
+onafhankelijke bevestigingen. Voor een uitgebreider artikel stuurt de browser de originele
+`text` en de sleutel uit `more` als `continuation` naar hetzelfde stream-endpoint.
+De server bewaart maximaal 64 selecties in het geheugen, maximaal 15 minuten bruikbaar.
+Bij `expired` is een nieuwe zoekactie nodig. De vervolgaanroep gebruikt geen nieuwe
+vraaganalyse of vraagvector. Het artikel gebruikt de eerder geselecteerde documentversies
+en bevestigde feiten. De browser telt de kosten van beide stappen bij elkaar op.

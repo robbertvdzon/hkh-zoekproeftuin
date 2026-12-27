@@ -5,3 +5,5 @@ Gebruik het oorspronkelijke bronnummer. Geen opsomming van zoekresultaten.
 {"feit":"...","bron":1,"citaat":"..."}
 Een citaat moet het feit zelf dragen. Schrijf geen feiten toe aan een andere zaak of naamgenoot.
 Als de naam alleen in de vraag staat, is dat geen bewijs. Laat zulke feiten weg.
+Als context al vondsten bevat, gebruik de geciteerde passages als vertrekpunt en zoek aanvullende
+achtergrond. Vermijd herhaling. Meld afwijkende lezingen. Alleen de oorspronkelijke velden zijn bewijs.

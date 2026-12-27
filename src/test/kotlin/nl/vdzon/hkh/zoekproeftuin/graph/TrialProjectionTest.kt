@@ -13,6 +13,15 @@ class TrialProjectionTest {
     private val assignment = mapOf(1L to 15L, 2L to 10L)
 
     @Test
+    fun `twee overgebleven deelnemers houden het feit zonder onderlinge verbinding`() {
+        val projection = TrialProjection(listOf(fact.copy(participantsComplete = false)))
+        assertEquals(2, projection.identities().size)
+        val links = projection.connections(assignment)
+        assertTrue(links.isEmpty())
+        assertEquals(setOf(15L, 10L), projection.standalone(assignment, links).map { it.nodeId }.toSet())
+    }
+
+    @Test
     fun `twee naamgenoten houden verschillende knopen en de richting van de relatie`() {
         val projection = TrialProjection(listOf(fact))
         assertEquals(2, projection.identities().size)

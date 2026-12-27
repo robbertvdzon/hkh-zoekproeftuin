@@ -16,6 +16,15 @@ class SubjectSearchTest {
         assertEquals(2.25, results.first().score)
     }
 
+    @Test fun `een zeldzame naam wint en herhaalde vermeldingen veranderen de score niet`() {
+        val rare = other.copy(documentId = 3, nodeId = 30, label = "Duinkapel")
+        val rows = listOf(church, other, rare, rare)
+        val hits = rankGraph(rows, listOf("lentekerk", "duinkapel"))
+        assertEquals(3L, hits.first().documentId)
+        assertEquals(2.0 + kotlin.math.ln(1.5), hits.first().score, 1e-8)
+        assertEquals(hits.first().score, rankGraph(rows.distinct(), listOf("lentekerk", "duinkapel")).first().score)
+    }
+
     @Test fun `plaats geeft slechts een voorstel, ook bij identieke naam`() {
         val people = listOf(church, other).map { it.copy(nodeType = "E358", label = "Noor") }
         val index = SubjectIndex(listOf(church, other))
@@ -35,7 +44,8 @@ class SubjectSearchTest {
         val hits = rankGraph(listOf(street, building, photo), words("Wanneer is de Lentekerk gebouwd?"))
         assertEquals(2L, hits.first().documentId)
         assertEquals(5.0, hits.first().score)
-        assertEquals(3.0, hits[1].score)
+        // Alleen de straat noemt letterlijk "gebouwd". De bouwclaim blijft bovenaan.
+        assertEquals(3.0 + kotlin.math.ln(2.0), hits[1].score, 1e-8)
     }
 
     @Test fun `drie deelnemers blijven bij één gebeurtenis zonder doorloop naar andere claims`() {

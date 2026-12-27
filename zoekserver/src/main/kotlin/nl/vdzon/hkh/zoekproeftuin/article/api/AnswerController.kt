@@ -2,7 +2,7 @@ package nl.vdzon.hkh.zoekproeftuin.article.api
 
 import nl.vdzon.hkh.zoekproeftuin.article.ArchiveAnswer
 import nl.vdzon.hkh.zoekproeftuin.article.model.Update
-import nl.vdzon.hkh.zoekproeftuin.search.api.model.SearchRequest
+import nl.vdzon.hkh.zoekproeftuin.article.api.model.AnswerRequest
 import org.springframework.http.HttpStatus.*
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.web.bind.annotation.*
@@ -16,7 +16,7 @@ internal class AnswerController(private val answers: ArchiveAnswer, private val 
 
     @CrossOrigin(origins=["\${HKH_WEB_ORIGIN:http://localhost:8600}", "http://127.0.0.1:8600"])
     @PostMapping("/api/search/stream",produces=["application/x-ndjson"])
-    fun stream(@RequestBody request: SearchRequest, response: HttpServletResponse,
+    fun stream(@RequestBody request: AnswerRequest, response: HttpServletResponse,
                @RequestParam(defaultValue="false") literal: Boolean) {
         val question = request.text.trim()
         if (question.length !in 1..200 || question.none { it.isLetterOrDigit() }) throw ResponseStatusException(BAD_REQUEST)
@@ -32,7 +32,7 @@ internal class AnswerController(private val answers: ArchiveAnswer, private val 
                 response.flushBuffer()
             }
             send(Update("start",true))
-            answers.answer(question,literal,::send)
+            answers.answer(question,literal,request.continuation,::send)
             send(Update("done",true))
         } finally {
             available.release()

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 59 · Meer bruikbare graphfeiten</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+<style>
+main .chart {box-sizing:border-box;max-width:65rem;width:100%;margin-inline:auto}
+.chart td, .chart th {font-size: .92rem; white-space:nowrap}
+.chart tbody th {font-weight:normal}
+.chart td b {color:var(--teal)}
+.chart td:last-child {font-weight:400;color:inherit}
+.chart tr:nth-child(even) {background:#075e5409}
+
+</style></head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 59 · 27 december 2026 · Afgerond</small>
+<h1>Wat als één deelnemer <em>onzeker is?</em></h1>
+<p class="lead">Op de 10%-set zijn 1.299 extra beweringen terug te vinden. De 3.380 verbindingen bleven gelijk. De zoekserver vindt na twee verbeteringen bij 101 van 160 vragen een verwachte bron in de eerste tien resultaten. Eerder waren dat er 85.</p>
+<p>Mijn verwachting was dat een onzekere deelnemer bruikbare informatie over anderen aan het zicht onttrok. Stel dat bij een opening de naam van de spreker onzeker is. Het gebouw en de vereniging kunnen elk naar de opening verwijzen. Een rechtstreekse verbinding tussen die twee zou een andere betekenis kunnen krijgen.</p>
+</div><div class="chart">
+<h2>Wat de zoekserver nu doet</h2>
+<p>De herbouw op een kopie en daarna op de lokale database leverde 10.949 knopen op, voorheen 9.569. De extra beweringen komen uit 677 documenten en gaven 2.498 extra verwijzingen. Alle verwijzingen van onvolledige groepen zijn gecontroleerd op een geldige deelnemer. Geen enkele onvolledige groep gaf een verbinding. De bestaande verbindingen behielden hun claim, richting en beide knopen.</p>
+<table><thead><tr><th>160 vragen · verwachte bron</th><th>Eerste</th><th>Top vijf</th><th>Top tien</th><th>Top 50</th></tr></thead><tbody>
+<tr><th>Oorspronkelijk</th><td>57</td><td>76</td><td>85</td><td>99</td></tr>
+<tr><th>Ook onvolledige groepen</th><td>60</td><td>83</td><td>90</td><td>108</td></tr>
+<tr><th>Daarnaast zeldzame woorden zwaarder</th><td>72</td><td>88</td><td><b>101</b></td><td>116</td></tr>
+</tbody></table>
+<p>De eerste aanpassing won zeven treffers in de top tien en verloor er twee. Na beide aanpassingen zijn alle oorspronkelijke treffers in de top tien behouden. Op de eerste plaats wonnen 18 vragen en verloren er drie. De mediaan voor rangschikken in het geheugen ging van 93 naar 126 en daarna 63 ms. De laatste versie hergebruikt de woorden van identieke teksten binnen één zoekactie. Database, netwerk en modeltijd zijn hier buiten gelaten.</p>
+<h2>Dezelfde 100 vragen als in proef 58</h2>
+<p>De afzonderlijke proef met vraaganalyse rangschikt feiten. Daar stond de verwachte bron bij 58 en nu bij 64 vragen tussen de eerste tien feiten. Het aantal vragen waarvoor de graph minstens één bruikbaar feit uit de verwachte bron bevatte steeg van 81 naar 86. Onderstaande tabel meet of het gegeven antwoord overeenkomt met de referentie.</p>
+<table><thead><tr><th>Methode</th><th>Volledig in 58</th><th>Volledig nu</th><th>Deels</th><th>Afwijkend</th><th>Leeg</th></tr></thead><tbody>
+<tr><th>Directe functie QuickAnswer.find</th><td>0</td><td>0</td><td>0</td><td>0</td><td>100</td></tr>
+<tr><th>Eén feit</th><td>4</td><td>6</td><td>3</td><td>1</td><td>90</td></tr>
+<tr><th>Feiten uit één bron combineren</th><td>19</td><td>20</td><td>1</td><td>2</td><td>77</td></tr>
+<tr><th>Een bewijsfragment</th><td>12</td><td>15</td><td>2</td><td>3</td><td>80</td></tr>
+<tr><th>Volledige eerste graphbron</th><td>40</td><td>44</td><td>2</td><td>1</td><td>53</td></tr>
+<tr><th>Bij leeg resultaat feiten combineren</th><td>42</td><td>46</td><td>2</td><td>1</td><td>51</td></tr>
+</tbody></table>
+<p>De directe functie is streng en gaf op deze vragen geen voorstel. Daarna kan de publieke zoekpagina nog via de broncontrole antwoorden. De proef met modelantwoorden staat los van die pagina.</p>
+<h2>Hoeveel verder lezen?</h2>
+<p>De volgende proef zocht met BM25 in alle openbare velden van de 2.465 documenten. Alleen bij een leeg resultaat kwam een andere bron aan bod. Volledige documenten zijn steeds afzonderlijk gelezen.</p>
+<table><thead><tr><th>Leesvolgorde</th><th>Volledig</th><th>Deels</th><th>Afwijkend</th><th>Leeg</th></tr></thead><tbody>
+<tr><th>Eerste teksttreffer</th><td>59</td><td>5</td><td>0</td><td>36</td></tr>
+<tr><th>Daarna eerste graphbron</th><td><b>67</b></td><td>6</td><td>0</td><td>27</td></tr>
+<tr><th>Daarna nog één andere tekstbron</th><td>72</td><td>6</td><td>2</td><td>20</td></tr>
+<tr><th>Daarna nog een tweede</th><td>73</td><td>7</td><td>3</td><td>17</td></tr>
+</tbody></table>
+<p>Een afwijking kan een geldig alternatief zijn. Bij inspectie bleken bijvoorbeeld twee verschillende voorwerpen aan dezelfde algemene omschrijving te voldoen. Kies bij zulke vragen meerdere onderbouwde mogelijkheden. De laatste stap leverde nog één volledig antwoord en één extra afwijking op.</p>
+<p>Ook de ranglijsten combineren is kansrijk. Alleen BM25 vond bij 146 van de 160 vragen de verwachte bron in de top tien. Met de nieuwe graph als extra stem werden het er 151. Bij de 100 concrete vragen ging het van 90 naar 94 en bij de overige 60 van 56 naar 57. Dit is een lokale vergelijking zonder vectorzoekactie. De bestaande gecombineerde zoekactie is niet vervangen.</p>
+<details><summary>Meetwijze, beperkingen en verbruik</summary>
+<p>Dezelfde selectie en beoordelingsregels als in <a href="proef58.html">proef 58</a>. Ongewijzigde modelinvoer en eerdere beoordelingen zijn hergebruikt. Een gewijzigd antwoord kreeg opnieuw een beoordeling door GPT-6 Astra. Hetzelfde model maakte de referenties. Eén verwachte bron per concrete vraag sluit andere geldige antwoorden niet uit. Ook een letterlijke passage kan verkeerd zijn uitgelegd. De cijfers zijn geen onafhankelijke nauwkeurigheidsmeting.</p>
+<p>De tekstproef gebruikte BM25 met k1 1,2 en b 0,75. Per document telde de tekstpositie voor 1/(2 + positie), de graphpositie voor een kwart daarvan. De gewichten 0,5 en 1 gaven respectievelijk 149 en 148 treffers in de top tien. De varianten zijn op bekende vragen vergeleken. Toets op nieuwe vragen voor ingebruikname.</p>
+<p>Voor de aanvullende proeven zijn 26 Codex-aanroepen geregistreerd met 575.425 invoertokens en 7.467 uitvoertokens. Er zijn geen betaalde API-aanroepen gedaan.</p></details>
+<h2>Wat ziet de bezoeker?</h2>
+<p>Bij concrete vragen volgt na de broncontrole een knop voor een uitgebreider artikel. Bij open vragen begint het schrijven direct. De <a href="zoeken.html#vraagtype">zoekpagina</a> kan verschillende bouwdateringen al bij het korte antwoord tonen. De browsertest gebruikte gesimuleerde modeluitvoer, met voor de datumcontrole echte openbare bronnen. De presentatie is apart getest van de 100 antwoorden hierboven.</p>
+</div><footer><a href="index.html#proef-59">← Terug naar de proeven</a></footer></main></body></html>

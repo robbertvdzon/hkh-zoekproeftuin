@@ -123,7 +123,17 @@ function showCost({usd,complete}) {
 
 function study(text) {
   const facts=[], paragraphs=[], sources=[], photos=new Set()
-  const reader=progress(facts,openCitation)
+  let reader=progress(facts,openCitation)
+  let brief=false, continuation='', total=0, priced=true, expanding=false
+  const more=el('more')
+  more.hidden=true
+  more.onclick=null
+  const phases=el('phases')
+  function setPhases(short) {
+    phases.classList.toggle('brief',short)
+    phases.children[1].textContent=short?'Bronnen controleren':'Artikel schrijven'
+  }
+  setPhases(false)
   let residents=false, scoped=false, conclusion=''
   const confirmations=new Set(), disagreements=new Set(), partials=new Set()
   let confirmed=0, disputed=0, partial=0, corrected=0, reviewed=0
@@ -252,6 +262,23 @@ function study(text) {
     badge(true)
   }
 
+  function showDates(entries) {
+    const dates=[...new Set(entries.map(entry=>entry.date))].sort()
+    if (dates.length<2) return
+    const count=new Set(entries.map(entry=>entry.proof.source)).size
+    const list=new Intl.ListFormat('nl-NL').format(dates)
+    const evidence=count===1?'1 bron':count+' bronnen'
+    el('answer').textContent='De bouw wordt verschillend gedateerd. De vermeldingen noemen '+list+
+      '. Uit deze vermeldingen alleen blijkt geen exacte opleverdatum.'
+    el('badge').className=''
+    el('badge').textContent='Verschillende dateringen · '+evidence
+    const group=details('Vergelijk '+entries.length+' vermeldingen uit '+evidence)
+    for (const {date,proof} of entries) {
+      group.append(cite('Bron '+proof.source+' · '+date,proof))
+    }
+    el('checks').prepend(group)
+  }
+
   function openCitation(number) {
     const fact=facts[number-1]
     const box=cite(fact.text,fact.proof)
@@ -345,7 +372,13 @@ function study(text) {
     switch(event) {
       case 'topic': topic(data);break
       case 'plan':
-        el('articleKind').textContent=data.concrete?'Gericht artikel':'Uitgebreid artikel'
+        brief=data.concrete
+        setPhases(brief)
+        el('articleKind').textContent='Uitgebreid artikel'
+        if (expanding) {
+          reader.advance(0,'Eerdere bronnen en vondsten gebruiken…')
+          break
+        }
         el('stage').textContent=data.concrete?'Antwoord en bronnen zoeken…':'Bronnen voor het artikel zoeken…'
         reader.advance(0,data.concrete?'Concrete vraag · graph en bronnen doorzoeken':'Open vraag · bronnen verzamelen')
         break
@@ -363,7 +396,20 @@ function study(text) {
         el('answer').textContent=quick||'Geen direct antwoord uit de graph. We lezen de bronnen.'
         badge(true)
         break
-      case 'sources': register(data);reader.advance(0,data.length+' bronnen geselecteerd');break
+      case 'sources':
+        register(data)
+        reader.advance(brief?1:0,data.length+(brief?' bronnen controleren…':' bronnen geselecteerd'))
+        break
+      case 'dates': showDates(data);break
+      case 'summary':
+        el('answer').textContent=data
+        break
+      case 'more':
+        continuation=data
+        break
+      case 'expired':
+        el('notice').textContent='De bronselectie is verlopen of gewijzigd. Stel de vraag opnieuw om de nieuwste bronnen te gebruiken.'
+        break
       case 'check': check(data);break
       case 'verified':
         badge(false)
@@ -394,24 +440,68 @@ function study(text) {
           el('stage').textContent='Artikelcontrole onvolledig'
         })
         break
-      case 'cost': showCost(data);break
+      case 'cost':
+        total+=data.usd
+        priced=priced && data.complete
+        showCost({usd:total,complete:priced})
+        break
       case 'done': complete=true;audit=audit.then(reconcile);break
     }
   }
   async function finishStream(){
     await audit
     if (!complete) throw Error()
+    if (brief) {
+      if (continuation) {
+        more.textContent=moreLabel(text)+' →'
+        more.hidden=false
+        more.onclick=expand
+      }
+      return
+    }
     if (!paragraphs.length) {
       el('noArticle').textContent=el('draft').textContent || el('notice').textContent || el('stage').textContent
       el('noArticle').hidden=false
     }
   }
-  return {receive,stop:reader.stop,finishStream}
+  async function expand() {
+    if (question.disabled || !continuation) return
+    const submit=form.querySelector('button')
+    more.hidden=true
+    question.disabled=submit.disabled=true
+    expanding=true
+    brief=false
+    complete=false
+    reader=progress(facts,openCitation)
+    setPhases(false)
+    reader.advance(0,'Eerdere bronnen en vondsten gebruiken…')
+    const label=moreLabel(text)
+    el('title').textContent=label.startsWith('Meer over ')?label.slice('Meer over '.length):text
+    el('title').textContent=el('title').textContent.replace(/^./, c=>c.toUpperCase())
+    try {
+      await stream(text,{receive,finishStream},false,continuation)
+    } catch (error) {
+      statusText.textContent='Het uitgebreide artikel kon niet worden afgerond.'
+      el('draftLabel').textContent='Concept · controle onderbroken'
+      if (!paragraphs.length && !facts.length) more.hidden=false
+    } finally {
+      reader.stop()
+      question.disabled=submit.disabled=false
+    }
+  }
+  return {receive,stop:()=>reader.stop(),finishStream}
 }
 
-async function stream(text,view,exact) {
+function moreLabel(text) {
+  const match=text.trim().match(/^(?:wanneer|in welk jaar|op welke datum) (?:is|werd) (.+?) (gebouwd|opgericht|geopend)\s*\??$/i)
+  if (!match) return 'Lees het uitgebreide artikel'
+  const action={gebouwd:'de bouw',opgericht:'de oprichting',geopend:'de opening'}
+  return 'Meer over '+action[match[2].toLowerCase()]+' van '+match[1]
+}
+
+async function stream(text,view,exact,continuation) {
   const response=await fetch(searchUrl+'/stream'+(exact?'?literal=true':''),{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({text})})
+    body:JSON.stringify({text,continuation})})
   if (!response.ok) throw Error(String(response.status))
   const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
   let pending=''

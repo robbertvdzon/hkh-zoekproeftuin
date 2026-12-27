@@ -8,3 +8,8 @@ Gebruik de volledige naam van het gevraagde onderwerp in elk antwoord. Toets pre
 Bij bevestiging herhaal je exact de tekst van het voorstel of eerste antwoord als antwoord.
 Als geen bron een antwoord geeft, schrijf alleen {}. Gebruik korte citaten tot 250 tekens.
 {"bron":1,"uitkomst":"bevestigd","antwoord":"...","citaat":"..."}
+
+Alleen bij verschillende lezingen, sluit na de bewijsregels af met één extra JSON-regel.
+Vat in maximaal twee korte zinnen samen wat de geciteerde bronnen gemeen hebben en waarin ze verschillen.
+Noem alle verschillende jaartallen en geen andere. Verzin geen exacte begin- of einddatum.
+{"kern":"..."}

@@ -92,4 +92,44 @@ class QuestionAnalysisTest {
             assertEquals(lead.contains("1911"), events.any { it.event == "conclusion" })
         }
     }
+
+    @Test
+    fun `vervolg hergebruikt de gecontroleerde vondst zonder dubbel feit of nieuwe verificatie`() {
+        val model = router(
+            """{"bron":1,"uitkomst":"bevestigd","antwoord":"De zaal opende in 1911.","citaat":"De zaal opende in 1911."}""",
+            """{"bron":1,"feit":"De zaal opende in 1911.","citaat":"De zaal opende in 1911."}""",
+            """{"alinea":"De zaal opende in 1911.","feiten":[1]}""",
+            """{"nummer":1,"ongewijzigd":true,"reden":"Gedekt."}"""
+        )
+        val question = "Wanneer opende de zaal?"
+        val first = Research(question, listOf(doc), model, json, events::add, plan = QuestionPlan(true))
+        first.verify(null)
+        assertEquals(listOf("check","verified"),events.map { it.event })
+        assertEquals(price, first.cost(java.math.BigDecimal.ZERO).usd)
+        val article = Research(question, listOf(doc), model, json, events::add, plan = QuestionPlan(false), expanded = true)
+        article.write(first.confirmedFacts())
+        assertEquals(1, events.count { it.event == "fact" })
+        assertEquals("reviewed",events.last().event)
+    }
+
+    @Test
+    fun `vervolgsleutel is aan de vraag gebonden en verloopt`() {
+        val recent = RecentReadings()
+        val reading = nl.vdzon.hkh.zoekproeftuin.article.internal.model.Reading(
+            "Zaal", topic("Zaal"), QuestionPlan(true), listOf(1L), emptyList()
+        )
+        val key = recent.remember(reading)
+        assertNull(recent.lookup(key, "Anders"))
+        assertEquals(reading, recent.lookup(key, "Zaal"))
+        val expired = recent.remember(reading.copy(created = System.nanoTime() - 901_000_000_000L))
+        assertNull(recent.lookup(expired, "Zaal"))
+    }
+
+    @Test
+    fun `kern behoudt afwijkende dateringen en introduceert geen nieuw jaar`() {
+        val years = listOf("In 1901", "Tussen 1899 en 1901")
+        assertTrue(EvidenceRules.sameYears("Vanaf 1899 tot 1901", years))
+        assertFalse(EvidenceRules.sameYears("In 1901", years))
+        assertFalse(EvidenceRules.sameYears("In 1899, 1900 of 1901", years))
+    }
 }
