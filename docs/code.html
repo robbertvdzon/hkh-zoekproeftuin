@@ -24,9 +24,10 @@
 <main>
   <div class="heading">
     <small>Kotlin · Spring Modulith</small>
-    <h1>De code <em>in twaalf modules</em></h1>
+    <h1>De code <em>in dertien modules</em></h1>
     <p>Een pijl wijst naar de module waarvan de aanroeper de interface of modeltypen gebruikt.
     Kies een blok voor de methoden, de verantwoordelijkheden en de Kotlin-code.</p>
+    <a href="#werkbank">Werkbank en inspectie ↓</a><br>
     <a href="#processen">Import, extractie, graph en zoeken ↓</a><br>
     <a href="#ontwerp">Drie modelmodules en eigen databasebeheer per module ↓</a>
   </div>
@@ -117,6 +118,26 @@
       </a>
     </svg>
     <figcaption>Toegestane afhankelijkheden in Spring Modulith. Proef 25 gebruikt Codex. De route via archive hoort bij het oude profiel. De zes eigenaren bieden hun tabellen via inspection aan.</figcaption>
+  </figure>
+  <figure id="werkbank">
+    <h2>De lokale werkbank</h2>
+    <p>De kern van de import en de zoekfunctie staat in <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin">src/main/kotlin</a>. Alle schermen, de selectie van proefbestanden, de tabelviewer en de registratie van zoekstappen staan in <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/main/src/workbench">src/workbench</a>. Ze worden samen gebouwd. Geen enkele kernmodule roept workbench aan.</p>
+    <svg viewBox="0 0 1040 230" role="group" aria-label="De vijf afhankelijkheden van de werkbank">
+      <a href="#werkbank"><rect x="420" y="12" width="200" height="70" rx="9"/><text x="445" y="54" class="module">workbench</text></a>
+      <path class="pijl" d="M520 82V114H110V144" marker-end="url(#punt)"/>
+      <a href="#source"><rect x="20" y="144" width="180" height="70" rx="9"/><text x="34" y="187" class="module">source</text></a>
+      <path class="pijl" d="M520 82V114H315V144" marker-end="url(#punt)"/>
+      <a href="#graph"><rect x="225" y="144" width="180" height="70" rx="9"/><text x="239" y="187" class="module">graph</text></a>
+      <path class="pijl" d="M520 82V114H520V144" marker-end="url(#punt)"/>
+      <a href="#search"><rect x="430" y="144" width="180" height="70" rx="9"/><text x="444" y="187" class="module">search</text></a>
+      <path class="pijl" d="M520 82V114H725V144" marker-end="url(#punt)"/>
+      <a href="#codex"><rect x="635" y="144" width="180" height="70" rx="9"/><text x="649" y="187" class="module">codex</text></a>
+      <path class="pijl" d="M520 82V114H930V144" marker-end="url(#punt)"/>
+      <a href="#inspection"><rect x="840" y="144" width="180" height="70" rx="9"/><text x="854" y="187" class="module">inspection</text></a>
+    </svg>
+    <figcaption>POST /api/trial/trace voert drie zoekroutes achter elkaar uit. SearchSteps levert de zoekwoorden, graphscore, versiefilter en rangschikking. De werkbank toont per stap invoer, uitvoer en duur. QueryObserver ontvangt de uitgevoerde SQL, de parameters en de door de repository gelezen rijen. De registratie stopt bij het einde van de aanvraag.</figcaption>
+    <p>Optioneel leest Luna via Codex de drie hoogst gerangschikte documenten. Dit is een concept zonder de tweede controle uit <a href="proef46.html">proef 46</a>. De werkbank gebruikt geen vectorroute. De zoekaanroepen blijven in het geopende tabblad. Voor de blijvende geschiedenis van documentlezingen gebruikt de werkbank extraction.run.</p>
+    <p>Voor één bron kopieert de werkbank de actuele exportregel en eventuele OCR naar de proefselectie. De importknop roept achtereenvolgens de bestaande REST-routes van source, extraction en graph aan. De lezer kiest Codex of één betaalde OpenAI-aanroep. De weergave van de zestien tabellen volgt de verwijzingen van het document, ook naar gedeelde typen en knopen.</p>
   </figure>
   <div id="processen">
     <small>Architectuur · gegevensstromen</small>
@@ -223,8 +244,8 @@
 <h4>Publieke interface · <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt">DatabaseCatalog.kt ↗</a></h4>
 <dl><dt><code>listTables() → List&lt;DatabaseTable&gt;</code></dt>
 <dd>Geef per gewone tabel één regel terug, gesorteerd op schema en tabelnaam. Flyway telt mee. Systeemtabellen en views vallen buiten de lijst. Een databasefout wordt doorgegeven aan de aanroeper.</dd></dl>
-<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/database/impl/PostgresDatabaseCatalog.kt">PostgresDatabaseCatalog.kt ↗</a> leest voor <code>GET /api/inspection/tables</code> uitsluitend de structuur. De graphviews vind je daarom in de migratie en niet in deze lijst.</p>
-<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt">QueryTraceFilter.kt ↗</a> geeft iedere HTTP-aanvraag een eigen <code>X-Query-Id</code>. Zoek dat nummer in het lokale log om ook voor andere modules de stappen, status en duur terug te vinden.</p>
+<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/workbench/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/database/impl/PostgresDatabaseCatalog.kt">PostgresDatabaseCatalog.kt ↗</a> leest voor <code>GET /api/inspection/tables</code> uitsluitend de structuur. De graphviews vind je daarom in de migratie en niet in deze lijst.</p>
+<p><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/src/workbench/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt">QueryTraceFilter.kt ↗</a> geeft iedere HTTP-aanvraag een eigen <code>X-Query-Id</code>. Zoek dat nummer in het lokale log om ook voor andere modules de stappen, status en duur terug te vinden.</p>
 </div></section>
 <section id="ontwerp">
   <div><small>Implementatie</small><h2>Modelroutes</h2><a href="#home">↑ Huidige modules</a></div>
