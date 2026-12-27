@@ -121,8 +121,13 @@ class QuestionAnalysisTest {
         val key = recent.remember(reading)
         assertNull(recent.lookup(key, "Anders"))
         assertEquals(reading, recent.lookup(key, "Zaal"))
-        val expired = recent.remember(reading.copy(created = System.nanoTime() - 901_000_000_000L))
+        val hour = java.util.concurrent.TimeUnit.HOURS.toNanos(1)
+        val earlier = reading.copy(created = System.nanoTime() - 23 * hour)
+        val earlierKey = recent.remember(earlier)
+        val expired = recent.remember(reading.copy(created = System.nanoTime() - 24 * hour))
         assertNull(recent.lookup(expired, "Zaal"))
+        assertEquals(earlier, recent.lookup(earlierKey, "Zaal"))
+        assertEquals(reading, recent.lookup(key, "Zaal"))
     }
 
     @Test

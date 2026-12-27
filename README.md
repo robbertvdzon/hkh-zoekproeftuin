@@ -824,7 +824,7 @@ Stel bijvoorbeeld de fictieve vraag ‘Wanneer is de Lentekerk gebouwd?’ op de
 verschillende dateringen. Het bericht `dates` bevat aangetroffen passages. Het zijn geen
 onafhankelijke bevestigingen. Voor een uitgebreider artikel stuurt de browser de originele
 `text` en de sleutel uit `more` als `continuation` naar hetzelfde stream-endpoint.
-De server bewaart maximaal 64 selecties in het geheugen, maximaal 15 minuten bruikbaar.
+De server bewaart maximaal 64 selecties in het geheugen, maximaal 24 uur bruikbaar.
 Bij `expired` is een nieuwe zoekactie nodig. De vervolgaanroep gebruikt geen nieuwe
 vraaganalyse of vraagvector. Het artikel gebruikt de eerder geselecteerde documentversies
 en bevestigde feiten. De browser telt de kosten van beide stappen bij elkaar op.

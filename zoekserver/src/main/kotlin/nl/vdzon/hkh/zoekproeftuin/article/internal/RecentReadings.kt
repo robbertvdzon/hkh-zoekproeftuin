@@ -25,6 +25,6 @@ internal class RecentReadings {
 
     private fun expire() {
         val now = System.nanoTime()
-        saved.values.removeIf { now - it.created >= TimeUnit.MINUTES.toNanos(15) }
+        saved.values.removeIf { now - it.created >= TimeUnit.HOURS.toNanos(24) }
     }
 }
