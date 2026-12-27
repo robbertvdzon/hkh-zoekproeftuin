@@ -96,18 +96,15 @@ zowel de REST-status als de groei van het aantal verwerkte artikelen.
 
 ## Bundelproef
 
-De volgende stap betreft alleen Beeldbank en Bibliotheek. Bidprentjes en
-Transcripties blijven staan. Objecten is al klaar. De 95%-grens geldt voor
-alle stappen samen. Gebruik alleen de bestaande Codex-login. Geen nieuwe
-bronnen verwerken voordat de twee eerste collecties klaar en gecontroleerd zijn.
+**Besluit 27 december, 22.40 uur.** De eerste bundelproef bij foto's verloor
+te veel beweringen. De taken pilot, guided en follow en de extra proefserver
+zijn uitgeschakeld. Laat alleen de afzonderlijke verwerking van Archief
+doorlopen, met maximaal 14 lezers en de reserve van 5%. Daarna stoppen.
+Beeldbank en Bibliotheek wachten op overleg. Geen automatische hervatting.
+Objecten en Artikelen zijn klaar. Bidprentjes en Transcripties blijven staan.
 
-De lokale taken op de Mac zijn te controleren met `launchctl list | grep hkh.full`.
-Naast `watch` leest `pilot` met zeven lezers een vaste steekproef van 100 foto's
-en 40 bibliotheekrecords. De referenties blijven intact. `guided` wacht tot die
-eerste proef stopt en probeert bij onvoldoende dekking een uitgebreidere
-instructie op dezelfde selectie. Na de proef gaat het aantal lezers terug naar 14.
-De aanvullende proefserver op 8876 is alleen voor de extra instructie tijdens deze
-overgang. De nieuwste build kan beide instructies op 8875 uitvoeren.
+De onderstaande beschrijving is alleen bedoeld om de proef te begrijpen.
+Start geen bundelverwerking zonder nieuw besluit.
 
 - Bekijk `prive/full/pilot.log` en `prive/full/bundles/<collectie>/scores.json`.
   Het bestand bevat per variant de metingen. De tijd per document omvat de
@@ -125,7 +122,7 @@ overgang. De nieuwste build kan beide instructies op 8875 uitvoeren.
   technische indicatoren, geen inhoudelijke factcheck. De relatieve kosten
   wegen uitvoer vijfmaal zo zwaar als invoer en rekenen zonder cachekorting.
 - `follow` controleert de eindstatus van de eerste selectie en wacht op de
-  proeven. Zie `prive/full/bundle.log` en `prive/full/bundle.err`. De opdracht
+  proeven als deze taak weer wordt ingesteld. Zie `prive/full/bundle.log` en `prive/full/bundle.err`. De opdracht
   `python3 tools/bundle_trial.py --run` controleert ook zelf de actuele aantallen,
   het slot, de pauzemarkering en het abonnement. Bij geen geschikte variant
   blijft de betreffende collectie staan. Resultaten worden per document
