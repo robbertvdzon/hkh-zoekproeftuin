@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 61 · Wat weet de graph?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+<style>
+main .chart {box-sizing:border-box;max-width:65rem;width:100%;margin-inline:auto}
+.chart td, .chart th {font-size: .92rem; white-space:nowrap}
+.chart tbody th {font-weight:normal}
+.chart td b {color:var(--teal)}
+.chart td:last-child {font-weight:400;color:inherit}
+.chart tr:nth-child(even) {background:#075e5409}
+
+</style></head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 61 · 27 december 2026 · Afgerond</small>
+<h1>Wat weet de <em>graph?</em></h1>
+<p class="lead">Bij 108 van de 161 gerichte vragen kwam het hele voorlopige antwoord uit graphfeiten. Bij 53 hielpen de oorspronkelijke catalogusvelden. Van de 100 eerdere, vrijere vragen kregen er slechts drie een direct voorstel.</p>
+<p>Een voorbeeld met fictieve namen. Op de vraag “Wanneer overleed de partner van Noor Vos?” zoekt de server eerst de relatie met een partner. Vanaf de gevonden persoon volgt hij de verwijzing naar het overlijden. Een datum bij Noor zelf zou de verkeerde vraag beantwoorden.</p>
+<p><a href="#identiteit">Identiteiten</a> · <a href="#dekking">Ontbrekende feiten</a> · <a href="#paden">Gerichte vragen</a> · <a href="#grenzen">Beperkingen</a></p>
+</div><div class="chart">
+<h2 id="identiteit">1. Verwijzen de bronnen naar dezelfde persoon of plek?</h2>
+<p>In de lokale proef met 2.465 documenten zijn er 10.949 bevestigde knopen. Geen enkele bevestigde knoop verbindt op dit moment twee documenten. Er zijn 4.526 actieve voorstellen voor koppelingen in 1.750 documenten. Bij het zoeken kan één naam dus naar veel afzonderlijke knopen leiden.</p>
+<table><thead><tr><th>Aanwijzing</th><th>Groepen</th><th>Omvang</th></tr></thead><tbody>
+<tr><th>Zelfde naam en type</th><td>1.055</td><td>5.596 knopen</td></tr>
+<tr><th>Daarvan personen</th><td>519</td><td>1.786 knopen</td></tr>
+<tr><th>Zelfde twee partnernamen</th><td>13</td><td>39 bronvermeldingen</td></tr>
+<tr><th>Zelfde gebouw- of straatnaam, type en plaats</th><td>15</td><td>54 bronvermeldingen</td></tr>
+</tbody></table>
+<p>Voor namen zijn hoofdletters en spaties aan de uiteinden genegeerd. De laatste twee metingen tellen documenten per groep en kunnen de eerste groepen overlappen. Die aanwijzingen verdienen voorrang bij handmatige controle. Een familienaam, een herhaalde fototitel of een plaats alleen bewijst geen identiteit. Ook twee vermeldingen kunnen op dezelfde oorspronkelijke bron teruggaan. Er is niets samengevoegd.</p>
+<h2 id="dekking">2. Waar vallen gegevens weg?</h2>
+<p>De referenties komen rechtstreeks uit de bronvelden. Per document is geteld of de waarde terugkomt in een passend type bewering en of die bewering daarna beschikbaar is als verbinding of los graphfeit.</p>
+<table><thead><tr><th>Controle</th><th>Bronveld</th><th>In claims</th><th>In graph</th></tr></thead><tbody>
+<tr><th>Geboortedatum</th><td>95</td><td>95</td><td>66</td></tr>
+<tr><th>Overlijdensdatum</th><td>134</td><td>134</td><td>105</td></tr>
+<tr><th>Naam partner</th><td>89</td><td>82</td><td>82</td></tr>
+<tr><th>Auteur</th><td>186</td><td>143</td><td>141</td></tr>
+<tr><th>Uitgever</th><td>389</td><td>123</td><td>115</td></tr>
+<tr><th>Fotograaf</th><td>421</td><td>385</td><td>365</td></tr>
+<tr><th>Maker</th><td>52</td><td>44</td><td>37</td></tr>
+<tr><th>Transactiedatum in transcripties</th><td>453</td><td>222</td><td>188</td></tr>
+</tbody></table>
+<p>Bij geboorte en overlijden verdwijnt een deel van de informatie doordat onderbouwing van de hele bewering onvolledig is. De datum zelf kan wel in het bidprentje staan. De server kan nu bij één passende openbare bron het originele veld gebruiken. De controle op graphfeiten blijft intact.</p>
+<details><summary>Wat zegt een ontbrekende treffer?</summary>
+<p>De meting omvat zeven collecties en controleert geselecteerde velden. Bij namen zijn onder meer onbekende waarden, vraagtekens en lijsten met puntkomma’s uitgesloten. Leestekens en hoofdletters zijn genegeerd, een omgekeerde naamvolgorde bij een komma is toegestaan. Datums mogen ook met een Nederlandse maandnaam zijn geschreven. Voor transcripties telt een overeenkomende datum in een claim, ongeacht het type. Zo kan een andere gebeurtenis op dezelfde dag meetellen.</p>
+<p>Een ontbrekende match kan aan schrijfwijze, typering, selectie of bewijs liggen. Zo is ‘gepubliceerd in’ een andere relatie dan ‘uitgegeven door’. Deze telling kan de volledigheid van verhalen in vrije tekst en OCR niet bepalen.</p></details>
+<h2 id="paden">3. Kunnen we rechtstreeks langs relaties zoeken?</h2>
+<p>De verwachting was dat het herkennen van het gevraagde feit beter werkt dan alle woorden uit de vraag in één zin zoeken. Voor de eerste ronde zijn 121 vragen gemaakt uit afzonderlijke documenten met een herkenbare naam of titel. De referentie komt uit de catalogus, onafhankelijk van de graph. Daarna zijn twee groepen van twintig nieuwe vragen toegevoegd.</p>
+<table><thead><tr><th>Vragen met referentie</th><th>Aantal</th><th>Voorheen</th><th>Graph</th><th>Met veldhulp</th></tr></thead><tbody>
+<tr><th>Geboorte en overlijden</th><td>32</td><td>13</td><td>24</td><td>8</td></tr>
+<tr><th>Wie was de partner?</th><td>16</td><td>0</td><td>14</td><td>2</td></tr>
+<tr><th>Overlijden via partner</th><td>16</td><td>0</td><td>13</td><td>3</td></tr>
+<tr><th>Auteur en uitgever</th><td>32</td><td>0</td><td>18</td><td>14</td></tr>
+<tr><th>Fotograaf en maker</th><td>25</td><td>0</td><td>11</td><td>14</td></tr>
+<tr><th>Laatste rustplaats via partner</th><td>20</td><td>0</td><td>15</td><td>5</td></tr>
+<tr><th>Overlijdensplaats én rustplaats</th><td>20</td><td>0</td><td>13</td><td>7</td></tr>
+<tr><th>Totaal</th><td>161</td><td>13</td><td><b>108</b></td><td>53</td></tr>
+</tbody></table>
+<p>De laatste twee kolommen tellen afzonderlijke voorlopige voorstellen bij het verwachte document. Bij veldhulp komt minimaal één deel uit de catalogus. De server vermeldt die herkomst. Bij 16 verzonnen namen en 20 fototitels met verschillende fotografen gaf de nieuwe route geen enkel voorstel.</p>
+<h3>Drie rondes op dezelfde eerste 121 vragen</h3>
+<p>De bestaande functie gaf 13 voorstellen. Met een gerichte zoekopdracht op type en knoop werden het er 75. Door eerst te zoeken naar één actueel document met precies die titel of naam, werden 80 antwoorden uit de graph mogelijk. De eerste versie met veldhulp vond daarnaast 40 voorstellen. De laatste titel eindigde op een aanhalingsteken binnen de aangehaalde titel. Na herstel van die leesfout waren het er 41.</p>
+<p>Bij de eerste 121 vragen bevatten 115 voorstellen de verwachte waarde na eenvoudige tekstnormalisatie. De overige zes zijn nagekeken. Drie datums waren uitgeschreven, twee auteursnamen stonden in een andere volgorde en bij een maker ontbrak een toelichting bij de naam. Een match zegt niets over de historische juistheid van het bronveld zelf.</p>
+<h2 id="grenzen">Wat blijft moeilijk?</h2>
+<p>De 161 vragen zijn doelgericht en volgen vaste patronen. De test bevoordeelt de catalogus, omdat die ook de referentie levert. De 100 vragen van <a href="proef59.html">proef 59</a> geven een ander beeld. Eerder waren er nul directe voorstellen. Nu zijn er drie, alle drie bij het verwachte document. Veel andere vragen beschrijven een onbekend onderwerp met verschillende aanwijzingen. Daarvoor blijft de bredere zoekroute nodig.</p>
+<p>Over alle 197 gerichte vragen en controles daalde de lokale mediaan van de snelle functie van circa 198 naar 30 ms. Dit sluit het bepalen van het onderwerp, modelanalyse, broncontrole en artikel uit. De proef gebruikte geen nieuwe modelaanroepen, 0 modeltokens en US$ 0 extra.</p>
+<p><strong>Besluit.</strong> Behoud de gerichte route als voorlopig antwoord. Controleer eerst de sterkste identiteitsvoorstellen en toets daarna met onafhankelijk geformuleerde vragen waarvoor twee verschillende documenten nodig zijn. De graph kan nu binnen een bron twee stappen volgen. Koppelingen tussen bronnen vragen nog bewijs.</p>
+</div><footer><a href="index.html#proef-61">← Terug naar de proeven</a></footer></main></body></html>

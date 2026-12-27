@@ -7,4 +7,9 @@ internal interface PublicDocumentRepository {
     fun current(collection: String): List<Long>
     fun find(id: Long): TrialDocument?
     fun search(query: String, offset: Int = 0): List<TrialDocument>
+
+    /** Zoek op exacte titel of op volledige naam in een bidprentje, zonder onderscheid
+     * tussen hoofdletters en kleine letters. Bij partnernaam zoeken via de echtgenoot.
+     * Maximaal twee actuele openbare documenten op ID. Twee betekent dubbelzinnig. */
+    fun subjects(name: String, person: Boolean, viaPartner: Boolean): List<TrialDocument>
 }

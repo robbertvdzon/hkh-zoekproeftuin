@@ -13,6 +13,8 @@ internal class LocalTrialSources(private val documents: PublicDocumentRepository
     ).flatMap(::current)
 
     override fun current(collection: String) = documents.current(collection)
+    override fun subjects(name: String, person: Boolean, viaPartner: Boolean) =
+        documents.subjects(name, person, viaPartner)
     override fun find(id: Long) = documents.find(id)
     override fun search(query: String, offset: Int) = documents.search(query, offset)
 }

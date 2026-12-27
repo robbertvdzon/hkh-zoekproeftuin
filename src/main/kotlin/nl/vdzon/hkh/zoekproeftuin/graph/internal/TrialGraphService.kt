@@ -45,7 +45,8 @@ internal class TrialGraphService(
         }
         val links = connections.flatMap { row ->
             listOf(row.fromNode, row.toNode).map { node ->
-                GraphEvidence(row.documentId, node, byId.getValue(node), row.claimId, row.description, types[node], row.typeId)
+                GraphEvidence(row.documentId, node, byId.getValue(node), row.claimId, row.description, types[node], row.typeId,
+                    fromNode = row.fromNode, toNode = row.toNode)
             }
         }
         return (nodes + links + standalone).sortedWith(compareBy({ it.documentId }, { it.claimId }, { it.nodeId }))

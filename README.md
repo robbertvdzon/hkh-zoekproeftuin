@@ -835,3 +835,13 @@ De zoekserver en actief beheer gebruiken BM25 op actuele openbare velden. De eer
 bouwt een register in het geheugen. Bij een andere lijst van document-ID’s of rijversies
 wordt dit vervangen. Bekijk in de zoekstappen de gevonden woorden en de bijdrage per route.
 [Vergelijking en beperkingen op 160 vragen](docs/proef60.html).
+
+### Proef 61 · gerichte graphvragen
+
+Kies in de lokale bronviewer een openbaar bidprentje met een partner en een overlijdensdatum.
+Stel in de publieke zoekpagina de vraag “Wanneer overleed de partner van Noor Vos?” met
+de volledige naam van de partner uit dat document. De gewone zoekpagina gebruikt OpenRouter
+voor de vervolgcontrole. Voor een offline test van de paden en foutgevallen volstaat
+`mvn -pl zoekserver -Dtest=GraphPathTest test`. Bekijk in beheer de relaties R012 en
+G164 en controleer of dezelfde persoon de twee stappen verbindt. Bij twee exacte
+bronnen geeft de gerichte functie geen voorstel. [Metingen en grenzen](docs/proef61.html).

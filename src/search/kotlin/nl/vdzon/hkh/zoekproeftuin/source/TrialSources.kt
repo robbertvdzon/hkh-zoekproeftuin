@@ -19,4 +19,9 @@ interface TrialSources {
      * Lege zoektekst kiest de eerste 100. Geen treffers geeft een lege lijst.
      */
     fun search(query: String, offset: Int): List<TrialDocument>
+
+    /** Zoek op exacte titel of op volledige naam in een bidprentje, zonder onderscheid
+     * tussen hoofdletters en kleine letters. Bij partnernaam zoeken via de echtgenoot.
+     * Maximaal twee actuele openbare documenten op ID. Twee betekent dubbelzinnig. */
+    fun subjects(name: String, person: Boolean, viaPartner: Boolean): List<TrialDocument>
 }

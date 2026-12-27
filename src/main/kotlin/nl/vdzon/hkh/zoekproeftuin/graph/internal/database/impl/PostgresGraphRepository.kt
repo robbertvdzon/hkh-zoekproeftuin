@@ -14,6 +14,7 @@ internal class PostgresGraphRepository(
     private val db: JdbcTemplate,
     private val observer: nl.vdzon.hkh.zoekproeftuin.inspection.QueryObserver? = null
 ) : GraphRepository {
+    override fun evidenceFor(documentId: Long) = GraphRows(db, observer).evidence(documentId)
     override fun evidence() = GraphRows(db, observer).evidence()
 
     override fun lock() {

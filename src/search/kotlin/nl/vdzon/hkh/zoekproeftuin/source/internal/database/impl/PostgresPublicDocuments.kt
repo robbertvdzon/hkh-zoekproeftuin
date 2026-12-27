@@ -20,6 +20,21 @@ internal class PostgresPublicDocuments(
             .also { observer?.rows(sql, listOf(collection), it) }
     }
 
+    override fun subjects(name: String, person: Boolean, viaPartner: Boolean): List<TrialDocument> {
+        val key = when {
+            viaPartner -> "concat_ws(' ', d.spouse_first_names, d.spouse_surname)"
+            person -> "concat_ws(' ', d.first_names, d.surname)"
+            else -> "d.title"
+        }
+        val collection = if (person || viaPartner) "and r.collection='bidprent'" else ""
+        val sql = """
+            SELECT d.id, $columns, r.collection, r.number $fromPublic
+            WHERE $latest $collection AND lower(trim($key)) = lower(?)
+            ORDER BY d.id LIMIT 2
+        """
+        return db.query(sql, reader, name).also { observer?.rows(sql, listOf(name), it.map { doc -> doc.id }) }
+    }
+
     override fun find(id: Long): TrialDocument? {
         val sql = "SELECT d.id, $columns, r.collection, r.number $fromPublic WHERE d.id=?"
         return db.query(sql, reader, id).also { observer?.rows(sql, listOf(id), it) }.singleOrNull()

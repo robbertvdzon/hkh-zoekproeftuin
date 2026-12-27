@@ -38,14 +38,18 @@ internal class QuestionAnalysis(private val router: RouterStream, private val js
         private val simpleDate = Regex("""(?i)^(wanneer|in welk jaar|op welke datum)\b[^?!.]{1,90}\b(gebouwd|opgericht|geopend|geboren|overleden|getrouwd)\s*\??$""")
         private val combined = Regex("""(?i)\b(en|of|waarom|hoe|ook)\b""")
 
-        /** Eén expliciete datumvraag mag haar graphantwoord al tonen tijdens de modelanalyse. */
+        /** Eén expliciete feitvraag mag haar graphantwoord al tonen tijdens de modelanalyse. */
         fun directDate(topic: Topic) = !topic.residents && topic.office == null &&
-            simpleDate.matches(topic.question) && !combined.containsMatchIn(topic.question) &&
+            (simpleDate.matches(topic.question) || GraphQuestions.parse(topic.question) != null) &&
+            !combined.containsMatchIn(topic.question) &&
             !overview.containsMatchIn(topic.question)
 
         fun fallback(topic: Topic): QuestionPlan {
+            val graphQuestion = GraphQuestions.parse(topic.question)
+            val single = !combined.containsMatchIn(topic.question) &&
+                (specific.containsMatchIn(topic.question) || graphQuestion != null)
             val concrete = !topic.residents && !overview.containsMatchIn(topic.question) &&
-                (topic.office != null || (specific.containsMatchIn(topic.question) && !combined.containsMatchIn(topic.question)))
+                (topic.office != null || single || graphQuestion?.includeBurial == true)
             return QuestionPlan(concrete)
         }
     }
