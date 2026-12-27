@@ -1,0 +1,7 @@
+Beantwoord uitsluitend het laatste bericht over het bestaande artikel. Schrijf geen artikel en wijzig niets.
+Gebruik het gesprek en de artikeltekst alleen om de vraag te begrijpen. Ook eerdere antwoorden zijn geen bewijs.
+Controleer iedere deelvraag tegen de genummerde originele bronvelden. Noem conflicten en verschillende dateringen afzonderlijk.
+Geef per controleerbare uitspraak één JSON-regel met een zelfstandig leesbaar Nederlands antwoord en één letterlijk, aaneengesloten citaat uit één bronveld van 10 tot 500 tekens.
+{"antwoord":"Volgens de beschrijving opende de zaal in mei.","bron":1,"citaat":"De zaal opende in mei."}
+Geef hoogstens zes korte uitspraken. Vermijd algemeenheden en conclusies die het bewijs overstijgen.
+Bij onvoldoende bewijs voor de hele vraag geef alleen {"onvoldoende":true}.

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Zoeken · Historische Kring Heemskerk</title>
-<link rel="stylesheet" href="archief.css?v=72">
+<link rel="stylesheet" href="archief.css?v=73">
 </head>
 <body>
 <header><strong><i>HKH</i> Historische Kring Heemskerk</strong><small>Zoekproeftuin</small></header>
@@ -14,6 +14,7 @@
 <div id="examples"><button>Wanneer is de Laurentiuskerk gebouwd?</button><button>Wat is de geschiedenis van ADO ’20?</button></div>
 <p class="hint">De proef doorzoekt een deel van het archief. AI leest de geselecteerde bronnen via OpenRouter. Controleer de citaten bij het antwoord.</p>
 <p role="status"></p>
+<div id="reconnect" role="status" hidden></div>
 <div id="work" hidden>
 <div id="correction"></div>
 <section id="progress" aria-label="Voortgang van het onderzoek" hidden>
@@ -51,10 +52,18 @@
 
 <div id="editControls">
 <label for="instruction">Wat wil je veranderen?</label>
-<textarea id="instruction" rows="2" maxlength="600" placeholder="Bijvoorbeeld ‘Vertel meer over de bouw van de kerk’"></textarea>
-<div class="row"><button id="editSubmit">Artikel aanpassen</button><button id="extraPhoto">Meer foto’s tussen de alinea’s</button></div>
-<p class="hint">Bij tekstwijzigingen zoekt de app aanvullende bronnen en gebruikt hij ook de eerdere bronnen via OpenRouter. De versie blijft maximaal 24 uur beschikbaar. De knop voor meer foto’s werkt lokaal. Een specifieke fotowens gebruikt AI.</p>
+<textarea id="instruction" rows="2" maxlength="600" placeholder="Bijvoorbeeld ‘Breid de bouwgeschiedenis uit en voeg twee foto’s van de toren toe’"></textarea>
+<div class="row"><button id="editSubmit">Artikel aanpassen</button></div>
+<p class="hint">Bij tekstwijzigingen zoekt de app aanvullende bronnen en gebruikt hij ook de eerdere bronnen via OpenRouter. De versie blijft maximaal 24 uur beschikbaar. Vraag hier ook om foto’s, eventueel samen met een tekstwijziging.</p>
 </div>
+</section>
+<section id="chat" hidden>
+<small>Gesprek over dit artikel</small>
+<div id="messages" role="log" aria-live="polite"></div>
+<label for="chatInput">Wat wil je controleren?</label>
+<textarea id="chatInput" rows="2" maxlength="600" placeholder="Klopt het dat de toren pas later is gebouwd?"></textarea>
+<div class="row"><button id="chatSubmit">Vraag stellen</button><span id="chatStatus" role="status"></span></div>
+<p class="hint">Je gesprek verandert het artikel niet. Bij elk antwoord kun je het citaat en de bron bekijken.</p>
 </section>
 <div id="cost" hidden></div>
 <section id="next" hidden><small>Verder zoeken</small><div id="questions"></div></section>
@@ -67,5 +76,5 @@
 <ol></ol><button type="button">Wijzigingslog wissen</button>
 </details>
 </main>
-<script src="config.js"></script><script src="fotos.js?v=72"></script><script src="wijzigingen.js?v=72"></script><script src="artikel.js?v=72"></script><script src="zoeken.js?v=72"></script>
+<script src="config.js"></script><script src="fotos.js?v=73"></script><script src="wijzigingen.js?v=73"></script><script src="sessie.js?v=73"></script><script src="artikel.js?v=73"></script><script src="zoeken.js?v=73"></script>
 </body></html>

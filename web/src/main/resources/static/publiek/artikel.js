@@ -10,6 +10,10 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   let record
   let current, busy=false
+  const chat=el('chat'), chatInput=el('chatInput'), messages=el('messages'), chatStatus=el('chatStatus')
+  chat.hidden=true
+  messages.replaceChildren()
+  chatInput.value=chatStatus.textContent=''
   panel.hidden=bar.hidden=undo.hidden=restore.hidden=true
   status.textContent=input.value=''
 
@@ -25,6 +29,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
 
   function lock(value) {
     busy=value
+    chatInput.disabled=el('chatSubmit').disabled=value
     el('stage').hidden=value
     undo.hidden=restore.hidden=value || !history.length
     question.disabled=form.querySelector('button').disabled=value
@@ -119,25 +124,11 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
     message('Artikel aangepast · '+changes.length+(changes.length===1?' wijziging':' wijzigingen'))
   }
 
-  function illustrate(wish) {
-    const fewer=/geen|minder|verwijder|zonder|weghalen|haal .*weg/i.test(wish)
-    const amount=Number(wish.match(/\b([1-8])\b/)?.[1] || (/\been foto\b/i.test(wish)?1:3))
-    const count=fewer?(/geen|zonder|alle/i.test(wish)?0:Math.max(0,current.images.length-amount))
-                     :current.images.length+amount
-    const images=fewer?current.images.slice(0,count)
-      :photoPlan(current.edition,photos,count,current.images)
-    if(images.length===current.images.length)
-      return message(fewer?'Er staan geen foto’s in de tekst.':'Geen extra foto’s beschikbaar in deze bronselectie of geen vrije alinea meer.')
-    return apply({...current,images,requested:images.length})
-  }
-
   async function submit(adjustment, pending=null) {
     const resume=el('resumeAudit')
     resume.hidden=true
     if(!current || busy) return
     if(!adjustment) return input.focus()
-    // Alleen ondubbelzinnige fotoknoppen en korte opdrachten blijven volledig lokaal.
-    const picture=onlyPhotos(adjustment)
     const list=/\b(lijst(je)?|opsomming|opsommen|op een rij)\b/i.test(adjustment)
     record=pending?.record || {time:Date.now(),question:text,request:adjustment,changes:[],review:[],issues:[]}
     el('editRequest').textContent='Je verzoek · '+adjustment
@@ -148,13 +139,10 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
     const tick=()=>{clock.textContent=Math.floor((performance.now()-start)/1000)+' s'}
     tick()
     const timer=setInterval(tick,1000)
-    message(picture?'Foto’s uit de beeldbank selecteren…':'Stap 1 van 3 · Artikel en bronnen opnieuw lezen…')
+    message('Stap 1 van 3 · Artikel en bronnen opnieuw lezen…')
     scroll(el('article'))
     try {
-      if(picture) {
-        await delay(reduced?100:750)
-        await illustrate(adjustment)
-      } else await editText(adjustment,list,pending)
+      await editText(adjustment,list,pending)
     } catch {
       display(current)
       message('Wijzigen is niet gelukt. Je artikel is bewaard. Probeer het opnieuw.')
@@ -167,7 +155,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
       scrollToArticle()
       if(record.issues.length && bar.dataset.state==='done')
         message(status.textContent+' · '+record.issues.length+' overgeslagen, zie wijzigingslog')
-      logEdit({...record,result:status.textContent})
+      if(!replaying) logEdit({...record,result:status.textContent})
     }
   }
 
@@ -182,7 +170,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
     await stream(text,{receive({event,data}) {
       if(event==='imagePlan') {
         imagePlan=data
-        message('Beeldbank doorzoeken · '+(data.image==='*'?'passende foto’s':data.image))
+        message((data.remove?'Foto’s verwijderen · ':'Beeldbank doorzoeken · ')+(data.image==='*'?'passende foto’s':data.image))
       }
       if(event==='illustration') illustrations.push(data)
       if(event==='searching') message('Stap 1 van 3 · Extra bronnen zoeken naast de '+data+' eerdere bronnen…')
@@ -238,7 +226,13 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
     const target=edition || current.edition
     const rows=target.paragraphs
     const keep=current.images.map(item=>({...item,index:Math.min(item.index,rows.length-1)}))
-    const images=plan.image==='*'?photoPlan(target,photos,keep.length+plan.amount,keep):keep.slice()
+    let removed=0
+    const images=plan.remove ? keep.filter(item=>{
+      const caption=(item.figure||photos.get(item.source))?.textContent || ''
+      if(removed>=plan.amount || (plan.image!=='*' && !caption.toLowerCase().includes(plan.image.toLowerCase()))) return true
+      removed++
+      return false
+    }) : plan.image==='*'?photoPlan(target,photos,keep.length+plan.amount,keep):keep.slice()
     for (const {url,reference} of illustrations) {
       if(images.length-keep.length>=plan.amount) break
       if(images.some(item=>item.url===url)) continue
@@ -261,15 +255,15 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
         changes:edition?changes:current.changes,stage:edition?'Aangepast · AI-controle afgerond':current.stage})
     }
     const description=plan.image==='*'?'':' voor ‘'+plan.image+'’'
-    const result=added?added+(added===1?' extra foto':' extra foto’s')+description:'Geen passende extra foto beschikbaar'+description
+    const result=plan.remove?(removed?removed+(removed===1?' foto verwijderd':' foto’s verwijderd'):'Geen passende foto om te verwijderen'):added?added+(added===1?' extra foto':' extra foto’s')+description:'Geen passende extra foto beschikbaar'+description
     message((plan.text?(edition?'Tekst aangepast. ':'Geen onderbouwde tekstwijziging. '):'')+result+'.')
   }
 
-  el('editSubmit').onclick=()=>submit(input.value.trim())
-  el('extraPhoto').onclick=()=>submit('Meer foto’s')
+  el('editSubmit').onclick=event=>submit(typeof event==='string'?event:input.value.trim())
   restore.onclick=undo.onclick=()=>{
     if(!busy && history.length) {
       el('resumeAudit').hidden=true
+      rememberUndo()
       display(history.pop())
       undo.hidden=restore.hidden=!history.length
       bar.dataset.state='done'
@@ -279,8 +273,47 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
   }
   function start(edition) {
     current={edition,references:sources.slice(),images:[],changes:[...el('changes').childNodes],stage:el('stage').textContent}
-    panel.hidden=false
+    panel.hidden=chat.hidden=false
     refreshPhotos()
   }
-  return {start,refreshPhotos}
+  async function discuss(message) {
+    if(!current || busy || !message) return
+    lock(true)
+    const row=node('div','')
+    row.append(node('strong',message))
+    messages.append(row)
+    chatInput.value=''
+    chatStatus.textContent='Bronnen zoeken…'
+    let replies, key, refs=current.references, expired=false
+    try {
+      await stream(text,{receive({event,data}){
+        if(event==='additional') chatStatus.textContent=data>0?data+' extra bronnen lezen…':'Artikel en bronnen vergelijken…'
+        if(event==='audit') chatStatus.textContent='Citaten controleren…'
+        if(event==='references') refs=data
+        if(event==='conversation') key=data
+        if(event==='reply') replies=data
+        if(event==='cost') charge(data)
+        if(event==='expired') expired=true
+      },finishStream(){}},false,current.chatKey||current.edition.key,undefined,message)
+      if(expired) return row.append(node('p','Deze versie is verlopen. Zoek het artikel opnieuw.'))
+      if(!key || !replies) throw Error()
+      current.chatKey=key
+      if(!replies.length) row.append(node('p','Ik kan dit met de gevonden bronnen niet onderbouwen.'))
+      for(const {text:answer,proof} of replies) {
+        const source=refs[proof.source-1]
+        const citation=details('Bekijk het citaat · '+source.collection+' '+source.record)
+        citation.append(node('blockquote',proof.quote),sourceLink(source,source.title||'Open bron'))
+        row.append(node('p',answer),citation)
+      }
+    } catch {
+      row.append(node('p','De controle is onderbroken. Probeer je vraag opnieuw.'))
+      chatInput.value=message
+    } finally {
+      chatStatus.textContent=''
+      lock(false)
+      row.scrollIntoView({block:'nearest'})
+    }
+  }
+  el('chatSubmit').onclick=event=>discuss(typeof event==='string'?event:chatInput.value.trim())
+  return {start,refreshPhotos,submit,discuss}
 }

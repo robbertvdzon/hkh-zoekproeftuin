@@ -824,7 +824,7 @@ Stel bijvoorbeeld de fictieve vraag ‘Wanneer is de Lentekerk gebouwd?’ op de
 verschillende dateringen. Het bericht `dates` bevat aangetroffen passages. Het zijn geen
 onafhankelijke bevestigingen. Voor een uitgebreider artikel stuurt de browser de originele
 `text` en de sleutel uit `more` als `continuation` naar hetzelfde stream-endpoint.
-De server bewaart maximaal 64 selecties in het geheugen, maximaal 24 uur bruikbaar.
+De server bewaart selecties op schijf. De sleutel is maximaal 24 uur bruikbaar.
 Bij `expired` is een nieuwe zoekactie nodig. De vervolgaanroep gebruikt geen nieuwe
 vraaganalyse of vraagvector. Het artikel gebruikt de eerder geselecteerde documentversies
 en bevestigde feiten. De browser telt de kosten van beide stappen bij elkaar op.
@@ -849,8 +849,8 @@ bronnen geeft de gerichte functie geen voorstel. [Metingen en grenzen](docs/proe
 ### Een artikel aanpassen
 
 Kies onder een gecontroleerd artikel **Artikel aanpassen**. De browser bewaart de eerdere
-versies zolang deze vraag openstaat. Foto’s invoegen gebruikt de beschikbare beeldbankfoto’s.
-Tekstwijzigingen sturen de oorspronkelijke vraag, de tijdelijke versiesleutel en de wijzigingswens
+versies zolang deze vraag openstaat. Dezelfde invoer werkt voor tekst en beeld.
+Wijzigingen sturen de oorspronkelijke vraag, de tijdelijke versiesleutel en de wijzigingswens
 naar dezelfde streamingroute. De server herleest dezelfde openbare documentversies, controleert
 nieuwe citaten en laat het concept nakijken. Een verlopen versie start geen nieuwe zoekactie.
 Test de redactie offline met `mvn -pl zoekserver -Dtest=ArticleTest test`.
@@ -904,12 +904,37 @@ Elke groep krijgt de bronvelden en feiten met de oorspronkelijke nummers. Als ee
 afbreekt, vraagt de server één keer alleen de ontbrekende oordelen van die groep op.
 Blijft een oordeel uit, dan levert de stream een `resume`-sleutel. Stuur dezelfde vraag met
 deze `continuation` zonder `adjustment` naar `POST /api/search/stream`. De webpagina doet dit
-via **Controle hervatten**. De sleutel verwijst naar de tijdelijke versie in geheugen en
-vervalt uiterlijk na 24 uur. Een herstart, verlopen bronversie of verdringing kan eerder
-een nieuwe zoekactie nodig maken. De controle gebruikt opnieuw modeltokens per groep.
+via **Controle hervatten**. De sleutel verwijst naar de tijdelijke versie op schijf en
+vervalt uiterlijk na 24 uur. Een verlopen bronversie kan eerder een nieuwe zoekactie nodig maken. De controle gebruikt opnieuw modeltokens per groep.
 Test dit zonder provider via `mvn -pl zoekserver -am test -Dtest=ArticleTest -Dsurefire.failIfNoSpecifiedTests=false`.
 
 [Proef 63](docs/proef63.html) vergelijkt een geïsoleerde simulatie met de bestaande graph.
 De beoordelingen van het model zijn geen redactionele beslissingen.
 
 [Proef 64](docs/proef64.html) vergelijkt twee schrijfrondes op 30 vragen. De broncontrole krijgt de omliggende tekst en relevante openbare velden mee. Een gemengd redactieverzoek kan tekst uitbreiden en gericht extra foto’s uit de beeldbank selecteren.
+
+### Een gesprek voeren en onderbroken werk hervatten
+
+Onder het artikel staat **Gesprek over dit artikel**. Vraag bijvoorbeeld “Klopt het dat de zaal in mei opende?”.
+De server leest de huidige versie, maximaal twaalf eerdere beurten en de oorspronkelijke bronnen.
+Hij zoekt maximaal zes aanvullende documenten. Per uitspraak moet het citaat in een bronveld voorkomen
+en moet een tweede modelaanroep de uitspraak goedkeuren. Dit blijft een AI-beoordeling.
+De chat houdt een eigen vervolgsleutel bij. Na een tekstwijziging begint de context bij de nieuwe versie.
+
+Gebruik voor elke actie een nieuwe willekeurige UUID in het veld `job` van `POST /api/search/stream`.
+Dezelfde invoer met dezelfde UUID volgt de bestaande actie opnieuw vanaf het begin.
+Stuur bij een artikelversie de sleutel in `continuation` en kies één van `adjustment` of `chat`.
+De browser bewaart de lopende reeks opdrachten in sessionStorage en onderdrukt eerder getoonde berichten.
+Bij gewijzigde berichtvolgorde herlaadt hij de pagina en speelt de reeks opnieuw af.
+
+De zoekserver schrijft tijdelijke bestanden onder `HKH_SESSION_DIR` (standaard `~/.hkh/search-sessions`).
+Gebruik een eigen blijvende map buiten de webroot, alleen leesbaar voor het account van die ene zoekserver.
+De map bevat vragen, zoekresultaten, modelantwoorden en artikelen. De sleutels verlopen na 24 uur.
+Opruimen gebeurt bij opstarten en elk uur. De archiefdatabase blijft alleen-lezen.
+Bij opstarten hervat de server onafgeronde aanvragen met maximaal twee werkers.
+Een afgebroken modelaanroep kan opnieuw kosten veroorzaken. De prijsweergave kan zulke kosten missen.
+Gebruik geen gedeelde map voor meerdere serverprocessen.
+
+Controleer zonder betaalde modelaanroepen met `mvn clean verify` en `node --test web/src/test/*.cjs`.
+`SessionTest` heropent een opgeslagen aanvraag en controleert het hergebruik van modelantwoorden.
+De browsertest voor de stream simuleert een afgebroken antwoord en controleert de UUID en berichtvolgorde.

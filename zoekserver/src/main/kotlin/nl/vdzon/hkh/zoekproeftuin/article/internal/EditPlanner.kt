@@ -11,7 +11,6 @@ import java.math.BigDecimal
 internal class EditPlanner(private val router: RouterStream, private val json: ObjectMapper,
                            private val sources: TrialSources, private val photos: PhotoLinks) {
     fun analyse(request: String, send: (Update) -> Unit): EditPlan {
-        if (!Regex("""(?i)\b(foto|afbeelding|illustratie|beeld|plaatje|prent)""").containsMatchIn(request)) return EditPlan(request)
         val lines = mutableListOf<String>()
         val prompt = requireNotNull(javaClass.getResource("/article/edit-plan.txt")).readText()
         var cost: BigDecimal? = null
@@ -29,6 +28,8 @@ internal class EditPlanner(private val router: RouterStream, private val json: O
     internal fun parse(request: String, line: String): EditPlan {
         val row = json.readTree(line)
         val text = row.path("tekst").asString("").trim()
+        val action = row.path("actie").asString("toevoegen")
+        val remove = action == "verwijderen"
         val image = row.path("beeld").asString("").trim()
         require(image == "*" || image.isEmpty() || (image.length in 3..80 && request.contains(image, true)))
         require(text.isEmpty() || request.contains(text, true))
@@ -36,13 +37,14 @@ internal class EditPlanner(private val router: RouterStream, private val json: O
         val keyword = row.path("zoekterm").asString("").trim().takeIf {
             it.length in 4..70 && text.contains(it, true)
         }.orEmpty()
-        return EditPlan(text, image, row.path("aantal").asInt(2).coerceIn(1,5), keyword)
+        val amount = row.path("aantal").asInt(2).coerceIn(1,if (remove) 24 else 5)
+        return EditPlan(if (text.isEmpty()) "" else request, image, amount, keyword, remove)
     }
 
     fun illustrate(plan: EditPlan, subject: String?, send: (Update) -> Unit) {
         if (plan.image.isEmpty()) return
         send(Update("imagePlan", plan))
-        if (plan.image == "*" || subject.isNullOrBlank()) return
+        if (plan.remove || plan.image == "*" || subject.isNullOrBlank()) return
         val candidates = sources.search(plan.image, 0).filter { doc ->
             doc.collection == "beeldbank" && doc.fields.values.any { Topics.mentions(it, subject) } &&
                 imageCaption(doc.title, doc.fields["description"], plan.image) != null

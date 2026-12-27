@@ -42,7 +42,3 @@ function photoPlan(edition, photos, requested=null, keep=[]) {
   }
   return selected
 }
-
-function onlyPhotos(adjustment) {
-  return /^(?:kun je |kan je |graag )?(?:er |doe |plaats |voeg |haal |verwijder |wat |een |alle |meer |minder |geen |zonder |\d+ )*(?:foto[’']?s?|afbeeldingen|illustraties)(?: tussen de alinea’s| tussen| erbij| toevoegen| weghalen| weg| plaatsen| doen| zetten)*[.!? ]*$/i.test(adjustment)
-}

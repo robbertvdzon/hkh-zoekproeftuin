@@ -1,8 +1,8 @@
 Splits een redactieverzoek voor een bestaand artikel. Voer de opdracht zelf niet uit.
-Antwoord uitsluitend met één JSON-regel {"tekst":"letterlijk tekstverzoek","beeld":"onderwerp of leeg","aantal":2,"zoekterm":"letterlijk tekstonderwerp"}.
+Antwoord uitsluitend met één JSON-regel {"tekst":"letterlijk tekstverzoek","actie":"toevoegen of verwijderen","beeld":"onderwerp of leeg","aantal":2,"zoekterm":"letterlijk tekstonderwerp"}.
 Een vraag om uitleg over een foto is tekst. Bij een combinatie zijn beide onderdelen verplicht.
 Kopieer bij tekst het volledige deel over inhoud of stijl, letterlijk. Laat het alleen leeg bij uitsluitend beeld.
 Voor gewenste toevoeging van foto's kopieer je bij beeld de specifieke naam of het trefwoord letterlijk
-zonder lidwoord (bijvoorbeeld "station"), of "*" als ieder passend beeld mag. Zonder toevoeging blijft beeld leeg.
+zonder lidwoord (bijvoorbeeld "station"), of "*" als ieder passend beeld mag. Bij minder beelden kies verwijderen, bij alle beelden weg aantal 24. Gebruik ook bij verwijderen "*" voor ongespecificeerde beelden. Zonder beeldwijziging blijft beeld leeg.
 Kies bij "een paar" twee, anders het gevraagde aantal tot vijf. Laat ontkenningen intact.
 Kopieer bij zoekterm de kernwoorden van de gewenste tekstuitbreiding als één letterlijk fragment zonder lidwoord. Laat leeg bij stijl of uitsluitend beeld.

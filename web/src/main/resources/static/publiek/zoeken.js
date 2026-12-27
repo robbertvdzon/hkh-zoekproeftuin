@@ -549,23 +549,6 @@ function moreLabel(text) {
   return 'Meer over '+action[match[2].toLowerCase()]+' van '+match[1]
 }
 
-async function stream(text,view,exact,continuation,adjustment) {
-  const response=await fetch(searchUrl+'/stream'+(exact?'?literal=true':''),{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({text,continuation,adjustment})})
-  if (!response.ok) throw Error(String(response.status))
-  const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
-  let pending=''
-  while(true) {
-    const {done,value}=await reader.read()
-    if (done) break
-    const lines=(pending+value).split('\n')
-    pending=lines.pop()
-    for (const line of lines) if (line.trim()) view.receive(JSON.parse(line))
-  }
-  if (pending.trim()) view.receive(JSON.parse(pending))
-  await view.finishStream()
-}
-
 form.onsubmit=async event=>{
   event.preventDefault()
   const text=question.value.trim()
@@ -593,3 +576,5 @@ form.onsubmit=async event=>{
     for(const action of el('correction').children) action.disabled=false
   }
 }
+
+restoreSession()

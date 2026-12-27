@@ -1,6 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.article.internal
 
-import nl.vdzon.hkh.zoekproeftuin.article.ArchiveAnswer
+import nl.vdzon.hkh.zoekproeftuin.article.internal.database.SessionRepository
 import nl.vdzon.hkh.zoekproeftuin.article.model.*
 import nl.vdzon.hkh.zoekproeftuin.openrouter.RouterStream
 import nl.vdzon.hkh.zoekproeftuin.search.Search
@@ -12,15 +12,61 @@ import org.springframework.stereotype.Service
 import tools.jackson.databind.ObjectMapper
 import java.util.concurrent.*
 
+internal fun interface AnswerProcessor {
+    fun process(request: Request, send: (Update) -> Unit)
+}
+
 @Service
 internal class AnswerService(private val quick: QuickAnswer, private val search: Search,
                              private val selection: SourceSelection, private val photos: PhotoLinks,
-                             private val sources: TrialSources, private val router: RouterStream, private val json: ObjectMapper) : ArchiveAnswer {
+                             private val sources: TrialSources, private val router: RouterStream, private val json: ObjectMapper, private val store: SessionRepository) : AnswerProcessor {
+    override fun process(request: Request, send: (Update) -> Unit) {
+        val cached = CheckpointRouter(router,store,request.id)
+        val run = AnswerRun(quick,search,selection,photos,sources,cached,json,store,request.id)
+        if (request.chat != null) {
+            run.chat(request.question,requireNotNull(request.continuation),request.chat,send)
+        } else run.answer(request.question,request.literal,request.continuation,request.adjustment,send)
+    }
+}
+
+private class AnswerRun(private val quick: QuickAnswer, private val search: Search,
+                             private val selection: SourceSelection, private val photos: PhotoLinks,
+                             private val sources: TrialSources, private val router: RouterStream, private val json: ObjectMapper, private val store: SessionRepository,
+                        private val job: java.util.UUID) {
     private val log = LoggerFactory.getLogger(javaClass)
 
-    private val recent = RecentReadings()
+    private val recent = RecentReadings(store)
 
-    override fun answer(question: String, literal: Boolean, continuation: String?, adjustment: String?, send: (Update) -> Unit) {
+    private fun <T:Any> step(name: String, type: Class<T>, work: () -> T): T =
+        store.read(job,name,type) ?: work().also { store.save(job,name,it) }
+
+    private fun find(query: String) = step("search",SearchResult::class.java) { search.search(SearchQuery(query)) }
+
+    fun chat(question: String, key: String, message: String, send: (Update) -> Unit) {
+        val reading = recent.lookup(key,question)
+        if (reading == null || reading.pending != null || reading.paragraphs.isEmpty() ||
+            !sources.currentIds().containsAll(reading.ids)) return send(Update("expired",true))
+        val docs = reading.ids.map { sources.find(it) ?: return send(Update("expired",true)) }
+        val subject = reading.topic.name ?: reading.plan.subject
+        send(Update("searching",docs.size))
+        val result = runCatching { find(EditSources.query(subject ?: question,message)) }.getOrNull()
+        val extras = result?.rankings?.firstOrNull { it.method == "combined" }?.hits.orEmpty()
+            .asSequence().map { it.documentId }.filterNot { it in reading.ids }.distinct().mapNotNull(sources::find)
+        val expanded = EditSources.append(docs,extras,subject)
+        send(Update("additional",if (result == null) -1 else expanded.size - docs.size))
+        val research = Research(question,expanded,router,json,send,reading.topic,reading.plan)
+        guard("chat",send) {
+            val turn = research.discuss(reading,message)
+            val next = reading.copy(ids = expanded.map { it.id }, created = System.currentTimeMillis(),
+                conversation = (reading.conversation + turn).takeLast(12))
+            send(Update("references",expanded.mapIndexed { i,d -> Reference(i+1,d.collection,d.number,d.title) }))
+            send(Update("reply",turn.replies))
+            send(Update("conversation",recent.remember(next)))
+        }
+        send(Update("cost",research.cost(result?.vectorCostUsd)))
+    }
+
+    fun answer(question: String, literal: Boolean, continuation: String?, adjustment: String?, send: (Update) -> Unit) {
         if (adjustment != null) return adjust(question, requireNotNull(continuation), adjustment, send)
         if (continuation != null) return expand(question, continuation, send)
         val start = System.nanoTime()
@@ -28,8 +74,9 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
         send(Update("topic",topic))
         if (topic.alternatives.size > 1) return
         Executors.newVirtualThreadPerTaskExecutor().use { pool ->
-            val analysis = pool.submit<Analysis> { QuestionAnalysis(router, json).analyse(topic) }
-            val found = pool.submit<SearchResult> { search.search(SearchQuery(topic.question)) }
+            val savedPlan = store.read(job,"classification",Analysis::class.java)
+            val analysis = pool.submit<Analysis> { savedPlan ?: QuestionAnalysis(router, json).analyse(topic) }
+            val found = pool.submit<SearchResult> { find(topic.question) }
             val named = pool.submit(Callable { selection.named(topic) })
             val graph = pool.submit<Proposal?> {
                 if (topic.residents || topic.office != null) null else quick.find(topic.question)
@@ -37,7 +84,7 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
 
             val early = QuestionAnalysis.directDate(topic)
             val immediate = if (early) publishProposal(graph, send) else null
-            val (plan, cost) = classify(analysis, topic)
+            val (plan, cost) = step("classification",Analysis::class.java) { classify(analysis, topic) }
             send(Update("plan", plan))
             val proposal = if (plan.concrete && !early) publishProposal(graph, send) else immediate
             log.info("stap=vraaganalyse concreet={} duurMs={} voorstel={}", plan.concrete,
@@ -63,7 +110,7 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
             }
             val checks = pool.submit { guard("verification",send) { research.verify(proposal?.text) } }
             loadPhotos(pool, refs, send)
-            guard("article",send) { research.write() }
+            guard("article",send) { research.write(checkpoint = store, job = job) }
             checks.get()
             send(Update("cost",research.cost(result.vectorCostUsd)))
             saveArticle(Reading(question, topic, plan, docs.map { it.id }, emptyList()), research, send)
@@ -91,7 +138,7 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
         send(Update("plan", plan))
         Executors.newVirtualThreadPerTaskExecutor().use { pool ->
             loadPhotos(pool, docs.mapIndexed { i, d -> Reference(i+1, d.collection, d.number, d.title) }, send)
-            guard("article", send) { research.write(reading.facts) }
+            guard("article", send) { research.write(reading.facts,store,job) }
         }
         saveArticle(reading.copy(plan = plan), research, send)
         send(Update("cost", research.cost(java.math.BigDecimal.ZERO)))
@@ -105,12 +152,12 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
 
     private fun saveArticle(reading: Reading, research: Research, send: (Update) -> Unit) {
         research.pending?.let {
-            val key = recent.remember(reading.copy(pending = it, created = System.nanoTime()))
+            val key = recent.remember(reading.copy(pending = it, created = System.currentTimeMillis()))
             return send(Update("resume", key))
         }
         if (research.checkedArticle.isEmpty()) return
         val version = reading.copy(facts = research.articleFacts, paragraphs = research.checkedArticle,
-            created = System.nanoTime())
+            created = System.currentTimeMillis())
         send(Update("edition", Edition(recent.remember(version), version.paragraphs, version.facts)))
     }
 
@@ -126,7 +173,7 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
         planner.illustrate(edit, reading.topic.name ?: reading.plan.subject, send)
         if (edit.text.isBlank()) return
         val query = EditSources.query(focus, edit.text)
-        val result = runCatching { search.search(SearchQuery(query)) }.getOrNull()
+        val result = runCatching { find(query) }.getOrNull()
         val extras = result?.rankings?.firstOrNull { it.method == "combined" }?.hits.orEmpty()
             .asSequence().map { it.documentId }.filterNot { it in reading.ids }.distinct()
             .mapNotNull(sources::find)

@@ -4,7 +4,8 @@ import nl.vdzon.hkh.zoekproeftuin.article.model.*
 import nl.vdzon.hkh.zoekproeftuin.openrouter.RouterStream
 import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
 import java.util.concurrent.Executors
-import nl.vdzon.hkh.zoekproeftuin.article.internal.model.PendingAudit
+import nl.vdzon.hkh.zoekproeftuin.article.internal.model.*
+import nl.vdzon.hkh.zoekproeftuin.article.internal.database.SessionRepository
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
 
@@ -174,8 +175,39 @@ internal class Research(
         return null
     }
 
-    fun write(previous: List<Fact> = emptyList()) {
-        val facts = extract(previous)
+    /** Alleen zinnen met een letterlijk citaat en een positief tweede oordeel komen in de chat. */
+    fun discuss(reading: Reading, message: String): Turn {
+        val candidates = mutableListOf<Fact>()
+        val context = mapOf("bericht" to message, "gesprek" to reading.conversation,
+            "artikel" to reading.paragraphs, "feiten" to reading.facts)
+        generate(instructions("chat"),context,3600,edit=true) { row ->
+            val proof = proof(row) ?: originalSpacing(row) ?: return@generate
+            val text = row.path("antwoord").asString("").trim()
+            if (text.length in 1..700 && candidates.size < 6) candidates.add(Fact(text,proof))
+        }
+        if (candidates.isEmpty()) return Turn(message,emptyList())
+        send(Update("audit", candidates.size))
+        val approved = mutableSetOf<Int>()
+        val numbered = candidates.mapIndexed { i,f -> mapOf("nummer" to i+1,"antwoord" to f) }
+        generate(instructions("chat-review"),mapOf("bericht" to message,"antwoorden" to numbered),
+            1800,indices=emptyList(),edit=true) { row ->
+            if (row.path("gedekt").isBoolean && row.path("gedekt").asBoolean())
+                approved.add(row.path("nummer").asInt(0))
+        }
+        return Turn(message,candidates.filterIndexed { i,_ -> i+1 in approved })
+    }
+
+    fun write(previous: List<Fact> = emptyList(), checkpoint: SessionRepository? = null, job: java.util.UUID? = null) {
+        val saved = if (job != null) checkpoint?.read(job,"findings",Findings::class.java) else null
+        val facts = if (saved != null && saved.documents == documents.map { it.id }) {
+            saved.facts.forEach { send(Update("fact",it)) }
+            synchronized(costs) { costs.addAll(saved.costs) }
+            saved.facts
+        } else {
+            val result = extract(previous)
+            if (job != null) checkpoint?.save(job,"findings",Findings(result,synchronized(costs) { costs.drop(1) },documents.map { it.id }))
+            result
+        }
         if (facts.isNotEmpty()) send(Update("writing",facts.size))
         val draft = if (facts.isEmpty()) emptyList() else compose(facts)
         if (draft.isEmpty()) send(Update("empty",true)) else audit(facts,draft)

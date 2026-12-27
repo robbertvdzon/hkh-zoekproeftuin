@@ -1,15 +1,11 @@
 package nl.vdzon.hkh.zoekproeftuin.article
 
-import nl.vdzon.hkh.zoekproeftuin.article.model.Update
+import nl.vdzon.hkh.zoekproeftuin.article.model.*
 
-/** Een concrete vraag levert een kort antwoord met broncontrole en eventueel een vervolgsleutel.
- * Open vragen leveren direct een artikel. Een vervolg gebruikt dezelfde vraag en bronnummers,
- * zonder nieuwe zoekactie. Een verlopen of ongeldige sleutel geeft alleen het bericht expired.
- * Een wijziging vereist de sleutel van een nagekeken artikel en geeft een afzonderlijk voorstel.
- * Een redactiezoekactie behoudt de oorspronkelijke nummers en voegt uitsluitend nieuwe bronnen achteraan toe.
- * Na een onderbroken controle geeft resume een tijdelijke sleutel. Geef die als continuation
- * zonder adjustment mee om alleen de ontbrekende alinea’s met dezelfde bronversies te controleren.
- * De kosten gelden per aanroep. */
+/** Start een bewaarde aanvraag of volg dezelfde sleutel opnieuw vanaf het begin.
+ * Geeft false als beide plaatsen bezet zijn. Dezelfde sleutel met andere invoer is ongeldig.
+ * Een onderbroken verbinding stopt de verwerking niet. De reeks loopt van start tot done.
+ * Vervolg, chat en wijziging gebruiken de sleutel van de eerdere lezing. */
 interface ArchiveAnswer {
-    fun answer(question: String, literal: Boolean, continuation: String?, adjustment: String?, send: (Update) -> Unit)
+    fun follow(request: Request, send: (Update) -> Unit): Boolean
 }

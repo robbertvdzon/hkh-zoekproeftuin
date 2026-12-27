@@ -113,18 +113,20 @@ class QuestionAnalysisTest {
     }
 
     @Test
-    fun `vervolgsleutel is aan de vraag gebonden en verloopt`() {
-        val recent = RecentReadings()
+    fun `vervolgsleutel is aan de vraag gebonden en verloopt`(@org.junit.jupiter.api.io.TempDir dir: java.nio.file.Path) {
+        val json = tools.jackson.databind.json.JsonMapper.builder().findAndAddModules().build()
+        val recent = RecentReadings(nl.vdzon.hkh.zoekproeftuin.article.internal.database.impl.FileSessions(
+            json,dir.toString()))
         val reading = nl.vdzon.hkh.zoekproeftuin.article.internal.model.Reading(
             "Zaal", topic("Zaal"), QuestionPlan(true), listOf(1L), emptyList()
         )
         val key = recent.remember(reading)
         assertNull(recent.lookup(key, "Anders"))
         assertEquals(reading, recent.lookup(key, "Zaal"))
-        val hour = java.util.concurrent.TimeUnit.HOURS.toNanos(1)
-        val earlier = reading.copy(created = System.nanoTime() - 23 * hour)
+        val hour = java.util.concurrent.TimeUnit.HOURS.toMillis(1)
+        val earlier = reading.copy(created = System.currentTimeMillis() - 23 * hour)
         val earlierKey = recent.remember(earlier)
-        val expired = recent.remember(reading.copy(created = System.nanoTime() - 24 * hour))
+        val expired = recent.remember(reading.copy(created = System.currentTimeMillis() - 24 * hour))
         assertNull(recent.lookup(expired, "Zaal"))
         assertEquals(earlier, recent.lookup(earlierKey, "Zaal"))
         assertEquals(reading, recent.lookup(key, "Zaal"))
