@@ -356,6 +356,33 @@ internal class Research(
         send(Update("reviewed", questions))
     }
 
+    /** Vergelijk het daadwerkelijk gecontroleerde resultaat met de invoer, per deelwens. */
+    fun reportEdit(request: String, before: List<Paragraph>) {
+        val after = checkedArticle.ifEmpty { before }
+        val added = after.map { it.text } - before.map { it.text }.toSet()
+        val removed = before.map { it.text } - after.map { it.text }.toSet()
+        val input = mapOf("verzoek" to request,"voor" to removed,"na" to added)
+        val results = linkedMapOf<String,Map<String,String>>()
+        try {
+            generate(instructions("edit-result"),input,1800,indices=emptyList()) { row ->
+                val label = row.path("onderdeel").asString("").trim()
+                if (label.length !in 2..150 || !request.contains(label,true)) return@generate
+                val quote = row.path("fragment").asString("").trim()
+                val found = supportsEdit(label,quote,added,before)
+                val status = when {
+                    !found -> "Niet aangetoond"
+                    row.path("deels").asBoolean(false) -> "Deels gelukt"
+                    else -> "Gelukt"
+                }
+                results[label] = mapOf("label" to label,"status" to status,
+                    "detail" to if (found) quote else "Geen passende nieuwe tekst vastgesteld.")
+            }
+        } catch (_: Exception) {
+            send(Update("rejected","De controle per onderdeel is onderbroken."))
+        }
+        send(Update("editResults",results.values.toList()))
+    }
+
     private fun reviewGroup(state: PendingAudit, numbers: List<Int>, accept: (JsonNode) -> Unit) {
         val prompt = instructions("audit").replace("{count}", numbers.size.toString()) + when {
             state.request != null -> "\n" + instructions("edit-review")
@@ -368,7 +395,12 @@ internal class Research(
             "overigeKoppen" to state.draft.filterIndexed { i,_ -> i+1 !in numbers }.map { it.heading },
             "concept" to numbers.map { number ->
                 val part = state.draft[number-1]
-                mapOf("nummer" to number, "kop" to part.heading, "tekst" to part.text, "feiten" to part.facts)
+                buildMap<String,Any> {
+                    put("nummer",number)
+                    if (part.heading.isNotBlank()) put("kop",part.heading)
+                    put("tekst",part.text)
+                    put("feiten",part.facts)
+                }
             }
         )
         generate(prompt, input, 6500, edit = true, accept = accept)
@@ -384,9 +416,21 @@ internal class Research(
         val refs = row.path("feiten").toList().map { it.asInt() }.distinct()
         val reason = row.path("reden").asString("")
         if (reason.isBlank()) return null
+        // Een ontbrekende tussenkop is geen inhoudelijk oordeel. Vraag bij zo’n
+        // afwijzing opnieuw om controle en keur de tekst nooit zelf goed.
+        if (text.isEmpty() && original.heading.isBlank() &&
+            Regex("""(?i)\b(?:tussen)?kop(?:je)?\b|titel|heading""").containsMatchIn(reason)) return null
         if (text.isEmpty()) return Revision(number,"",reason,emptyList())
         if (text == original.text && refs.isEmpty()) return Revision(number,text,reason,original.facts)
         if (refs.isEmpty() || refs.any { it !in 1..count }) return null
         return Revision(number,text,reason,refs)
     }
+}
+
+/** Een melding over ontbrekende informatie is geen nieuwe historische bijzonderheid. */
+internal fun supportsEdit(label: String, quote: String, added: List<String>, before: List<Paragraph>): Boolean {
+    if (quote.length < 5 || added.none { quote in it } || before.any { quote in it.text }) return false
+    val asksForMore = Regex("""(?i)\b(meer|extra|uitbreid\w*|uitgebreider)\b""").containsMatchIn(label)
+    val missing = Regex("""(?i)\b(?:vermeldt? geen|noemt geen|niet bekend|onbekend|ontbreekt|geen verdere|niet vermeld)\b""")
+    return !asksForMore || !missing.containsMatchIn(quote)
 }

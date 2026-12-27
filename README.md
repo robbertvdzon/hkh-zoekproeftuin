@@ -864,9 +864,13 @@ Er blijft een alinea tussen foto’s. Expliciet meer foto’s vragen kan die gre
 De browser beoordeelt tekst en bronverwijzingen, geen pixels. Test met
 `node --test web/src/test/fotos.test.cjs`.
 
-Onder **Wijzigingslog** staan de laatste twintig wijzigingsverzoeken in dit tabblad
-met de uitkomst, gewijzigde passages en ontvangen controlebeslissingen. Het log
-gebruikt sessionStorage en kan gewist worden. De serverlog bevat deze teksten niet.
+Na redactie zie je de uitkomst per deelwens. De tekstcontrole vergelijkt de oude en
+de definitieve alinea’s. Een gemelde toevoeging moet letterlijk in de gewijzigde
+tekst staan. De browser telt de werkelijk geplaatste of verwijderde foto’s.
+**Bekijk deze wijziging in het wijzigingslog** opent meteen het juiste verzoek.
+Het log toont maximaal twintig verzoeken voor het huidige artikel, inclusief
+gewijzigde passages en controlebeslissingen. Een nieuwe zoekopdracht begint met
+een leeg log, ook bij dezelfde vraag. De tijdelijke serveropslag voor herstel staat hier los van.
 Bij een lijst vraagt de pagina om losse punten met bewijs uit de bestaande selectie.
 Ontbreekt een herkenbare opsomming, dan blijft de vorige versie staan.
 

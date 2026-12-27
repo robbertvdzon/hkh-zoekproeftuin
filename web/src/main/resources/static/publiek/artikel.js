@@ -8,6 +8,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
   const history=[], undo=el('undoEdit'), restore=el('restoreEdit'), draft=el('draft')
   const bar=el('editProgress'), meter=el('editMeter'), clock=el('editClock')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const logEdit=editLog()
   let record
   let current, busy=false
   const chat=el('chat'), chatInput=el('chatInput'), messages=el('messages'), chatStatus=el('chatStatus')
@@ -131,6 +132,8 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
     if(!adjustment) return input.focus()
     const list=/\b(lijst(je)?|opsomming|opsommen|op een rij)\b/i.test(adjustment)
     record=pending?.record || {time:Date.now(),question:text,request:adjustment,changes:[],review:[],issues:[]}
+    el('editOutcome').hidden=true
+    const previous=current
     el('editRequest').textContent='Je verzoek · '+adjustment
     bar.dataset.state='busy'
     lock(true)
@@ -152,10 +155,28 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
       meter.hidden=true
       clock.textContent=''
       lock(false)
+      const updated=current!==previous
+      const parts=(record.textResults || []).map(part=>editOutcome(part,updated && current.edition!==previous.edition))
+      if(!parts.length && (!record.imagePlan || record.imagePlan.text)) {
+        const changed=updated && current.edition!==previous.edition
+        parts.push({label:'Tekst',status:changed?'Aangepast':'Niet gelukt',
+          detail:changed?'Zie de verschillen in het log.':'Geen gecontroleerde tekstwijziging.'})
+      }
+      if(record.imagePlan) {
+        const plan=record.imagePlan
+        const n=Math.abs(current.images.length-previous.images.length)
+        parts.push({label:plan.image==='*'?'Foto’s':'Foto’s van '+plan.image,
+          status:!n?'Niet gelukt':n<plan.amount && !(plan.remove && !current.images.length)?'Deels gelukt':'Gelukt',
+          detail:n?n+(n===1?' foto':' foto’s')+(plan.remove?' verwijderd':' toegevoegd'):'Geen passende foto gewijzigd.'})
+      }
+      record.parts=parts
+      if(updated) {
+        const partial=parts.some(part=>!['Gelukt','Aangepast'].includes(part.status)) || record.issues.length
+        bar.dataset.state=partial?'warning':'done'
+        message(partial?'Artikel gedeeltelijk aangepast':'Artikel aangepast')
+      }
+      logEdit({...record,result:status.textContent})
       scrollToArticle()
-      if(record.issues.length && bar.dataset.state==='done')
-        message(status.textContent+' · '+record.issues.length+' overgeslagen, zie wijzigingslog')
-      if(!replaying) logEdit({...record,result:status.textContent})
     }
   }
 
@@ -169,9 +190,10 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
     let edition, done=false, failure='', changes=pending?.changes || [], count=0
     await stream(text,{receive({event,data}) {
       if(event==='imagePlan') {
-        imagePlan=data
+        imagePlan=record.imagePlan=data
         message((data.remove?'Foto’s verwijderen · ':'Beeldbank doorzoeken · ')+(data.image==='*'?'passende foto’s':data.image))
       }
+      if(event==='editResults') record.textResults=data
       if(event==='illustration') illustrations.push(data)
       if(event==='searching') message('Stap 1 van 3 · Extra bronnen zoeken naast de '+data+' eerdere bronnen…')
       if(event==='additional') {
@@ -195,6 +217,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
       }
       if(event==='retry') message('Ontbrekende alinea’s opnieuw controleren…')
       if(event==='revision') {
+        if(!data.replacement) record.issues.push('Alinea '+data.paragraph+' · '+data.reason)
         record.review.push(data)
         changes.push(node('p','Alinea '+data.paragraph+' · '+data.reason))
         message('Stap 2 van 3 · Broncontrole · '+changes.length+' van '+count+' alinea’s',changes.length,count)
@@ -254,9 +277,8 @@ function articleEditor({text, photos, fill, facts, charge, sources, register, so
       await apply({edition:target,references,images,requested:images.length,
         changes:edition?changes:current.changes,stage:edition?'Aangepast · AI-controle afgerond':current.stage})
     }
-    const description=plan.image==='*'?'':' voor ‘'+plan.image+'’'
-    const result=plan.remove?(removed?removed+(removed===1?' foto verwijderd':' foto’s verwijderd'):'Geen passende foto om te verwijderen'):added?added+(added===1?' extra foto':' extra foto’s')+description:'Geen passende extra foto beschikbaar'+description
-    message((plan.text?(edition?'Tekst aangepast. ':'Geen onderbouwde tekstwijziging. '):'')+result+'.')
+    if(!edition && !added) message('Geen passende wijziging beschikbaar.')
+
   }
 
   el('editSubmit').onclick=event=>submit(typeof event==='string'?event:input.value.trim())

@@ -6,3 +6,5 @@ Voor gewenste toevoeging van foto's kopieer je bij beeld de specifieke naam of h
 zonder lidwoord (bijvoorbeeld "station"), of "*" als ieder passend beeld mag. Bij minder beelden kies verwijderen, bij alle beelden weg aantal 24. Gebruik ook bij verwijderen "*" voor ongespecificeerde beelden. Zonder beeldwijziging blijft beeld leeg.
 Kies bij "een paar" twee, anders het gevraagde aantal tot vijf. Laat ontkenningen intact.
 Kopieer bij zoekterm de kernwoorden van de gewenste tekstuitbreiding als één letterlijk fragment zonder lidwoord. Laat leeg bij stijl of uitsluitend beeld.
+Een onderwerp in een andere deelopdracht beperkt een algemene fotowens niet. Kies dan "*".
+Neem alle inhoudelijke wensen mee, ook als er meerdere zijn. Kies voor zoekterm de specifiekste naam of gebeurtenis.

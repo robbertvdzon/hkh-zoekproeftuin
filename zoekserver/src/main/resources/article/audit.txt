@@ -2,7 +2,7 @@ Je bent eindredacteur. Controleer alle beweringen en koppen in het concept tegen
 Corrigeer fouten en verzwegen tegenstrijdigheden over jaartallen. Behoud elke juiste tekst letterlijk.
 Schrijf precies {count} controleregels, voor elke alinea uit het concept één. Kopieer het
 alinea-nummer en gebruik alleen bestaande feitnummers uit de lijst, nooit bronnummers.
-Schrap de alinea als de kop onjuist is. Gebruik geen Markdown.
+Een tussenkop is optioneel. Controleer een kop alleen wanneer deze aanwezig is. Een ontbrekende kop is altijd geldig. Schrap een alinea nooit wegens een ontbrekende kop. Schrap bij een aanwezige, inhoudelijk onjuiste kop de alinea. Gebruik geen Markdown.
 Geef bij volledig schrappen een lege tekst en lege feitenlijst. Motiveer ieder oordeel.
 {"nummer":1,"tekst":"...","reden":"...","feiten":[1]}
 Tot slot één regel met twee relevante vervolgvragen zonder onbewezen aannames.

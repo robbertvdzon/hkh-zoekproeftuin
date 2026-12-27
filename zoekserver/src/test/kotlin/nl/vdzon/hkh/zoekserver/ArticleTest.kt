@@ -2,6 +2,8 @@ package nl.vdzon.hkh.zoekserver
 
 import nl.vdzon.hkh.zoekproeftuin.article.internal.Research
 import nl.vdzon.hkh.zoekproeftuin.article.internal.imageCaption
+import nl.vdzon.hkh.zoekproeftuin.article.internal.parseEdit
+import nl.vdzon.hkh.zoekproeftuin.article.internal.supportsEdit
 import nl.vdzon.hkh.zoekproeftuin.article.internal.EditSources
 import nl.vdzon.hkh.zoekproeftuin.article.internal.JsonRecords
 import nl.vdzon.hkh.zoekproeftuin.article.model.*
@@ -173,6 +175,36 @@ class ArticleTest {
         service.adjust(old, known, "Meer uitleg bij de opening")
         assertEquals(listOf(old.first().text,"Toevoeging.",old.last().text),service.checkedArticle.map { it.text })
         assertEquals(1,events.count { it.event == "revision" })
+    }
+
+    @Test
+    fun `een ontbrekende komma in het plan verliest de fotowens niet`() {
+        val request = "Meer foto's en meer info over de zaal, en een anekdote"
+        val plan = parseEdit(request,json.readTree("""{"tekst":"meer info over de zaal en een anekdote","beeld":"zaal"}"""))
+        assertEquals("*",plan.image)
+        assertEquals(request,plan.text)
+        val specific = parseEdit("Meer foto's van de zaal",json.readTree("""{"tekst":"","beeld":"zaal"}"""))
+        assertEquals("zaal",specific.image)
+    }
+
+    @Test
+    fun `ontbrekende kop vereist een inhoudelijk oordeel voordat een alinea wordt gewijzigd`() {
+        val service = research("""{"na":1,"alinea":"In 1911.","feiten":[1]}""",
+            """{"nummer":2,"tekst":"","reden":"De kop ontbreekt.","feiten":[]}""",accepted(2))
+        service.adjust(saved,known,"Meer over de opening")
+        assertEquals("In 1911.",service.checkedArticle.last().text)
+        assertTrue(events.any { it.event=="retry" })
+    }
+
+    @Test
+    fun `alleen een aantoonbare toevoeging telt als meer informatie`() {
+        val absent = "De beschrijving vermeldt geen datum."
+        val extra = "Er waren tien bezoekers."
+        val added = listOf(absent,extra,saved.first().text)
+        assertFalse(supportsEdit("Meer info",absent,added,saved))
+        assertFalse(supportsEdit("Meer info",saved.first().text,added,saved))
+        assertFalse(supportsEdit("Meer info","Niet geschreven",added,saved))
+        assertTrue(supportsEdit("Meer info",extra,added,saved))
     }
 
     private val saved = listOf(Paragraph("De zaal ging open.", listOf(1), "Opening"))

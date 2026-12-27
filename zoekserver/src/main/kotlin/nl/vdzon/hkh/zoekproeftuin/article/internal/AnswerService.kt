@@ -126,6 +126,7 @@ private class AnswerRun(private val quick: QuickAnswer, private val search: Sear
             val research = Research(question, docs, router, json, send, reading.topic, reading.plan)
             guard("audit", send) { research.resume(pending) }
             if (pending.request != null && research.pending == null) {
+                research.reportEdit(pending.request,reading.paragraphs)
                 send(Update("references", docs.mapIndexed { i,d -> Reference(i+1,d.collection,d.number,d.title) }))
             }
             saveArticle(reading.copy(pending = null), research, send)
@@ -187,6 +188,7 @@ private class AnswerRun(private val quick: QuickAnswer, private val search: Sear
         val research = Research(question, expanded, router, json, send, reading.topic, reading.plan)
         guard("adjustment", send) {
             research.adjust(reading.paragraphs, reading.facts, edit.text)
+            research.reportEdit(request,reading.paragraphs)
             if (research.checkedArticle.isEmpty() || research.checkedArticle == reading.paragraphs) {
                 send(Update("unchanged", true))
             } else {

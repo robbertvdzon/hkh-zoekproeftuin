@@ -16,29 +16,13 @@ internal class EditPlanner(private val router: RouterStream, private val json: O
         var cost: BigDecimal? = null
         return try {
             cost = router.lines(prompt, request, 400, lines::add)
-            parse(request, lines.single())
+            parseEdit(request, json.readTree(lines.joinToString("\n")))
         } catch (_: Exception) {
             send(Update("rejected", "Beeldverzoek niet herkend. De tekstredactie krijgt je volledige verzoek."))
             EditPlan(request)
         } finally {
             send(Update("cost", SearchCost(cost ?: BigDecimal.ZERO, cost != null)))
         }
-    }
-
-    internal fun parse(request: String, line: String): EditPlan {
-        val row = json.readTree(line)
-        val text = row.path("tekst").asString("").trim()
-        val action = row.path("actie").asString("toevoegen")
-        val remove = action == "verwijderen"
-        val image = row.path("beeld").asString("").trim()
-        require(image == "*" || image.isEmpty() || (image.length in 3..80 && request.contains(image, true)))
-        require(text.isEmpty() || request.contains(text, true))
-        require(text.isNotEmpty() || image.isNotEmpty())
-        val keyword = row.path("zoekterm").asString("").trim().takeIf {
-            it.length in 4..70 && text.contains(it, true)
-        }.orEmpty()
-        val amount = row.path("aantal").asInt(2).coerceIn(1,if (remove) 24 else 5)
-        return EditPlan(if (text.isEmpty()) "" else request, image, amount, keyword, remove)
     }
 
     fun illustrate(plan: EditPlan, subject: String?, send: (Update) -> Unit) {
@@ -62,4 +46,26 @@ internal class EditPlanner(private val router: RouterStream, private val json: O
 internal fun imageCaption(title: String?, description: String?, term: String): String? {
     val opening = description.orEmpty().split(Regex("""(?i)<br\s*/?>|[.!?]\s"""), limit = 2).first().trim()
     return listOfNotNull(title, opening).firstOrNull { it.contains(term, ignoreCase = true) }
+}
+
+/** De tekstredactie ontvangt altijd de originele wens. Een parafrase uit het
+ * model mag een onafhankelijk herkende fotowens niet ongeldig maken. */
+internal fun parseEdit(request: String, row: tools.jackson.databind.JsonNode): EditPlan {
+    val hasText = row.path("tekst").asString("").isNotBlank()
+    val remove = row.path("actie").asString("") == "verwijderen"
+    val image = row.path("beeld").asString("").trim()
+    val general = Regex("""(?i)\b(?:meer|extra|minder)\s+(?:foto['’]?s|afbeeldingen|illustraties)\s*(?:[,.!?]|en\b|$)""")
+        .containsMatchIn(request)
+    val subject = when {
+        general -> "*"
+        image == "*" || image.isEmpty() -> image
+        image.length in 3..80 && request.contains(image,true) -> image
+        else -> ""
+    }
+    require(hasText || subject.isNotEmpty())
+    val keyword = row.path("zoekterm").asString("").trim().takeIf {
+        it.length in 4..70 && request.contains(it,true)
+    }.orEmpty()
+    val amount = row.path("aantal").asInt(2).coerceIn(1,if (remove) 24 else 5)
+    return EditPlan(if (hasText) request else "", subject, amount, keyword, remove)
 }

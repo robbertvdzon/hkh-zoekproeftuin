@@ -97,3 +97,10 @@ main{max-width:880px;margin:auto}
 #messages blockquote{margin:.5em 0;padding-left:1em;border-left:3px solid var(--line)}
 #chatStatus{color:var(--green)}
 #reconnect{position:fixed;top:1em;left:50%;transform:translateX(-50%);z-index:10;background:var(--paper);padding:1em;border:1px solid var(--green);box-shadow:0 6px 12px #16353118}
+
+#editOutcome{margin:0 0 1.5rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+#editParts{margin:0 0 .6rem;padding:0;list-style:none}
+#editParts li{margin:.4rem 0;overflow-wrap:anywhere}
+#editParts strong{color:var(--green)}
+#editParts [data-state=warning] strong{color:#953d12}
+#editHistory details{scroll-margin-top:1.5rem}
