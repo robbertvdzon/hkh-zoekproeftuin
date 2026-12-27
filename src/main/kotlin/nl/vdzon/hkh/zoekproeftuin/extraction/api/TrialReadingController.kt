@@ -9,6 +9,11 @@ import org.springframework.web.bind.annotation.*
 @Profile("trial")
 @RequestMapping("/api/trial/readings")
 internal class TrialReadingController(private val service: TrialService, private val digests: Digests) {
+    @GetMapping("/completed") fun completed() = service.completed()
+
+    @PostMapping("/{id}", headers=["X-HKH=local"])
+    fun read(@PathVariable id: Long, @RequestParam method: String) = service.readOne(id, method)
+
     @GetMapping fun status() = service.progress()
     @PostMapping(headers=["X-HKH=local"]) fun start() = service.start()
     @PostMapping("/pause", headers=["X-HKH=local"]) fun pause() = service.requestPause()

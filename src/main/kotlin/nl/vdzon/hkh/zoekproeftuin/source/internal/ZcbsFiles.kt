@@ -21,6 +21,12 @@ internal class ZcbsFiles(@Value("\${hkh.zcbs:zcbs-archief}") directory: String) 
 
     /** Scan beide exports één keer. Lees de volledige OCR pas wanneer de rij aan de beurt is. */
     fun readSelection(layout: ExportLayout, number: String? = null): Sequence<SourceVersion> {
+        val (header, rows) = latestRows(layout, number)
+        return rows.asSequence().map { version(layout, recordNumber(it), header, it) }
+    }
+
+    /** Overzicht zonder de OCR van duizenden andere nummers in te lezen. */
+    fun latestRows(layout: ExportLayout, number: String? = null): Pair<String, List<ExportLine>> {
         val folder = root.resolve(layout.collection)
         check(Files.isDirectory(folder, NOFOLLOW_LINKS))
         val master = folder.resolve(layout.collection + ".txt")
@@ -30,8 +36,8 @@ internal class ZcbsFiles(@Value("\${hkh.zcbs:zcbs-archief}") directory: String) 
         val rows = matches(master, number, skipHeader = true)
         check(rows.distinctBy(::recordNumber).size == rows.size) { "Dubbel nummer in de hoofdexport" }
         val updates = matches(folder.resolve("updates.txt"), number, skipHeader = false)
-        return (rows + updates).groupBy(::recordNumber).asSequence().map { (key, versions) ->
-            version(layout, key, header, checkNotNull(newest(versions)))
+        return header to (rows + updates).groupBy(::recordNumber).values.map { versions ->
+            checkNotNull(newest(versions))
         }
     }
 

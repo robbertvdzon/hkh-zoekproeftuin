@@ -12,16 +12,17 @@ import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Service
 import org.springframework.transaction.support.TransactionTemplate
 import tools.jackson.databind.ObjectMapper
+import nl.vdzon.hkh.zoekproeftuin.openai.OpenAi
+import nl.vdzon.hkh.zoekproeftuin.codex.model.CodexAnswer
 import kotlin.time.TimeSource
 
 @Service
 @Profile("trial")
 internal class DocumentReader(
-    private val codex: Codex, private val json: ObjectMapper, private val db: TrialRepository,
+    private val api: OpenAi, private val codex: Codex, private val json: ObjectMapper, private val db: TrialRepository,
     private val summaries: Digests, private val tx: TransactionTemplate, ontology: Ontology
 ) {
     private val log = LoggerFactory.getLogger(javaClass)
-    private val model = "gpt-6.1-terra"
     companion object { const val VERSION = "trial43-2" }
     private val types by lazy { ontology.entityTypes() + ontology.relationTypes() + ontology.eventTypes() }
     private val codes by lazy { types.associate { it.id to it.id } }
@@ -31,28 +32,45 @@ internal class DocumentReader(
     }
 
     /** Houd de verbinding met PostgreSQL vrij terwijl Codex leest. */
-    fun read(doc: TrialDocument): String? {
+    fun read(doc: TrialDocument, method: String = "Codex"): String? {
+        require(method in setOf("Codex", "OpenAI"))
+        val model = if (method == "Codex") "gpt-6.1-terra" else "gpt-4.1-mini"
+        val prompt = if (method == "Codex") instructions else instructions +
+            "\nGeef voor dit ene document alleen het JSON-object terug, zonder de buitenste array."
         val input = json.writeValueAsString(listOf(mapOf("id" to doc.id, "collection" to doc.collection, "fields" to doc.fields)))
         val start = TimeSource.Monotonic.markNow()
-        val answer = codex.complete(model, instructions, input)
+        val answer = request(method, model, prompt, input)
         val checked = answer?.let { decode(doc, it.text) }
         val issue = when {
-            answer == null -> "Codex heeft geen antwoord gegeven"
+            answer == null -> "$method heeft geen antwoord gegeven"
             checked == null -> "Ongeldige lezing"
             else -> null
         }
-        val snapshot = json.writeValueAsString(mapOf("instructions" to instructions, "input" to input))
+        val snapshot = json.writeValueAsString(mapOf("instructions" to prompt, "input" to input))
         val attempt = Attempt(doc.id,model,VERSION,snapshot,answer?.text,answer?.inputTokens,
-            answer?.outputTokens,start.elapsedNow().inWholeMilliseconds,issue)
+            answer?.outputTokens,start.elapsedNow().inWholeMilliseconds,issue,method)
         tx.executeWithoutResult {
             db.record(attempt,checked)
             checked?.reading?.let {
-                summaries.save(DigestInput(Digest(doc.id,it.summary,it.compressed),model,VERSION))
+                summaries.save(DigestInput(Digest(doc.id,it.summary,it.compressed),model,VERSION,method))
             }
         }
         log.info("stap=lezing duurMs={} in={} uit={} claims={} fout={}", attempt.duration,
             attempt.inputTokens,attempt.outputTokens,checked?.reading?.claims?.size,issue)
         return issue
+    }
+
+    /** Hoogstens één betaalde poging voor dit document. Nooit stilzwijgend wisselen. */
+    private fun request(method: String, model: String, prompt: String, input: String): CodexAnswer? {
+        if (method == "Codex") return codex.complete(model, prompt, input)
+        require((prompt + input).toByteArray().size <= 100_000) { "Te groot voor de API-proef" }
+        return try {
+            val result = api.complete(model, prompt, input, 8192)
+            CodexAnswer(result.text, result.inputTokens, result.outputTokens)
+        } catch (e: Exception) {
+            log.warn("stap=api_lezen fout={}", e.javaClass.simpleName)
+            null
+        }
     }
 
     private fun decode(doc: TrialDocument, raw: String): CheckedReading? = try {

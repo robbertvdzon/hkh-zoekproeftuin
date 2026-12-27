@@ -83,7 +83,11 @@ function renderTable(table, rows) {
       const value = row[table.columns.indexOf(column)]
       const target = column === 'id' ? table.name : table.references[column]
       if (value == null || value === '') cell.textContent = '—'
-      else if (target) cell.append(link(value, target, 'id', value))
+      else if (target) {
+        const a = link(value, target, 'id', value)
+        cell.append(a)
+        if (column !== 'id') records.label(a, tables, target, value)
+      }
       else showText(cell, column, value)
     })
   }

@@ -93,6 +93,10 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource><directory>src/main/resources</directory></resource>
+            <resource><directory>src/workbench/resources</directory></resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -125,7 +129,12 @@
                     <execution>
                         <id>compile</id>
                         <phase>process-sources</phase>
-                        <configuration><sourceDirs><sourceDir>src/main/kotlin</sourceDir></sourceDirs></configuration>
+                        <configuration>
+                            <sourceDirs>
+                                <sourceDir>src/main/kotlin</sourceDir>
+                                <sourceDir>src/workbench/kotlin</sourceDir>
+                            </sourceDirs>
+                        </configuration>
                         <goals><goal>compile</goal></goals>
                     </execution>
                     <execution>

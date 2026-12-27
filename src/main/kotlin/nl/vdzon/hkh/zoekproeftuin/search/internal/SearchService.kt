@@ -19,7 +19,13 @@ internal class SearchService(
     private val graph: GraphIndex,
     private val vector: VectorIndex,
     private val details: SearchDetails
-) : Search {
+) : Search, nl.vdzon.hkh.zoekproeftuin.search.SearchSteps {
+    override fun terms(question: String) = words(question)
+    override fun graphHits(rows: List<nl.vdzon.hkh.zoekproeftuin.graph.model.GraphEvidence>, terms: List<String>) =
+        rankGraph(rows, terms)
+    override fun current(routes: List<Ranking>) = details.current(routes)
+    override fun combine(routes: List<Ranking>) = fuse(routes)
+
     private val log = LoggerFactory.getLogger(javaClass)
 
     override fun search(query: SearchQuery): SearchResult {

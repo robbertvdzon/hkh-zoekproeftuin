@@ -22,7 +22,7 @@ internal fun fuse(rankings: List<Ranking>): List<Hit> {
         }
     }
     return votes.map { (id, parts) ->
-        Hit(id, parts.sumOf { it.points }, "Gewogen RRF · ${parts.size} van 4 routes", contributions = parts)
+        Hit(id, parts.sumOf { it.points }, "Gewogen RRF · ${parts.size} van ${rankings.size} routes", contributions = parts)
     }.top()
 }
 

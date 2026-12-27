@@ -20,7 +20,7 @@ internal data class CheckedReading(
 )
 internal data class Attempt(
     val documentId: Long, val model: String, val prompt: String, val input: String, val raw: String?,
-    val inputTokens: Long?, val outputTokens: Long?, val duration: Long, val issue: String?
+    val inputTokens: Long?, val outputTokens: Long?, val duration: Long, val issue: String?, val method: String = "Codex"
 )
 internal data class CollectionStatus(val processed: Int, val total: Int)
 internal data class Progress(

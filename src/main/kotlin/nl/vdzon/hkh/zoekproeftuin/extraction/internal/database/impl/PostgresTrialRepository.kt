@@ -46,8 +46,8 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
         return id("""
             insert into extraction.run(document_id,method,model,prompt_version,catalog_version,status,
               input_snapshot,raw_result,input_tokens,output_tokens,duration_ms,error)
-            values(?,'Codex',?,?,'14-15',?,?::jsonb,?,?,?,?,?) returning id
-        """, a.documentId,a.model,a.prompt,status,a.input,a.raw,a.inputTokens,a.outputTokens,a.duration,a.issue)
+            values(?,?,?,?,'14-15',?,?::jsonb,?,?,?,?,?) returning id
+        """, a.documentId,a.method,a.model,a.prompt,status,a.input,a.raw,a.inputTokens,a.outputTokens,a.duration,a.issue)
     }
 
     private fun insertEntity(result: CheckedReading, run: Long, e: NamedEntity): Long {

@@ -31,6 +31,28 @@ class TrialSourcesTest {
         }.joinToString("\t")
 
     @Test
+    fun `werkbank neemt de nieuwste rij en volledige OCR eenmaal over zonder de export te wijzigen`() {
+        master.parent.createDirectory()
+        master.writeText("$header\n" + row("001", "Oud", "261230-11:00"), windows)
+        val current = row("001", "Café", "261231-12:00")
+        updates.writeText(current, windows)
+        val ocr = master.parent.resolve("ocr").createDirectory().resolve("001.txt")
+        ocr.writeText("één\r\ntwee")
+        val sample = root.resolve("proef").createDirectory()
+        sample.resolve("artikelen").createDirectory().resolve("artikelen.txt").writeText("$header\n", windows)
+        val manifest = sample.resolve("selectie.json")
+        manifest.writeText("[]")
+        val files = SelectionFiles(root.toString(), sample.toString(), PostgresTrialDocuments(JdbcTemplate()),
+            tools.jackson.databind.ObjectMapper())
+        assertTrue(files.add(ExportLayout.ARTIKELEN, "001"))
+        assertFalse(files.add(ExportLayout.ARTIKELEN, "001"))
+        assertEquals(current, updates.readText(windows))
+        assertEquals(current, sample.resolve("artikelen/updates.txt").readText(windows).trimEnd())
+        assertArrayEquals(ocr.readBytes(), sample.resolve("artikelen/ocr/001.txt").readBytes())
+        assertEquals("""[["artikelen","001"]]""", manifest.readText())
+    }
+
+    @Test
     fun `updates winnen bij gelijke tijd en aanvullende sleutels houden voorloopnullen`() {
         master.parent.createDirectory()
         master.writeText("$header\n" + row("001", "Oud", "261230-11:00"), windows)

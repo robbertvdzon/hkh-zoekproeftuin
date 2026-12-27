@@ -37,6 +37,17 @@ internal class TrialService(
     override fun search(query: String) = db.search(query, sources.currentIds())
     override fun graphInput() = db.graph(sources.currentIds().toSet())
 
+    fun completed() = db.completed()
+
+    @Synchronized
+    fun readOne(id: Long, method: String): Map<String, String> {
+        check(!running)
+        require(id in sources.currentIds())
+        if (id in db.completed()) return mapOf("status" to "Al verwerkt")
+        val error = reader.read(document(id), method)
+        return if (error == null) mapOf("status" to "Verwerkt") else mapOf("error" to error)
+    }
+
     fun progress(): Progress {
         val done = db.completed()
         val byCollection = collections.associateWith {

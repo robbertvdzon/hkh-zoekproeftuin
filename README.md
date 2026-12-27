@@ -190,7 +190,7 @@ Na de migraties zie je de tabellen voor de bronrecords, analyses, beweringen en 
 grep -F 'query=PLAK-HIER-HET-ID' target/logs/zoekproeftuin.log
 ```
 
-Volg de aanvraag van [filter](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt) via [controller](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/DatabaseController.kt) naar [SQL](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/database/impl/PostgresDatabaseCatalog.kt). DEBUG toont ook de query. De laatste regel bevat de HTTP-status en totale duur in milliseconden. Maven clean verwijdert deze lokale logs.
+Volg de aanvraag van [filter](src/workbench/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt) via [controller](src/workbench/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/DatabaseController.kt) naar [SQL](src/workbench/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/database/impl/PostgresDatabaseCatalog.kt). DEBUG toont ook de query. De laatste regel bevat de HTTP-status en totale duur in milliseconden. Maven clean verwijdert deze lokale logs.
 
 Stop met Ctrl+C en `docker compose stop`. Het volume blijft bewaard.
 
@@ -633,3 +633,23 @@ python3 -B tools/relevance/quality45.py
 - Proef 44 gebruikt de ranglijsten van C uit proef 43. `quality44.py` maakt vier selecties, met per vraag en document één gedeeld Luna-oordeel. `Subscription.java` gebruikt de bestaande Codex-module met ChatGPT-login. De adapter ontvangt één JSON-regel per taak met de velden `prompt` en `data` en retourneert het antwoord en de duur in milliseconden.
 - Proef 45 leest met `ArchiveSearch.java` de vragen uit `prive/p45/questions`. Alleen de zoektekst gaat naar de zoekroutes. De proef gebruikt de opgeslagen fragmentvectoren van proef 43 voor feedback op basis van de eerste teksttreffers. Geef bij het starten `-Dhkh.search.folder=prive/p43 -Dhkh.search.documents=2465` mee. De uitvoer per vraag staat in `prive/p45/rN.json`. Gebruik voor een andere vraagset een lege uitvoermap zonder oude ranglijsten.
 - Proef 46 gebruikt `quality45.candidates` om de volledige openbare bronvelden van de geselecteerde documenten te verzamelen. `quality46.sections` splitst elk veld zonder verlies op in genummerde fragmenten. `resolve` koppelt de uitvoer van `answer46.txt` terug aan de bron. `supported` controleert de tekst. Een volgende aanroep met `check46.txt` beoordeelt ondersteunend bewijs in context. Dezelfde modelfamilie kan dezelfde interpretatiefout maken.
+
+## Waar begin ik in de code?
+
+| Handeling | Volg de interfaces in deze volgorde |
+|---|---|
+| Import | `source` leest de export en OCR. `extraction` kiest via `ontology` de typen, leest via `codex` of `openai` en levert beide teksten aan `summary`. Daarna bouwt `graph` de verbindingen. |
+| Zoeken | `search` gebruikt `source`, `graph`, `vector` en `extraction`. Voor afzonderlijke stappen is er `SearchSteps`. |
+| Inspectie | [Lokale werkbank](http://127.0.0.1:8598/werkbank.html) met de schermen in [src/workbench/resources/static](src/workbench/resources/static), de queryregistratie en inspectie in [src/workbench/kotlin](src/workbench/kotlin). |
+
+De gebruikelijke code staat in [src/main/kotlin](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin).
+Maven compileert beide mappen in dezelfde applicatie. De kern importeert geen werkbankklassen.
+In het proefprofiel leest de werkbank uit `zcbs-archief` en voegt ze één regel toe aan
+`zcbs-proeftuin/<collectie>/updates.txt`, plus eventuele OCR en de sleutel in selectie.json.
+De hoofdexport blijft intact. Onder Import start je per document handmatig één lezing.
+Codex is de standaard. OpenAI gebruikt OPENAI_API_KEY met maximaal 100.000 invoerbytes en 8.192 uitvoertokens.
+Er is geen automatische overstap naar betaald gebruik. Herhalen van een geslaagde lezing slaat de modelstap over.
+De tabellen tonen alle huidige en eerdere pogingen per document en de gedeelde records waarnaar ze verwijzen.
+Een afgewezen of afgeschermde bron mag nooit naar het model. Gebruik voor een losse herbouw van de graph de proeftuin.
+Zoekstappen gebruikt drie routes zonder vectoren. SQL, parameters en gemapte resultaten staan alleen in het antwoord
+op de lokale aanvraag. De optionele Luna-aanroepen blijven zichtbaar zolang de pagina open is.

@@ -17,8 +17,8 @@ internal class PostgresDigestRepository(private val db: JdbcClient) : DigestRepo
             .param(digest.documentId).update()
         val run = db.sql("""
             insert into summary.run(document_id,method,model,prompt_version,status)
-            values (?,'Codex',?,?,'gekozen') returning id
-        """).params(digest.documentId, input.model, input.prompt).query(Long::class.java).single()
+            values (?,?,?,?,'gekozen') returning id
+        """).params(digest.documentId, input.method, input.model, input.prompt).query(Long::class.java).single()
         db.sql("insert into summary.summary(document_id,run_id,summary,compressed_text) values(?,?,?,?)")
             .params(digest.documentId, run, digest.summary, digest.compressedText).update()
     }

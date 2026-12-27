@@ -14,7 +14,15 @@ import org.springframework.transaction.annotation.Transactional
 
 @Repository
 @Profile("trial")
-internal class PostgresTrialDocuments(private val db: JdbcTemplate) : TrialDocumentRepository {
+internal class PostgresTrialDocuments(
+    private val db: JdbcTemplate,
+    private val observer: nl.vdzon.hkh.zoekproeftuin.inspection.QueryObserver? = null
+) : TrialDocumentRepository {
+    override fun imported() = db.query("""
+        select r.collection,r.number,max(d.id) from source.record r
+        join source.document d on d.record_id=r.id group by r.collection,r.number
+    """) { row, _ -> row.getString(1) + "/" + row.getString(2) to row.getLong(3) }.toMap()
+
     @Transactional
     override fun store(source: SourceVersion): TrialImport {
         val record = lockRecord(source)
@@ -63,13 +71,16 @@ internal class PostgresTrialDocuments(private val db: JdbcTemplate) : TrialDocum
         return db.queryForObject(sql, Long::class.java, *fields.values.toTypedArray())!!
     }
 
-    override fun current(collection: String) = db.queryForList("""
-        SELECT d.id $fromPublic WHERE $latest AND r.collection=? ORDER BY r.number
-    """, Long::class.java, collection)
+    override fun current(collection: String): List<Long> {
+        val sql = "SELECT d.id $fromPublic WHERE $latest AND r.collection=? ORDER BY r.number"
+        return db.queryForList(sql, Long::class.java, collection)
+            .also { observer?.rows(sql, listOf(collection), it) }
+    }
 
-    override fun find(id: Long) = db.query("""
-        SELECT d.*, r.collection, r.number $fromPublic WHERE d.id=?
-    """, reader, id).singleOrNull()
+    override fun find(id: Long): TrialDocument? {
+        val sql = "SELECT d.*, r.collection, r.number $fromPublic WHERE d.id=?"
+        return db.query(sql, reader, id).also { observer?.rows(sql, listOf(id), it) }.singleOrNull()
+    }
 
     override fun search(query: String, offset: Int) = db.query("""
         SELECT d.*, r.collection, r.number $fromPublic WHERE $latest
