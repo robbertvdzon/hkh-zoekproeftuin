@@ -13,6 +13,14 @@ internal class Research(
     private val router: RouterStream, private val json: ObjectMapper, private val send: (Update) -> Unit,
     private val topic: Topic = Topics.resolve(question,emptyList(),true)
 ) {
+    private val costs = mutableListOf<java.math.BigDecimal?>()
+
+    /** Alle leestaken en de eindredactie zijn klaar vóór deze optelling. */
+    fun cost(vector: java.math.BigDecimal?): SearchCost {
+        val amounts = costs + listOf(vector)
+        return SearchCost(amounts.filterNotNull().sumOf { it }, amounts.none { it == null })
+    }
+
     private val originals = documents.mapIndexed { i, doc -> mapOf("bron" to i+1, "velden" to doc.fields) }
     private fun instructions(name: String) = requireNotNull(javaClass.getResource("/article/$name.txt")).readText()
 
@@ -22,7 +30,12 @@ internal class Research(
         val input = mapOf("vraag" to question, "bronnen" to indices.map { originals[it] }, "context" to additional)
         val records = JsonRecords(json,accept)
         val request = if (edit) router::edit else router::lines
-        request(rules+"\n"+prompt, json.writeValueAsString(input), limit, records::line)
+        var price: java.math.BigDecimal? = null
+        try {
+            price = request(rules+"\n"+prompt, json.writeValueAsString(input), limit, records::line)
+        } finally {
+            synchronized(costs) { costs.add(price) }
+        }
         records.finish()
     }
 
@@ -76,13 +89,20 @@ internal class Research(
             send(Update("excerpts",true))
             return
         }
+        if (facts.isNotEmpty()) send(Update("writing",facts.size))
         val draft = if (facts.isEmpty()) emptyList() else compose(facts)
         if (draft.isEmpty()) send(Update("empty",true)) else audit(facts,draft)
     }
 
+    // Een gerichte vraag kan naast een kort antwoord ook een rijk achtergrondartikel opleveren.
+    private val extensive = !topic.residents && (topic.history || documents.size >= 6)
+
+    private val factLimit = if (extensive) 16 else 10
+
     private val guidance = when {
         topic.residents -> instructions("residents")
         topic.history -> "Vertel de ontwikkeling door de tijd in duidelijke perioden. Vermijd sprongen terug in de tijd. Zoek keerpunten, jaartallen, betrokkenen en verrassende details."
+        extensive -> instructions("background")
         else -> "Beantwoord de precieze vraag eerst. Kies daarna alleen achtergrond die het antwoord verduidelijkt."
     }
 
@@ -109,7 +129,8 @@ internal class Research(
 
     private fun readGroup(group: List<Int>, facts: MutableList<Fact>) {
         val prompt = instructions("facts").replace("{focus}",guidance)
-        generate(prompt,emptyList<String>(),3000,group) { row ->
+            .replace("{limit}", factLimit.toString())
+        generate(prompt,emptyList<String>(),if (extensive) 4400 else 3000,group) { row ->
             val text = row.path("feit").asString("").trim()
             val evidence = proof(row) ?: return@generate
             if (text.isEmpty() || evidence.source-1 !in group) return@generate
@@ -119,16 +140,22 @@ internal class Research(
                 if (!EvidenceRules.resident(topic,person,evidence.quote,street)) return@generate
             }
             synchronized(facts) {
-                if (facts.size >= 40 || facts.any { it.text == text || it.proof.quote == evidence.quote }) return@generate
+                if (facts.size >= 4 * factLimit || facts.any { it.text == text || it.proof.quote == evidence.quote }) return@generate
                 facts.add(Fact(text,evidence))
                 send(Update("fact",facts.last()))
             }
         }
     }
 
+    /** Bij minder vondsten telt ook de spreiding over bronrecords mee. */
+    internal fun supportsLongArticle(facts: Int, sources: Int) =
+        facts >= 20 || (facts >= 12 && sources >= 4)
+
     private fun compose(facts: List<Fact>): List<Paragraph> {
         val draft = mutableListOf<Paragraph>()
-        val prompt = instructions("compose").replace("{focus}",guidance)
+        val sources = facts.map { it.proof.source }.distinct().size
+        val format = if (extensive && supportsLongArticle(facts.size,sources)) "chronicle" else "compose"
+        val prompt = instructions(format).replace("{focus}",guidance)
         val numbered = facts.mapIndexed { i,fact -> mapOf("nummer" to i+1, "feit" to fact) }
         generate(prompt,numbered,5200,indices=emptyList(),edit=true) { row ->
             val text = row.path("alinea").asString("").trim()
@@ -165,8 +192,10 @@ internal class Research(
     private fun revision(row: JsonNode, draft: List<Paragraph>, count: Int): Revision? {
         val number = row.path("nummer").asInt(0)
         val original = draft.getOrNull(number-1) ?: return null
-        if (!row.path("tekst").isString) return null
-        val text = row.path("tekst").asString().trim()
+        val unchanged = row.path("ongewijzigd").asBoolean(false)
+        if (unchanged && row.has("tekst")) return null
+        if (!unchanged && !row.path("tekst").isString) return null
+        val text = if (unchanged) original.text else row.path("tekst").asString().trim()
         val refs = row.path("feiten").toList().map { it.asInt() }.distinct()
         val reason = row.path("reden").asString("")
         if (reason.isBlank()) return null

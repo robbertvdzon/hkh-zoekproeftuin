@@ -32,22 +32,24 @@ internal class SearchService(
         val start = Monotonic.markNow()
         val terms = words(query.text)
         require(query.text.length in 1..200 && terms.isNotEmpty())
-        val routes = parallelSearch(query.text, terms)
+        var cost: java.math.BigDecimal? = java.math.BigDecimal.ZERO
+        val routes = parallelSearch(query.text, terms) { cost = it }
         val rankings = details.current(routes)
         val combined = measure("combined") { fuse(rankings) }
         val selected = shortlist(combined, rankings, terms.size)
         log.info("stap=selectie kandidaten={} gekozen={}", combined.hits.take(10).size, selected?.size)
         val documents = details.describe(rankings, terms)
-        return SearchResult(terms, listOf(combined) + rankings, documents, start.elapsedNow().inWholeMilliseconds, selected)
+        return SearchResult(terms, listOf(combined) + rankings, documents, start.elapsedNow().inWholeMilliseconds,
+            selected, if (routes.any { it.method=="vector" && it.issue!=null }) null else cost)
     }
 
-    private fun parallelSearch(query: String, terms: List<String>): List<Ranking> {
+    private fun parallelSearch(query: String, terms: List<String>, cost: (java.math.BigDecimal?) -> Unit): List<Ranking> {
         val trace = MDC.get("queryId")
         val routes = linkedMapOf(
             "exact" to { text.exact(terms).map { Hit(it.documentId, it.score, "Exact · " + it.matches) } },
             "fuzzy" to { text.fuzzy(terms).map { Hit(it.documentId, it.score, "Lijkt op · " + it.matches) } },
             "graph" to { rankGraph(graph.evidence(), terms) },
-            "vector" to { semantic(query) }
+            "vector" to { semantic(query,cost) }
         )
         return Executors.newVirtualThreadPerTaskExecutor().use { executor ->
             routes.map { (name, action) ->
@@ -59,10 +61,10 @@ internal class SearchService(
         }
     }
 
-    private fun semantic(query: String): List<Hit> {
+    private fun semantic(query: String, cost: (java.math.BigDecimal?) -> Unit): List<Hit> {
         val state = vector.status()
         check(state.indexed == state.documents) { "Onvolledige vectorindex" }
-        return vector.search(query).map { Hit(it.documentId, it.score, "Beste passage · cosinus", it.passage) }
+        return vector.searchWithCost(query,cost).map { Hit(it.documentId, it.score, "Beste passage · cosinus", it.passage) }
     }
 
     private fun measure(name: String, action: () -> List<Hit>): Ranking {

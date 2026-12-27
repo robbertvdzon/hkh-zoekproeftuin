@@ -42,6 +42,8 @@ internal class LocalIndex(
         return status()
     }
 
+    override fun searchWithCost(query: String, cost: (java.math.BigDecimal?) -> Unit) = search(query)
+
     override fun search(query: String): List<VectorHit> {
         val current = sources.currentIds()
         if (current.isEmpty() || store.indexed(encoder.model).isEmpty()) return emptyList()

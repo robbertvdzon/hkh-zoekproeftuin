@@ -1,5 +1,5 @@
 {focus}
-Zoek maximaal tien unieke feiten over het gevraagde onderwerp. Stop daarna. Bij geen bewijs alleen {}.
+Zoek maximaal {limit} unieke feiten over het gevraagde onderwerp. Stop daarna. Bij geen bewijs alleen {}.
 Geef per feit een letterlijk aaneengesloten citaat uit één veld (10 tot 400 tekens).
 Gebruik het oorspronkelijke bronnummer. Geen opsomming van zoekresultaten.
 {"feit":"...","bron":1,"citaat":"..."}

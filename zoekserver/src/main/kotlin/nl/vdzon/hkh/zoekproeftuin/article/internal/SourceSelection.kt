@@ -11,9 +11,11 @@ import org.springframework.stereotype.Component
 internal class SourceSelection(private val sources: TrialSources) {
     private val dwelling = Regex("""(?i)\b(woonhuis|woonde[n]?|bewoon\w+|bewoner\w*|gezin|woning van|familie)\b""")
 
-    fun select(topic: Topic, result: SearchResult, first: Long?): List<TrialDocument> {
+    /** Deze volledige tekstscan kan al lopen terwijl de gecombineerde ranglijst wordt gemaakt. */
+    fun named(topic: Topic) = topic.name?.let { sources.search(it,0) }.orEmpty()
+
+    fun select(topic: Topic, result: SearchResult, first: Long?, named: List<TrialDocument>): List<TrialDocument> {
         val ids = result.rankings.first { it.method=="combined" }.hits.take(32).map { it.documentId }
-        val named = topic.name?.let { sources.search(it,0) }.orEmpty()
         val current = sources.currentIds().toSet()
         val primary = (listOfNotNull(first)+ids).distinct().filter { it in current }.mapNotNull(sources::find)
         val ranked = (primary+named).distinctBy { it.id }.filter { it.id in current }.mapNotNull { doc ->

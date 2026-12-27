@@ -23,20 +23,23 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
         if (topic.alternatives.size > 1) return
         Executors.newVirtualThreadPerTaskExecutor().use { pool ->
             val found = pool.submit<SearchResult> { search.search(SearchQuery(topic.question)) }
+            val named = pool.submit(java.util.concurrent.Callable { selection.named(topic) })
             val proposal = if (topic.residents) null else runCatching { quick.find(topic.question) }.getOrNull()
             send(Update("quick",proposal?.text.orEmpty()))
             log.info("stap=eerste_antwoord duurMs={} beschikbaar={}",(System.nanoTime()-start)/1000000,proposal!=null)
-            val docs = selection.select(topic,found.get(),proposal?.documentId)
+            val result = found.get()
+            val docs = selection.select(topic,result,proposal?.documentId,named.get())
             val refs = docs.mapIndexed { i,d -> Reference(i+1,d.collection,d.number,d.title) }
             send(Update("sources",refs))
-            if (docs.isEmpty()) return
             val research = Research(topic.question,docs,router,json,send,topic)
+            if (docs.isEmpty()) return send(Update("cost",research.cost(result.vectorCostUsd)))
             val checks = pool.submit { guard("verification",send) { research.verify(proposal?.text) } }
             refs.filter { it.collection=="beeldbank" }.take(8).forEach { ref ->
                 pool.submit { runCatching { photos.find(ref) }.getOrNull()?.let { send(Update("photo",it)) } }
             }
             guard("article",send) { research.write() }
             checks.get()
+            send(Update("cost",research.cost(result.vectorCostUsd)))
         }
     }
 

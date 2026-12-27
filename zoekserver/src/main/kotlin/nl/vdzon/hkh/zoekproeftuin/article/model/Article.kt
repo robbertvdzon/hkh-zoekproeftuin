@@ -16,3 +16,5 @@ data class Topic(
 )
 data class RankedSource(val document: nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument, val score: Int)
 data class Photo(val source: Int, val url: String)
+
+data class SearchCost(val usd: java.math.BigDecimal, val complete: Boolean)

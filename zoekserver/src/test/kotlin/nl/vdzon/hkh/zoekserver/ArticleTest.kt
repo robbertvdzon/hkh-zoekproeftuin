@@ -17,8 +17,9 @@ class ArticleTest {
     private fun research(vararg batches: String): Research {
         val replies = batches.iterator()
         val fake = object : RouterStream {
-            override fun lines(instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit) {
+            override fun lines(instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit): java.math.BigDecimal? {
                 replies.next().lines().forEach(receive)
+                return null
             }
         }
         return Research("Wanneer ging de zaal open?",listOf(doc),fake,json,events::add)
@@ -48,7 +49,7 @@ class ArticleTest {
             "tekst":"De zaal ging in 1911 open.","reden":"Voeg het jaar toe.","feiten":[1]}
             {"vragen":["Wie was erbij?"]}
         """).write()
-        assertEquals(listOf("fact","paragraph","audit","revision","reviewed"),events.map { it.event })
+        assertEquals(listOf("fact","writing","paragraph","audit","revision","reviewed"),events.map { it.event })
     }
 
     @Test
@@ -66,5 +67,47 @@ class ArticleTest {
         client.consume(pieces,result::add)
         assertEquals(listOf("eerste","tweede"),result)
         assertThrows(IllegalStateException::class.java) { client.consume(pieces.take(1),result::add) }
+    }
+
+    @Test
+    fun `compacte goedkeuring bewaart de volledige tekst en de verwijzingen`() {
+        research(fact,paragraph,"""{"nummer":1,"ongewijzigd":true,"reden":"Gedekt door het citaat."}""").write()
+        val change = events.single { it.event=="revision" }.data as nl.vdzon.hkh.zoekproeftuin.article.model.Revision
+        assertEquals("De zaal ging open.", change.replacement)
+        assertEquals(listOf(1), change.facts)
+    }
+
+    @Test
+    fun `een goedkeuring met tegenstrijdige wijziging wordt geweigerd`() {
+        val invalid = """{"nummer":1,"ongewijzigd":true,"tekst":"Toch anders.","reden":"Fout","feiten":[1]}"""
+        assertThrows(IllegalStateException::class.java) { research(fact,paragraph,invalid).write() }
+        assertFalse(events.any { it.event=="reviewed" })
+    }
+
+    @Test
+    fun `een middengrote oogst vraagt spreiding voor een lang artikel`() {
+        val service = research()
+        assertFalse(service.supportsLongArticle(11,10))
+        assertFalse(service.supportsLongArticle(18,1))
+        assertTrue(service.supportsLongArticle(18,4))
+        assertTrue(service.supportsLongArticle(30,2))
+    }
+
+    @Test
+    fun `alleen de laatste gebruiksopgave van een stream telt`() {
+        val client = StreamingClient(json,"","test")
+        val response = sequenceOf(
+            """data: {"usage":{"cost":0.001},"choices":[{"finish_reason":"stop"}]}""",
+            """data: {"usage":{"cost":0.002},"choices":[]}""","data: [DONE]")
+        assertEquals("0.002".toBigDecimal(),client.consume(response,{}))
+    }
+
+    @Test
+    fun `ontbrekende modelprijs maakt de raming onvolledig`() {
+        val service = research("{}")
+        service.verify(null)
+        val cost = service.cost("0.00001".toBigDecimal())
+        assertFalse(cost.complete)
+        assertEquals("0.00001".toBigDecimal(),cost.usd)
     }
 }

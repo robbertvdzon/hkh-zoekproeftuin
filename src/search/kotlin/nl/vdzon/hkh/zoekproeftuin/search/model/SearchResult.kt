@@ -7,7 +7,8 @@ data class SearchResult(
     val rankings: List<Ranking>,
     val documents: Map<Long, DocumentInfo>,
     val durationMs: Long,
-    val selectedIds: List<Long>?
+    val selectedIds: List<Long>?,
+    val vectorCostUsd: java.math.BigDecimal? = java.math.BigDecimal.ZERO
 )
 
 data class Ranking(

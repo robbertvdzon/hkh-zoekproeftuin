@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Zoeken · Historische Kring Heemskerk</title>
-<link rel="stylesheet" href="archief.css?v=48">
+<link rel="stylesheet" href="archief.css?v=51">
 </head>
 <body>
 <header><strong><i>HKH</i> Historische Kring Heemskerk</strong><small>Zoekproeftuin</small></header>
@@ -15,23 +15,30 @@
 <p class="hint">De proef doorzoekt een deel van het archief. AI leest de geselecteerde bronnen via OpenRouter. Controleer de citaten bij het antwoord.</p>
 <p role="status"></p>
 <div id="work" hidden>
-<div id="correction"></div><section class="quick">
-<div class="row"><small>Kort antwoord</small><span id="badge"></span></div>
-<p id="answer"></p><div id="checks"></div>
+<div id="correction"></div>
+<section id="progress" aria-label="Voortgang van het onderzoek" hidden>
+<ol id="phases"><li>Archief doorzoeken</li><li>Artikel schrijven</li><li>Bronnen controleren</li></ol>
+<div class="row"><strong id="phase" role="status"></strong><small id="elapsed"></small></div>
+<progress id="meter" aria-label="Voortgang van de huidige fase"></progress>
+<div id="live" hidden>
+<div class="row"><small id="position"></small><button id="pause">Pauzeren</button></div>
+<button id="currentFact"></button>
+</div>
 </section>
-<div class="columns">
+<dialog id="proof"><form method="dialog"><button>Sluiten</button></form><div id="citation"></div></dialog>
+<section class="quick">
+<div class="row"><small>Kort antwoord</small><span id="badge"></span></div>
+<p id="answer"></p><div id="cost" hidden></div><div id="checks"></div>
+</section>
 <article>
 <div class="row"><small>Artikel</small><span id="stage"></span></div>
 <h2 id="title"></h2>
 <div id="notice"></div><div id="draft"></div><div id="changes"></div>
 </article>
-<aside><div class="row"><small>Feiten uit de bronnen</small><strong id="count">0</strong></div>
-<small id="timing"></small><div id="facts"></div></aside>
-</div>
 <div id="gallery"></div><section id="next" hidden><small>Verder zoeken</small><div id="questions"></div></section>
-<section><small>Geselecteerde bronnen</small><ol id="sources"></ol></section>
+<section><details id="sourceList"><summary id="sourceCount">Geselecteerde bronnen</summary><ol id="sources"></ol></details></section>
 </div>
 <div id="hits"></div>
 </main>
-<script src="config.js"></script><script src="zoeken.js?v=48"></script>
+<script src="config.js"></script><script src="zoeken.js?v=51"></script>
 </body></html>

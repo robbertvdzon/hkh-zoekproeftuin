@@ -10,4 +10,7 @@ interface VectorIndex {
     fun status(): IndexState
     /** Beste passage per actuele bron op aflopende cosinusgelijkenis, maximaal 50. Leeg bij een lege index. */
     fun search(query: String): List<VectorHit>
+
+    /** Geef de gerapporteerde prijs van de vraagvector mee. Een lokale berekening kost geen API-tegoed. */
+    fun searchWithCost(query: String, cost: (java.math.BigDecimal?) -> Unit): List<VectorHit>
 }

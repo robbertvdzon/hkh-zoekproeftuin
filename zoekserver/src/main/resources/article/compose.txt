@@ -1,13 +1,10 @@
 Schrijf met alleen de genummerde feiten en citaten in context een historisch artikel.
 {focus}
 Begin met het antwoord. Schrijf levendig en concreet, met informatieve tussenkopjes.
-Alleen bij een rijk onderbouwde geschiedenis 9 tot 12 alinea’s van elk circa 100 woorden. Werk ook kleine, menselijke details uit.
 Houd het kort bij weinig bewijs. Geen opvulling. Zet historische gebeurtenissen chronologisch.
 Benoem alle afwijkende dateringen, maak onzekerheid expliciet. Vermijd herhaling.
 Per regel één alinea met de gebruikte feitnummers (geen bronnummers). Gebruik een lege kop bij doorlopende tekst.
 {"kop":"...","alinea":"...","feiten":[1,2]}
 Blijf bij het onderwerp. Een document dat de vereniging noemt maakt de rest van het document nog niet relevant.
-Kies bij een brede vraag met minstens twintig feiten voor een doorlopend verhaal met een openingsscène,
-een chronologische lijn en een concreet slot. Werk per periode meerdere samenhangende feiten uit.
 Wissel overzicht af met precieze details. Vermijd algemeenheden, verzonnen scènes en speculatie.
 Bij een gerichte datumvraag staan afwijkende dateringen direct naast elkaar in de eerste alinea.

@@ -19,19 +19,98 @@ function details(label) {
   return box
 }
 
+// Toon één feit per seconde. Alleen de lezer pauzeert, het onderzoek loopt door.
+function progress(facts,openCitation) {
+  const started=performance.now()
+  const pause=el('pause'), meter=el('meter'), dialog=el('proof')
+  let next=0, paused=false, phase=-1
+  dialog.close()
+  el('progress').hidden=false
+  el('live').hidden=true
+  pause.textContent='Pauzeren'
+  pause.onclick=()=>{
+    paused=!paused
+    pause.textContent=paused?'Doorgaan':'Pauzeren'
+  }
+  function show() {
+    if (paused || dialog.open || !facts.length) return
+    const index=next++ % facts.length
+    const fact=facts[index]
+    el('position').textContent='Uit het archief · bron '+fact.proof.source
+    el('currentFact').textContent=fact.text
+    el('currentFact').onclick=()=>openCitation(index+1)
+  }
+  function advance(step,label,checked=0,total=0) {
+    if (step<phase) return
+    phase=step
+    Array.from(el('phases').children).forEach((item,i)=>{
+      item.classList.toggle('done',i<step)
+      if(i===step) item.setAttribute('aria-current','step')
+      else item.removeAttribute('aria-current')
+    })
+    el('phase').textContent=label
+    if(total) {meter.max=total;meter.value=checked}
+    else meter.removeAttribute('value')
+  }
+  function time(){
+    const seconds=Math.floor((performance.now()-started)/1000)
+    el('elapsed').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+  }
+  advance(0,'Zoeken in het archief…')
+  time()
+  const clock=setInterval(time,1000)
+  let ticker
+  return {
+    advance,
+    start(){
+      el('live').hidden=false
+      show()
+      ticker=setInterval(show,1000)
+    },
+    stop(){
+      clearInterval(clock)
+      clearInterval(ticker)
+      el('progress').hidden=true
+    }
+  }
+}
+
+// Vaste rekenkoers om zoekacties uit deze proef onderling te vergelijken.
+function showCost({usd,complete}) {
+  const dollarsPerEuro=1.0695
+  const euro=usd/dollarsPerEuro
+  const amount=euro.toLocaleString('nl-NL',{style:'currency',currency:'EUR',minimumFractionDigits:4,maximumFractionDigits:6})
+  const box=el('cost')
+  box.hidden=false
+  if(!complete) {
+    box.textContent='Onvolledige kostenopgave · '+amount+' gemeld. Geen betrouwbare raming per € 100.'
+    return
+  }
+  if(!usd) {
+    box.textContent='Geen API-kosten voor deze zoekopdracht.'
+    return
+  }
+  const estimate=Math.floor(100/euro).toLocaleString('nl-NL')
+  box.replaceChildren(node('strong',amount+' per zoekopdracht'),
+    node('span','≈ '+estimate+' vergelijkbare vragen per € 100'),
+    node('div','OpenRouter · inclusief vraagvector indien gebruikt · vaste ECB-koers van 24 december 2026 · € 1 = US$ 1,0695 · exclusief toeslagen'))
+}
+
 function study(text) {
   const facts=[], paragraphs=[], sources=[], photos=new Map()
-  const started=performance.now()
+  const reader=progress(facts,openCitation)
   let residents=false
   const confirmations=new Set(), disagreements=new Set(), partials=new Set()
   let confirmed=0, disputed=0, partial=0, corrected=0, reviewed=0
   let quick='', audit=Promise.resolve(), complete=false
-  for (const id of ['correction','gallery','notice','checks','draft','changes','facts','sources','questions','hits']) el(id).replaceChildren()
+  for (const id of ['correction','gallery','notice','checks','draft','changes','sources','questions','hits']) el(id).replaceChildren()
   el('badge').className=el('stage').className=''
   el('next').hidden=true
   el('work').hidden=false
-  el('count').textContent='0'
-  el('timing').textContent=''
+  el('cost').hidden=true
+  el('sourceList').open=false
+  el('sourceList').parentElement.hidden=true
+
   el('title').textContent=text
   el('answer').textContent='De graph wordt doorzocht…'
   el('badge').textContent='Ongeverifieerd'
@@ -106,6 +185,8 @@ function study(text) {
   }
 
   function register(list) {
+    el('sourceList').parentElement.hidden=!list.length
+    el('sourceCount').textContent='Geselecteerde bronnen ('+list.length+')'
 
     for (const source of list) {
       sources.push(source)
@@ -155,23 +236,28 @@ function study(text) {
     badge(true)
   }
 
+  function openCitation(number) {
+    const fact=facts[number-1]
+    const box=cite(fact.text,fact.proof)
+    box.open=true
+    el('citation').replaceChildren(box)
+    el('proof').showModal()
+  }
+
   function addFact(fact) {
     facts.push(fact)
-    el('count').textContent=facts.length
-    if (facts.length===1) el('timing').textContent='Eerste feit na '+((performance.now()-started)/1000).toFixed(1)+' s'
-    const box=cite(facts.length+'. '+fact.text,fact.proof)
-    box.id='fact-'+facts.length
-    el('facts').append(box)
+    if (facts.length===1) reader.start()
+    reader.advance(0,'Bronnen lezen · '+facts.length+' '+(facts.length===1?'feit':'feiten')+' gevonden')
     el('stage').textContent='Feiten verzamelen…'
   }
 
   function fill(row,part) {
     row.replaceChildren(part.text+' ')
     for(const n of part.facts) {
-      const link=node('a','['+n+']')
-      link.href='#fact-'+n
+      const link=node('button','['+n+']')
+      link.setAttribute('aria-label','Open citaat bij feit '+n)
       link.title=facts[n-1].text
-      link.onclick=()=>{el('fact-'+n).open=true}
+      link.onclick=()=>openCitation(n)
       row.append(link,' ')
     }
   }
@@ -190,6 +276,7 @@ function study(text) {
   async function revise(change) {
     const {row,part,heading}=paragraphs[change.paragraph-1]
     el('stage').textContent='Broncontrole · '+(++reviewed)+' van '+paragraphs.length
+    reader.advance(2,el('stage').textContent,reviewed,paragraphs.length)
     const changed=change.replacement!==part.text || String(change.facts)!==String(part.facts)
     const box=details('Alinea '+change.paragraph+(changed?' · aangepast':' · nagekeken'))
     if (changed) {
@@ -236,15 +323,16 @@ function study(text) {
         el('answer').textContent=quick||'Geen direct antwoord uit de graph. We lezen de bronnen.'
         badge(true)
         break
-      case 'sources': register(data);break
+      case 'sources': register(data);reader.advance(0,data.length+' bronnen geselecteerd');break
       case 'check': check(data);break
       case 'verified':
         badge(false)
         if (!quick) el('answer').textContent='Geen eenduidig antwoord in de onderzochte bronnen.'
         break
       case 'fact': addFact(data);break
-      case 'paragraph': addParagraph(data);break
-      case 'audit': el('stage').textContent='Broncontrole · '+data+' alinea’s';break
+      case 'writing': reader.advance(1,'Artikel opbouwen uit '+data+' vondsten…');break
+      case 'paragraph': addParagraph(data);reader.advance(1,'Artikel schrijven · alinea '+paragraphs.length);break
+      case 'audit': reader.advance(2,'Tekst en citaten controleren…');el('stage').textContent='Broncontrole · '+data+' alinea’s';break
       case 'revision': audit=audit.then(()=>revise(data));break
       case 'reviewed': audit=audit.then(()=>finish(data));break
       case 'excerpts': el('stage').textContent='Historische citaten · controleer de bron';break
@@ -259,10 +347,11 @@ function study(text) {
           if (!quick) el('answer').textContent='Geen kort antwoord beschikbaar.'
         } else audit=audit.then(()=>{el('stage').textContent='Artikelcontrole onvolledig · concept'})
         break
+      case 'cost': showCost(data);break
       case 'done': complete=true;break
     }
   }
-  return {receive,async finishStream(){await audit;if(!complete) throw Error()}}
+  return {receive,stop:reader.stop,async finishStream(){await audit;if(!complete) throw Error()}}
 }
 
 async function stream(text,view,exact) {
@@ -290,7 +379,7 @@ form.onsubmit=async event=>{
   const view=study(text)
   button.disabled=question.disabled=true
   el('examples').hidden=true
-  statusText.textContent='Onderzoek loopt…'
+  statusText.textContent=''
   try {
     const exact=literal
     literal=false
@@ -303,6 +392,7 @@ form.onsubmit=async event=>{
     el('stage').textContent='Onderbroken'
     if (!el('sources').children.length) el('answer').textContent='Geen antwoord beschikbaar.'
   } finally {
+    view.stop()
     button.disabled=question.disabled=false
     for(const action of el('correction').children) action.disabled=false
   }

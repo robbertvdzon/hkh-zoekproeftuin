@@ -28,7 +28,7 @@ internal class StreamingClient(
     override fun edit(instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit) =
         stream(editor,instructions,input,maxTokens,receive)
 
-    private fun stream(model: String, instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit) {
+    private fun stream(model: String, instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit): java.math.BigDecimal? {
         check(key.isNotBlank())
         val messages = listOf(mapOf("role" to "system", "content" to instructions),
             mapOf("role" to "user", "content" to input))
@@ -43,7 +43,7 @@ internal class StreamingClient(
             check(response.statusCode() == 200) { "OpenRouter HTTP ${response.statusCode()}" }
             val timer = Thread.startVirtualThread { try { TimeUnit.SECONDS.sleep(60); stream.close() } catch (_: InterruptedException) { return@startVirtualThread } }
             try {
-                consume(stream.bufferedReader().lineSequence(), receive, model)
+                return consume(stream.bufferedReader().lineSequence(), receive, model)
             } finally {
                 timer.interrupt()
             }
@@ -51,7 +51,8 @@ internal class StreamingClient(
     }
 
     /** SSE-grenzen kunnen midden in een JSON-regel van het model vallen. */
-    internal fun consume(events: Sequence<String>, receive: (String) -> Unit, model: String = this.model) {
+    internal fun consume(events: Sequence<String>, receive: (String) -> Unit, model: String = this.model): java.math.BigDecimal? {
+        var cost: java.math.BigDecimal? = null
         val pending = StringBuilder()
         var complete = false
         for (line in events) {
@@ -61,6 +62,7 @@ internal class StreamingClient(
             val event = json.readTree(data)
             check(!event.has("error"))
             val usage = event.path("usage")
+            if (usage.path("cost").isNumber) cost = usage.path("cost").decimalValue()
             if (usage.isObject) log.info("model={} invoer={} uitvoer={} kostenUsd={}", model,
                 usage.path("prompt_tokens"),usage.path("completion_tokens"),usage.path("cost"))
             val choice = event.path("choices").path(0)
@@ -75,5 +77,6 @@ internal class StreamingClient(
         }
         check(complete)
         pending.toString().trim().takeIf { it.isNotEmpty() }?.let(receive)
+        return cost
     }
 }

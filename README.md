@@ -39,6 +39,14 @@ Bij een vermoedelijke straatnaamfout kan de gebruiker de correctie terugdraaien 
 `POST /api/search/stream?literal=true`. Een bewonersvraag toont alleen historische citaten
 met een naam en een aanwijzing voor bewoning. Bekijk de gebeurtenissen in de NDJSON-respons
 en open het genummerde feit bij de alinea om het citaat te controleren.
+Tijdens het zoeken, schrijven en controleren toont de voortgang elke seconde één feit.
+Pauzeren stopt alleen die weergave. Klik op een feit of verwijzing om het citaat te lezen.
+De bronlijst is standaard ingeklapt. Het bericht `cost` bevat de som in USD van de gemelde
+OpenRouter-kosten en de volledigheid van die opgave. De browser rekent met de vaste
+ECB-koers van 24 december 2026 (1,0695 USD per euro). Bij onvolledige kosten vervalt de raming.
+Bij een geschiedenisvraag of minstens zes geselecteerde documenten zoekt de lezer extra context.
+Vanaf twintig gevonden feiten, of twaalf feiten uit minstens vier bronnen, kan de redacteur dan
+een uitgebreid artikel schrijven. De opdracht staat in [chronicle.txt](zoekserver/src/main/resources/article/chronicle.txt).
 De openbare HKH-beeldbank levert per zoekactie voor maximaal acht fotonummers een medialink.
 De browser laadt de foto's rechtstreeks bij HKH.
 

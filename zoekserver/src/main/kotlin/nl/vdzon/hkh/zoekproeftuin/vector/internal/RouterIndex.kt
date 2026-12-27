@@ -24,11 +24,15 @@ internal class RouterIndex(
         return IndexState(ids.size, ids.count(ready::contains), model, false)
     }
 
-    override fun search(query: String): List<VectorHit> {
+    override fun search(query: String) = searchWithCost(query) {}
+
+    override fun searchWithCost(query: String, cost: (java.math.BigDecimal?) -> Unit): List<VectorHit> {
         val ids = sources.currentIds()
         if (ids.isEmpty() || model.isBlank()) return emptyList()
         check(vectors.indexed(model).containsAll(ids))
-        val vector = router.embed(model, listOf(query)).vectors.single()
+        val result = router.embed(model, listOf(query))
+        cost(result.costUsd)
+        val vector = result.vectors.single()
         require(vector.size == 1024)
         return vectors.nearest(model, ids, vector)
     }
