@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>Van vraag tot artikel · HKH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto 6rem;width:92%;max-width:1120px;background:#f7f5ee;color:#153332;font:16px/1.6 system-ui}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #becfc8}
+small{font:600 13px monospace;letter-spacing:.08em;text-transform:uppercase;color:#00665d}
+a,summary{color:#00665d;font-weight:600;cursor:pointer}
+h1,h2,.answer{font:normal 43px/1.16 Georgia;margin:14px 0 24px}h2,.answer{font-size:28px}
+button,select{font:inherit;border:1px solid #99b4ac;padding:8px 14px;border-radius:6px;color:inherit;background:white;cursor:pointer}
+button:first-of-type{background:#00665d;color:white}button:disabled{opacity:.55}
+nav{margin:28px 0}main{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:start}
+section,article,aside{background:#fffefa;padding:25px;border:1px solid #d6dfd8;border-radius:8px}
+section{grid-column:span 2;border-top:4px solid #00665d}
+article{min-height:320px}article p,.answer{font-family:Georgia}article p{font-size:20px}
+output{font-weight:600;color:#a23f22}output.ok{color:#00665d}
+details,aside p{padding:12px 0;border-top:1px solid #d6dfd8;margin:0}
+blockquote{border-left:3px solid #aacdc4;margin:12px;padding-left:14px}
+#progress{height:4px;background:#d6dfd8}#bar{height:100%;background:#00665d;width:0}
+#edit{transition:background .3s}#edit.before{background:#ffe5a0}#edit.after{background:#b4ead4}
+#follow{grid-column:span 2}#follow a{display:block;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){#edit{transition:none}}
+</style>
+<header><a href="zoeken.html">← Zoeken</a><small>HKH / Interactief ontwerp</small><a href="index.html">Proeftuin</a></header>
+<nav><strong>Simulatie · Alle jaartallen, fragmenten en tijden zijn fictief.</strong>
+<select id="scenario" aria-label="Uitkomst broncontrole"><option value="yes">Twee bevestigingen</option><option value="mixed">Bronnen spreken elkaar tegen</option><option value="none">Geen bewijs</option></select>
+<button id="restart">Opnieuw</button><button id="pause">Pauze</button></nav>
+<h1>Wanneer is de Laurentiuskerk gebouwd?</h1>
+<main>
+<section>
+<div class="row"><small>01 / Kort antwoord uit de graph</small><output id="badge"></output></div>
+<p class="answer" id="answer"></p>
+<div id="sources"></div>
+</section>
+<article>
+<div class="row"><small>02 / Artikel</small><output id="stage"></output></div>
+<div id="progress"><div id="bar"></div></div>
+<h2>De bouw van de kerk</h2>
+<p id="intro"></p><p><span id="edit"></span> <span id="tail"></span></p>
+<div id="audit" aria-live="polite"></div>
+</article>
+<aside><small>03 / Gevonden feiten</small><h2 id="count">Bronnen raadplegen…</h2><div id="facts"></div></aside>
+<section id="follow" hidden><small>Verder zoeken</small><h2>Vervolgvragen</h2>
+<details><summary>Wie legde de eerste steen?</summary>De voorbeeldbronnen noemen geen naam. Hiervoor zouden we de oorspronkelijke verslagen van de plechtigheid doorzoeken.</details>
+<details><summary>Wanneer werd de kerk voor het eerst gebruikt?</summary>De datum van de eerste dienst vraagt om een eigen broncontrole. Een bouwjaar zegt daar onvoldoende over.</details></section>
+</main>
+<script src="antwoord.js"></script></html>
