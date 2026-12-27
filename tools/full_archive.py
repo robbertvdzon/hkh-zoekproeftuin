@@ -129,6 +129,19 @@ def wait_for_group():
         time.sleep(20)
 
 
+def reader_count(path):
+    """Kies per groep het aantal Codex-lezers. Een tijdelijk experiment vervalt automatisch."""
+    if not path.exists():
+        return 7
+    settings = json.loads(path.read_text())
+    readers = settings["readers"]
+    if readers not in (7, 14):
+        raise ValueError("Kies 7 of 14 lezers")
+    if "until" in settings and time.time() >= settings["until"]:
+        return 7
+    return readers
+
+
 def run():
     exhausted_before = False
     status(save=True)
@@ -167,7 +180,9 @@ def run():
         if target <= 0:
             raise RuntimeError("Controleer de status van de selectie")
         exhausted_before = False
-        post(f"readings?limit={target}")
+        readers = reader_count(ROOT / "readers.json")
+        log(readers=readers, limit=target, before=before)
+        post(f"readings?limit={target}&readers={readers}")
         current = wait_for_group()
         if current["processed"] == before and (current["issue"] or "").startswith("Ongeldige"):
             log(stop="herhaalde ongeldige lezing")

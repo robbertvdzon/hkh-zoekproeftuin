@@ -69,12 +69,26 @@ Op 27 december om 16.46 uur waren 2.565 documenten gekozen. De honderd nieuwe do
 ## Werking en kwaliteitsbewaking
 
 1. De bronmodule neemt per collectie en nummer de recentste regel uit hoofdbestand en updates. Bij gelijke tijd wint de laatste update. De hashes van metadata en OCR bepalen de versie. Herhaalde invoer is veilig. Oudere metadata of onverwacht verdwenen OCR verschijnt als `skipped` of HTTP 409 bij losse invoer. Controleer zulke gevallen. Verwijdering uit een bestand is geen automatische intrekking.
-2. De app kiest zeven lezers. Elke lezer begint bij een eigen collectie en helpt daarna de langste rij. De route is Codex met Terra. Een gekozen lezing plus samenvatting en compressed text worden transactioneel bewaard. Een geslaagde documentversie wordt bij hervatten overgeslagen.
+2. De app kiest standaard zeven lezers. Met veertien lezers starten er twee per collectie. Elke lezer begint bij een eigen collectie en helpt daarna de langste rij. De route is Codex met Terra. Een gekozen lezing plus samenvatting en compressed text worden transactioneel bewaard. Een geslaagde documentversie wordt bij hervatten overgeslagen.
 3. De eerste nieuwe bron en de proef met zeven parallelle lezers waren succesvol. Daarna volgden 92 documenten om de eerste honderd te bereiken. De bewaker vraagt vervolgens maximaal 100 per groep aan. Technische afkeur kan een nieuwe poging krijgen. Bij een CLI-storing, kwaliteitsfout of uitblijvende voortgang eerst de oorzaak onderzoeken.
 4. De bewaker controleert na de groep de publieke invoer, samenvattingen, letterlijke UTF-16-tekstposities, aanwezigheid van deelnemers en de markering van claims zonder volledig bewijs. Bij minstens 100 claims en minder dan 80% volledig bewijs stopt hij voor onderzoek. Dit is een lokale alarmgrens. Letterlijk bewijs garandeert geen historische juistheid. Bekijk bij 25%, 50%, 75% en afronding ook steekproeven uit de zeven collecties. Let op verwisselde personen, onjuiste rollen, weggevallen jaartallen, anekdotes en te korte compressed text.
 5. Bij OCR boven 100.000 tekens gebruikt Codex overlappende delen met alle publieke metadata. De grootste transcriptie vraagt 29 delen. Een tussenstand is een gepauzeerde run met melding `Codex tussenstand`. De volgende poging hergebruikt geldige delen. De uiteindelijke lezing controleert citaten tegen het hele document. Getest met nagebootste antwoorden. Verifieer de echte eindrun afzonderlijk.
 6. Nieuwe `mention_count`-waarden zijn een ondergrens uit letterlijke naamvermeldingen in uniek gelokaliseerde bewijsfragmenten. NULL betekent onbekend. Oude tellingen blijven ongewijzigd. Na de eerste honderd nieuwe documenten is een correctie geactiveerd voor bidprentjes met dezelfde geboorte- en overlijdensplaats. Alleen een passende gebeurteniscode én een letterlijk bewezen datum uit het juiste veld lossen de dubbelzinnigheid op. Bestaande beoordelingen blijven behouden. Controleer bij beoordeling ook de reden en alle deelnemende entiteiten.
 7. Na DONE voert de bewaker een volledige controle uit en vraagt hij een graph-herbouw aan op 8875. Controleer in progress.log zowel `final` als `graph=rebuilt`. Controleer daarna zelf de graph. Er is geen automatische omschakeling van de zoeksite en geen uitbreiding van de vectorindex.
+
+## Aantal parallelle lezers
+
+De bewaker leest vóór elke nieuwe groep `prive/full/readers.json`. Zonder bestand
+starten zeven lezers. Met `{"readers":14}` starten er veertien. Een optioneel veld
+`until` met Unix-tijd in seconden laat de instelling automatisch terugvallen naar
+zeven bij de eerste groep na dat tijdstip. Een lopende groep maakt haar werk af.
+Controleer de regel met `readers` in progress.log en `stap=lezers_starten` in server.log.
+Tegen het einde van een groep zijn er tijdelijk minder actieve lezers.
+
+Op 27 december 2026 is de lopende import op 14 lezers gezet zonder eindtijd.
+In twee meetperioden van een halfuur verwerkten 7 lezers 365 documenten en
+14 lezers 556 documenten. De documenten verschilden per periode. Controleer
+het actuele tempo en het weekverbruik bij overdracht.
 
 ## Abonnement en stoppen
 

@@ -47,6 +47,35 @@ class TrialServiceTest {
         verifyNoInteractions(reader)
     }
 
+    @Test
+    fun `veertien lezers delen dezelfde rij en verwerken elk document eenmaal`() {
+        val ids = (1L..14L).toList()
+        val seen = java.util.concurrent.ConcurrentLinkedQueue<Long>()
+        val ready = java.util.concurrent.CountDownLatch(14)
+        val release = java.util.concurrent.CountDownLatch(1)
+        `when`(sources.current("archief")).thenReturn(ids)
+        for (id in ids) {
+            val doc = current.copy(id=id)
+            `when`(sources.findCurrent(id)).thenReturn(doc)
+            `when`(reader.read(doc, "Codex")).thenAnswer {
+                seen.add(doc.id)
+                ready.countDown()
+                release.await(10, java.util.concurrent.TimeUnit.SECONDS)
+                null
+            }
+        }
+        assertThrows(IllegalArgumentException::class.java) { service.start(readers=15) }
+        try {
+            service.start(readers=14)
+            org.junit.jupiter.api.Assertions.assertTrue(ready.await(5, java.util.concurrent.TimeUnit.SECONDS))
+            service.start(readers=7)
+        } finally {
+            release.countDown()
+        }
+        awaitStop()
+        assertEquals(ids,seen.sorted())
+    }
+
     private fun awaitStop() {
         repeat(300) {
             if (service.progress().state != "RUNNING") return

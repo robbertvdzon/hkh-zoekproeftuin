@@ -13,3 +13,20 @@ class BudgetTest(unittest.TestCase):
         window = {"usedPercent": 30, "resetsAt": 999}
         self.assertTrue(forecast(window, 300, 500, old)["fits"])
         self.assertFalse(forecast(window, 300, 5000, old)["fits"])
+
+
+class ReaderTest(unittest.TestCase):
+    def test_expired_experiment_reverts_to_seven(self):
+        from full_archive import reader_count
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "readers.json"
+            self.assertEqual(7, reader_count(path))
+            path.write_text('{"readers":14}')
+            self.assertEqual(14, reader_count(path))
+            path.write_text('{"readers":14,"until":1}')
+            self.assertEqual(7, reader_count(path))
+            path.write_text('{"readers":21}')
+            with self.assertRaises(ValueError):
+                reader_count(path)

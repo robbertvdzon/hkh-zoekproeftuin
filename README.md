@@ -113,6 +113,11 @@ ChatGPT-login en bouw na afloop de graph. Alles gaat via [REST](proeftuin.http).
 Er is geen planning of betaalde terugvalroute. Bij pauzeren maken lopende lezers hun
 document af. Hervatten slaat geslaagde lezingen met dezelfde promptversie over.
 Iedere lezer start bij de eigen collectie en helpt daarna bij de langste wachtrij.
+Standaard start de app zeven lezers. Met `POST /api/trial/readings?readers=14&limit=100`
+en de header `X-HKH: local` starten per collectie twee Codex-lezers die de grens van
+100 documenten met elkaar delen. Een lopende groep blijft ongewijzigd.
+Gebruik bij de volledige import uitsluitend de [bewaker](OVERDRACHT-ARCHIEF.md)
+om de groepsgrootte en de kwaliteitscontroles te behouden.
 Draai na voltooiing `python3 tools/check_trial.py` vanuit de projectmap. Dit controleert
 de modelinvoer tegen de publieke bronvelden, de twee samenvattingsteksten per
 document en de UTF-16-posities van alle bewaarde citaten. In de bronviewer kun je

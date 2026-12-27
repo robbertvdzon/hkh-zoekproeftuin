@@ -20,9 +20,11 @@ internal class TrialReadingController(private val service: TrialService, private
     @GetMapping fun status() = service.progress()
     /** Lees hoogstens limit nieuwe documenten. Zonder grens wordt de hele wachtrij verwerkt. */
     @PostMapping(headers=["X-HKH=local"])
-    fun start(@RequestParam(required = false) limit: Int? = null): Progress {
+    fun start(@RequestParam(required = false) limit: Int? = null,
+              @RequestParam(defaultValue = "7") readers: Int = 7): Progress {
+        if (readers != 7 && readers != 14) throw ResponseStatusException(HttpStatus.BAD_REQUEST)
         if (limit != null && limit <= 0) throw ResponseStatusException(HttpStatus.BAD_REQUEST)
-        return service.start(limit)
+        return service.start(limit, readers)
     }
     @PostMapping("/pause", headers=["X-HKH=local"]) fun pause() = service.requestPause()
     @PostMapping("/claims/{id}/flag", headers=["X-HKH=local"], consumes=["text/plain"])

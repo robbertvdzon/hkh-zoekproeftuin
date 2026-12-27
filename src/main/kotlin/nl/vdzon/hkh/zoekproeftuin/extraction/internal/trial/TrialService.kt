@@ -73,7 +73,8 @@ internal class TrialService(
     }
 
     @Synchronized
-    fun start(limit: Int? = null): Progress {
+    fun start(limit: Int? = null, readers: Int = 7): Progress {
+        require(readers == collections.size || readers == 2 * collections.size)
         check(!closing)
         if (running) return progress()
         val done = db.completed()
@@ -85,8 +86,10 @@ internal class TrialService(
         coordinator = Thread.ofVirtual().unstarted {
             try {
                 Executors.newVirtualThreadPerTaskExecutor().use { executor ->
-                    collections.indices.forEach { worker ->
-                        executor.execute { MDC.putCloseable("queryId", trace).use { process(pending, worker) } }
+                    log.info("stap=lezers_starten aantal={} limiet={}", readers, limit)
+                    repeat(readers) { worker ->
+                        val preferred = worker % collections.size
+                        executor.execute { MDC.putCloseable("queryId", trace).use { process(pending, preferred) } }
                     }
                 }
             } finally {
