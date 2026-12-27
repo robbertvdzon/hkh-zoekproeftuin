@@ -215,6 +215,7 @@
   <p class="route"><a href="proef25.html">Proef 25</a> · <a href="databases.html#trial">Actuele tabellen</a>. Hieronder staan ook de contracten van het eerdere profiel op poort 8097.</p>
 <section id="search"><div><small>Module</small><h2>search</h2><a href="#home">↑ Diagram</a></div><div>
 <h3>Vier routes, één zoekvraag</h3>
+<p>TextIndex bewaart per woord frequenties en documentlengten in het geheugen. PostgresKeywords vergelijkt bij elke vraag de openbare document-ID’s en PostgreSQL-rijversies. Bij wijzigingen vervangt het de index. <a href="proef60.html">Proef 60</a> beschrijft BM25 en de weging in Fusion.</p>
 <p><code>Search.search(SearchQuery)</code> levert de vier ranglijsten en de combinatie. De module heeft geen eigen tabellen. TextIndex zoekt exact en fuzzy. GraphIndex levert bevestigde knopen en verbindingen. VectorIndex zoekt passages. Elke route heeft een eigen looptijd en foutmelding.</p>
 <p><a href="proef43.html">Proef 43</a> behoudt eerder gekozen lezingen. Zeven lezers verwerken nieuwe documenten via Codex. De controle weigert codes uit een verkeerde lijst en kenmerken zonder waarde. Ook een document met één graphresultaat krijgt nu een score.</p>
 <p><a href="proef42.html">Proef 42</a> test een zoekplan met HKH-typecodes, aangepaste invoer per route en rangfusie buiten de app. De gewone zoekdienst voert nog geen vraaganalyse uit.</p>

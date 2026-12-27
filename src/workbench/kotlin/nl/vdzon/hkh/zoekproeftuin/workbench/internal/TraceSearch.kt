@@ -27,14 +27,15 @@ internal class TraceSearch(
         val current = search.current(routes)
         trace.step("Versies", "Behoud alleen actuele, openbare documenten uit de vorige SQL-resultaten.", routes, current)
         val combined = search.combine(current)
-        trace.step("Rangschikking", "Tel per bron 1 / (5 + positie) per route op.", current, combined)
+        trace.step("Rangschikking", "Tel per route 1 / (5 + positie). Bij minstens twee exacte termen telt de woordroute voor 3 / (2 + positie).", current, combined)
         val selected = combined.take(3).mapNotNull { sources.find(it.documentId) }
         trace.step("Bronselectie", "Haal de drie hoogst gerangschikte bronnen op, inclusief OCR.", combined, selected)
         if (answer && selected.isNotEmpty()) answer(question, selected)
     }
 
     private fun routes(terms: List<String>): List<Ranking> {
-        val exact = text.exact(terms).map { Hit(it.documentId, it.score, "Exact · " + it.matches) }
+        val exact = text.exact(terms).map { Hit(it.documentId, it.score, "Exact · BM25 · " + it.matches, matchedTerms = it.matchedTerms) }
+        trace.step("Exact · BM25", "Geef zeldzame woorden meer gewicht en corrigeer voor tekstlengte en herhaling.", terms, exact)
         val fuzzy = text.fuzzy(terms).map { Hit(it.documentId, it.score, "Lijkt op · " + it.matches) }
         val rows = graph.evidence()
         val hits = search.graphHits(rows, terms)

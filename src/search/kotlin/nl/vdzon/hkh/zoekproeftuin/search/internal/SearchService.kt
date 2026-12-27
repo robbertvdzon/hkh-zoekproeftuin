@@ -46,7 +46,7 @@ internal class SearchService(
     private fun parallelSearch(query: String, terms: List<String>, cost: (java.math.BigDecimal?) -> Unit): List<Ranking> {
         val trace = MDC.get("queryId")
         val routes = linkedMapOf(
-            "exact" to { text.exact(terms).map { Hit(it.documentId, it.score, "Exact · " + it.matches) } },
+            "exact" to { text.exact(terms).map { Hit(it.documentId, it.score, "Exact · BM25 · " + it.matches, matchedTerms = it.matchedTerms) } },
             "fuzzy" to { text.fuzzy(terms).map { Hit(it.documentId, it.score, "Lijkt op · " + it.matches) } },
             "graph" to { rankGraph(graph.evidence(), terms) },
             "vector" to { semantic(query,cost) }

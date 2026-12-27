@@ -6,7 +6,9 @@ import nl.vdzon.hkh.zoekproeftuin.search.model.*
 private const val RANK_OFFSET = 5
 private const val VECTOR_WEIGHT = 1.5
 
-private fun points(method: String, rank: Int): Double {
+private fun points(method: String, rank: Int, hit: Hit): Double {
+    // Meerdere verschillende exacte woorden geven de eerste BM25-treffers extra gewicht.
+    if (method == "exact" && hit.matchedTerms >= 2) return 3.0 / (2 + rank)
     val weight = if (method == "vector") VECTOR_WEIGHT else 1.0
     return weight / (RANK_OFFSET + rank)
 }
@@ -17,7 +19,7 @@ internal fun fuse(rankings: List<Ranking>): List<Hit> {
     for (ranking in rankings.filter { it.issue == null }) {
         ranking.hits.distinctBy { it.documentId }.forEachIndexed { index, hit ->
             val rank = index + 1
-            val vote = Contribution(ranking.method, rank, hit.score, points(ranking.method, rank))
+            val vote = Contribution(ranking.method, rank, hit.score, points(ranking.method, rank, hit))
             votes.getOrPut(hit.documentId) { mutableListOf() }.add(vote)
         }
     }

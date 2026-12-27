@@ -39,7 +39,7 @@ internal class SearchLab(
         require(terms.isNotEmpty())
         val routes = mutableListOf<Ranking>()
         if (mode == "combined") {
-            routes += measure("exact") { text.exact(terms).map { Hit(it.documentId,it.score,it.matches) } }
+            routes += measure("exact") { text.exact(terms).map { Hit(it.documentId,it.score,it.matches, matchedTerms = it.matchedTerms) } }
             routes += measure("fuzzy") { text.fuzzy(terms).map { Hit(it.documentId,it.score,it.matches) } }
         }
         if (mode != "vector") routes += measure("graph") { search.graphHits(rows(version),terms) }

@@ -828,3 +828,10 @@ De server bewaart maximaal 64 selecties in het geheugen, maximaal 15 minuten bru
 Bij `expired` is een nieuwe zoekactie nodig. De vervolgaanroep gebruikt geen nieuwe
 vraaganalyse of vraagvector. Het artikel gebruikt de eerder geselecteerde documentversies
 en bevestigde feiten. De browser telt de kosten van beide stappen bij elkaar op.
+
+### Proef 60 · woordzoeken en rangschikking
+
+De zoekserver en actief beheer gebruiken BM25 op actuele openbare velden. De eerste vraag
+bouwt een register in het geheugen. Bij een andere lijst van document-ID’s of rijversies
+wordt dit vervangen. Bekijk in de zoekstappen de gevonden woorden en de bijdrage per route.
+[Vergelijking en beperkingen op 160 vragen](docs/proef60.html).

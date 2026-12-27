@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 60 · Welke bron staat bovenaan?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+<style>
+main .chart {box-sizing:border-box;max-width:65rem;width:100%;margin-inline:auto}
+.chart td, .chart th {font-size: .92rem; white-space:nowrap}
+.chart tbody th {font-weight:normal}
+.chart td b {color:var(--teal)}
+.chart td:last-child {font-weight:400;color:inherit}
+.chart tr:nth-child(even) {background:#075e5409}
+
+</style></head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 60 · 27 december 2026 · Afgerond</small>
+<h1>Welke bron staat <em>bovenaan?</em></h1>
+<p class="lead">Bij 117 van de 160 vragen staat een verwachte bron nu op de eerste plaats. Voorheen lukte dat bij 90 vragen. In de eerste tien stijgt het aantal van 134 naar 154.</p>
+<p>Mijn verwachting was dat een zeldzame naam meer vertelt dan een vaak voorkomend woord. Een korte fotobeschrijving met beide kan bovendien relevanter zijn dan een lang artikel dat het algemene woord vaak herhaalt. De woordzoekfunctie weegt nu beide aspecten mee met BM25.</p>
+</div><div class="chart">
+<h2>Hoeveel vragen leveren een verwachte bron op?</h2>
+<p>Elke kolom telt vragen met minstens één aangewezen document binnen de genoemde grens. Alle varianten gebruiken dezelfde 10% van het archief en dezelfde 160 vragen.</p>
+<table><thead><tr><th>Zoekmethode</th><th>Eerste</th><th>Top 3</th><th>Top 10</th><th>Top 32</th></tr></thead><tbody>
+<tr><th>Combinatie voor deze proef</th><td>90</td><td>118</td><td>134</td><td>143</td></tr>
+<tr><th>Alleen woorden met BM25</th><td>117</td><td>133</td><td>152</td><td>157</td></tr>
+<tr><th>BM25 inclusief maandnamen</th><td>116</td><td>134</td><td>154</td><td>157</td></tr>
+<tr><th>Combinatie met BM25 en maandnamen</th><td>106</td><td>132</td><td>148</td><td>155</td></tr>
+<tr><th>Combinatie met extra gewicht bij meerdere woorden</th><td><b>117</b></td><td><b>135</b></td><td><b>154</b></td><td><b>156</b></td></tr>
+</tbody></table>
+<h2>Waarom de combinatie behouden?</h2>
+<p>Bij twintig vragen zijn twee bronnen aangewezen. De oude combinatie vindt ze bij vier vragen allebei in de top tien. Met alleen de verbeterde woordroute lukt dat twaalf keer, met de nieuwe combinatie dertien keer. De combinatie houdt ook alle 134 eerdere successen in de top tien vast. De woordroute alleen mist er één. Bij de ruimere grens van 32 scoort de woordroute juist één vraag beter.</p>
+<p>Acht eerdere nummer één-treffers zakken naar een lagere positie. Daar staan 35 nieuwe eerste plaatsen tegenover. Bij zes vragen staat geen aangewezen document in de eerste tien. Andere treffers kunnen wel relevant zijn.</p>
+<details><summary>Hoe worden woorden en zoekroutes gewogen?</summary>
+<p>BM25 geeft zeldzame termen extra gewicht. Herhaling telt steeds minder mee en lange teksten krijgen een correctie voor hun lengte. We gebruiken k1 = 1,2 en b = 0,75. Een geldige datum zoals 04-03-1920 levert ook een treffer op ‘maart’. Een datum in een document kan over een andere gebeurtenis gaan.</p>
+<p>Per bron telt elke route één keer. Vanaf positie 1 krijgen graph en fuzzy elk 1 / (5 + positie), vector krijgt 1,5 / (5 + positie). De woordroute krijgt bij twee of meer verschillende gevonden zoektermen 3 / (2 + positie), anders 1 / (5 + positie). De oude woordroute haalde op zichzelf 62 eerste plaatsen en 107 treffers in de top tien.</p>
+<p>De SQL-controle op actuele openbare documenten blijft bij elke vraag actief. Bij een wijziging bouwt de server het woordregister opnieuw op in het geheugen. Voor de eerste 160 vragen daalde de lokale mediaan van alleen de woordroute van 2.568 naar 27 milliseconden. De eerste nieuwe zoekactie inclusief opbouw duurde 535 milliseconden. Andere routes lopen parallel. De totale wachttijd en het geheugenverbruik van een volledig archief moeten nog worden gemeten.</p>
+</details>
+<h2>Wat bereikt de schrijver?</h2>
+<p>De artikelcode begint met maximaal 32 gecombineerde kandidaten. Daarin staan bij 16 van de 20 dubbele vragen beide bronnen, voorheen 11. Daarna volgen onder meer selectie op onderwerp en ruimte voor brontekst. De uiteindelijke selectie, de snelle graphreactie en de kwaliteit van geschreven antwoorden zijn hier niet gemeten.</p>
+<p>De aparte strenge selectie in beheer vereist een voldoende sterke vectortreffer. Die houdt voor en na bij 127 van de 160 vragen een verwachte bron over. Bij alle twintig negatieve controles geeft ze nog kandidaten. Een treffer is dus onvoldoende grond voor een antwoord.</p>
+<h2>Controle en besluit</h2>
+<p>We herhaalden de oude en nieuwe woordroute lokaal. De oude volgorde kwam bij alle 160 vragen overeen met de bewaarde meting. We gebruikten de graph van <a href="proef59.html">proef 59</a> en bestaande fuzzy- en vectorresultaten. De zoekserver controleerde de actuele bronnen en combineerde de ranglijsten opnieuw. Geen nieuwe modelaanroepen, 0 modeltokens en US$ 0 extra.</p>
+<p>De extra weging blijft in de proeftuin. We kozen de instellingen op dezelfde vragen waarmee we ze meten. Toets daarom met ongeziene vragen en controleer bij verzonnen onderwerpen of de schrijver bij ontbrekend bewijs afziet van een antwoord. De twintig brede vragen zonder vaste referentie tellen evenmin mee in de tabel.</p>
+</div><footer><a href="index.html#proef-60">← Terug naar de proeven</a></footer></main></body></html>

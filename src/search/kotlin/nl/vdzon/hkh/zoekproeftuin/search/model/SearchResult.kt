@@ -26,7 +26,8 @@ data class Hit(
     val nodeId: Long? = null,
     val contributions: List<Contribution> = emptyList(),
     val relatedDocumentIds: List<Long> = emptyList(),
-    val candidateDocumentIds: List<Long> = emptyList()
+    val candidateDocumentIds: List<Long> = emptyList(),
+    val matchedTerms: Int = 0
 )
 
 data class Contribution(val method: String, val rank: Int, val score: Double, val points: Double)

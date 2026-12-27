@@ -30,6 +30,8 @@ internal class SearchTrace : QueryObserver {
         val purpose = when {
             "graph.match" in sql -> "Lees bevestigde knopen, verbindingen en beweringen zonder lijn. De weging per woord volgt in Kotlin."
             "strict_word_similarity" in sql -> "Vergelijk lettergroepen. Tel overeenkomsten vanaf 0,48 per bron op."
+            "d.xmin::text," in sql -> "Bouw het woordregister opnieuw op uit actuele openbare velden. De uitvoer toont documentnummers."
+            "d.xmin" in sql -> "Controleer welke openbare documenten of versies zijn gewijzigd."
             "ts_rank" in sql -> "Tel exacte woorden en weeg per bron met PostgreSQL."
             "r.collection=?" in sql -> "Bepaal de actuele openbare documenten in deze collectie."
             else -> "Lees de openbare velden van dit document."

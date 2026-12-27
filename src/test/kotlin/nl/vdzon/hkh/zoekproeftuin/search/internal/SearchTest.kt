@@ -6,6 +6,14 @@ import nl.vdzon.hkh.zoekproeftuin.search.model.*
 import nl.vdzon.hkh.zoekproeftuin.graph.model.GraphEvidence
 
 class SearchTest {
+    @Test fun `alleen verschillende exacte zoekwoorden geven extra gewicht`() {
+        val a = Hit(1, 2.0, "", matchedTerms = 2)
+        val b = Hit(2, 1.0, "", matchedTerms = 1)
+        val results = fuse(listOf(Ranking("exact", listOf(a,b)), Ranking("fuzzy", listOf(a))))
+        assertEquals(1.0 + 1.0 / 6, results.first().score)
+        assertEquals(1.0 / 7, results.last().score)
+    }
+
     @Test fun `extra bron volgt alleen via dezelfde knoop en toont eigen passage`() {
         val rows = listOf(
             GraphEvidence(1, 21, "De Brug", 101, "De Brug werd kampioen"),
