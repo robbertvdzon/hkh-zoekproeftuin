@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 54 · Welke vermeldingen horen bij elkaar?</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+<style>
+main .chart {box-sizing:border-box;max-width:65rem;width:100%;margin-inline:auto}
+.chart td, .chart th {font-size: .92rem; white-space:nowrap}
+.chart tbody th {font-weight:normal}
+.chart td b {color:var(--teal)}
+.chart td:last-child {font-weight:400;color:inherit}
+.chart tr:nth-child(even) {background:#075e5409}
+
+</style></head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 54 · 27 december 2026 · Afgerond</small>
+<h1>Wanneer gaat het om <em>dezelfde identiteit?</em></h1>
+<p class="lead">Een naam is vaak genoeg om een bron te vinden. Om twee bronnen aan dezelfde persoon of hetzelfde gebouw te koppelen, wil ik meer aanwijzingen.</p>
+<h2>De proef</h2>
+<p>Ik verwachtte dat de graph meer bruikbare bronnen zou vinden als naamgenoten met voldoende bewijs één knoop delen. Ik nam alle open voorstellen voor kerkgebouwen en verenigingen en een vaste steekproef van veertig persoonsparen, gesorteerd op de hash van het voorstelnummer. Elk voorstel vergelijkt twee lokale entiteiten.</p>
+<p>GPT-6 Astra kreeg via Codex de namen, typen, afgeleide beweringen en bijbehorende oorspronkelijke citaten met volledig bewijs uit de gekozen proeflezingen. Het model zag alleen fragmenten. Het mocht kiezen tussen dezelfde identiteit, verschillende identiteiten en onvoldoende bewijs. Alleen ‘dezelfde’ met hoge zekerheid telde mee in de tijdelijke graph.</p>
+</div><div class="chart"><table><thead><tr><th>Type</th><th>Paren</th><th>Gelijk · hoog</th><th>Gelijk · laag</th><th>Onzeker</th><th>Anders</th></tr></thead><tbody><tr><th scope="row">Kerkgebouw</th><td>38</td><td>2</td><td>2</td><td>34</td><td>0</td></tr><tr><th scope="row">Vereniging</th><td>59</td><td>15</td><td>1</td><td>43</td><td>0</td></tr><tr><th scope="row">Persoon</th><td>40</td><td>6</td><td>0</td><td>34</td><td>0</td></tr><tr><th scope="row">Totaal</th><td>137</td><td>23</td><td>3</td><td>111</td><td>0</td></tr></tbody></table></div><div class="intro"><p>De zekerheid is een inschatting van het model. Bij een persoonsnaam kan dezelfde functie in dezelfde plaats nog steeds naar twee generaties verwijzen. Een gedeelde partner of een combinatie van gezinsleden geeft meer houvast. De proef had geen onafhankelijk vastgestelde identiteiten. We weten dus nog niet hoeveel van de 23 koppelingen terecht zijn. Er waren ook geen stellige afwijzingen.</p>
+<h2>Waarom de eerste vermelding uitmaakt</h2>
+<p>Het systeem kiest nu de knoop met het laagste nummer als vergelijkingspunt. Bij één kerk noemde die bron alleen de naam en het soort afbeelding. Geen van de zestien vergelijkingen leverde een overtuigende koppeling op. Ik koos vervolgens een beschrijving met een adres. Nu kon het model één andere vermelding met dezelfde straat koppelen. Die extra controle is apart geteld.</p>
+<h2>Zoeken in de alternatieve graph</h2>
+<p>Ik gaf de geselecteerde vermeldingen tijdelijk het knoopnummer en de naam van de voorgestelde identiteit. Iedere bewering bleef bij het eigen document. De bestaande zoekfunctie kreeg in beide varianten dezelfde 160 vragen. Een treffer betekent dat minstens één vooraf aangewezen bron op de betreffende plek of in de eerste tien staat.</p>
+</div><div class="chart"><table><thead><tr><th>Graph</th><th>Knopen</th><th>Bronparen¹</th><th>Plek 1</th><th>Top 10</th></tr></thead><tbody><tr><th scope="row">Actief</th><td>9.569</td><td>0</td><td>57</td><td>85</td></tr><tr><th scope="row">23 koppelingen</th><td>9.546</td><td>43</td><td>57</td><td>85</td></tr><tr><th scope="row">Met extra vergelijking</th><td>9.545</td><td>44</td><td>57</td><td>85</td></tr></tbody></table></div><div class="intro"><p>¹ Unieke paren van verschillende documenten die via de 180 onderzochte lokale entiteiten een knoop delen. Eén knoop kan meerdere paren opleveren. Andere gedeelde knopen buiten die selectie zijn niet geteld.</p>
+<p>Bij alle 160 vragen bleven zelfs de volgorde en documenten in de eerste tien gelijk. Ik zou de koppelingen daarom eerst gebruiken om verwante bronnen voor te stellen. Toets daarna of zulke bronnen nieuwe informatie bevatten en laat een redacteur ook bewust gekozen naamgenoten controleren.</p>
+<p>De zoekfunctie telt overeenkomende woorden per document. Een gedeeld knoopnummer levert op zichzelf geen punten op voor andere documenten. Een andere schrijfwijze kan wel punten opleveren of kosten. Deze proef meet uitsluitend de rangschikking in de graph. Een gedeelde naam levert geen onafhankelijke bevestiging van een feit op.</p>
+<h2>Hoe sterk is de extractie?</h2>
+<p>In 2.465 gekozen lezingen staan 12.863 beweringen. Bij 12.362 vond het systeem alle opgegeven fragmenten terug. Daarvan staan er 2.375 nog ter beoordeling. Van de 9.987 beweringen met volledig bewijs en status proef missen er 3.129 een type. Ook deelnemers moeten voldoende onderbouwd zijn voor de graph.</p>
+<p>Ik vergeleek vijf beweringen per collectie met hun vindplaatsen, alleen uit de groep met status proef en volledig bewijs. Bij vaste velden geeft de kolomnaam betekenis aan bijvoorbeeld een datum. Bij vrije tekst kan de naam van een persoon buiten het citaat staan. Ook zaten er weinig informatieve beschrijvingen tussen. Die 35 voorbeelden geven geen schatting van hoeveel feiten we missen. Daarvoor moet je beginnen bij volledige documenten en vooraf vastleggen wat je verwacht te vinden.</p>
+<h2>Van de eerste import naar dagelijks beheer</h2>
+<p><strong>Voorstel voor de eerste import.</strong> Bewaar per document de eigen entiteiten en claims. Zoek kandidaten binnen hetzelfde type op naam en schrijfvarianten. Kies per groep meerdere informatieve bronnen, bijvoorbeeld met adres, levensdata of gezinsleden. Controleer ook tegenstrijdigheden. Laat de beheerder een voorstel met beide bronpassages accepteren of afwijzen. Houd de oorspronkelijke vermeldingen intact.</p>
+<p><strong>Bij nieuwe bronnen.</strong> Vergelijk alleen de nieuwe vermeldingen met bestaande identiteiten. Maak voor een onbekende identiteit een eigen knoop. Bewaar bij elke beslissing de bronversies, reden, beoordelaar en datum. Een onzekere kandidaat mag helpen bij het zoeken naar verwante bronnen en blijft buiten het snelle antwoord als gedeelde identiteit.</p>
+<p><strong>Bij wijzigingen of latere OCR.</strong> Vergelijk de inhoud aan de hand van controlesommen. Laat vervallen passages niet meer meetellen. Beoordeel alleen de betrokken koppelingen opnieuw als hun bewijs verandert. Bewaar een handmatige afwijzing en laat nieuw tegenbewijs aan de beheerder zien. Werk de betrokken verbindingen en zoekindex bij en toets de nieuwe stand voordat die actief wordt.</p>
+<p>Deze dagelijkse verwerking is een ontwerp. Tijdens deze proef bleven alle lokale beoordelingen en de actieve graph intact.</p>
+<details><summary>Verbruik en controle</summary><p>Zes modelaanroepen voor de eerste vergelijking en één voor de herhaling via het Codex-abonnement. Samen 132.456 invoertokens en 6.067 uitvoertokens. Er waren geen betaalde API-aanroepen voor deze proef. De uitgangsmeting kwam voor alle vragen overeen met de opgeslagen ranglijsten van proef 53.</p></details>
+</div><footer><a href="index.html#proef-54">← Terug naar de proeven</a></footer></main></body></html>
