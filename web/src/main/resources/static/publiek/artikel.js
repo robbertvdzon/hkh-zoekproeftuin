@@ -1,5 +1,5 @@
 // De gecontroleerde versie vervangt de tekst op dezelfde plek. Herstel blijft lokaal.
-function articleEditor({text, photos, fill, facts, charge}) {
+function articleEditor({text, photos, fill, facts, charge, sources, register}) {
   const panel=el('editor'), input=el('instruction'), status=el('editStatus')
   const history=[], undo=el('undoEdit'), restore=el('restoreEdit'), draft=el('draft')
   const bar=el('editProgress'), meter=el('editMeter'), clock=el('editClock')
@@ -57,6 +57,7 @@ function articleEditor({text, photos, fill, facts, charge}) {
 
   function display(version) {
     current=version
+    register(version.references,true)
     facts.splice(0,facts.length,...current.edition.facts)
     render(version,draft)
     el('changes').replaceChildren(...version.changes)
@@ -105,6 +106,7 @@ function articleEditor({text, photos, fill, facts, charge}) {
     record.changes=changes.map(({before,after})=>({before:before?.textContent,after:after?.textContent}))
     history.push(current)
     current=version
+    register(version.references,true)
     facts.splice(0,facts.length,...version.edition.facts)
     el('changes').replaceChildren(...version.changes)
     el('stage').textContent=version.stage
@@ -151,6 +153,7 @@ function articleEditor({text, photos, fill, facts, charge}) {
       display(current)
       message('Wijzigen is niet gelukt. Je artikel is bewaard. Probeer het opnieuw.')
     } finally {
+      scroll(el('article'))
       if(bar.dataset.state==='busy') bar.dataset.state='warning'
       clearInterval(timer)
       meter.hidden=true
@@ -166,8 +169,15 @@ function articleEditor({text, photos, fill, facts, charge}) {
     // Dezelfde versie en dezelfde bronnen. Geef elk lijstpunt zijn eigen bewijs.
     const guidance=' Zet elk punt in een aparte nieuwe alinea die begint met • en een eigen bronverwijzing heeft. Geef ook een gedeeltelijke lijst als alleen die aantoonbaar is. Benoem de beperking.'
     const instruction=list && adjustment.length+guidance.length<=600?adjustment+guidance:adjustment
+    let references=current.references
     let edition, done=false, failure='', changes=[], count=0
     await stream(text,{receive({event,data}) {
+      if(event==='searching') message('Stap 1 van 3 · Extra bronnen zoeken naast de '+data+' eerdere bronnen…')
+      if(event==='additional') {
+        record.extra=data
+        message(data<0?'Zoeken mislukt · eerdere bronnen lezen…':'Stap 1 van 3 · '+data+' extra bronnen · wijziging schrijven…')
+      }
+      if(event==='references') references=data
       if(event==='proposed') message('Stap 1 van 3 · '+data+' wijzigingen voorgesteld')
       if(event==='rejected') record.issues.push(data)
       if(event==='incomplete') record.issues.push('Controle ontbreekt voor '+data+' alinea’s')
@@ -197,7 +207,7 @@ function articleEditor({text, photos, fill, facts, charge}) {
         return message('Geen herkenbare lijst ontvangen. De vorige versie is bewaard. Probeer een kortere lijst of een andere vraag.')
     }
     const requested=current.requested
-    await apply({edition,images:photoPlan(edition,photos,requested),requested,changes,stage:'Aangepast · AI-controle afgerond'})
+    await apply({edition,references,images:photoPlan(edition,photos,requested),requested,changes,stage:'Aangepast · AI-controle afgerond'})
   }
 
   el('editSubmit').onclick=()=>submit(input.value.trim())
@@ -212,7 +222,7 @@ function articleEditor({text, photos, fill, facts, charge}) {
     }
   }
   function start(edition) {
-    current={edition,images:[],changes:[...el('changes').childNodes],stage:el('stage').textContent}
+    current={edition,references:sources.slice(),images:[],changes:[...el('changes').childNodes],stage:el('stage').textContent}
     panel.hidden=false
     refreshPhotos()
   }

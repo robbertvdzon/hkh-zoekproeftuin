@@ -24,7 +24,7 @@ class ModulithArchitectureTest {
             "archive" to setOf(),
             "codex" to setOf(),
             "extraction" to setOf("ontology", "ontology::model", "source", "source::model", "openai", "openai::model", "openrouter", "openrouter::model", "codex", "codex::model", "inspection", "inspection::model", "summary", "summary::model"),
-            "graph" to setOf("ontology", "ontology::model", "archive", "archive::model", "inspection", "inspection::model", "extraction", "extraction::model"),
+            "graph" to setOf("source", "source::model", "ontology", "ontology::model", "archive", "archive::model", "inspection", "inspection::model", "extraction", "extraction::model"),
             "inspection" to setOf(),
             "ontology" to setOf("inspection", "inspection::model"),
             "openai" to setOf(),

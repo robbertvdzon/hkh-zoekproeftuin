@@ -1,2 +1,2 @@
-@org.springframework.modulith.ApplicationModule(allowedDependencies = {"ontology", "ontology::model", "archive", "archive::model", "inspection", "inspection::model", "extraction", "extraction::model"})
+@org.springframework.modulith.ApplicationModule(allowedDependencies = {"source", "source::model", "ontology", "ontology::model", "archive", "archive::model", "inspection", "inspection::model", "extraction", "extraction::model"})
 package nl.vdzon.hkh.zoekproeftuin.graph;

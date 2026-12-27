@@ -6,6 +6,7 @@ import nl.vdzon.hkh.zoekproeftuin.article.model.Update
  * Open vragen leveren direct een artikel. Een vervolg gebruikt dezelfde vraag en bronnummers,
  * zonder nieuwe zoekactie. Een verlopen of ongeldige sleutel geeft alleen het bericht expired.
  * Een wijziging vereist de sleutel van een nagekeken artikel en geeft een afzonderlijk voorstel.
+ * Een redactiezoekactie behoudt de oorspronkelijke nummers en voegt uitsluitend nieuwe bronnen achteraan toe.
  * De kosten gelden per aanroep. */
 interface ArchiveAnswer {
     fun answer(question: String, literal: Boolean, continuation: String?, adjustment: String?, send: (Update) -> Unit)

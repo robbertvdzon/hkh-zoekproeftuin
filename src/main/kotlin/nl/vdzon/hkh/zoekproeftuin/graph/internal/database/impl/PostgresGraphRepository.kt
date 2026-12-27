@@ -24,6 +24,7 @@ internal class PostgresGraphRepository(
     override fun refresh(identities: List<LocalIdentity>) {
         stage(identities)
         db.update("update graph.match set active=false where active")
+        resolveLocations()
         activateIdentities()
         proposeNamesakes()
         db.execute("drop table pg_temp.graph_input")
@@ -33,12 +34,51 @@ internal class PostgresGraphRepository(
     private fun stage(identities: List<LocalIdentity>) {
         db.execute("""
             create temporary table graph_input (
-                entity_id bigint primary key, document_id bigint, claim_id bigint, type_id text, label text, search_name text
+                entity_id bigint primary key, document_id bigint, claim_id bigint, type_id text, label text, search_name text,
+                location text, target bigint
             ) on commit drop
         """)
-        db.batchUpdate("insert into pg_temp.graph_input values (?,?,?,?,?,?)", identities.map {
-            arrayOf(it.entityId, it.documentId, it.claimId, it.typeId, it.name, nl.vdzon.hkh.zoekproeftuin.graph.internal.searchName(it.typeId, it.name))
+        db.batchUpdate("insert into pg_temp.graph_input values (?,?,?,?,?,?,?,null)", identities.map {
+            arrayOf(it.entityId, it.documentId, it.claimId, it.typeId, it.name, nl.vdzon.hkh.zoekproeftuin.graph.internal.searchName(it.typeId, it.name), it.location)
         })
+    }
+
+    /** Kies de oudste vermelding met dezelfde locatie. Nooit via een tussenpersoon.
+     * Sla de hele naamgroep over bij redactionele keuzes of dubbele rollen in één bron. */
+    private fun resolveLocations() {
+        db.execute("analyze pg_temp.graph_input")
+        db.update("""
+            with manual as (
+                select entity_id as id from graph.match where superseded_at is null and decided_by='redacteur'
+                union
+                select node_id from graph.match where superseded_at is null and decided_by='redacteur'
+            ), candidates as (
+                select i.*, lower(trim(i.label)) as exact_name, manual.id as reviewed
+                from pg_temp.graph_input i left join manual on manual.id=i.entity_id
+                where i.type_id in ('E553','E368','E558','E040')
+            ), eligible as (
+                select type_id,exact_name from candidates group by type_id,exact_name
+                having count(distinct document_id)=count(*) and count(reviewed)=0
+            ), anchors as (
+                select type_id,exact_name,location,min(entity_id) as anchor
+                from candidates join eligible using(type_id,exact_name)
+                where location is not null group by type_id,exact_name,location having count(*)>1
+            )
+            update pg_temp.graph_input i set target=a.anchor
+            from anchors a
+            where i.type_id=a.type_id and lower(trim(i.label))=a.exact_name
+              and i.location=a.location and i.entity_id<>a.anchor
+        """)
+        // Verval bij gewijzigde of verdwenen bronnen. Laat een identieke herbouw geen historie toevoegen.
+        db.update("""
+            update graph.match m set superseded_at=current_timestamp
+            where m.superseded_at is null and (
+              (m.decided_by='locatie' and not exists (
+                 select 1 from pg_temp.graph_input i where i.entity_id=m.entity_id and i.target=m.node_id))
+              or (m.decided_by in ('lokaal','naam') and exists (
+                 select 1 from pg_temp.graph_input i where i.entity_id=m.entity_id and i.target is not null))
+            )
+        """)
     }
 
     private fun activateIdentities() {
@@ -49,9 +89,16 @@ internal class PostgresGraphRepository(
         """)
         db.update("""
             insert into graph.match(entity_id,node_id,document_id,claim_id,decision,reason,confidence,decided_by)
+            select entity_id,target,document_id,claim_id,'bevestigd',
+                   'Automatisch via gelijk type, exacte naam en overeenkomstige locatievelden','hoog','locatie'
+            from pg_temp.graph_input where target is not null
+            on conflict do nothing
+        """)
+        db.update("""
+            insert into graph.match(entity_id,node_id,document_id,claim_id,decision,reason,confidence,decided_by)
             select entity_id,entity_id,document_id,claim_id,'bevestigd',
                    'Eigen knoop voor deze lokale entiteit','hoog','lokaal'
-            from pg_temp.graph_input
+            from pg_temp.graph_input where target is null
             on conflict do nothing
         """)
         db.update("""

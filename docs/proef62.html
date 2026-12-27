@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 62 · Eén plek in meerdere bronnen</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+<style>
+main .chart {box-sizing:border-box;max-width:65rem;width:100%;margin-inline:auto}
+.chart td, .chart th {font-size: .92rem; white-space:nowrap}
+.chart tbody th {font-weight:normal}
+.chart td b {color:var(--teal)}
+.chart td:last-child {font-weight:400;color:inherit}
+.chart tr:nth-child(even) {background:#075e5409}
+
+</style></head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 62 · 27 december 2026 · Afgerond</small>
+<h1>Eén plek in <em>meerdere bronnen</em></h1>
+<p class="lead">Bij 88 van de 160 vragen kun je nu via een gedeelde identiteit naar andere bronnen doorklikken. De gecombineerde zoekactie vindt even vaak een verwachte bron in de eerste tien resultaten als voorheen.</p>
+<p>Helpt het om gelijknamige plekken automatisch te koppelen? We verwachtten dat een tweede aanwijzing uit de catalogus meer bruikbare verbindingen zou opleveren. We onderzochten alle 4.526 voorstellen op dezelfde 10% van het archief, met 2.465 documenten.</p>
+</div><div class="chart">
+<h2>Waarom de eerste vermelding soms afvalt</h2>
+<p>Een fictief voorbeeld. Drie bronnen noemen de Marktstraat. Alleen de laatste twee vermelden die straat ook in het adresveld en noemen dezelfde plaats. Vergelijken we alles met de eerste vermelding, dan vinden we geen koppeling. Vergelijken we de bronnen met volledig adres onderling, dan kunnen we de laatste twee wel verbinden.</p>
+<table><thead><tr><th>Opbouw</th><th>Gekoppeld</th><th>Gedeelde knopen</th><th>Knopen totaal</th><th>Nog open</th></tr></thead><tbody>
+<tr><th>Vooraf</th><td>0</td><td>0</td><td>10.949</td><td>4.526</td></tr>
+<tr><th>Eerste knoop als uitgangspunt</th><td>404</td><td>47</td><td>10.545</td><td>4.122</td></tr>
+<tr><th>Groeperen op locatiegegevens</th><td><b>668</b></td><td>91</td><td>10.281</td><td>3.858</td></tr>
+</tbody></table>
+<p>Bij 404 voorstellen bleef het oorspronkelijke doel staan. Bij 264 andere leidde het locatiebewijs naar een andere knoop. Samen is dat 14,8% van alle voorstellen. De 91 gedeelde knopen brengen 759 vermeldingen uit 604 documenten bij elkaar. De 3.380 verbindingen en 3.269 afzonderlijke beweringen bleven behouden.</p>
+<h2>Welke gegevens moeten overeenkomen?</h2>
+<table><thead><tr><th>Type</th><th>Extra controle naast naam en type</th><th>Koppelingen</th><th>Groepen</th></tr></thead><tbody>
+<tr><th>Weg</th><td>Straatveld en plaats</td><td>326</td><td>58</td></tr>
+<tr><th>Plein</th><td>Straatveld en plaats</td><td>31</td><td>8</td></tr>
+<tr><th>Wijk</th><td>Wijkveld en plaats</td><td>212</td><td>21</td></tr>
+<tr><th>Begraafplaats</th><td>Volledige naam en plaats in rustplaatsveld</td><td>99</td><td>4</td></tr>
+</tbody></table>
+<p>Een strijdige plaatsrelatie, dubbelzinnigheid binnen één document of een handmatige beslissing blokkeert de automatische route. Het adres van een foto zegt onvoldoende over een kerk op die foto. Ook alle 1.252 voorstellen voor personen blijven open.</p>
+<h2>Andere bronnen in beeld, dezelfde trefkans</h2>
+<p>We herhaalden dezelfde 160 vragen uit de eerdere zoekproeven. Een treffer betekent dat ten minste één vooraf verwachte bron binnen de grens staat. Voor de combinatie hergebruikten we de eerdere exacte, fuzzy en vectorresultaten en berekenden we de graph en de gezamenlijke rangorde opnieuw.</p>
+<table><thead><tr><th>Vragen van 160</th><th>Vooraf</th><th>Eerste ronde</th><th>Tweede ronde</th></tr></thead><tbody>
+<tr><th>Andere bronnen via dezelfde knoop</th><td>0</td><td>66</td><td><b>88</b></td></tr>
+<tr><th>Graph · eerste resultaat</th><td>72</td><td>72</td><td>72</td></tr>
+<tr><th>Graph · top 10</th><td>101</td><td>101</td><td>101</td></tr>
+<tr><th>Gecombineerd · eerste resultaat</th><td>117</td><td>117</td><td>117</td></tr>
+<tr><th>Gecombineerd · top 10</th><td>154</td><td>154</td><td>154</td></tr>
+<tr><th>Gecombineerd · eindselectie</th><td>127</td><td>127</td><td>127</td></tr>
+</tbody></table>
+<p>Bij vijf vragen veranderde de ranglijst van de eerste vijftig graphresultaten. De mediane tijd van de graphberekening zonder database was achtereenvolgens 61,0, 60,3 en 63,1 ms. Voor deze herhaling waren geen betaalde modelaanroepen nodig.</p>
+<p>De 297 controles uit <a href="proef61.html">proef 61</a> leverden dezelfde antwoordvoorstellen met dezelfde bron op. Van 161 gerichte vragen kregen 108 een voorstel uit de graph en 53 uit catalogusvelden. Alle 36 negatieve controles bleven zonder voorstel. Van de 100 vrijere vragen kregen er drie een voorstel.</p>
+<h2>Wanneer vertrouwen we een koppeling?</h2>
+<p>Alle 91 groepen voldeden bij hercontrole aan de veldregels. Opnieuw opbouwen gaf dezelfde actieve koppelingen, ook op de lokale proefdatabase. Dit meet reproduceerbaarheid. We hebben geen onafhankelijke handmatige beoordeling van de historische identiteit. Een gedeelde wijk kan bijvoorbeeld veel bronnen verbinden die weinig over de vraag vertellen.</p>
+<p><strong>Besluit.</strong> Gebruik de koppelingen om verder te bladeren. Laat een gedeelde plek op zichzelf de rangorde niet bepalen. Test hierna met handmatig beoordeelde naamgenoten en vragen waarvoor je echt twee bronnen nodig hebt.</p>
+<p><a href="index.html#proef-62">← Terug naar de experimenten</a></p></div></main></body></html>

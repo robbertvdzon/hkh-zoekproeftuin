@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.graph
 
+import nl.vdzon.hkh.zoekproeftuin.source.model.LocationFields
 import nl.vdzon.hkh.zoekproeftuin.extraction.TrialFacts
 import nl.vdzon.hkh.zoekproeftuin.extraction.model.*
 import nl.vdzon.hkh.zoekproeftuin.graph.internal.TrialGraphService
@@ -39,7 +40,7 @@ class TrialGraphDatabaseTest {
         TransactionTemplate(DataSourceTransactionManager(data)).executeWithoutResult { tx ->
             tx.setRollbackOnly()
             fixtures()
-            val graph = TrialGraphService(source, PostgresGraphRepository(db))
+            val graph = TrialGraphService(source, PostgresGraphRepository(db)) { emptyMap() }
             assertEquals(GraphBuild(6, 3, 4), graph.rebuild())
             val group = graph.group(2)!!
             assertEquals(3, group.members.size)
@@ -107,7 +108,7 @@ class TrialGraphDatabaseTest {
             tx.setRollbackOnly()
             fixtures()
             val repo = PostgresGraphRepository(db)
-            val graph = TrialGraphService(source, repo)
+            val graph = TrialGraphService(source, repo) { emptyMap() }
             val church = GraphParticipant(1, "E241", "R.K. Voorbeeld Kerk", "gebouw")
             val other = church.copy(entityId = 2, name = "Sint-Voorbeeldkerk")
             source.facts = listOf(
@@ -128,6 +129,29 @@ class TrialGraphDatabaseTest {
             source.facts = emptyList()
             graph.rebuild()
             assertTrue(repo.evidence().isEmpty())
+        }
+    }
+
+    @Test
+    fun `gelijke weg in dezelfde plaats is herhaalbaar en vervalt als de plaats wijzigt`() {
+        Flyway.configure().locations("classpath:trial").dataSource(data).load().migrate()
+        TransactionTemplate(DataSourceTransactionManager(data)).executeWithoutResult { tx ->
+            tx.setRollbackOnly()
+            fixtures()
+            source.facts = source.facts.map { f ->
+                f.copy(participants = listOf(f.participants.first().copy(typeId = "E553", name = "Lentelaan")))
+            }
+            val address = LocationFields("Zonstad","Lentelaan",null,null)
+            val fields = mutableMapOf(1L to address, 2L to address, 3L to address.copy(place = "Maandorp"))
+            val graph = TrialGraphService(source, PostgresGraphRepository(db)) { fields }
+            repeat(2) { assertEquals(GraphBuild(2, 0, 1), graph.rebuild()) }
+            assertEquals(2, graph.explore(1)!!.sources.size)
+            val candidate = graph.explore(3)!!.candidates.single()
+            fields[2L] = address.copy(place = null)
+            graph.decide(candidate.id, GraphDecision("afgewezen", "Andere plaats"))
+            fields[3L] = address
+            assertEquals(3, graph.rebuild().nodes)
+            assertEquals(1, graph.explore(1)!!.sources.size)
         }
     }
 

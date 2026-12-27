@@ -1,6 +1,7 @@
 package nl.vdzon.hkh.zoekserver
 
 import nl.vdzon.hkh.zoekproeftuin.article.internal.Research
+import nl.vdzon.hkh.zoekproeftuin.article.internal.EditSources
 import nl.vdzon.hkh.zoekproeftuin.article.internal.JsonRecords
 import nl.vdzon.hkh.zoekproeftuin.article.model.*
 import nl.vdzon.hkh.zoekproeftuin.openrouter.RouterStream
@@ -186,5 +187,15 @@ class ArticleTest {
         assertEquals("In 1911.", service.checkedArticle.last().text)
         assertEquals(known.single().proof, service.articleFacts.last().proof)
         assertEquals("rejected", events.first().event)
+    }
+    @Test
+    fun `extra kerkbronnen volgen na de oude nummers en worden niet afgekapt`() {
+        val request = "vertel eens wat meer over personen die aan de kerk gekoppeld zijn"
+        val query = EditSources.query("Lentekerk", request)
+        assertTrue(query.contains("Lentekerk") && query.contains("personen"))
+        val extra = doc.copy(id = 8, fields = mapOf("ocr" to "De pastoor van de Lentekerk."))
+        val big = doc.copy(id = 9, fields = mapOf("ocr" to "Lentekerk".repeat(20000)))
+        val result = EditSources.append(listOf(doc), sequenceOf(doc, big, doc.copy(id=10), extra, extra), "Lentekerk")
+        assertEquals(listOf(doc,extra), result)
     }
 }

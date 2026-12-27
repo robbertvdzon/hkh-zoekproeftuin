@@ -18,6 +18,7 @@ function editLog() {
       const detail=line('details','')
       const date=new Date(record.time).toLocaleString('nl-NL')
       detail.append(line('summary',date+' · '+record.request),line('strong',record.question),line('p',record.result))
+      if(record.extra!==undefined) detail.append(line('p',record.extra<0?'Aanvullende zoekactie mislukt':record.extra+' aanvullende bronnen gelezen'))
       for(const issue of record.issues||[]) detail.append(line('p','Overgeslagen · '+issue))
       for(const change of record.changes) {
         if(change.before) detail.append(line('del',change.before))

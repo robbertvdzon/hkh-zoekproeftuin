@@ -104,14 +104,26 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
         if (reading == null || reading.paragraphs.isEmpty() || !sources.currentIds().containsAll(reading.ids))
             return send(Update("expired", true))
         val docs = reading.ids.map { sources.find(it) ?: return send(Update("expired", true)) }
-        val research = Research(question, docs, router, json, send, reading.topic, reading.plan)
+        send(Update("searching", docs.size))
+        val focus = reading.topic.name ?: reading.plan.subject ?: question
+        val query = EditSources.query(focus, request)
+        val result = runCatching { search.search(SearchQuery(query)) }.getOrNull()
+        val extras = result?.rankings?.firstOrNull { it.method == "combined" }?.hits.orEmpty()
+            .asSequence().map { it.documentId }.filterNot { it in reading.ids }.distinct()
+            .mapNotNull(sources::find)
+        val expanded = EditSources.append(docs, extras, reading.topic.name ?: reading.plan.subject)
+        send(Update("additional", if (result == null) -1 else expanded.size - docs.size))
+        val research = Research(question, expanded, router, json, send, reading.topic, reading.plan)
         guard("adjustment", send) {
             research.adjust(reading.paragraphs, reading.facts, request)
-            if (research.checkedArticle.isEmpty() || research.checkedArticle == reading.paragraphs)
+            if (research.checkedArticle.isEmpty() || research.checkedArticle == reading.paragraphs) {
                 send(Update("unchanged", true))
-            else saveArticle(reading, research, send)
+            } else {
+                send(Update("references", expanded.mapIndexed { i,d -> Reference(i+1,d.collection,d.number,d.title) }))
+                saveArticle(reading.copy(ids = expanded.map { it.id }), research, send)
+            }
         }
-        send(Update("cost", research.cost(java.math.BigDecimal.ZERO)))
+        send(Update("cost", research.cost(result?.vectorCostUsd)))
     }
 
     private fun publishProposal(graph: Future<Proposal?>, send: (Update) -> Unit): Proposal? {

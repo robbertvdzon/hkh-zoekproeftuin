@@ -215,7 +215,9 @@ function study(text) {
     image.src=url
   }
 
-  function register(list) {
+  function register(list,refresh=false) {
+    sources.length=0
+    el('sources').replaceChildren()
     el('sourceList').parentElement.hidden=!list.length
     el('sourceCount').textContent='Geselecteerde bronnen ('+list.length+')'
 
@@ -226,6 +228,7 @@ function study(text) {
       row.id='source-'+source.number
       el('sources').append(row)
     }
+    if(refresh) return
     el('stage').textContent=list.length?list.length+' bronnen lezen…':'Geen artikel mogelijk'
     if (!list.length) {
       el('notice').textContent='Geen passende bron in het onderzochte deel van het archief.'
@@ -377,6 +380,7 @@ function study(text) {
       el('questions').append(button)
     }
     el('next').hidden=!questions.length
+    if(remains) el('article').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }
 
   function charge(data) {
@@ -385,7 +389,7 @@ function study(text) {
     showCost({usd:total,complete:priced})
   }
   let edition
-  const edit=articleEditor({text,photos,fill,facts,charge})
+  const edit=articleEditor({text,photos,fill,facts,charge,sources,register})
   function receive({event,data}) {
     switch(event) {
       case 'topic': topic(data);break

@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.graph.internal
 
+import nl.vdzon.hkh.zoekproeftuin.source.LocationIndex
 import nl.vdzon.hkh.zoekproeftuin.extraction.TrialFacts
 import nl.vdzon.hkh.zoekproeftuin.graph.TrialGraph
 import nl.vdzon.hkh.zoekproeftuin.graph.internal.database.GraphRepository
@@ -14,7 +15,8 @@ import org.springframework.transaction.annotation.Transactional
 @Profile("trial")
 internal class TrialGraphService(
     private val facts: TrialFacts,
-    private val repository: GraphRepository
+    private val repository: GraphRepository,
+    private val locations: LocationIndex
 ) : TrialGraph {
     private val log = LoggerFactory.getLogger(javaClass)
 
@@ -22,7 +24,7 @@ internal class TrialGraphService(
     override fun rebuild(): GraphBuild {
         repository.lock()
         val projection = TrialProjection(facts.graphInput())
-        repository.refresh(projection.identities())
+        refresh(projection)
         return publish(projection)
     }
 
@@ -58,12 +60,24 @@ internal class TrialGraphService(
         require(decision.reason.isNotBlank() && decision.reason.length <= 500)
         repository.lock()
         val projection = TrialProjection(facts.graphInput())
-        repository.refresh(projection.identities())
+        refresh(projection)
         if (!repository.decide(matchId, decision)) {
             publish(projection)
             return null
         }
+        // De nieuwe redactionele keuze kan automatische koppelingen in deze groep blokkeren.
+        refresh(projection)
         return publish(projection)
+    }
+
+    private fun refresh(projection: TrialProjection) {
+        val fields = locations.locations()
+        val stated = projection.statedPlaces()
+        repository.refresh(projection.identities().map { entity ->
+            val location = LocationMatch.key(entity, fields[entity.documentId])
+            val conflict = stated[entity.entityId].orEmpty().any { it != location }
+            entity.copy(location = if (conflict) null else location)
+        })
     }
 
     private fun publish(projection: TrialProjection): GraphBuild {

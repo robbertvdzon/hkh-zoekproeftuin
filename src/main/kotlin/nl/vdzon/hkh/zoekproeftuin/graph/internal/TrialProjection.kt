@@ -7,6 +7,14 @@ import nl.vdzon.hkh.zoekproeftuin.graph.internal.database.model.FactRow
 
 /** De volledige bewering, ook als zij één of juist veel deelnemers heeft, blijft bij extraction. */
 internal class TrialProjection(private val facts: List<GraphFact>) {
+    /** Een expliciete plaatsrelatie kan een locatie uit fotometadata tegenspreken. */
+    fun statedPlaces(): Map<Long, Set<String>> = facts.asSequence()
+        .filter { it.participantsComplete && it.typeId == "R027" && it.participants.size == 2 }
+        .map { it.participants }
+        .filter { it.last().typeId == "E365" }
+        .groupBy({ it.first().entityId }, { it.last().name.trim().lowercase() })
+        .mapValues { it.value.toSet() }
+
     fun identities(): List<LocalIdentity> = facts.flatMap { fact ->
         fact.participants.map {
             LocalIdentity(it.entityId, fact.documentId, fact.claimId, it.typeId, it.name)

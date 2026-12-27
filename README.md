@@ -874,3 +874,25 @@ Open `/graph25.html` en zoek een naam. Klik een groene buur aan om het netwerk
 rond die naam en dat type te openen. Ga met de browser terug naar het vorige netwerk.
 Een oranje kaart toont de hele bewering en de bron. Gelijke namen in dit overzicht
 zijn geen bevestigde koppeling tussen documenten.
+
+### Automatische locatiekoppelingen
+
+Bij een handmatige `POST /api/trial/graph/rebuild` leest graph via `LocationIndex`
+de openbare locatievelden in één keer. Een identieke weg, plein of wijk moet in
+het eigen veld staan en dezelfde plaats hebben. Een begraafplaats vereist een
+uitgeschreven rustplaats met plaatsnaam. De laagste entiteit-ID met voldoende
+bewijs is de gezamenlijke knoop. Dubbele vermeldingen binnen een document en
+redactionele keuzes blokkeren automatische verwerking van die naamgroep.
+Herbouw herberekent de koppelingen. Geen planning of betaalde modelaanroep.
+
+Controleer in de tabelviewer `graph.match` met `decided_by=locatie` en `active=true`.
+De reden blijft bij de toewijzing staan. Een gekoppelde bron levert context en
+is op zichzelf geen bevestiging van een bewering. Test met
+`HKH_TRIAL_GRAPH_TEST=true mvn clean verify` op de aparte lokale testdatabase.
+Zie [proef 62](docs/proef62.html).
+
+Bij artikelwijzigingen zoekt de server aanvullend met onderwerp en redactiewens.
+Eerdere bronnummers blijven gelijk. Maximaal zes extra hele documenten per
+wijziging passen binnen 160.000 tekens aan bronvelden. Alleen een geslaagde
+bewerking krijgt een nieuwe versie met de uitgebreide selectie. De kosten van
+de extra zoekvector tellen mee. Na controle keert de browser terug naar het artikelbegin.

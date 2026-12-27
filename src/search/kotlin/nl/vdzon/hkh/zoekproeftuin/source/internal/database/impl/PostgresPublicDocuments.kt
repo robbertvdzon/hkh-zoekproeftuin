@@ -1,5 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.source.internal.database.impl
 
+import nl.vdzon.hkh.zoekproeftuin.source.model.LocationFields
 import nl.vdzon.hkh.zoekproeftuin.source.internal.PublicColumns
 import nl.vdzon.hkh.zoekproeftuin.source.internal.database.PublicDocumentRepository
 import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
@@ -14,6 +15,14 @@ internal class PostgresPublicDocuments(
     private val db: JdbcTemplate,
     private val observer: nl.vdzon.hkh.zoekproeftuin.inspection.QueryObserver? = null
 ) : PublicDocumentRepository {
+    override fun locations(): Map<Long, LocationFields> {
+        val sql = "select d.id,d.place,d.street,d.district,d.resting_place $fromPublic where $latest"
+        return db.query(sql) { row, _ ->
+            row.getLong(1) to LocationFields(
+                row.getString(2), row.getString(3), row.getString(4), row.getString(5))
+        }.toMap()
+    }
+
     override fun current(collection: String): List<Long> {
         val sql = "SELECT d.id $fromPublic WHERE $latest AND r.collection=? ORDER BY r.number"
         return db.queryForList(sql, Long::class.java, collection)
