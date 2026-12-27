@@ -23,23 +23,84 @@
 </nav>
 <main>
 <div class="intro">
-<small>Proef 43 · 26 december 2026 · In uitvoering</small>
+<small>Proef 43 · 26–27 december 2026 · Afgerond</small>
 <h1>Zoeken in <em>2.465 documenten</em></h1>
-<p class="lead">Hoe vaak vinden we dezelfde bron terug als er bijna tien keer zoveel documenten zijn?</p>
-<p>Ik verwacht dat verwante bronnen vaker boven de oorspronkelijke referentie komen. Zo’n alternatief kan ook een goed antwoord geven. Daarom kijken we apart naar de rang van de referentie en de bruikbaarheid van andere treffers.</p>
+<p class="lead">Met bijna tien keer zoveel documenten vond de combinatie 77 van de 80 verwachte bronnen in de top tien. Bij 250 documenten waren dat er 78.</p>
+<p>Ik verwachtte dat andere bronnen de vaste referenties vaker zouden verdringen. Dat effect bleef in de top tien klein. De voorselectie verloor meer. Na beoordeling door Luna bleven <strong>74 van de 80</strong> referenties over, vier minder dan in <a href="proef42.html">proef 42</a>.</p>
 </div>
 <div class="chart">
-<h2>De eerste 14 nieuwe documenten</h2>
-<p>Zeven Terra-lezers kregen elk twee documenten met alle openbare velden en de volledige beschikbare OCR. De invoer kwam in alle 14 gevallen overeen met de bron in de proefdatabase. Elke lezing leverde een samenvatting en een compacte tekst op.</p>
-<p>Bij <strong>67 van de 68 beweringen</strong> kon de toepassing alle aangehaalde fragmenten letterlijk terugvinden. Eén bewering met onvolledig bewijs staat apart voor controle. Een vindbaar citaat kan nog steeds verkeerd zijn geïnterpreteerd.</p>
-<h2>Wat verandert er?</h2>
-<p>De nieuwe instructie vraagt ook om de passage die duidelijk maakt naar wie een voornaamwoord verwijst. Eigendom, beheer en gebruik moeten afzonderlijk blijken uit de bron. Kenmerken vereisen een waarde. Een code moet bij de juiste categorie horen. Een nieuw tekstlabel blijft een voorstel.</p>
-<p>De 250 bestaande lezingen blijven staan. In de graph telde een document met maar één resultaat soms niet mee. De scorer verwerkt nu ook die ene rij. Een verschil met <a href="proef42.html">proef 42</a> kan dus meerdere oorzaken hebben.</p>
-<h2>Van 250 naar 2.465</h2>
-<p>De import bevat per collectie afgerond 10% van de 24.648 unieke nummers uit de hoofdbestanden en updates. De selectie bevat 204 archiefstukken, 54 artikelen, 1.214 beelden, 134 bidprentjes, 166 bibliotheekstukken, 173 objecten en 520 transcripties. Bij 763 documenten is OCR beschikbaar.</p>
-<p>Eerdere voorbeelden blijven behouden en stukken over ADO’20 hebben voorrang. De uitkomst geldt voor deze selectie. Ook de twintig vragen zonder verwacht antwoord moeten opnieuw bekeken worden omdat de nieuwe bronnen een antwoord kunnen bevatten.</p>
-<h2>Zoekproef</h2>
-<p>Na de controle vergelijken we voor 100 vaste vragen de oorspronkelijke vraag, de vraaganalyse met de eigen typenlijst en de combinatie. We meten de eerste plaats, de eerste tien en de selectie na beoordeling. De 80 referenties vormen geen uitputtende lijst van goede antwoorden.</p>
+<h2>Dezelfde 100 vragen bij twee collectiegroottes</h2>
+<label for="group">Vraagsoort</label>
+<select id="group">
+<option value="all">Alle 100 vragen</option>
+<option value="naam">Namen en onderwerpen</option>
+<option value="fout">Spelfouten</option>
+<option value="feit">Concrete feiten</option>
+<option value="vrij">Vrij geformuleerd</option>
+<option value="leeg">Geen antwoord verwacht</option>
+</select>
+
+<p id="scope" aria-live="polite"></p>
+<table><thead><tr><th>Variant</th><th>Op 1</th><th>Top 10</th><th>Door filter</th><th>Direct</th><th>Kandidaten</th></tr></thead><tbody id="mainScores"></tbody></table>
+<p>A gebruikt de originele vraag. B gebruikt de eerder gemaakte vraaganalyse van Luna met de 875 HKH-typen. C combineert de ranglijsten en voegt de twee selecties samen. ‘Direct’ telt de verwachte bronnen die Luna direct bruikbaar vond vóór de letterlijke citaatcontrole. De laatste kolom telt alle beoordeelde vraag-bronparen.</p>
+<h2>Welke zoekroute vindt de bron?</h2>
+<label for="metric">Positie van de verwachte bron</label>
+<select id="metric"><option value="0">Eerste plaats</option><option value="1">Top 3</option><option value="2">Top 10</option></select>
+<table><thead><tr><th>Zoekroute</th><th>A · Origineel</th><th>B · Analyse</th><th>C · Beide</th></tr></thead><tbody id="routes"></tbody></table>
+
+<p>De route ‘Gecombineerd’ voegt exact, fuzzy, graph en vector samen. De voorselectie gebruikt ook de drie beste vectortreffers per variant. Een hoge positie garandeert daardoor geen plek in de selectie.</p>
+<h2>Andere directe treffers in proef 43</h2>
+<table><thead><tr><th>Variant</th><th>Bruikbaar</th><th>Achtergrond</th><th>Onterecht</th><th>Controlevragen met treffer</th></tr></thead><tbody id="extra"></tbody></table>
+<p>De 80 vaste referenties dekken niet alle goede antwoorden. Ik beoordeelde de extra directe treffers en hergebruikte eerdere controles van identieke paren. Bij één fout ging het om hetzelfde onderwerp in een andere periode. Geen van de 20 controlevragen kreeg een directe treffer. Dat bewijst niet dat het antwoord nergens in het uitgebreide archief staat.</p>
+</div>
+<div class="intro">
+<h2>Waar vallen de zes referenties weg?</h2>
+<p>Vijf bereikten Luna niet. Twee daarvan stonden zelfs op de eerste plek in de graph. Een zesde bereikte Luna wel en kreeg geen direct oordeel. Bij een extra eis dat ook alle citaten letterlijk in de compacte tekst moeten staan, daalt C verder van 74 naar 72. De aantallen bij A en B worden dan 70 en 69.</p>
+<p><strong>Volgende stap</strong> – laat bij wijze van proef ook de beste graphtreffer en de beste fuzzy treffer door. Een hertelling op de opgeslagen ranglijsten brengt dan 78 in plaats van 75 referenties bij de beoordelaar, met 522 in plaats van 441 kandidaten. Hoeveel daarvan na beoordeling overblijven is nog onbekend.</p>
+<h2>Wat kunnen we concluderen?</h2>
+<p>Voor een eerste treffer doet B het het beste met 61 van de 80 op nummer één. Voor een bredere bronselectie levert C de meeste referenties. De vragen zijn gemaakt bij de eerste 250 documenten. Een nieuwe reeks vragen over de toegevoegde bronnen is nodig om te meten hoe goed die zelf te vinden zijn.</p>
+<p>De bestaande selectie bevat extra voorbeelden rond één vereniging. De graph telt nu ook een document met maar één resultaat mee. Bovendien hebben de nieuwe documenten een aangescherpte instructie. Het verschil met proef 42 is dus niet alleen toe te schrijven aan de omvang.</p>
+</div>
+<div class="chart">
+<h2>Wat leverde de verwerking op?</h2>
+<p>De 250 bestaande documenten zijn behouden. Zeven Terra-lezers verwerkten via het ChatGPT-abonnement 2.215 nieuwe documenten. Iedere lezer begon met één collectie en hielp daarna bij de langste wachtrij. De selectie bevat per collectie afgerond 10% van de 24.648 unieke nummers uit de hoofdbestanden en updates.</p>
+<table>
+<thead><tr><th>Collectie</th><th>Bronnen</th><th>Met OCR</th><th>Claims</th><th>Citaten compleet</th></tr></thead>
+<tbody>
+<tr><td>Archief</td><td>204</td><td>190</td><td>1.631</td><td>1.567</td></tr>
+<tr><td>Artikelen</td><td>54</td><td>53</td><td>869</td><td>849</td></tr>
+<tr><td>Beeldbank</td><td>1.214</td><td>0</td><td>4.386</td><td>4.254</td></tr>
+<tr><td>Bidprentjes</td><td>134</td><td>0</td><td>764</td><td>700</td></tr>
+<tr><td>Bibliotheek</td><td>166</td><td>0</td><td>709</td><td>679</td></tr>
+<tr><td>Objecten</td><td>173</td><td>0</td><td>708</td><td>685</td></tr>
+<tr><td>Transcripties</td><td>520</td><td>520</td><td>3.796</td><td>3.628</td></tr>
+</tbody>
+<tfoot><tr><th>Totaal</th><th>2.465</th><th>763</th><th>12.863</th><th>12.362</th></tr></tfoot>
+</table>
+<p>Alle documenten hebben een samenvatting en een compacte tekst. Bij 34 documenten leverde de extractie geen claim op. De lezers kregen alle 21.760 beschikbare openbare veldwaarden, inclusief 2.359.968 tekens OCR. Beheervelden bleven lokaal. Ik vergeleek de opgeslagen modelinvoer met de openbare velden van ieder document.</p>
+<p>De 22.879 entiteiten zijn lokaal per document geteld. De extractie bevat ook 74 anekdotes. Bij 73 daarvan zijn alle citaten teruggevonden. De graph telt 9.569 knopen en 3.380 verbindingen. Bij 3.974 mogelijke koppelingen is de identiteit nog onzeker.</p>
+</div>
+<div class="intro">
+<h2>Een letterlijk citaat kan toch te weinig bewijzen</h2>
+<p>Alle 42.968 opgeslagen fragmenten staan op de aangegeven plek in de bron. Bij 501 claims ontbreekt minstens één gevraagd fragment. De verbindingen in de graph verwijzen allemaal naar claims met complete citaten en de voorlopige status ‘proef’.</p>
+<p>De instructie vraagt bij een voornaamwoord ook om de passage die duidelijk maakt wie bedoeld is. Van de 68 claims in de eerste veertien nieuwe documenten hadden er 67 alle citaten. Tijdens het vervolg zijn telkens na ongeveer honderd nieuwe documenten de invoer, de bewijsposities en de aanwezigheid van de twee teksten gecontroleerd.</p>
+<p>Een fictief voorbeeld laat het resterende risico zien. ‘Het huis van Jan’ kan betekenen dat Jan er woont. Voor ‘Jan is eigenaar’ ontbreekt dan bewijs. Bij de nieuwe documenten heb ik 15 koppelingen voor eigendom of beheer apart gezet voor controle, onder meer bij onduidelijke OCR, ongenoemde eigenaren en verwarring over bezit. Ze tellen niet mee in de graph.</p>
+<p>De nieuwe controle weigert codes uit de verkeerde categorie en kenmerken zonder waarde. Na vijf geweigerde antwoorden is een voorbeeld van een kenmerk aan de instructie toegevoegd. In totaal waren er twaalf ongeldige antwoorden bij tien documenten. Alle tien zijn opnieuw gelezen. Alle 2.371 nieuwe kenmerken hebben een waarde. Er zijn 1.207 claims met een voorgesteld type. Die staan buiten de graph.</p>
+<h2>Hoeveel blijft er over van een lang document?</h2>
+<p>Bij 130 nieuwe documenten met meer dan 3.000 OCR-tekens telt de OCR samen 779.222 tekens. De compacte teksten tellen 322.773 tekens, inclusief informatie uit de metadata. Bij een steekproef viel een concreet voorval met jaartal weg. In een beschadigde tabel bleken veel ontbrekende viercijferige nummers helemaal geen jaartallen. Een telling alleen zegt dus weinig over inhoudelijke volledigheid.</p>
+<p>De compacte tekst helpt bij de keuze tussen kandidaten. Gebruik bij twijfel ook de gevonden passage en lees voor een antwoord of artikel de oorspronkelijke bron. Een klein detail kan juist het interessantste deel van de bron zijn.</p>
+</div>
+
+<div class="chart">
+<h2>Verbruik en uitvoering</h2>
+<p>De extractie liep van 22.38 tot 01.30 uur via zeven parallelle Codex-lezers met Terra. Inclusief ongeldige antwoorden registreerde de toepassing 45.181.964 invoertokens en 2.894.912 uitvoertokens. Er is voor die lezingen geen betaalde API gebruikt.</p>
+<p>De aparte zoekproef hergebruikte de vraaganalyses, vraagvectoren en 904 bronfragmenten uit de eerdere metingen. BGE-M3 verwerkte via OpenRouter 3.940 nieuwe fragmenten in 165 aanroepen, samen 793.517 invoertokens. De zoekproef gebruikte alle 4.844 fragmenten in een afzonderlijke index.</p>
+<p>Van de 441 paren in C konden 197 oordelen worden hergebruikt bij ongewijzigde vraag en compacte tekst. GPT-6 Luna beoordeelde de overige 244 via OpenRouter. In 250 pogingen werden 184.086 invoertokens en 27.159 uitvoertokens gemeld. Voor zes pogingen ontbreken volledige verbruiksgegevens.</p>
+<p>De kosten inclusief reserveringen voor die pogingen komen uit op circa <strong>US$ 0,046</strong> van maximaal US$ 10. De vectoren kostten US$ 0,00794 en de beoordelingen circa US$ 0,03763. De mediaan van de oorspronkelijke zoekactie was 5,27 seconden inclusief het ophalen van documentdetails, exclusief modelbeoordeling. De fuzzy route duurde mediaan 3,11 seconden.</p>
 </div>
 <footer><a href="index.html#proef-43">Terug naar de proeven</a></footer>
-</main></body></html>
+</main>
+<script src="meting42.js"></script>
+<script src="meting43.js"></script>
+<script src="proef43.js"></script>
+</body></html>
