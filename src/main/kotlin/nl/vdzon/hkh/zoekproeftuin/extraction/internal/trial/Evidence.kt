@@ -74,3 +74,21 @@ internal fun exactDate(text: String?): LocalDate? {
         runCatching { LocalDate.parse(text.trim().lowercase(), format) }.getOrNull()
     }
 }
+
+/** Ondergrens uit uniek gelokaliseerde naamvermeldingen. Tel overlappende citaten maar één keer.
+ * Een naam die alleen uit losse velden is samengesteld heeft geen letterlijke telling. */
+internal fun verifiedMentions(name: String, proof: Proof): Int? {
+    val pattern = Regex("""(?<![\p{L}\p{N}])${Regex.escape(name)}(?![\p{L}\p{N}])""", RegexOption.IGNORE_CASE)
+    return proof.passages.flatMap { passage ->
+        pattern.findAll(passage.quote).map { passage.column_name to passage.start + it.range.first }
+    }.distinct().size.takeIf { it > 0 }
+}
+
+/** Leg de technische aanleiding voor controle vast. Een menselijke beoordeling blijft apart herkenbaar. */
+internal fun reviewReason(proof: String, confidence: String, proposal: Boolean, modality: String = "gesteld"): String? =
+    buildList {
+        if (proof != "volledig") add("bewijs $proof")
+        if (confidence != "hoog") add("zekerheid $confidence")
+        if (proposal) add("nieuw typevoorstel")
+        if (modality != "gesteld") add("modaliteit $modality")
+    }.joinToString(", ").takeIf { it.isNotEmpty() }

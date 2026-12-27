@@ -44,8 +44,19 @@ internal class PostgresPublicDocuments(
         return db.query(sql, reader, name).also { observer?.rows(sql, listOf(name), it.map { doc -> doc.id }) }
     }
 
-    override fun find(id: Long): TrialDocument? {
-        val sql = "SELECT d.id, $columns, r.collection, r.number $fromPublic WHERE d.id=?"
+    override fun findCurrent(id: Long) = readVersion(id, latest)
+
+    override fun find(id: Long) = readVersion(id, """
+        EXISTS (SELECT 1 FROM source.document current_doc
+                WHERE current_doc.record_id=d.record_id AND ${visible("current_doc")}
+                AND ${isLatest("current_doc")})
+    """)
+
+    private fun readVersion(id: Long, allowed: String): TrialDocument? {
+        val sql = """
+            SELECT d.id, $columns, r.collection, r.number $fromPublic
+            WHERE d.id=? AND ($allowed)
+        """
         return db.query(sql, reader, id).also { observer?.rows(sql, listOf(id), it) }.singleOrNull()
     }
 
@@ -57,17 +68,22 @@ internal class PostgresPublicDocuments(
 
     companion object {
         val columns = PublicColumns.publicNames.joinToString { "d.$it" }
-        val publicText = "concat_ws(' ', " + PublicColumns.publicNames.joinToString { "d.$it" } + ")"
+        val publicText = text("d")
+        private fun text(alias: String) = "concat_ws(' ', " + PublicColumns.publicNames.joinToString { "$alias.$it" } + ")"
         // Een letter aan het einde van een veld mag geen clubnaam vormen met het volgende veld.
         val searchText = "concat_ws(chr(31), " + PublicColumns.publicNames.joinToString { "d.$it" } + ")"
         val fromPublic = """
             FROM source.document d JOIN source.record r ON r.id=d.record_id
-            AND d.internet_publication ~ '^[1-9][0-9]{3,4}$'
-            AND $publicText !~* '@|https?://|www[.]'
+            AND ${visible("d")}
         """
-        const val latest = """
+        private fun visible(alias: String) = """
+            $alias.internet_publication ~ '^[1-9][0-9]{3,4}$'
+            AND ${text(alias)} !~* '@|https?://|www[.]'
+        """
+        val latest = isLatest("d")
+        private fun isLatest(alias: String) = """
             NOT EXISTS (SELECT 1 FROM source.document later
-                        WHERE later.record_id=d.record_id AND later.version>d.version)
+                        WHERE later.record_id=$alias.record_id AND later.version>$alias.version)
         """
 
         val reader = RowMapper { row, _ ->

@@ -20,8 +20,8 @@ internal class TrialImporter(
     @Synchronized
     fun importSelection(): List<TrialImport> = ExportLayout.entries.flatMap { layout ->
         val results = files.readSelection(layout).map(documents::store).toList()
-        log.info("stap=proefimport collectie={} aantal={} gewijzigd={}",
-            layout.collection, results.size, results.count { it.changed })
+        log.info("stap=proefimport collectie={} aantal={} gewijzigd={} overgeslagen={}",
+            layout.collection, results.size, results.count { it.changed }, results.count { it.skipped })
         results
     }
 

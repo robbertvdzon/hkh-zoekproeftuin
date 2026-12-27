@@ -3,6 +3,8 @@ package nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.impl
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.TrialRepository
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.*
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.exactDate
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.reviewReason
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.verifiedMentions
 import nl.vdzon.hkh.zoekproeftuin.extraction.model.GraphFact
 import nl.vdzon.hkh.zoekproeftuin.extraction.model.GraphParticipant
 import nl.vdzon.hkh.zoekproeftuin.extraction.model.ReadingHit
@@ -19,7 +21,17 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
         "select document_id from extraction.run where status='gekozen'", Long::class.java
     ).toSet()
 
+    override fun partial(documentId: Long, model: String, prompt: String): String? =
+        db.queryForList("""
+            select raw_result from (
+                select raw_result,status,model,prompt_version from extraction.run
+                where document_id=? order by id desc limit 1
+            ) last_attempt where status in ('gepauzeerd','ongeldig') and model=? and prompt_version=?
+        """, String::class.java, documentId, model, prompt).singleOrNull()
+
     override fun record(attempt: Attempt, checked: CheckedReading?) {
+        require((attempt.raw != null && attempt.issue == null) == (checked != null))
+        require(checked == null || checked.reading.id == attempt.documentId)
         val run = insertRun(attempt)
         if (checked == null) return
         val entities = checked.reading.entities.associate { it.key to insertEntity(checked, run, it) }
@@ -36,12 +48,9 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
 
     private fun insertRun(a: Attempt): Long {
         val status = when {
-            a.raw == null -> "gepauzeerd"
+            a.raw == null || a.issue?.startsWith("Codex") == true -> "gepauzeerd"
             a.issue != null -> "ongeldig"
             else -> "gekozen"
-        }
-        if (status == "gekozen") {
-            db.update("update extraction.run set status='vervangen' where document_id=? and status='gekozen'", a.documentId)
         }
         return id("""
             insert into extraction.run(document_id,method,model,prompt_version,catalog_version,status,
@@ -55,8 +64,9 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
         val type = result.types[e.type]?.takeIf { it.startsWith("E") }
         return id("""
             insert into extraction.entity(document_id,run_id,type_id,name,confidence,original_type,
-                proof_status,passages,source_key) values(?,?,?,?,?,?,?,?::jsonb,?) returning id
-        """, result.reading.id,run,type,e.name,e.confidence,e.type,proof.status,json.writeValueAsString(proof.passages),e.key)
+                proof_status,passages,source_key,mention_count,reason) values(?,?,?,?,?,?,?,?::jsonb,?,?,?) returning id
+        """, result.reading.id,run,type,e.name,e.confidence,e.type,proof.status,json.writeValueAsString(proof.passages),e.key,
+            verifiedMentions(e.name,proof),reviewReason(proof.status,e.confidence,type == null))
     }
 
     private fun insertClaim(result: CheckedReading, run: Long, fact: Assertion, index: Int): Long {
@@ -69,15 +79,15 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
             fact.type == "Gaat over" -> "onderwerp"
             else -> "voorstel"
         }
-        val status = if (proof.status == "volledig" && fact.confidence == "hoog" &&
-            fact.modality == "gesteld" && kind != "voorstel") "proef" else "te beoordelen"
+        val reason = reviewReason(proof.status,fact.confidence,kind == "voorstel",fact.modality)
+        val status = if (reason == null) "proef" else "te beoordelen"
         return id("""
             insert into extraction.claim(document_id,run_id,type_id,description,time_text,modality,confidence,
-              passages,kind,original_type,value_text,date,proof_status,source_key,status)
-            values(?,?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?,?) returning id
+              passages,kind,original_type,value_text,date,proof_status,source_key,status,reason)
+            values(?,?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?,?,?) returning id
         """, result.reading.id,run,type,fact.text,fact.time,fact.modality,fact.confidence,
             json.writeValueAsString(proof.passages),kind,fact.type,fact.value,exactDate(fact.time),
-            proof.status,"f$index",status)
+            proof.status,"f$index",status,reason)
     }
 
     private fun insertStory(result: CheckedReading, run: Long, story: Story) {

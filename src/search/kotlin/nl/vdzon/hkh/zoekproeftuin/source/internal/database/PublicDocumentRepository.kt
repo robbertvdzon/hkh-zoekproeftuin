@@ -6,6 +6,10 @@ import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
 /** Alleen vrijgegeven velden. De laatste versie per nummer bepaalt de zoekresultaten. */
 internal interface PublicDocumentRepository : LocationIndex {
     fun current(collection: String): List<Long>
+    /** Lees op ID, uitsluitend als de versie nog actueel en openbaar is. */
+    fun findCurrent(id: Long): TrialDocument?
+
+    /** Lees een openbare versie als ook de nieuwste versie openbaar is. */
     fun find(id: Long): TrialDocument?
     fun search(query: String, offset: Int = 0): List<TrialDocument>
 

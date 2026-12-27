@@ -20,13 +20,16 @@ internal class TrialSourceController(
     fun importSelection(): TrialImportResponse {
         val results = importer.importSelection()
         val changed = results.count { it.changed }
-        return TrialImportResponse(results.size, changed, results.size - changed)
+        val skipped = results.count { it.skipped }
+        return TrialImportResponse(results.size, changed, results.size - changed - skipped, skipped)
     }
 
     @PostMapping("/import/{collection}/{number}", headers = ["X-HKH=local"])
-    fun importOne(@PathVariable collection: String, @PathVariable number: String) =
-        importer.importOne(collection, number)?.let { ResponseEntity.ok(DocumentImportResponse(it.documentId, it.changed)) }
-            ?: ResponseEntity.notFound().build()
+    fun importOne(@PathVariable collection: String, @PathVariable number: String): ResponseEntity<DocumentImportResponse> {
+        val result = importer.importOne(collection, number) ?: return ResponseEntity.notFound().build()
+        if (result.skipped) return ResponseEntity.status(409).build()
+        return ResponseEntity.ok(DocumentImportResponse(result.documentId, result.changed))
+    }
 
     @GetMapping("/{id}")
     fun read(@PathVariable id: Long) = sources.find(id)?.let {

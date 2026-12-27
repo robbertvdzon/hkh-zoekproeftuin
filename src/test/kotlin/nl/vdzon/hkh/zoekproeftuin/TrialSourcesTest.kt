@@ -2,6 +2,7 @@ package nl.vdzon.hkh.zoekproeftuin
 
 import nl.vdzon.hkh.zoekproeftuin.source.internal.*
 import nl.vdzon.hkh.zoekproeftuin.source.internal.database.impl.PostgresTrialDocuments
+import nl.vdzon.hkh.zoekproeftuin.source.internal.database.model.LatestDocument
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable
@@ -68,6 +69,35 @@ class TrialSourcesTest {
     }
 
     @Test
+    fun `samengevoegde update houdt versie en late OCR maakt een nieuwe versie`() {
+        master.parent.createDirectory()
+        master.writeText("$header\n" + row("001","Oud","261230-11:00"), windows)
+        val current = row("001","Nieuw","261231-12:00")
+        updates.writeText(current, windows)
+        val files = ZcbsFiles(root.toString())
+        fun read() = requireNotNull(files.read(ExportLayout.ARTIKELEN,"001"))
+        val source = read()
+        val previous = LatestDocument(7, 1, source.fields[34], source.metadataSha256, null, false)
+        updates.deleteExisting()
+        assertTrue(previous.reuse(read())!!.skipped)
+        master.writeText("$header\n\n$current", windows)
+        assertFalse(previous.reuse(read())!!.changed)
+        val path = master.parent.resolve("ocr").createDirectory().resolve("001.txt")
+        path.writeText("Integrale tekst")
+        assertNull(previous.reuse(read()))
+        val withText = previous.copy(id=8, version=2, ocrHash=read().ocrSha256, hasOcr=true)
+        assertFalse(withText.reuse(read())!!.changed)
+        path.writeText("Integrale tekst met extra alinea")
+        assertNull(withText.reuse(read()))
+        path.writeText(" ")
+        assertTrue(withText.reuse(read())!!.skipped)
+        path.deleteExisting()
+        assertTrue(withText.reuse(read())!!.skipped)
+        updates.writeText(row("001","Ingetrokken","261231-12:01","0"),windows)
+        assertNull(withText.reuse(read()))
+    }
+
+    @Test
     fun `beheerinformatie blijft lokaal en elke collectie gebruikt unieke veldnamen`() {
         for (layout in ExportLayout.entries) {
             val mapping = TrialColumns.mapping(layout)
@@ -104,6 +134,8 @@ class TrialSourcesTest {
             master.parent.resolve("ocr").createDirectory().resolve("001.txt").writeText(ocr)
             val second = load()
             assertTrue(second.changed)
+            assertNull(documents.findCurrent(first.documentId))
+            assertEquals(second.documentId,documents.findCurrent(second.documentId)!!.id)
             assertEquals(ocr, documents.find(second.documentId)!!.fields["ocr"])
             assertNull(documents.find(first.documentId)!!.fields["ocr"])
             assertEquals(second.documentId, documents.search("SLOTWOORD", 0).single().id)
@@ -111,8 +143,15 @@ class TrialSourcesTest {
                 assertEquals(second.documentId, documents.search(term, 0).single().id)
             }
             assertTrue(documents.search("12031961", 0).isEmpty())
+            master.parent.resolve("ocr/001.txt").deleteExisting()
+            assertTrue(load().skipped)
+            assertEquals(second.documentId, documents.current("artikelen").single())
             updates.writeText(row("001", "Nieuw", "261231-12:00", "0"), windows)
             assertTrue(load().changed)
+            assertNull(documents.find(first.documentId))
+            assertNull(documents.find(second.documentId))
+            updates.deleteExisting()
+            assertTrue(load().skipped)
             assertTrue(documents.current("artikelen").isEmpty())
             assertTrue(documents.search("", 0).isEmpty())
         }

@@ -7,10 +7,13 @@ from collections import Counter
 BASE = "http://127.0.0.1:8598/api/trial/"
 
 
+DATABASE = "hkh_trial25"
+
+
 def rows(query):
     command = [
         "docker", "compose", "exec", "-T", "database", "psql", "-XAtq",
-        "-U", "proeftuin", "-d", "hkh_trial25", "-v", "ON_ERROR_STOP=1",
+        "-U", "proeftuin", "-d", DATABASE, "-v", "ON_ERROR_STOP=1",
         "-c", "BEGIN READ ONLY; " + query + "; ROLLBACK",
     ]
     with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
@@ -38,11 +41,11 @@ def current_documents():
     return docs
 
 
-def check_inputs(docs, counts):
+def check_inputs(docs, counts, since=0):
     runs = set()
-    for doc_id, run_id, raw in rows("""
+    for doc_id, run_id, raw in rows(f"""
             SELECT json_build_array(document_id,id,(input_snapshot->>'input')::jsonb)
-            FROM extraction.run WHERE status='gekozen'"""):
+            FROM extraction.run WHERE status='gekozen' AND id>{int(since)}"""):
         if doc_id not in docs:
             continue
         if len(raw) != 1 or raw[0]["id"] != doc_id or raw[0]["fields"] != docs[doc_id]:
@@ -69,11 +72,11 @@ def check_quote(fields, passage):
             raw[2 * start:2 * end] == passage["quote"].encode("utf-16-le"))
 
 
-def check_evidence(docs, runs, counts):
+def check_evidence(docs, runs, counts, since=0):
     for table in ("entity", "claim", "anecdote"):
         for doc, run, fragments, status in rows(f"""
                 SELECT json_build_array(document_id,run_id,passages,proof_status)
-                FROM extraction.{table}"""):
+                FROM extraction.{table} WHERE run_id>{int(since)}"""):
             if run not in runs:
                 continue
             if status == "volledig" and not fragments:

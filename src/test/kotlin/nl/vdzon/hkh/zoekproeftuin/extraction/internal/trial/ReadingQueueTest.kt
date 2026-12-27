@@ -26,4 +26,28 @@ class ReadingQueueTest {
         }
         assertEquals(ids, seen.sorted())
     }
+
+    @Test fun sevenReadersShareOneLimitAndResumeFromCommittedDocuments() {
+        val ids = (1L..250L).toList()
+        val queue = ReadingQueue(ids.chunked(36), limit = 100)
+        val attempts = ConcurrentLinkedQueue<Long>()
+        Executors.newVirtualThreadPerTaskExecutor().use { workers ->
+            repeat(7) { index ->
+                workers.execute { generateSequence { queue.next(index) }.forEach { attempts.add(it) } }
+            }
+        }
+        assertEquals(100, attempts.size)
+        assertEquals(100, attempts.distinct().size)
+        assertTrue(queue.reachedLimit())
+        val committed = attempts.take(99).toSet()
+        val next = ReadingQueue(listOf(ids.filterNot(committed::contains)), limit = 151)
+        val remaining = generateSequence { next.next(0) }.toList()
+        assertEquals(ids, (remaining + committed).sorted())
+        assertFalse(next.reachedLimit())
+    }
+
+    @Test fun zeroAndNegativeLimitsAreRejected() {
+        assertThrows(IllegalArgumentException::class.java) { ReadingQueue(listOf(listOf(1L)), 0) }
+        assertThrows(IllegalArgumentException::class.java) { ReadingQueue(listOf(listOf(1L)), -1) }
+    }
 }

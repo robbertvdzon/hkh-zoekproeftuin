@@ -10,7 +10,12 @@ interface TrialSources {
     /** Alle actuele, vrijgegeven IDs in vaste collectievolgorde en per collectie op bronnummer. */
     fun currentIds(): List<Long>
 
-    /** Exact de gevraagde versie, inclusief de volledige OCR. Ontbrekend of afgeschermd geeft null. */
+    /** Alleen de jongste versie met dit document-ID en volledige OCR.
+     * Geeft null bij vervallen, afgeschermde of onbekende ID's. Geschikt voor de leeswachtrij. */
+    fun findCurrent(id: Long): TrialDocument?
+
+    /** Exact de gevraagde versie, inclusief volledige OCR. Geeft null bij een onbekende ID,
+     * een afgeschermde versie of intrekking van de actuele publicatie. */
     fun find(id: Long): TrialDocument?
 
     /**

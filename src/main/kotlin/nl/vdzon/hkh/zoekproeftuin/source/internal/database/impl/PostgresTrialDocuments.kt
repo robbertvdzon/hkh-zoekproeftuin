@@ -5,10 +5,9 @@ import nl.vdzon.hkh.zoekproeftuin.source.internal.TrialColumns
 import nl.vdzon.hkh.zoekproeftuin.source.internal.database.TrialDocumentRepository
 import nl.vdzon.hkh.zoekproeftuin.source.internal.database.model.TrialImport
 import nl.vdzon.hkh.zoekproeftuin.source.model.SourceVersion
-import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
+import nl.vdzon.hkh.zoekproeftuin.source.internal.database.model.LatestDocument
 import org.springframework.context.annotation.Profile
 import org.springframework.jdbc.core.JdbcTemplate
-import org.springframework.jdbc.core.RowMapper
 import org.springframework.stereotype.Repository
 import org.springframework.transaction.annotation.Transactional
 
@@ -27,12 +26,10 @@ internal class PostgresTrialDocuments(
     @Transactional
     override fun store(source: SourceVersion): TrialImport {
         val record = lockRecord(source)
-        val version = latestVersion(record)
-        if (version > 0) {
-            val same = unchangedDocument(record, version, source)
-            if (same != null) return TrialImport(same, false)
-        }
-        return TrialImport(append(record, version + 1, source), true)
+        val previous = latestVersion(record)
+        previous?.reuse(source)?.let { return it }
+        val version = (previous?.version ?: 0) + 1
+        return TrialImport(append(record, version, source), true)
     }
 
     private fun lockRecord(source: SourceVersion): Long {
@@ -45,14 +42,13 @@ internal class PostgresTrialDocuments(
         """, Long::class.java, source.collection, source.number)!!
     }
 
-    private fun latestVersion(record: Long) = db.queryForObject("""
-        SELECT coalesce(max(version),0) FROM source.document WHERE record_id=?
-    """, Int::class.java, record)!!
-
-    private fun unchangedDocument(record: Long, version: Int, source: SourceVersion) = db.queryForList("""
-        SELECT id FROM source.document WHERE record_id=? AND version=?
-        AND metadata_hash=? AND ocr_hash IS NOT DISTINCT FROM ?
-    """, Long::class.java, record, version, source.metadataSha256, source.ocrSha256).singleOrNull()
+    private fun latestVersion(record: Long): LatestDocument? = db.query("""
+        SELECT id, version, modified, metadata_hash, ocr_hash, ocr ~ '[^[:space:]]' AS has_ocr
+        FROM source.document WHERE record_id=? ORDER BY version DESC LIMIT 1
+    """, { row, _ ->
+        LatestDocument(row.getLong("id"), row.getInt("version"), row.getString("modified").orEmpty(),
+            row.getString("metadata_hash"), row.getString("ocr_hash"), row.getBoolean("has_ocr"))
+    }, record).singleOrNull()
 
     private fun append(record: Long, version: Int, source: SourceVersion): Long {
         val layout = ExportLayout.valueOf(source.collection.uppercase())

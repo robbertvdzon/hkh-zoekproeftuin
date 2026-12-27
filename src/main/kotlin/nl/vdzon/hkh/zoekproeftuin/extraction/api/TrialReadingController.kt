@@ -1,8 +1,11 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.api
 
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.TrialService
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.Progress
 import nl.vdzon.hkh.zoekproeftuin.summary.Digests
 import org.springframework.context.annotation.Profile
+import org.springframework.http.HttpStatus
+import org.springframework.web.server.ResponseStatusException
 import org.springframework.web.bind.annotation.*
 
 @RestController
@@ -15,7 +18,12 @@ internal class TrialReadingController(private val service: TrialService, private
     fun read(@PathVariable id: Long, @RequestParam method: String) = service.readOne(id, method)
 
     @GetMapping fun status() = service.progress()
-    @PostMapping(headers=["X-HKH=local"]) fun start() = service.start()
+    /** Lees hoogstens limit nieuwe documenten. Zonder grens wordt de hele wachtrij verwerkt. */
+    @PostMapping(headers=["X-HKH=local"])
+    fun start(@RequestParam(required = false) limit: Int? = null): Progress {
+        if (limit != null && limit <= 0) throw ResponseStatusException(HttpStatus.BAD_REQUEST)
+        return service.start(limit)
+    }
     @PostMapping("/pause", headers=["X-HKH=local"]) fun pause() = service.requestPause()
     @PostMapping("/claims/{id}/flag", headers=["X-HKH=local"], consumes=["text/plain"])
     fun flag(@PathVariable id: Long, @RequestBody reason: String) =

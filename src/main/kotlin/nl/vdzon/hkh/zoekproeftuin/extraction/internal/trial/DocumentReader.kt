@@ -4,6 +4,7 @@ import nl.vdzon.hkh.zoekproeftuin.codex.Codex
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.TrialRepository
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.*
 import nl.vdzon.hkh.zoekproeftuin.ontology.Ontology
+import nl.vdzon.hkh.zoekproeftuin.source.TrialSources
 import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
 import nl.vdzon.hkh.zoekproeftuin.summary.Digests
 import nl.vdzon.hkh.zoekproeftuin.summary.model.*
@@ -20,7 +21,8 @@ import kotlin.time.TimeSource
 @Profile("trial")
 internal class DocumentReader(
     private val api: OpenAi, private val codex: Codex, private val json: ObjectMapper, private val db: TrialRepository,
-    private val summaries: Digests, private val tx: TransactionTemplate, ontology: Ontology
+    private val summaries: Digests, private val tx: TransactionTemplate, ontology: Ontology,
+    private val sources: TrialSources
 ) {
     private val log = LoggerFactory.getLogger(javaClass)
     companion object { const val VERSION = "trial43-2" }
@@ -34,10 +36,11 @@ internal class DocumentReader(
     /** Houd de verbinding met PostgreSQL vrij terwijl Codex leest. */
     fun read(doc: TrialDocument, method: String = "Codex"): String? {
         require(method in setOf("Codex", "OpenAI"))
+        if (method == "Codex" && isLongOcr(doc)) return readLong(doc) { false }
         val model = if (method == "Codex") "gpt-6.1-terra" else "gpt-4.1-mini"
         val prompt = if (method == "Codex") instructions else instructions +
             "\nGeef voor dit ene document alleen het JSON-object terug, zonder de buitenste array."
-        val input = json.writeValueAsString(listOf(mapOf("id" to doc.id, "collection" to doc.collection, "fields" to doc.fields)))
+        val input = modelInput(json,doc)
         val start = TimeSource.Monotonic.markNow()
         val answer = request(method, model, prompt, input)
         val checked = answer?.let { decode(doc, it.text) }
@@ -49,15 +52,26 @@ internal class DocumentReader(
         val snapshot = json.writeValueAsString(mapOf("instructions" to prompt, "input" to input))
         val attempt = Attempt(doc.id,model,VERSION,snapshot,answer?.text,answer?.inputTokens,
             answer?.outputTokens,start.elapsedNow().inWholeMilliseconds,issue,method)
+        return save(attempt,checked)
+    }
+
+    fun readLong(doc: TrialDocument, pause: () -> Boolean): String? {
+        val reader = LongOcrReader(json,db,sources,codex,codes,::decode)
+        val (attempt,checked) = reader.read(doc,"gpt-6.1-terra",instructions,pause)
+        return save(attempt,checked)
+    }
+
+    private fun save(attempt: Attempt, checked: CheckedReading?): String? {
         tx.executeWithoutResult {
             db.record(attempt,checked)
             checked?.reading?.let {
-                summaries.save(DigestInput(Digest(doc.id,it.summary,it.compressed),model,VERSION,method))
+                summaries.save(DigestInput(Digest(attempt.documentId,it.summary,it.compressed),
+                    attempt.model,attempt.prompt,attempt.method))
             }
         }
         log.info("stap=lezing duurMs={} in={} uit={} claims={} fout={}", attempt.duration,
-            attempt.inputTokens,attempt.outputTokens,checked?.reading?.claims?.size,issue)
-        return issue
+            attempt.inputTokens,attempt.outputTokens,checked?.reading?.claims?.size,attempt.issue)
+        return attempt.issue
     }
 
     /** Hoogstens één betaalde poging voor dit document. Nooit stilzwijgend wisselen. */

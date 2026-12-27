@@ -41,4 +41,15 @@ class EvidenceTest {
         assertNull(exactDate("29-2-1900"))
         assertEquals("2000-02-29", exactDate("29 februari 2000").toString())
     }
+
+    @Test fun overlappingEvidenceDoesNotDoubleCountNames() {
+        val fields = mapOf("title" to "Jan en Janneke", "ocr" to "Jan zag Jan")
+        val evidence = Evidence(fields)
+        val proof = evidence.checkQuotes(listOf("Jan en Janneke","Jan zag","Jan zag Jan"))
+        assertEquals(3, verifiedMentions("Jan",proof))
+        assertNull(verifiedMentions("Jan de Wit",proof))
+        assertNull(reviewReason("volledig","hoog",false))
+        assertEquals("bewijs ontbreekt, zekerheid laag, nieuw typevoorstel, modaliteit onzeker",
+            reviewReason("ontbreekt","laag",true,"onzeker"))
+    }
 }
