@@ -41,6 +41,11 @@ class TrialGraphDatabaseTest {
             fixtures()
             val graph = TrialGraphService(source, PostgresGraphRepository(db))
             assertEquals(GraphBuild(6, 3, 4), graph.rebuild())
+            val group = graph.group(2)!!
+            assertEquals(3, group.members.size)
+            assertEquals(3, group.links.size)
+            assertEquals(1, graph.explore(2)!!.links.size)
+            assertNull(graph.group(999))
             val before = graph.explore(2)
             assertTrue(graph.preview(false).isNotEmpty())
             assertTrue(graph.preview(true).size <= graph.preview(false).size)

@@ -20,7 +20,7 @@ class ModuleApiConventionTest {
             "extraction.model.Assessment", "extraction.model.CheckItem", "extraction.model.QualityCounts", "extraction.model.Correction",
             "extraction.model.EntityClaim", "extraction.model.TypeUsage", "extraction.model.TypeExample",
             "extraction.model.GraphFact", "extraction.model.GraphParticipant", "extraction.model.ReadingHit",
-            "graph.model.RelatedSource","graph.model.GraphQuery","graph.model.GraphNode","graph.model.GraphView","graph.model.GraphBuild",
+            "graph.model.RelatedSource","graph.model.GraphQuery","graph.model.GraphNode","graph.model.GraphGroup", "graph.model.GraphView","graph.model.GraphBuild",
             "graph.model.GraphCandidate","graph.model.GraphDecision","graph.model.GraphLink","graph.model.GraphSource",
             "extraction.model.ArticleReading", "source.model.SourceVersion", "source.model.SourceQuery", "source.model.SourceContext", "source.model.SourceHit",
             "extraction.model.ClaimQuery", "extraction.model.Finding", "ontology.model.ArchiveType",

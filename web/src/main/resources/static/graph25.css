@@ -36,3 +36,10 @@ summary{cursor:pointer;color:#00665f;font-weight:600;padding:.45rem 0}
 #results details a{display:inline-block;padding:.35rem .5rem}
 #claims details{border-top:1px solid #cbd5cd}
 #claims details article{padding:.75rem 1rem;background:#f4f4ed;margin:0}
+#results .selectedGroup{font-weight:700;color:#fff;background:#00675e}
+#results .selectedGroup small{color:inherit}
+#results details{margin-bottom:10px}
+#results details[open]{max-height:44vh;overflow:auto}
+#results details a{display:block;padding:.6rem}
+#results details span{font-size:.89rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#354c49}
+#map .origin{font:14px system-ui} #networkProof{margin:12px 0}

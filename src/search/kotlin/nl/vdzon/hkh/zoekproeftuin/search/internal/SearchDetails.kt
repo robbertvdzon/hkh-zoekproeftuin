@@ -12,7 +12,12 @@ internal class SearchDetails(private val sources: TrialSources, private val read
     /** Ook een oude graph mag geen vervallen document teruggeven. */
     fun current(routes: List<Ranking>): List<Ranking> {
         val active = sources.currentIds().toSet()
-        return routes.map { route -> route.copy(hits = route.hits.filter { it.documentId in active }) }
+        return routes.map { route ->
+            val current = route.hits.filter { it.documentId in active }
+            val hits = current.map { it.copy(relatedDocumentIds = it.relatedDocumentIds.filter(active::contains)) }
+            val reachable = hits.filter { it.score >= 1 }.flatMap { it.relatedDocumentIds }.toSet()
+            route.copy(hits = hits.filter { route.method != "graph" || it.score >= 1 || it.documentId in reachable })
+        }
     }
 
     fun describe(routes: List<Ranking>, terms: List<String>): Map<Long, DocumentInfo> {

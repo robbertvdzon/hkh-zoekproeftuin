@@ -6,6 +6,38 @@ import nl.vdzon.hkh.zoekproeftuin.search.model.*
 import nl.vdzon.hkh.zoekproeftuin.graph.model.GraphEvidence
 
 class SearchTest {
+    @Test fun `extra bron volgt alleen via dezelfde knoop en toont eigen passage`() {
+        val rows = listOf(
+            GraphEvidence(1, 21, "De Brug", 101, "De Brug werd kampioen"),
+            GraphEvidence(2, 21, "De Brug", 102, "De Brug verhuisde"),
+            GraphEvidence(2, 22, "Noor", 103, "Noor was voorzitter"),
+            GraphEvidence(3, 22, "Noor", 104, "Noor verhuisde"),
+            GraphEvidence(4, 23, "De Brug", 105, "Gelijknamige vereniging")
+        )
+        val hits = rankGraph(rows + rows, listOf("kampioen"))
+        assertEquals(listOf(1L, 2L), hits.map { it.documentId })
+        assertEquals(0.5, hits.last().score)
+        assertEquals("De Brug verhuisde", hits.last().passage)
+        assertTrue(hits.last().reason.contains("document 1"))
+        assertEquals(21L, hits.last().nodeId)
+        assertEquals(listOf(2L), hits.first().relatedDocumentIds)
+        assertTrue(hits.last().relatedDocumentIds.isEmpty())
+        assertTrue(rankGraph(rows, listOf("brug")).all { it.score == 2.0 })
+    }
+
+    @Test fun `gedeelde identiteit verandert de directe scores niet en geeft geen duplicaten`() {
+        val rows = listOf(
+            GraphEvidence(1, 21, "De Brug", 101, "De Brug werd kampioen in 1980"),
+            GraphEvidence(2, 21, "De Brug", 102, "De Brug verhuisde"),
+            GraphEvidence(3, 21, "De Brug", 103, "De Brug is kampioen")
+        )
+        val hits = rankGraph(rows, listOf("brug", "kampioen", "1980"))
+        assertEquals(3, hits.size)
+        assertEquals(2.0, hits.single { it.documentId == 2L }.score)
+        assertEquals(listOf(2L, 3L), hits.first().relatedDocumentIds)
+        assertEquals(3, rankGraph(rows, listOf("kampioen")).size)
+    }
+
     @Test fun `twee routes winnen van een enkele hoge score`() {
         val a = Hit(1, 200.0, "")
         val b = Hit(2, 1.0, "")

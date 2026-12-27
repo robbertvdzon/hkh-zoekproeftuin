@@ -4,7 +4,7 @@ data class RelatedSource(val documentId: Long, val nodeId: Long, val label: Stri
 
 data class GraphQuery(val text: String = "", val offset: Int = 0, val limit: Int = 25)
 
-data class GraphNode(val id: Long, val typeId: String, val label: String) {
+data class GraphNode(val id: Long, val typeId: String, val label: String, val example: String? = null, val approximate: Boolean = false) {
     val searchName get() = nl.vdzon.hkh.zoekproeftuin.graph.internal.searchName(typeId, label)
 }
 
@@ -29,6 +29,9 @@ data class GraphCandidate(
 )
 
 data class GraphDecision(val decision: String, val reason: String)
+
+/** Gezamenlijke weergave van naamgenoten. De knopen blijven zelfstandig. */
+data class GraphGroup(val members: List<GraphNode>, val links: List<GraphLink>)
 
 data class GraphView(
     val node: GraphNode,

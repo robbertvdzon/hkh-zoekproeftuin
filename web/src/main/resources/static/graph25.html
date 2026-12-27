@@ -24,8 +24,14 @@
   </aside>
   <section id="detail" hidden>
     <h2></h2>
+    <div id="network" hidden>
+      <p id="networkNote"></p>
+      <svg id="map" role="group" aria-label="Alle directe verbindingen van deze vermeldingen"></svg>
+      <details id="networkProof"><summary>Beweringen en bronnen bij de lijnen</summary><div id="networkCards"></div></details>
+    </div>
     <div id="sources"></div>
     <div id="claims"></div>
+    <div id="localGraph">
     <h3>Verbindingen</h3>
     <p id="count"></p>
     <svg aria-label="Navigeer naar een buur door op de naam te klikken" role="group"></svg>
@@ -33,6 +39,7 @@
     <div id="proof"></div>
     <h3 id="review">Mogelijk dezelfde identiteit</h3>
     <div id="candidates"></div>
+    </div>
   </section>
 </main>
 <script src="backend.js" data-port="8598"></script>

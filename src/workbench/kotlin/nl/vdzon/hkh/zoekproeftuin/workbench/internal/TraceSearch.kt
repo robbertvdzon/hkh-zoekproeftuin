@@ -38,7 +38,7 @@ internal class TraceSearch(
         val fuzzy = text.fuzzy(terms).map { Hit(it.documentId, it.score, "Lijkt op · " + it.matches) }
         val rows = graph.evidence()
         val hits = search.graphHits(rows, terms)
-        trace.step("Graph", "Per woord telt de beste score. Naam +2, verbinding +1. Bewaar de beste 50 bronnen.",
+        trace.step("Graph", "Per woord telt de beste score. Naam +2, bewering +1. Toon verwante documenten bij de beste knoop. Vul vrije plaatsen met aanvullende bronnen (0,5). Bewaar de beste 50 bronnen.",
             mapOf("terms" to terms, "rows" to "Zie de voorgaande SQL-uitvoer"), hits)
         return listOf(Ranking("exact", exact), Ranking("fuzzy", fuzzy), Ranking("graph", hits))
     }

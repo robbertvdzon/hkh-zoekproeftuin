@@ -27,6 +27,10 @@ internal class TrialGraphController(private val graph: TrialGraph, private val o
     @GetMapping("/related/{documentId}")
     fun related(@PathVariable documentId: Long) = graph.related(documentId)
 
+    @GetMapping("/groups/{id}")
+    fun group(@PathVariable id: Long) =
+        graph.group(id) ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
+
     @GetMapping("/nodes/{id}")
     fun explore(@PathVariable id: Long) =
         graph.explore(id) ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)

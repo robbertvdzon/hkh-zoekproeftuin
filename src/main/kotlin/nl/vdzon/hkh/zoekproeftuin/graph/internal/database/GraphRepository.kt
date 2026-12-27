@@ -24,5 +24,7 @@ internal interface GraphRepository : nl.vdzon.hkh.zoekproeftuin.graph.GraphIndex
 
     fun related(documentId: Long): List<RelatedSource>
     fun search(query: GraphQuery): List<GraphNode>
+    fun namesakes(nodeId: Long): List<GraphNode>
+    fun connections(nodeIds: List<Long>): List<GraphLink>
     fun explore(nodeId: Long): GraphView?
 }

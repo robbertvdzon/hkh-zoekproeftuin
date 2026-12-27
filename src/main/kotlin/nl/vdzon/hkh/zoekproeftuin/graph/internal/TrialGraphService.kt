@@ -86,6 +86,15 @@ internal class TrialGraphService(
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    override fun group(nodeId: Long): GraphGroup? {
+        val members = repository.namesakes(nodeId)
+        if (members.isEmpty()) return null
+        val links = repository.connections(members.map { it.id })
+        log.info("stap=graph_groep knopen={} verbindingen={}", members.size, links.size)
+        return GraphGroup(members, links)
+    }
+
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     override fun explore(nodeId: Long): GraphView? =
         repository.explore(nodeId).also { log.info("stap=graph_verkennen verbindingen={}", it?.links?.size) }
 }

@@ -63,6 +63,13 @@ function showRanking({method,hits,durationMs},ids,target) {
     if(ids.includes(h.documentId)) row.className='found'
     row.append(link('Document '+h.documentId,'collecties.html?doc='+h.documentId),' · '+h.score.toFixed(4)+' · '+h.reason)
     if(h.passage) row.append(make('p',h.passage))
+    if(h.relatedDocumentIds?.length) {
+      const related=make('details')
+      related.append(make('summary','Andere bronnen bij deze knoop · '+h.relatedDocumentIds.length),
+        make('p','Deze bronnen gaan over dezelfde identiteit. Controleer per bron wat er wordt bevestigd.'))
+      for(const id of h.relatedDocumentIds) related.append(link('Document '+id,'collecties.html?doc='+id),' ')
+      row.append(related)
+    }
     for(const c of h.contributions||[]) row.append(make('div',names[c.method]+' · rang '+c.rank+' · +'+c.points.toFixed(4)))
     list.append(row)
   }

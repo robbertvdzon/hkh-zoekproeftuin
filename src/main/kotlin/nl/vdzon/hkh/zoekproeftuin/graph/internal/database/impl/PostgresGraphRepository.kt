@@ -142,12 +142,33 @@ internal class PostgresGraphRepository(
         val text = query.text.lowercase().filter { it.isLetterOrDigit() }
         if (query.text.isNotBlank() && text.isEmpty()) return emptyList()
         return db.query("""
-            select n.id,n.type_id,n.label from graph.node n
-            where exists (select 1 from graph.match m where m.node_id=n.id and m.active and m.decision='bevestigd')
-              and strpos(regexp_replace(lower(n.label),'[^[:alnum:]]','','g'),?) > 0
-            order by (regexp_replace(lower(n.label),'[^[:alnum:]]','','g')=?) desc,n.label,n.id
-            limit ? offset ?
-        """, { row, _ -> row.node() }, text, text, query.limit, query.offset)
+            with active as (
+                select n.id, n.type_id, n.label, regexp_replace(lower(n.label),'[^[:alnum:]]','','g') as spelling
+                from graph.node n where exists (
+                    select 1 from graph.match m where m.node_id=n.id and m.active and m.decision='bevestigd'
+                )
+            ), direct as (
+                select *, 1.0 as similarity, false as approximate from active where strpos(spelling, ?) > 0
+            ), page as (
+                select * from direct
+                union all
+                select *, similarity(spelling, ?), true from active
+                where not exists (select 1 from direct) and length(?) >= 6 and similarity(spelling, ?) >= 0.6
+            )
+            select p.id,p.type_id,p.label,p.approximate,example.description
+            from (
+                select * from page order by (spelling=?) desc, similarity desc,label,id limit ? offset ?
+            ) p
+            left join lateral (
+                select description from (
+                    select claim_id,description from graph.fact where node_id=p.id
+                    union all
+                    select claim_id,description from graph.connection where from_node=p.id or to_node=p.id
+                ) claims order by claim_id limit 1
+            ) example on true
+            order by (p.spelling=?) desc,p.similarity desc,p.label,p.id
+        """, { row, _ -> row.node().copy(example = row.getString(5), approximate = row.getBoolean(4)) },
+            text, text, text, text, text, query.limit, query.offset, text)
     }
 
     private fun ResultSet.node(first: Int = 1) = GraphNode(getLong(first), getString(first + 1), getString(first + 2))
@@ -160,18 +181,29 @@ internal class PostgresGraphRepository(
         if (sources.isEmpty()) return null
         val node = db.queryForObject("select id,type_id,label from graph.node where id=?",
             { row, _ -> row.node() }, nodeId)!!
-        return GraphView(node, sources, links(nodeId), candidates(nodeId))
+        return GraphView(node, sources, connections(listOf(nodeId)), candidates(nodeId))
     }
 
-    private fun links(nodeId: Long) = db.query("""
+    override fun namesakes(nodeId: Long): List<GraphNode> {
+        val nodes = db.query("""
+            select n.id,n.type_id,n.label from graph.node n
+            where n.type_id=(select type_id from graph.node where id=?)
+              and exists (select 1 from graph.match m where m.node_id=n.id and m.active and m.decision='bevestigd')
+            order by n.id
+        """, { row, _ -> row.node() }, nodeId)
+        val focus = nodes.find { it.id == nodeId } ?: return emptyList()
+        return nodes.filter { it.searchName == focus.searchName }
+    }
+
+    override fun connections(nodeIds: List<Long>) = db.query("""
         select c.claim_id,c.document_id,c.type_id,c.description,
                a.id,a.type_id,a.label,b.id,b.type_id,b.label,c.directed
         from graph.connection c
         join graph.node a on a.id=c.from_node join graph.node b on b.id=c.to_node
-        where c.from_node=? or c.to_node=? order by c.claim_id
+        where c.from_node=any(?) or c.to_node=any(?) order by c.claim_id
     """, { r, _ ->
         GraphLink(r.getLong(1),r.getLong(2),r.getString(3),r.getString(4),r.node(5),r.node(8),r.getBoolean(11))
-    }, nodeId, nodeId)
+    }, nodeIds.toTypedArray(), nodeIds.toTypedArray())
 
     private fun candidates(nodeId: Long) = db.query("""
         select m.id,m.entity_id,m.document_id,n.id,n.type_id,n.label,m.reason

@@ -29,7 +29,7 @@ function address(changes) {
 }
 
 function nodeUrl(id) {
-  return address({ node: id })
+  return address({ node: id, group:'' })
 }
 
 async function get(path, options) {
@@ -111,7 +111,7 @@ function box(node, x, y, focus) {
 }
 
 function draw(node, links) {
-  const canvas = $('svg')
+  const canvas = $('#localGraph svg')
   const height = Math.max(100, 92 * links.length)
   canvas.setAttribute('viewBox', '0 0 820 ' + height)
   const arrow = svg('marker', {id:'arrow', viewBox:'0 0 10 10', refX:10, refY:5, markerWidth:6, markerHeight:6, orient:'auto-start-reverse'})
@@ -181,15 +181,31 @@ async function load() {
   $('[role=status]').textContent = message
   message = ''
   const results = await get('?' + new URLSearchParams({q,offset,limit:size+1}), options)
-  const focus = Number(params.get('node')) || results[0]?.id
+  if (results[0]?.approximate) $('[role=status]').textContent='Geen exacte treffer. Bedoel je '+results[0].label+'?'
+  const explicit=Number(params.get('node'))
+  const focus=explicit || Number(params.get('group')) || results[0]?.id
   $('#results').replaceChildren()
-  groupedResults(results.slice(0,size),focus)
+  const overview=groupedResults(results.slice(0,size),focus,explicit)
   if (!results.length) $('#results').textContent = 'Geen resultaten. Controleer de zoekterm of bouw de graph opnieuw op.'
   $('#prev').disabled = !offset
   $('#next').disabled = results.length <= size
-  $('#prev').onclick = () => { location.hash = address({offset:Math.max(0,offset-size),node:''}) }
-  $('#next').onclick = () => { location.hash = address({offset:offset+size,node:''}) }
+  $('#prev').onclick = () => { location.hash = address({offset:Math.max(0,offset-size),node:'',group:''}) }
+  $('#next').onclick = () => { location.hash = address({offset:offset+size,node:'',group:''}) }
   if (!focus) return
+  $('#localGraph').hidden=!!overview
+  $('#network').hidden=!overview
+  if (overview) {
+    $('#detail').hidden=false
+    $('h2').textContent=overview.label+' · '+(names[overview.typeId]||overview.typeId)
+    $('#sources').replaceChildren()
+    $('#networkNote').textContent='Verbindingen ophalen…'
+    $('#map').replaceChildren()
+    $('#networkProof').hidden=true
+    const network=get('/groups/'+overview.id,options).then(group=>{
+      if (!options.signal.aborted) drawGroup(overview,group)
+    })
+    return Promise.all([network,showClaims({node:overview,sources:[]},options,true)])
+  }
   const view=await get('/nodes/'+focus,options)
   render(view)
   await showClaims(view,options)
@@ -198,12 +214,13 @@ async function load() {
 $('#build').onclick = () => update('/rebuild')
 $('#search').onsubmit = event => {
   event.preventDefault()
-  location.hash = address({q:$('#q').value.trim(),offset:0,node:''})
+  location.hash = address({q:$('#q').value.trim(),offset:0,node:'',group:''})
 }
 window.addEventListener('hashchange', () => load().catch(errorMessage))
 get('/types').then(types => { names = types; return load() }).catch(errorMessage)
 
-function groupedResults(nodes, focus) {
+function groupedResults(nodes, focus, explicit) {
+  let overview
   const groups=new Map()
   for (const node of nodes) {
     const key=node.typeId+' '+node.searchName
@@ -214,21 +231,27 @@ function groupedResults(nodes, focus) {
     let box=$('#results')
     if (group.length>1) {
       const first=group[0]
+      const main=link(first.label,address({node:'',group:first.id}))
+      main.append(make('small',(names[first.typeId]||first.typeId)+' · '+group.length+' vermeldingen op deze pagina'))
+      const selected=group.some(n=>n.id===focus)
+      if (selected && !explicit) {
+        main.className='selectedGroup'
+        overview=first
+      }
       box=make('details','')
-      box.open=group.some(n=>n.id===focus)
-      const variants=new Set(group.map(n=>n.label))
-      box.append(make('summary',first.label+' · '+(names[first.typeId]||first.typeId)+' · '+group.length+' op deze pagina'))
-      if (variants.size>1) box.append(make('small',[...variants].join(' · ')))
-      $('#results').append(box)
+      box.open=selected
+      box.append(make('summary','Vergelijk de vermeldingen'))
+      $('#results').append(main,box)
     }
     for (const node of group) {
-      const entry=link(group.length>1?'#'+node.id:node.label,nodeUrl(node.id))
-      if (group.length>1 && node.label!==group[0].label) entry.append(' '+node.label)
-      if (group.length===1) entry.append(make('small',(names[node.typeId]||node.typeId)+' · #'+node.id))
-      if (node.id===focus) entry.setAttribute('aria-current','true')
+      const entry=link(node.label,nodeUrl(node.id))
+      entry.append(make('small',(names[node.typeId]||node.typeId)+' · #'+node.id))
+      if (group.length>1 && node.example) entry.append(make('span',node.example))
+      if (node.id===focus && (!overview || group.length===1)) entry.setAttribute('aria-current','true')
       box.append(entry)
     }
   }
+  return overview
 }
 
 function claimCard(c) {
@@ -239,7 +262,7 @@ function claimCard(c) {
   return card
 }
 
-async function showClaims({node,sources},options) {
+async function showClaims({node,sources},options,overview=false) {
   const panel=$('#claims')
   panel.textContent='Beweringen ophalen…'
   const ids=new Set(sources.map(s=>s.entityId))
@@ -251,9 +274,12 @@ async function showClaims({node,sources},options) {
     if (options.signal.aborted) return
     const hits=rows.slice(0,100)
     const own=hits.filter(c=>ids.has(c.entityId))
-    panel.replaceChildren(make('h3','Beweringen bij deze knoop'),...own.map(claimCard))
-    panel.append(link('Bekijk graph.fact voor deze knoop','tabellen.html#table=graph.fact&field=node_id&value='+node.id))
-    if (!own.length) panel.append(make('p','Geen bewering gevonden in de getoonde selectie.'))
+    panel.replaceChildren()
+    if (!overview) {
+      panel.replaceChildren(make('h3','Beweringen bij deze knoop'),...own.map(claimCard))
+      panel.append(link('Bekijk graph.fact voor deze knoop','tabellen.html#table=graph.fact&field=node_id&value='+node.id))
+      if (!own.length) panel.append(make('p','Geen bewering gevonden in de getoonde selectie.'))
+    }
     if (rows.length>100) panel.append(make('p','Alleen de eerste 100 vermeldingen worden getoond.'))
     const groups=new Map()
     for (const c of hits.filter(c=>!ids.has(c.entityId))) {
@@ -261,8 +287,11 @@ async function showClaims({node,sources},options) {
       if (!groups.has(title)) groups.set(title,[])
       groups.get(title).push(c)
     }
-    if (!groups.size) return
-    panel.append(make('h3','Vergelijkbare namen in de extractie'),
+    if (!groups.size) {
+      if (overview) panel.textContent='Geen bijbehorende beweringen gevonden.'
+      return
+    }
+    panel.append(make('h3',overview?'Beweringen per onderwerp':'Vergelijkbare namen in de extractie'),
       make('p','Zelfde type met ‘'+node.searchName+'’ in de naam. Controleer per bron of het om dezelfde identiteit gaat.'))
     for (const title of [...groups.keys()].sort((a,b)=>a.localeCompare(b,'nl'))) {
       const group=groups.get(title)
@@ -273,4 +302,57 @@ async function showClaims({node,sources},options) {
   } catch {
     if (!options.signal.aborted) panel.textContent='Beweringen konden niet worden opgehaald.'
   }
+}
+
+// Eén lijn per bewering. Links en rechts verdelen we de buren om de hoogte beperkt te houden.
+function drawGroup(focus,{members,links}) {
+  const ids=new Set(members.map(n=>n.id))
+  const canvas=$('#map')
+  const count=links.length
+  $('#networkNote').textContent=members.length+' vermeldingen · '+count+' directe verbindingen. Zelfde zoeknaam, identiteit nog niet gezamenlijk bevestigd.'
+  canvas.toggleAttribute('hidden',!count)
+  const proof=$('#networkProof')
+  proof.hidden=!count
+  proof.open=false
+  $('#networkCards').replaceChildren(...links.map(evidence))
+  if (!count) return
+  const height=Math.max(150,Math.ceil(count/2)*83)
+  canvas.setAttribute('viewBox','0 0 1000 '+height)
+  const marker=svg('marker',{id:'direction',viewBox:'0 0 10 10',refX:10,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'})
+  marker.append(svg('path',{d:'M0 0 L10 5 L0 10 Z',fill:'#a03d25'}))
+  canvas.replaceChildren(marker)
+  const sorted=links.slice().sort((a,b)=>a.typeId.localeCompare(b.typeId))
+  const split=Math.ceil(count/2)
+  sorted.forEach((edge,i)=>{
+    const left=i<split
+    const y=height*((left?i:i-split)+.5)/(left?split:count-split)
+    const start=left?382:618, end=left?296:704
+    const outgoing=ids.has(edge.origin.id)
+    const path=svg('path',{d:'M'+start+' '+height/2+' C'+(left?340:660)+' '+height/2+' '+(left?340:660)+' '+y+' '+end+' '+y,
+      stroke:'#a03d25','stroke-width':2,fill:'none'})
+    if(edge.directed) path.setAttribute(outgoing?'marker-end':'marker-start','url(#direction)')
+    path.append(svg('title',{},edge.description))
+    canvas.append(path,neighbor(edge,outgoing?edge.destination:edge.origin,left?2:704,y))
+  })
+  const center=svg('g',{})
+  center.append(svg('rect',{x:382,y:height/2-40,width:236,height:80,rx:10,fill:'#00675e'}))
+  center.append(svg('title',{},focus.label))
+  center.append(svg('text',{x:500,y:height/2-4,'text-anchor':'middle',fill:'white'},shortLabel(focus.label,22)),
+    svg('text',{x:500,y:height/2+20,'text-anchor':'middle',fill:'white'},members.length+' vermeldingen'))
+  canvas.append(center)
+}
+
+function shortLabel(text,length) {
+  return text.length>length ? text.slice(0,length-1)+'…' : text
+}
+
+function neighbor(edge,node,x,y) {
+  const card=svg('a',{href:nodeUrl(node.id)})
+  const relation=names[edge.typeId]||edge.typeId
+  card.append(svg('title',{},node.label+' · '+edge.description+' · bron '+edge.documentId))
+  card.append(svg('rect',{x,y:y-35,width:294,height:70,rx:7,fill:'#f1f6ef',stroke:'#9cafaa'}))
+  card.append(svg('text',{x:x+12,y:y-14,fill:'#993a1d'},shortLabel(relation,30)))
+  card.append(svg('text',{x:x+12,y:y+7,fill:'#132d31'},shortLabel(node.label,29)))
+  card.append(svg('text',{x:x+12,y:y+26,fill:'#50645c',class:'origin'},shortLabel((names[node.typeId]||node.typeId)+' · bron '+edge.documentId,35)))
+  return card
 }
