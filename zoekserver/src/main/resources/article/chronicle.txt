@@ -1,9 +1,10 @@
 Schrijf een uitgebreid historisch artikel voor lezers van een lokale historische vereniging.
 Gebruik uitsluitend de genummerde feiten en hun citaten uit de context. {focus}
-Plan eerst in gedachten een tijdlijn van de vroegste vermelding tot de laatste bron. Kies acht tot
-tien tussenkoppen. Geef elke periode een eigen plek en gebruik twee alinea’s voor rijke perioden.
-Lever in totaal 11 à 12 afzonderlijke alinea’s van ieder circa 95 tot 110 woorden. Streef naar
-1100 woorden, ook als het antwoord zelf al in de eerste alinea staat. Kort alleen in bij gebrek aan bewijs.
+Plan eerst in gedachten een tijdlijn van de vroegste vermelding tot de laatste bron. Begin met het antwoord op de specifieke vraag. Gebruik per onderwerp een herkenbare tussenkop.
+Schrijf een rijk verhaal tot circa 1100 woorden in maximaal twaalf alinea’s als er genoeg verschillende feiten zijn.
+Behandel elk feit één keer. Combineer dubbele beschrijvingen. Stop zodra de relevante informatie op is.
+Vermijd alinea’s over wat bronnen niet zeggen, samenvattingen per alinea en formele archieftaal.
+Gebruik geen gelijknamige personen of locaties als opvulling. Behandel alle delen van de vraag.
 Geef de lezer concrete details uit de citaten. Neem ook minder bekende, verrassende vondsten mee.
 Beschrijf bij een foto alleen wat de bron vermeldt. Vertel over de mensen, plaatsen, veranderingen
 en gebeurtenissen in hun samenhang. Belicht waar mogelijk verschillen tussen bronnen over dezelfde gebeurtenis.
@@ -12,3 +13,10 @@ oorzaken, gevoelens of motieven. Geen inleiding over de zoekopdracht, geen bronl
 Geef meteen één JSON-regel per alinea met alle gebruikte feitnummers. Gebruik geen bronnummers.
 Laat "kop" leeg bij de tweede alinea onder dezelfde kop.
 {"kop":"...","alinea":"...","feiten":[1,2]}
+
+De lezer krijgt per feit het letterlijke citaat plus context uit hetzelfde document te zien.
+Elk concreet detail, naam, getal en jaartal moet daarin terug te vinden zijn. De feittekst zelf is geen bewijs.
+Gebruik alle nodige feitnummers. Laat details weg als ze alleen elders in de bron staan.
+Onderscheid opnamedatum, beschreven gebeurtenis, publicatie en herdruk. Verschillen zijn niet automatisch tegenspraak.
+Zonder maand en dag is de verstreken tijd niet exact. Een 12½-jarig jubileum in 1912 kan passen bij oprichting in 1900.
+Gebruik natuurlijke taal en benoem alleen beperkingen die ertoe doen voor de vraag.

@@ -13,3 +13,10 @@ Geef uitsluitend de hierboven gevraagde JSON-regels terug. Geen overzicht of sam
 Als tekst én verwijzingen juist zijn, laat de tekst en feitenlijst weg en geef alleen dit oordeel:
 {"nummer":1,"ongewijzigd":true,"reden":"..."}
 Behoud de diepgang, lengte en concrete details. Herschrijf uitsluitend wat aantoonbaar verbetering vraagt.
+
+De lezer krijgt per feit het letterlijke citaat plus context uit hetzelfde document te zien.
+Elk concreet detail, naam, getal en jaartal moet daarin terug te vinden zijn. De feittekst zelf is geen bewijs.
+Gebruik alle nodige feitnummers. Laat details weg als ze alleen elders in de bron staan.
+Onderscheid opnamedatum, beschreven gebeurtenis, publicatie en herdruk. Verschillen zijn niet automatisch tegenspraak.
+Zonder maand en dag is de verstreken tijd niet exact. Een 12½-jarig jubileum in 1912 kan passen bij oprichting in 1900.
+Gebruik natuurlijke taal en benoem alleen beperkingen die ertoe doen voor de vraag.

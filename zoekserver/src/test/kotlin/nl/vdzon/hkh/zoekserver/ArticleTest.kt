@@ -1,6 +1,7 @@
 package nl.vdzon.hkh.zoekserver
 
 import nl.vdzon.hkh.zoekproeftuin.article.internal.Research
+import nl.vdzon.hkh.zoekproeftuin.article.internal.imageCaption
 import nl.vdzon.hkh.zoekproeftuin.article.internal.EditSources
 import nl.vdzon.hkh.zoekproeftuin.article.internal.JsonRecords
 import nl.vdzon.hkh.zoekproeftuin.article.model.*
@@ -25,6 +26,18 @@ class ArticleTest {
             }
         }
         return Research("Wanneer ging de zaal open?",listOf(doc),fake,json,events::add)
+    }
+
+    @Test
+    fun `citaat behoudt de oorspronkelijke context`() {
+        val proof = research().proof(json.readTree("""{"bron":1,"citaat":"opende de zaal"}"""))!!
+        assertEquals(doc.fields["ocr"],proof.context["ocr"])
+    }
+
+    @Test
+    fun `beeldonderwerp staat in titel of eerste zin`() {
+        assertNull(imageCaption("Sport","Hier lag een veld. Later kwam er een tribune.","tribune"))
+        assertEquals("De hoofdtribune",imageCaption("Sport","De hoofdtribune<br>Meer tekst","tribune"))
     }
 
     private fun accepted(number: Int) = """{"nummer":$number,"ongewijzigd":true,"reden":"Juist"}"""
@@ -148,6 +161,18 @@ class ArticleTest {
         StreamingClient(json,"","test").consume(events, records::append, fragments = true)
         records.finish()
         assertEquals(listOf("Gebouw }","Twee"), received)
+    }
+
+    @Test
+    fun `controle mag de alinea na een invoeging niet herschrijven`() {
+        val old = saved + Paragraph("Oude slotzin.", listOf(1))
+        val service = research("""{"na":1,"alinea":"Toevoeging.","feiten":[1]}""", """
+            {"nummer":3,"alinea":"Ongevraagde correctie.","feiten":[1],"reden":"Stijl."}
+            {"nummer":2,"ongewijzigd":true,"reden":"Gedekt."}
+        """)
+        service.adjust(old, known, "Meer uitleg bij de opening")
+        assertEquals(listOf(old.first().text,"Toevoeging.",old.last().text),service.checkedArticle.map { it.text })
+        assertEquals(1,events.count { it.event == "revision" })
     }
 
     private val saved = listOf(Paragraph("De zaal ging open.", listOf(1), "Opening"))

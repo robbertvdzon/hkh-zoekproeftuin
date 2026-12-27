@@ -48,10 +48,25 @@ internal class Research(
         val quote = row.path("citaat").asString("").trim()
         if (quote.length !in 10..500) return null
         val field = fields.entries.firstOrNull { quote in it.value } ?: return null
-        return Passage(number,field.key,quote)
+        return Passage(number,field.key,quote).withContext(fields)
     }
 
     private val confirmed = mutableListOf<Fact>()
+
+    /** Alleen letterlijke tekst uit dezelfde documentversie. Behoud het exacte citaat apart. */
+    private fun Passage.withContext(fields: Map<String,String>): Passage {
+        val excerpts = linkedMapOf<String,String>()
+        val original = fields.getValue(field)
+        val start = original.indexOf(quote)
+        if (original.length > quote.length) {
+            excerpts[field] = original.substring(maxOf(0,start-160), minOf(original.length,start+quote.length+160))
+        }
+        for (key in listOf("description","photo_date","date","street","place","title")) {
+            val text = fields[key] ?: continue
+            if (key != field && text.isNotBlank() && text != quote) excerpts[key] = text.take(420)
+        }
+        return copy(context = excerpts)
+    }
 
     fun confirmedFacts(): List<Fact> = confirmed.toList()
 
@@ -129,7 +144,7 @@ internal class Research(
             if (!row.path("onvoldoende").asBoolean(false)) send(Update("proposed", ++accepted))
         }
         val draft = changes.result()
-        if (draft != paragraphs) audit(changes.facts, draft, request)
+        if (draft != paragraphs) resume(PendingAudit(draft, changes.facts, request, originals = changes.originalsByPosition()))
         else require(rejected == 0) { "Geen geldige wijzigingen" }
     }
 
@@ -154,7 +169,7 @@ internal class Research(
         val pattern = Regex(quote.split(whitespace).joinToString(whitespace.pattern) { Regex.escape(it) })
         for ((key, value) in fields) {
             val literal = pattern.find(value)?.value ?: continue
-            if (literal.length in 10..500) return Passage(number, key, literal)
+            if (literal.length in 10..500) return Passage(number, key, literal).withContext(fields)
         }
         return null
     }
@@ -209,7 +224,7 @@ internal class Research(
         val known = previous.filter { it.proof.source - 1 in group }
         generate(prompt,known,if (extensive) 4400 else 3000,group) { row ->
             val text = row.path("feit").asString("").trim()
-            val evidence = proof(row) ?: return@generate
+            val evidence = proof(row) ?: originalSpacing(row) ?: return@generate
             if (text.isEmpty() || evidence.source-1 !in group) return@generate
             if (topic.office != null && !Tenure.mentions(topic,evidence.quote)) return@generate
             if (topic.residents) {
@@ -218,7 +233,7 @@ internal class Research(
                 if (!EvidenceRules.resident(topic,person,evidence.quote,street)) return@generate
             }
             synchronized(facts) {
-                if (facts.size >= 4 * factLimit || facts.any { it.text == text || it.proof.quote == evidence.quote }) return@generate
+                if (facts.size >= 4 * factLimit || facts.any { it.text == text || (it.proof.source == evidence.source && it.proof.quote == evidence.quote) }) return@generate
                 facts.add(Fact(text,evidence))
                 send(Update("fact",facts.last()))
             }
@@ -232,7 +247,7 @@ internal class Research(
     private fun compose(facts: List<Fact>): List<Paragraph> {
         val draft = mutableListOf<Paragraph>()
         val sources = facts.map { it.proof.source }.distinct().size
-        val format = if (extensive && supportsLongArticle(facts.size,sources)) "chronicle" else "compose"
+        val format = if (extensive && !expanded && supportsLongArticle(facts.size,sources)) "chronicle" else "compose"
         val focus = when {
             topic.office != null -> instructions("office-article")
             topic.residents -> "Beschrijf uitsluitend gedocumenteerde historische bewoning. Trek geen conclusies over huidige bewoners."
@@ -241,7 +256,7 @@ internal class Research(
         val prompt = instructions(format).replace("{focus}", focus) +
             if (plan.concrete) "\nSchrijf twee tot vier korte alinea’s. Beantwoord de vraag direct." else ""
         val numbered = facts.mapIndexed { i,fact -> mapOf("nummer" to i+1, "feit" to fact) }
-        generate(prompt,numbered,5200,indices=emptyList(),edit=true) { row ->
+        generate(prompt,numbered,9000,indices=emptyList(),edit=true) { row ->
             val text = row.path("alinea").asString("").trim()
             val refs = row.path("feiten").toList().map { it.asInt() }.distinct()
             if (text.isBlank() || refs.isEmpty() || refs.any { it !in 1..facts.size }) return@generate
@@ -260,11 +275,12 @@ internal class Research(
 
     internal fun resume(state: PendingAudit) {
         val (draft, facts, request) = state
-        send(Update("audit", draft.size))
+        val changed = (1..draft.size).filter { draft[it-1] != state.originals[it] }
+        send(Update("audit", changed.size))
         val checked = state.checked.toMutableMap()
         var short = state.short
         var questions = emptyList<String>()
-        val remaining = (1..draft.size).filterNot(checked::containsKey)
+        val remaining = changed.filterNot(checked::containsKey)
         for (group in remaining.chunked(5)) {
             for (attempt in 1..2) {
                 val missing = group.filterNot(checked::containsKey)
@@ -291,15 +307,18 @@ internal class Research(
             }
             if (!group.all(checked::containsKey)) {
                 pending = state.copy(checked = checked.toMap(), short = short)
-                send(Update("incomplete", draft.size - checked.size))
+                send(Update("incomplete", changed.size - checked.size))
                 error("Onvolledige broncontrole")
             }
         }
         pending = null
-        checkedArticle = draft.mapIndexed { i, part ->
+        checkedArticle = draft.mapIndexedNotNull { i, part ->
+            val original = state.originals[i+1]
+            if (part == original) return@mapIndexedNotNull original
             val change = checked.getValue(i+1)
-            part.copy(text = change.replacement, facts = change.facts)
-        }.filter { it.text.isNotBlank() }
+            if (change.replacement.isBlank()) original
+            else part.copy(text = change.replacement, facts = change.facts)
+        }
         articleFacts = facts
         short?.let { send(Update("conclusion", it)) }
         send(Update("reviewed", questions))
@@ -314,6 +333,7 @@ internal class Research(
         val input = mapOf(
             "feiten" to state.facts.mapIndexed { i,f -> mapOf("feitnummer" to i+1, "inhoud" to f) },
             "redactiewens" to state.request,
+            "overigeKoppen" to state.draft.filterIndexed { i,_ -> i+1 !in numbers }.map { it.heading },
             "concept" to numbers.map { number ->
                 val part = state.draft[number-1]
                 mapOf("nummer" to number, "kop" to part.heading, "tekst" to part.text, "feiten" to part.facts)

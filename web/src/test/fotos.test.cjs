@@ -25,3 +25,10 @@ test('Spreid passende foto’s en begrens het aantal unieke afbeeldingen',()=>{
   }
   assert.equal(plan(edition(9),new Map([[1,picture('Lentekerk','a')],[2,picture('Lentekerk','a')]])).length,1)
 })
+test('Alleen een eenvoudige fotowens blijft lokaal',()=>{
+  const onlyPhotos=require('node:vm').runInNewContext(fs.readFileSync(
+    path.join(__dirname,'../main/resources/static/publiek/fotos.js'),'utf8')+'\nonlyPhotos')
+  assert.equal(onlyPhotos('Kun je er wat meer foto’s tussen doen?'),true)
+  assert.equal(onlyPhotos('Meer foto’s van de toren'),false)
+  assert.equal(onlyPhotos('Meer over de opening. En foto’s van de toren.'),false)
+})

@@ -39,6 +39,15 @@ internal class ArticleChanges(private val original: List<Paragraph>, previous: L
         }
     }
 
+    // Nummering in het concept, inclusief ingevoegde alinea’s.
+    fun originalsByPosition(): Map<Int, Paragraph> = buildMap {
+        var position = 1
+        original.forEachIndexed { index, paragraph ->
+            put(position, paragraph)
+            position += 1 + additions[index].orEmpty().size
+        }
+    }
+
     fun result(): List<Paragraph> {
         if (insufficient) return original
         return buildList {

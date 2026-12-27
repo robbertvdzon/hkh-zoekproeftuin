@@ -291,6 +291,9 @@ function study(text) {
   function openCitation(number,entries=facts) {
     const fact=entries[number-1]
     const box=cite(fact.text,fact.proof)
+    for(const [field,quote] of Object.entries(fact.proof.context||{})) {
+      box.append(node('small','Uit dezelfde bron · '+field),node('blockquote',quote))
+    }
     box.open=true
     el('citation').replaceChildren(box)
     el('proof').showModal()
@@ -380,7 +383,13 @@ function study(text) {
       el('questions').append(button)
     }
     el('next').hidden=!questions.length
-    if(remains) el('article').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+    if (remains) {
+      // De voortgang neemt ruimte in boven het artikel. Verwijder die vóór de eindpositie wordt bepaald.
+      reader.stop()
+      requestAnimationFrame(()=>{
+        if (studyId===activeStudy) scrollToArticle()
+      })
+    }
   }
 
   function charge(data) {
@@ -408,7 +417,7 @@ function study(text) {
       }
     }
   }
-  const edit=articleEditor({text,photos,fill,facts,charge,sources,register})
+  const edit=articleEditor({text,photos,fill,facts,charge,sources,register,sourceLink})
   function receive({event,data}) {
     switch(event) {
       case 'topic': topic(data);break

@@ -7,3 +7,7 @@ Een citaat moet het feit zelf dragen. Schrijf geen feiten toe aan een andere zaa
 Als de naam alleen in de vraag staat, is dat geen bewijs. Laat zulke feiten weg.
 Als context al vondsten bevat, gebruik de geciteerde passages als vertrekpunt en zoek aanvullende
 achtergrond. Vermijd herhaling. Meld afwijkende lezingen. Alleen de oorspronkelijke velden zijn bewijs.
+
+Beantwoord eerst de precieze vraag, inclusief elk deelonderwerp. Zoek daarna pas achtergrond.
+Neem het relevante zinsverband met de naam, handeling en datering mee in het citaat. Een straatnaam of jaartal alleen volstaat zelden.
+Bij een persoonsvraag moet de identiteit blijken. Bij alleen een overeenkomende voornaam geef je {}.

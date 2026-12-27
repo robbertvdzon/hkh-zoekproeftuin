@@ -121,16 +121,25 @@ internal class AnswerService(private val quick: QuickAnswer, private val search:
         val docs = reading.ids.map { sources.find(it) ?: return send(Update("expired", true)) }
         send(Update("searching", docs.size))
         val focus = reading.topic.name ?: reading.plan.subject ?: question
-        val query = EditSources.query(focus, request)
+        val planner = EditPlanner(router,json,sources,photos)
+        val edit = planner.analyse(request,send)
+        planner.illustrate(edit, reading.topic.name ?: reading.plan.subject, send)
+        if (edit.text.isBlank()) return
+        val query = EditSources.query(focus, edit.text)
         val result = runCatching { search.search(SearchQuery(query)) }.getOrNull()
         val extras = result?.rankings?.firstOrNull { it.method == "combined" }?.hits.orEmpty()
             .asSequence().map { it.documentId }.filterNot { it in reading.ids }.distinct()
             .mapNotNull(sources::find)
-        val expanded = EditSources.append(docs, extras, reading.topic.name ?: reading.plan.subject)
+        val subject = reading.topic.name ?: reading.plan.subject
+        val literal = if (edit.keyword.isBlank() || subject.isNullOrBlank()) emptyList()
+            else sources.search(edit.keyword, 0).filter { doc ->
+                doc.fields.values.any { it.contains(edit.keyword, ignoreCase = true) && Topics.mentions(it, subject) }
+            }.take(2)
+        val expanded = EditSources.append(docs, literal.asSequence() + extras, subject)
         send(Update("additional", if (result == null) -1 else expanded.size - docs.size))
         val research = Research(question, expanded, router, json, send, reading.topic, reading.plan)
         guard("adjustment", send) {
-            research.adjust(reading.paragraphs, reading.facts, request)
+            research.adjust(reading.paragraphs, reading.facts, edit.text)
             if (research.checkedArticle.isEmpty() || research.checkedArticle == reading.paragraphs) {
                 send(Update("unchanged", true))
             } else {

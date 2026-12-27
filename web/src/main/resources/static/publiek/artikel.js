@@ -1,5 +1,9 @@
 // De gecontroleerde versie vervangt de tekst op dezelfde plek. Herstel blijft lokaal.
-function articleEditor({text, photos, fill, facts, charge, sources, register}) {
+function scrollToArticle() {
+  el('article').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+
+function articleEditor({text, photos, fill, facts, charge, sources, register, sourceLink}) {
   const panel=el('editor'), input=el('instruction'), status=el('editStatus')
   const history=[], undo=el('undoEdit'), restore=el('restoreEdit'), draft=el('draft')
   const bar=el('editProgress'), meter=el('editMeter'), clock=el('editClock')
@@ -42,7 +46,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
   }
 
   function placePhotos(rows,images) {
-    for(const {source,index} of images) rows[index].after(photos.get(source).cloneNode(true))
+    for(const {source,index,figure} of images) rows[index].after((figure||photos.get(source)).cloneNode(true))
   }
 
   // Een traag geladen foto mag alleen de nog onbewerkte versie aanvullen.
@@ -116,9 +120,9 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
   }
 
   function illustrate(wish) {
-    const fewer=/minder|verwijder|zonder|weghalen|haal .*weg/i.test(wish)
+    const fewer=/geen|minder|verwijder|zonder|weghalen|haal .*weg/i.test(wish)
     const amount=Number(wish.match(/\b([1-8])\b/)?.[1] || (/\been foto\b/i.test(wish)?1:3))
-    const count=fewer?(/zonder|alle/i.test(wish)?0:Math.max(0,current.images.length-amount))
+    const count=fewer?(/geen|zonder|alle/i.test(wish)?0:Math.max(0,current.images.length-amount))
                      :current.images.length+amount
     const images=fewer?current.images.slice(0,count)
       :photoPlan(current.edition,photos,count,current.images)
@@ -132,8 +136,8 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
     resume.hidden=true
     if(!current || busy) return
     if(!adjustment) return input.focus()
-    const picture=/\b(foto|afbeelding|illustratie|beeldmateriaal)/i.test(adjustment) &&
-        !/\b(beschrijf|vertel|uitleg|uitbreiden|schrijf|paragraaf)\b/i.test(adjustment)
+    // Alleen ondubbelzinnige fotoknoppen en korte opdrachten blijven volledig lokaal.
+    const picture=onlyPhotos(adjustment)
     const list=/\b(lijst(je)?|opsomming|opsommen|op een rij)\b/i.test(adjustment)
     record=pending?.record || {time:Date.now(),question:text,request:adjustment,changes:[],review:[],issues:[]}
     el('editRequest').textContent='Je verzoek · '+adjustment
@@ -155,12 +159,12 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
       display(current)
       message('Wijzigen is niet gelukt. Je artikel is bewaard. Probeer het opnieuw.')
     } finally {
-      scroll(el('article'))
       if(bar.dataset.state==='busy') bar.dataset.state='warning'
       clearInterval(timer)
       meter.hidden=true
       clock.textContent=''
       lock(false)
+      scrollToArticle()
       if(record.issues.length && bar.dataset.state==='done')
         message(status.textContent+' · '+record.issues.length+' overgeslagen, zie wijzigingslog')
       logEdit({...record,result:status.textContent})
@@ -172,8 +176,15 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
     const guidance=' Zet elk punt in een aparte nieuwe alinea die begint met • en een eigen bronverwijzing heeft. Geef ook een gedeeltelijke lijst als alleen die aantoonbaar is. Benoem de beperking.'
     const instruction=list && adjustment.length+guidance.length<=600?adjustment+guidance:adjustment
     let references=current.references
+    let imagePlan=pending?.imagePlan
+    const illustrations=pending?.illustrations || []
     let edition, done=false, failure='', changes=pending?.changes || [], count=0
     await stream(text,{receive({event,data}) {
+      if(event==='imagePlan') {
+        imagePlan=data
+        message('Beeldbank doorzoeken · '+(data.image==='*'?'passende foto’s':data.image))
+      }
+      if(event==='illustration') illustrations.push(data)
       if(event==='searching') message('Stap 1 van 3 · Extra bronnen zoeken naast de '+data+' eerdere bronnen…')
       if(event==='additional') {
         record.extra=data
@@ -189,7 +200,7 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
       }
       if(event==='resume') {
         const resume=el('resumeAudit')
-        const saved={key:data,changes,record:structuredClone(record)}
+        const saved={key:data,changes,imagePlan,illustrations,record:structuredClone(record)}
         resume.onclick=()=>submit(adjustment,saved)
         resume.hidden=false
         failure='Controle gestopt · '+changes.length+' van '+count+' alinea’s gecontroleerd. De vorige versie blijft staan.'
@@ -209,6 +220,9 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
       if(event==='failed') failure=(record.issues[0] || (count?'Broncontrole mislukt':'Wijzigingsvoorstel mislukt'))+'. De vorige versie blijft staan.'
       if(event==='done') done=true
     },finishStream(){}},false,pending?.key || current.edition.key,pending?undefined:instruction)
+    if (imagePlan && done && (!failure || failure.startsWith('Geen onderbouwde') || failure.startsWith('Na de broncontrole'))) {
+      return applyIllustrated(edition,references,changes,imagePlan,illustrations)
+    }
     if(failure) return message(failure)
     if(!done || !edition?.paragraphs?.length) throw Error()
     if(list) {
@@ -217,7 +231,38 @@ function articleEditor({text, photos, fill, facts, charge, sources, register}) {
         return message('Geen herkenbare lijst ontvangen. De vorige versie is bewaard. Probeer een kortere lijst of een andere vraag.')
     }
     const requested=current.requested
-    await apply({edition,references,images:photoPlan(edition,photos,requested),requested,changes,stage:'Aangepast · AI-controle afgerond'})
+    await apply({edition,references,images:photoPlan(edition,photos,requested,current.images.filter(item=>item.figure && item.index<edition.paragraphs.length)),requested,changes,stage:'Aangepast · AI-controle afgerond'})
+  }
+
+  async function applyIllustrated(edition,references,changes,plan,illustrations) {
+    const target=edition || current.edition
+    const rows=target.paragraphs
+    const keep=current.images.map(item=>({...item,index:Math.min(item.index,rows.length-1)}))
+    const images=plan.image==='*'?photoPlan(target,photos,keep.length+plan.amount,keep):keep.slice()
+    for (const {url,reference} of illustrations) {
+      if(images.length-keep.length>=plan.amount) break
+      if(images.some(item=>item.url===url)) continue
+      const available=rows.map((p,index)=>({index,text:p.heading+' '+p.text}))
+        .filter(row=>!images.some(item=>item.index===row.index))
+      const match=available.find(row=>row.text.toLowerCase().includes(plan.image.toLowerCase())) || available[0]
+      if(!match) break
+      const figure=node('figure',''), image=document.createElement('img')
+      image.alt=reference.title||plan.image
+      image.src=url
+      try { await image.decode() } catch { continue }
+      const caption=node('figcaption','')
+      caption.append(sourceLink(reference,'Beeldbank '+reference.record+' · '+image.alt))
+      figure.append(image,caption)
+      images.push({index:match.index,url,figure})
+    }
+    const added=images.length-keep.length
+    if(edition || added) {
+      await apply({edition:target,references,images,requested:images.length,
+        changes:edition?changes:current.changes,stage:edition?'Aangepast · AI-controle afgerond':current.stage})
+    }
+    const description=plan.image==='*'?'':' voor ‘'+plan.image+'’'
+    const result=added?added+(added===1?' extra foto':' extra foto’s')+description:'Geen passende extra foto beschikbaar'+description
+    message((plan.text?(edition?'Tekst aangepast. ':'Geen onderbouwde tekstwijziging. '):'')+result+'.')
   }
 
   el('editSubmit').onclick=()=>submit(input.value.trim())

@@ -4,7 +4,7 @@ package nl.vdzon.hkh.zoekproeftuin.article.model
 data class Update(val event: String, val data: Any)
 data class Proposal(val documentId: Long, val text: String, val fromFields: Boolean = false)
 data class Reference(val number: Int, val collection: String, val record: String, val title: String?)
-data class Passage(val source: Int, val field: String, val quote: String)
+data class Passage(val source: Int, val field: String, val quote: String, val context: Map<String,String> = emptyMap())
 data class Fact(val text: String, val proof: Passage)
 data class Paragraph(val text: String, val facts: List<Int>, val heading: String = "")
 data class Revision(val paragraph: Int, val replacement: String, val reason: String, val facts: List<Int>)

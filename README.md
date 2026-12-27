@@ -911,3 +911,5 @@ Test dit zonder provider via `mvn -pl zoekserver -am test -Dtest=ArticleTest -Ds
 
 [Proef 63](docs/proef63.html) vergelijkt een geïsoleerde simulatie met de bestaande graph.
 De beoordelingen van het model zijn geen redactionele beslissingen.
+
+[Proef 64](docs/proef64.html) vergelijkt twee schrijfrondes op 30 vragen. De broncontrole krijgt de omliggende tekst en relevante openbare velden mee. Een gemengd redactieverzoek kan tekst uitbreiden en gericht extra foto’s uit de beeldbank selecteren.
