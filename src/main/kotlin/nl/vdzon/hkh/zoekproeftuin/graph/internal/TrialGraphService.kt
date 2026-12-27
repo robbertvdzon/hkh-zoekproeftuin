@@ -41,11 +41,11 @@ internal class TrialGraphService(
         val types = nodes.associate { it.nodeId to it.nodeType }
         val connections = projection.connections(assignments)
         val standalone = projection.standalone(assignments, connections).map {
-            GraphEvidence(it.documentId, it.nodeId, byId.getValue(it.nodeId), it.claimId, it.description, types[it.nodeId])
+            GraphEvidence(it.documentId, it.nodeId, byId.getValue(it.nodeId), it.claimId, it.description, types[it.nodeId], it.typeId)
         }
         val links = connections.flatMap { row ->
             listOf(row.fromNode, row.toNode).map { node ->
-                GraphEvidence(row.documentId, node, byId.getValue(node), row.claimId, row.description, types[node])
+                GraphEvidence(row.documentId, node, byId.getValue(node), row.claimId, row.description, types[node], row.typeId)
             }
         }
         return (nodes + links + standalone).sortedWith(compareBy({ it.documentId }, { it.claimId }, { it.nodeId }))
@@ -91,7 +91,10 @@ internal class TrialGraphService(
         if (members.isEmpty()) return null
         val links = repository.connections(members.map { it.id })
         log.info("stap=graph_groep knopen={} verbindingen={}", members.size, links.size)
-        return GraphGroup(members, links)
+        val index = SubjectIndex(repository.evidence())
+        val ids = members.map { it.id }.toSet()
+        val proposals = ids.associateWith { id -> index.candidates(id).map { it.nodeId }.filter { it > id } }
+        return GraphGroup(members, links, index.neighborhood(ids), proposals.filterValues { it.isNotEmpty() })
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)

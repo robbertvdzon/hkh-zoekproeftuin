@@ -43,3 +43,9 @@ summary{cursor:pointer;color:#00665f;font-weight:600;padding:.45rem 0}
 #results details a{display:block;padding:.6rem}
 #results details span{font-size:.89rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#354c49}
 #map .origin{font:14px system-ui} #networkProof{margin:12px 0}
+
+.topics{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.6rem}
+.topics details{background:#fff3df;border-radius:6px;padding:0 .7rem}
+.topics summary{color:#843b17}
+.topics details[open]{flex-basis:100%}
+#events a{margin-right:.6em}

@@ -754,3 +754,28 @@ en de publieke zoekopdracht door. Een publieke zoekopdracht kan de ingestelde Op
 Import, aanpassingen en AI-beoordelingen blijven op de Mac. HTTP is onversleuteld en beheer bevat
 interne gegevens. Gebruik dit uitsluitend op vertrouwde wifi, zonder port forwarding.
 Controleer de toegestane routes met `python3 tools/test_wifi.py`.
+
+## Proef 56 · Van onderwerp naar gebeurtenis
+
+Open de [graph](http://localhost:8600/graph25.html) en zoek een bouwwerk.
+De knoppen boven het netwerk openen gebeurtenissen met de bron en alle betrokken knopen.
+Groen toont verbindingen tussen twee knopen, geel toont beweringen zonder zo'n lijn.
+Bij een naamgroep kun je via *Vergelijk de vermeldingen* één afzonderlijke knoop beoordelen.
+Een naamgroep is voorlopig. Controleer de oorspronkelijke documenten voor je koppelt.
+
+- Gebruik op poort 8598 eerst `GET /api/trial/graph?q=Lentekerk` (fictieve naam),
+  daarna `GET /api/trial/graph/groups/{id}`. In `neighborhood` delen deelnemers een
+  claim-ID. Eén claim kan één of meer deelnemers hebben. Deelnemers houden hun eigen ID.
+- De graphroute en de beheerpagina gebruiken `SubjectIndex` op de laatst opgebouwde graph.
+  De zoekroute herkent bouw, opening en restauratie voor een beperkte lijst bouwwerken.
+  Vergelijk in [Meten](http://localhost:8600/meten.html?mode=graph) een naam met een bouwvraag.
+  De reden per treffer laat de extra punten zien. Bij een vraag met alleen het onderwerp
+  (eventueel met woorden als ‘geschiedenis’) krijgen volledige namen 0,25 extra.
+- `candidateDocumentIds` geeft mogelijke overeenkomsten voor straten, kerken en kastelen
+  met dezelfde zoeknaam, hetzelfde type en één overeenkomende plaats via R027.
+  Deze suggesties leveren geen extra bewijs. Een afwijzing blokkeert de automatische suggesties
+  voor betrokken knopen. Bevestigde koppelingen volgen de bestaande beheerroute.
+- Test met `mvn clean verify` en de aparte testdatabases zoals boven beschreven.
+  Herhaal de graphmeting met dezelfde lokale set van 160 vragen, dezelfde archiefstand,
+  zonder tijdelijke identiteitskoppelingen. Tel per vraag maximaal één succes per grens.
+  Zie [de meetuitkomsten](docs/proef56.html).

@@ -63,6 +63,12 @@ function showRanking({method,hits,durationMs},ids,target) {
     if(ids.includes(h.documentId)) row.className='found'
     row.append(link('Document '+h.documentId,'collecties.html?doc='+h.documentId),' · '+h.score.toFixed(4)+' · '+h.reason)
     if(h.passage) row.append(make('p',h.passage))
+    if(h.candidateDocumentIds?.length) {
+      const compare=make('details')
+      compare.append(make('summary','Ter vergelijking · zelfde naam, type en plaats · identiteit onzeker'))
+      for(const id of h.candidateDocumentIds) compare.append(link('Document '+id,'collecties.html?doc='+id),' ')
+      row.append(compare)
+    }
     if(h.relatedDocumentIds?.length) {
       const related=make('details')
       related.append(make('summary','Andere bronnen bij deze knoop · '+h.relatedDocumentIds.length),

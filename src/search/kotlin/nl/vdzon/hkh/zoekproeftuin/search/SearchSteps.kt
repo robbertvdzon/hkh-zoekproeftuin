@@ -9,7 +9,10 @@ interface SearchSteps {
     fun terms(question: String): List<String>
     /** Top 50 unieke documenten. Per directe treffer maximaal tien andere documenten bij de best
      * passende knoop, op document-ID. Alleen vrije plekken worden aangevuld in volgorde van de
-     * directe treffers. Geen verdere uitbreiding. Leeg zonder treffers. */
+     * directe treffers. Bij ‘bouw Kerkzicht’ telt de naam voor 2 punten, een woord in de
+     * beschrijving voor 1 en een bouwgebeurtenis bij het genoemde bouwwerk voor 3 extra.
+     * Een volledige naam bij een onderwerpsvraag geeft 0,25 extra als doorslag bij gelijkspel.
+     * Maximaal tien onbevestigde vergelijkingsbronnen staan apart zonder score. Leeg zonder treffers. */
     fun graphHits(rows: List<GraphEvidence>, terms: List<String>): List<Hit>
     fun current(routes: List<Ranking>): List<Ranking>
     fun combine(routes: List<Ranking>): List<Hit>

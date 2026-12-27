@@ -186,6 +186,7 @@ async function load() {
   const focus=explicit || Number(params.get('group')) || results[0]?.id
   $('#results').replaceChildren()
   const overview=groupedResults(results.slice(0,size),focus,explicit)
+    || (!explicit && q && results.find(n=>n.id===focus))
   if (!results.length) $('#results').textContent = 'Geen resultaten. Controleer de zoekterm of bouw de graph opnieuw op.'
   $('#prev').disabled = !offset
   $('#next').disabled = results.length <= size
@@ -197,9 +198,10 @@ async function load() {
   if (overview) {
     $('#detail').hidden=false
     $('h2').textContent=overview.label+' · '+(names[overview.typeId]||overview.typeId)
-    $('#sources').replaceChildren()
+    $('#sources').replaceChildren(link('Bekijk deze knoop afzonderlijk en beoordeel koppelingen',nodeUrl(overview.id)))
     $('#networkNote').textContent='Verbindingen ophalen…'
     $('#map').replaceChildren()
+    $('#events').replaceChildren()
     $('#networkProof').hidden=true
     const network=get('/groups/'+overview.id,options).then(group=>{
       if (!options.signal.aborted) drawGroup(overview,group)
@@ -291,7 +293,7 @@ async function showClaims({node,sources},options,overview=false) {
       if (overview) panel.textContent='Geen bijbehorende beweringen gevonden.'
       return
     }
-    panel.append(make('h3',overview?'Beweringen per onderwerp':'Vergelijkbare namen in de extractie'),
+    panel.append(make('h3',overview?'Ook in de extractie per onderwerp':'Vergelijkbare namen in de extractie'),
       make('p','Zelfde type met ‘'+node.searchName+'’ in de naam. Controleer per bron of het om dezelfde identiteit gaat.'))
     for (const title of [...groups.keys()].sort((a,b)=>a.localeCompare(b,'nl'))) {
       const group=groups.get(title)
@@ -305,14 +307,65 @@ async function showClaims({node,sources},options,overview=false) {
 }
 
 // Eén lijn per bewering. Links en rechts verdelen we de buren om de hoogte beperkt te houden.
-function drawGroup(focus,{members,links}) {
+function showSubjects({members,neighborhood,candidates}) {
+  const panel=$('#events')
+  const claims=new Map()
+  for (const row of neighborhood) {
+    if (!claims.has(row.claimId)) claims.set(row.claimId,[])
+    claims.get(row.claimId).push(row)
+  }
+  const events=[...claims.values()].filter(rows=>rows[0].claimType?.startsWith('G'))
+  const topics=new Map()
+  for(const rows of events) {
+    const type=rows[0].claimType
+    if(!topics.has(type)) topics.set(type,[])
+    topics.get(type).push(rows)
+  }
+  const bar=make('div','')
+  bar.className='topics'
+  panel.replaceChildren(bar)
+  for(const [type,items] of [...topics].sort(([a],[b])=>a.localeCompare(b))) {
+    const box=make('details','')
+    box.append(make('summary',(names[type]||type)+' · '+items.length))
+    for (const rows of items) {
+      const first=rows[0]
+      const entry=make('article','')
+      entry.append(make('p',first.description),link('Bron '+first.documentId,'collecties.html?doc='+first.documentId),
+        record('extraction.claim',first.claimId))
+      for(const row of rows) entry.append(' · ',link(row.label,nodeUrl(row.nodeId)))
+      box.append(entry)
+    }
+    bar.append(box)
+  }
+  const pairs=Object.entries(candidates)
+  if (pairs.length) {
+    const compare=make('details','')
+    compare.append(make('summary','Mogelijk dezelfde identiteit · naam, type en plaats komen overeen'))
+    for(const [id,peers] of pairs) {
+      const line=make('div','')
+      for(const n of [Number(id),...peers]) {
+        const node=members.find(m=>m.id===n)
+        line.append(link(node.label+' #'+n,nodeUrl(n)),' ')
+      }
+      compare.append(line)
+    }
+    panel.append(compare)
+  }
+  return claims
+}
+
+function drawGroup(focus,group) {
+  const {members,links}=group
+  const claims=showSubjects(group)
   const ids=new Set(members.map(n=>n.id))
   const canvas=$('#map')
-  const count=links.length
-  $('#networkNote').textContent=members.length+' vermeldingen · '+count+' directe verbindingen. Zelfde zoeknaam, identiteit nog niet gezamenlijk bevestigd.'
+  const drawn=new Set(links.map(e=>e.claimId))
+  const extra=[...claims.values()].filter(rows=>!drawn.has(rows[0].claimId))
+  const count=links.length+extra.length
+  $('#networkNote').textContent=members.length+' knopen · '+claims.size+' beweringen · '+new Set(group.neighborhood.map(r=>r.documentId)).size+' bronnen.'+(members.length>1?' Naamgenoten kunnen verschillende identiteiten zijn.':'')
   canvas.toggleAttribute('hidden',!count)
   const proof=$('#networkProof')
-  proof.hidden=!count
+  proof.hidden=!links.length
   proof.open=false
   $('#networkCards').replaceChildren(...links.map(evidence))
   if (!count) return
@@ -321,16 +374,29 @@ function drawGroup(focus,{members,links}) {
   const marker=svg('marker',{id:'direction',viewBox:'0 0 10 10',refX:10,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'})
   marker.append(svg('path',{d:'M0 0 L10 5 L0 10 Z',fill:'#a03d25'}))
   canvas.replaceChildren(marker)
-  const sorted=links.slice().sort((a,b)=>a.typeId.localeCompare(b.typeId))
+  const sorted=[...links,...extra.map(rows=>({rows,typeId:rows[0].claimType}))]
+    .sort((a,b)=>a.typeId.localeCompare(b.typeId))
   const split=Math.ceil(count/2)
   sorted.forEach((edge,i)=>{
     const left=i<split
     const y=height*((left?i:i-split)+.5)/(left?split:count-split)
     const start=left?382:618, end=left?296:704
-    const outgoing=ids.has(edge.origin.id)
+    const outgoing=edge.origin && ids.has(edge.origin.id)
     const path=svg('path',{d:'M'+start+' '+height/2+' C'+(left?340:660)+' '+height/2+' '+(left?340:660)+' '+y+' '+end+' '+y,
       stroke:'#a03d25','stroke-width':2,fill:'none'})
     if(edge.directed) path.setAttribute(outgoing?'marker-end':'marker-start','url(#direction)')
+    if(edge.rows) {
+      const row=edge.rows[0]
+      const card=svg('a',{href:'collecties.html?doc='+row.documentId})
+      const x=left?2:704
+      card.append(svg('title',{},row.description+' · '+edge.rows.map(r=>r.label).join(', ')),
+        svg('rect',{x,y:y-35,width:294,height:70,rx:7,fill:'#fff3df',stroke:'#c99650'}),
+        svg('text',{x:x+12,y:y-14,fill:'#843b17'},shortLabel(names[row.claimType]||row.claimType,30)),
+        svg('text',{x:x+12,y:y+7,fill:'#132d31'},shortLabel(row.description,30)),
+        svg('text',{x:x+12,y:y+26,class:'origin'},'Bron '+row.documentId+' · '+edge.rows.length+' deelnemer(s)'))
+      canvas.append(path,card)
+      return
+    }
     path.append(svg('title',{},edge.description))
     canvas.append(path,neighbor(edge,outgoing?edge.destination:edge.origin,left?2:704,y))
   })
@@ -338,7 +404,7 @@ function drawGroup(focus,{members,links}) {
   center.append(svg('rect',{x:382,y:height/2-40,width:236,height:80,rx:10,fill:'#00675e'}))
   center.append(svg('title',{},focus.label))
   center.append(svg('text',{x:500,y:height/2-4,'text-anchor':'middle',fill:'white'},shortLabel(focus.label,22)),
-    svg('text',{x:500,y:height/2+20,'text-anchor':'middle',fill:'white'},members.length+' vermeldingen'))
+    svg('text',{x:500,y:height/2+20,'text-anchor':'middle',fill:'white'},members.length+' knopen'))
   canvas.append(center)
 }
 

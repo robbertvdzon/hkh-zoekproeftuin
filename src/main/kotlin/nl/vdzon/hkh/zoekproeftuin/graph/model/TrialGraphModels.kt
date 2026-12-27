@@ -31,7 +31,8 @@ data class GraphCandidate(
 data class GraphDecision(val decision: String, val reason: String)
 
 /** Gezamenlijke weergave van naamgenoten. De knopen blijven zelfstandig. */
-data class GraphGroup(val members: List<GraphNode>, val links: List<GraphLink>)
+data class GraphGroup(val members: List<GraphNode>, val links: List<GraphLink>,
+    val neighborhood: List<GraphEvidence>, val candidates: Map<Long, List<Long>>)
 
 data class GraphView(
     val node: GraphNode,
