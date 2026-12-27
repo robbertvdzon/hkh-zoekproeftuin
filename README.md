@@ -779,3 +779,26 @@ Een naamgroep is voorlopig. Controleer de oorspronkelijke documenten voor je kop
   Herhaal de graphmeting met dezelfde lokale set van 160 vragen, dezelfde archiefstand,
   zonder tijdelijke identiteitskoppelingen. Tel per vraag maximaal één succes per grens.
   Zie [de meetuitkomsten](docs/proef56.html).
+
+## Proef 57 · Identiteiten in een tijdelijke graph
+
+[Resultaten en beperkingen](docs/proef57.html). De kopie gebruikt de 2.465 lokale proefdocumenten.
+De identiteit van iedere bronvermelding blijft in de actieve database intact. De bestanden in
+`prive/p57` horen bij deze momentopname en bevatten bronmateriaal. Houd ze lokaal.
+
+- Open `prive/p57/identiteiten.html` rechtstreeks op de laptop. Zoek een naam en vergelijk
+  de fragmenten. De links naar bronnen, claims en knopen gebruiken de applicatie op localhost.
+  Bij de status ‘Dubbel gesteund’ heeft hetzelfde model twee keer ingestemd.
+- Herbouw de viewer met `python3 tools/identities/render.py` vanuit het lokale `groepen.json`.
+- Herhaal de telling met `python3 tools/identities/score.py prive/p57 baseline pilot full canonical`.
+  Elke variant gebruikt de volgorde van `cases`. Een regel bevat de duur van de rangschikking
+  in milliseconden en een lijst treffers met document-ID en gerelateerde documenten.
+  De directe score telt per vraag maximaal één verwachte bron. Een extra document telt
+  alleen buiten de gekozen top. Een extra treffer telt alleen als de directe lijst niets vond.
+- Vergelijk het vervangen van de laatste plekken via `python3 tools/identities/shortlist.py prive/p57`.
+  Het bestand `rows` bevat de bronfragmenten per knoop. `full.extra` bevat per vraagnummer en
+  extra document het type, de namen en de fragmenten. De methode telt per overlappend woord
+  de logaritme van (aantal knopen + 1) gedeeld door (knopen met dit woord + 1).
+- Controleer de hulpmiddelen met `python3 -m unittest discover -s tools/identities`.
+  Deze bewerkingen werken offline en wijzigen de database niet. Bij een gewijzigde bron of
+  graph horen nieuwe metingen. Gebruik de lokale koppelingen nooit blind op een nieuwere versie.

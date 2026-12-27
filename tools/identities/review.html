@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Identiteiten vergelijken · HKH</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1440px,96%);font:16px/1.5 system-ui;background:#f8f6ef;color:#132d31}
+header,form{display:flex;align-items:center;gap:14px}header{justify-content:space-between;border-bottom:1px solid #ccc}
+h1,h2{font:normal 32px Georgia;margin:.6em 0}h2{font-size:27px}small,strong,a{color:#00675e}
+form{padding:18px 0}input,select,button{font:inherit;padding:9px;border-radius:6px;border:1px solid #bccbc5;background:white}
+input{flex:1}main{display:grid;grid-template-columns:310px 1fr;gap:24px}
+aside,section{height:calc(100vh - 190px);overflow:auto}button{width:100%;text-align:left;cursor:pointer;margin-bottom:4px}
+button small{display:block}button[aria-current=true]{background:#00675e;color:white}button[aria-current=true] small{color:white}
+article{border:1px solid #bccbc5;border-radius:9px;background:#fffdf9;padding:16px;margin-bottom:16px}
+article>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:15px}
+blockquote{border-left:3px solid #8eaea1;margin:10px 0;padding-left:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+summary{cursor:pointer;color:#00675e}b{color:#993a1d}p{margin:.5em 0}a{margin-right:12px}
+</style>
+<header><h1>Identiteiten vergelijken</h1><strong>HKH · Lokale proef 57</strong></header>
+<form onsubmit="return false"><input type="search" placeholder="Zoek een naam" aria-label="Naam">
+<select aria-label="Type" id="type"><option value="">Alle typen</option></select>
+<select aria-label="Beoordeling" id="status"><option value="">Alle beoordelingen</option></select>
+<strong id="count"></strong></form>
+<main><aside></aside><section></section></main>
+<script>
+const groups=/*DATA*/[]
+const $=q=>document.querySelector(q)
+function tag(t,text){const el=document.createElement(t);el.textContent=text;return el}
+function link(text,path){
+ const a=tag('a',text)
+ a.href='http://localhost:8600/'+path
+ a.target='_blank';a.rel='noopener noreferrer'
+ return a
+}
+function member([node,doc,name,quotes]){
+ const box=tag('div','')
+ box.append(tag('strong',name),tag('br',''),link('Bron '+doc,'collecties.html?doc='+doc),
+   link('Knoop '+node,'graph25.html#node='+node))
+ for(const [claim,quote] of quotes){
+   const fragment=tag('details','')
+   fragment.open=quotes.length===1
+   fragment.append(tag('summary','Bewijsfragment · '+claim),tag('blockquote',quote),
+     link('Bekijk claim '+claim,'tabellen.html#table=extraction.claim&field=id&value='+claim))
+   box.append(fragment)
+ }
+ return box
+}
+function display(group,button){
+ $('aside [aria-current]')?.removeAttribute('aria-current')
+ button.setAttribute('aria-current','true')
+ const panel=$('section')
+ panel.replaceChildren(tag('h2',group.name+' · '+group.type),
+   tag('p','Alleen in de proef zijn de dubbel gesteunde voorstellen gekoppeld. De tweede lezing gebruikt hetzelfde model. Open de bron om de context te controleren.'))
+ for(const [status,reason,check,members] of group.cards){
+   if($('#status').value && $('#status').value!==status)continue
+   const card=tag('article','')
+   card.append(tag(status==='Dubbel gesteund'?'strong':'b',status),tag('p',reason))
+   if(check)card.append(tag('p','Tweede lezing · '+check))
+   const body=tag('div','')
+   body.append(...members.map(member))
+   card.append(body);panel.append(card)
+ }
+ panel.scrollTop=0
+}
+const normalize=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+function refresh(){
+ const list=$('aside')
+ list.replaceChildren()
+ const query=normalize($('input').value)
+ for(const group of groups){
+   if($('#type').value && $('#type').value!==group.type)continue
+   const cards=group.cards.filter(c=>!$('#status').value||c[0]===$('#status').value)
+   if(!cards.length||!cards.some(c=>c[3].some(m=>normalize(m[2]).includes(query))))continue
+   const button=tag('button',group.name)
+   button.append(tag('small',group.type+' · '+group.size+' vermeldingen'))
+   button.onclick=()=>display(group,button)
+   list.append(button)
+ }
+ $('#count').textContent=list.childElementCount+' groepen'
+ $('section').textContent='Geen groepen gevonden.'
+ list.firstChild?.click()
+ list.scrollTop=0
+}
+for(const [id,values] of [['#type',groups.map(g=>g.type)],['#status',groups.flatMap(g=>g.cards.map(c=>c[0]))]]){
+ for(const text of [...new Set(values)].sort())$(id).append(tag('option',text))
+}
+$('form').oninput=refresh
+refresh()
+</script>
+</html>

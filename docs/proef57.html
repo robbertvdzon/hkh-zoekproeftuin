@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 57 · Identiteiten vergelijken</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+<style>
+main .chart {box-sizing:border-box;max-width:65rem;width:100%;margin-inline:auto}
+.chart td, .chart th {font-size: .92rem; white-space:nowrap}
+.chart tbody th {font-weight:normal}
+.chart td b {color:var(--teal)}
+.chart td:last-child {font-weight:400;color:inherit}
+.chart tr:nth-child(even) {background:#075e5409}
+
+</style></head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 57 · 27 december 2026 · Afgerond</small>
+<h1>Welke vermeldingen <em>horen bij elkaar?</em></h1>
+<p class="lead">De graph van de 10%-set telde 9.569 lokale knopen. Met 770 tijdelijke koppelingen bleven er 8.799 over. Dat geeft meer routes naar andere documenten. Hoe vaak helpen die om een vraag te beantwoorden?</p>
+<p>Mijn verwachting was dat meerdere vermeldingen samen meer houvast geven dan de paarsgewijze vergelijking met de eerste bron in <a href="proef54.html">proef 54</a>. Een groep kan meerdere personen bevatten. In een fictief voorbeeld kunnen drie vermeldingen van Anna Smit dezelfde partner noemen, terwijl een vierde vermelding bij een andere generatie hoort.</p>
+</div><div class="chart">
+<h2>Van de steekproef naar alle naamgroepen</h2>
+<p>De eerste 100 groepen bestonden uit 35 persoonsnamen, 15 wegen, 15 gebouwen, 15 organisaties en 20 overige groepen. Ik koos bewust ook lastige naamgenoten. Daarna volgden de overige 754 groepen. De tweede kolom hieronder is onderdeel van het totaal.</p>
+<table><thead><tr><th>Meting</th><th>Steekproef</th><th>Volledige 10%-set</th></tr></thead>
+<tbody><tr><th>Naamgroepen</th><td>100</td><td>854</td></tr>
+<tr><th>Vermeldingen in groepen</th><td>533</td><td>4.867</td></tr>
+<tr><th>Deelgroepen met steun in beide lezingen</th><td>56</td><td>379</td></tr>
+<tr><th>Tijdelijke koppelingen</th><td>90</td><td>770</td></tr>
+<tr><th>Unieke documentparen via een gedeelde knoop</th><td>151</td><td>3.191</td></tr></tbody></table>
+<p>Eén kerkhof met 60 vermeldingen leverde alleen al 1.770 documentparen op. De groei in verbindingen zegt dus weinig over de breedte van de verbetering. De actieve graph bleef ongewijzigd.</p>
+<h2>Welke bronnen komen bovenaan?</h2>
+<p>Ik herhaalde de 160 vragen van <a href="proef56.html">proef 56</a>. Een treffer betekent dat minstens één vooraf vastgelegde bron in de lijst staat. De tijd is de mediaan van het rangschikken in het geheugen. Ophalen uit PostgreSQL, lezen en antwoorden vallen erbuiten.</p>
+<table><thead><tr><th>Variant</th><th>Plek 1</th><th>Top 10</th><th>Vragen met extra bron</th><th>Mediaan</th></tr></thead>
+<tbody><tr><th>Actieve graph</th><td>57</td><td>85</td><td>0</td><td>93,0 ms</td></tr>
+<tr><th>100 groepen</th><td>57</td><td>85</td><td>24</td><td>94,5 ms</td></tr>
+<tr><th>Alle groepen, eigen namen behouden</th><td>57</td><td>85</td><td>73</td><td>93,3 ms</td></tr>
+<tr><th>Alle groepen, één naam per identiteit</th><td>57</td><td>85</td><td>73</td><td>93,3 ms</td></tr></tbody></table>
+<p>De eerste tien directe resultaten bleven bij behoud van de bronnamen overal gelijk. Met één naam per identiteit veranderden vier lijsten, zonder extra treffers. Via de verbindingen verscheen bij één vraag over de locatie van een school alsnog een verwachte bron. Die stond eerst op plek 15.</p>
+<h2>Heeft het zin om ruimte te reserveren?</h2>
+<p>Van de 275 extra combinaties van vraag en document beoordeelde Astra er 255 als onbruikbaar, acht als achtergrond en twaalf als mogelijk antwoord. Ik liet alle twintig positieve gevallen en 25 steekproeven uit de overige gevallen opnieuw beoordelen. Zes fragmenten bleven in beide lezingen direct bruikbaar. Vijf daarvan gingen over dezelfde school. Een foto met een kerk en straat bewijst bijvoorbeeld geen kerkadres.</p>
+<p>Ik probeerde eerst op naam te filteren. Dan mis je een kasteel als de vraag alleen de weg noemt. Vervolgens heb ik de extra bronnen gerangschikt op gedeelde woorden in de vraag en bronfragmenten, met extra gewicht voor zeldzame woorden. Bij gelijke scores kreeg het laagste documentnummer voorrang.</p>
+<table><thead><tr><th>Maximaal vervangen plekken</th><th>Vervangen in 160 lijsten</th><th>Top 10</th><th>Gewonnen vragen</th><th>Verloren vragen</th></tr></thead>
+<tbody><tr><th>Geen</th><td>0</td><td>85</td><td>0</td><td>0</td></tr>
+<tr><th>Eén</th><td>42</td><td>86</td><td>1</td><td>0</td></tr>
+<tr><th>Twee</th><td>67</td><td>86</td><td>1</td><td>0</td></tr>
+<tr><th>Vijf</th><td>121</td><td>86</td><td>1</td><td>0</td></tr></tbody></table>
+<h2>Besluit</h2>
+<p>Behoud de bronnamen en toets hoogstens één extra kandidaat bij een volgende proef. De winst van één vraag is te klein om automatisch te gaan samenvoegen. Ik heb dezelfde vragen gebruikt om de selectie te verbeteren en te meten. Een aparte toets met nieuwe vragen en onafhankelijke beoordeling van naamgenoten blijft nodig.</p>
+<details><summary>Hoe zijn de koppelingen gecontroleerd?</summary>
+<p>Ik groepeerde op type en naam uit de bestaande graph, met normalisatie van leestekens en enkele voorvoegsels voor kerken en kastelen. Een groep bevat minstens drie letters of cijfers in de zoeksleutel en vermeldingen uit meerdere documenten. De 854 groepen komen uit 1.753 documenten. Er kunnen nog gemiste spellingvarianten zijn.</p>
+<p>GPT-6 Astra kreeg in de steekproef afgeleide beweringen en de bijbehorende oorspronkelijke fragmenten. Daarna gebruikte ik de oorspronkelijke fragmenten en de namen. Lange groepen zijn in stukken van maximaal 60 vermeldingen beoordeeld. Tussen die stukken zijn geen automatische koppelingen gelegd. De controle heeft alleen de relevante fragmenten gezien.</p>
+<p>Een tweede lezing kreeg de voorgestelde leden met hun bewijsfragmenten, zonder de eerdere conclusie. Van 508 technisch geldige voorstellen met hoge zekerheid kregen er 379 opnieuw steun. Bij 129 bleef twijfel bestaan. Nog eens 109 voorstellen waren al in de eerste ronde minder zeker. Vier voorstellen vielen af door overlap of een verkeerde bewijsverwijzing. Geen van de 220 expliciet gescheiden paren werd gekoppeld. De beoordeling met hetzelfde model levert geen onafhankelijk foutpercentage op.</p></details>
+<details><summary>Verbruik en herstel</summary>
+<p>Via het Codex-abonnement zijn 54 voltooide aanroepen geregistreerd, met 1.407.167 invoertokens en 82.782 uitvoertokens. Er zijn geen betaalde API-aanroepen gedaan. Twee ongeldige groepsantwoorden zijn opnieuw opgevraagd. Bij de beoordeling van extra bronnen veroorzaakte een fout in de lokale verwerking twee overbodige aanroepen. De getroffen tussenbestanden zijn voor de beslissingen hersteld uit het eerder opgeslagen overzicht. De koppellijsten kwamen daarna byte voor byte overeen met de gemeten versies.</p></details>
+</div><footer><a href="index.html#proef-57">← Terug naar de proeven</a></footer></main></body></html>
