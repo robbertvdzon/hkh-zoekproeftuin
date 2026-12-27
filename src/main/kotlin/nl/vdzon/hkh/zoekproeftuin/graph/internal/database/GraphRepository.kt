@@ -13,6 +13,9 @@ internal interface GraphRepository : nl.vdzon.hkh.zoekproeftuin.graph.GraphIndex
     /** Eén bevestigde knoop per actuele entiteit. */
     fun assignments(): Map<Long, Long>
 
+    /** Vervang alle beweringen die geen verbinding tussen twee knopen vormen. */
+    fun replaceFacts(rows: List<FactRow>)
+
     /** Vervang de afgeleide verbindingen en lever totalen over de hele graph. */
     fun replaceConnections(rows: List<ConnectionRow>): GraphBuild
 

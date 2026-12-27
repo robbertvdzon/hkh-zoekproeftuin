@@ -32,11 +32,11 @@ internal class PostgresGraphRepository(
     private fun stage(identities: List<LocalIdentity>) {
         db.execute("""
             create temporary table graph_input (
-                entity_id bigint primary key, document_id bigint, claim_id bigint, type_id text, label text
+                entity_id bigint primary key, document_id bigint, claim_id bigint, type_id text, label text, search_name text
             ) on commit drop
         """)
-        db.batchUpdate("insert into pg_temp.graph_input values (?,?,?,?,?)", identities.map {
-            arrayOf(it.entityId, it.documentId, it.claimId, it.typeId, it.name)
+        db.batchUpdate("insert into pg_temp.graph_input values (?,?,?,?,?,?)", identities.map {
+            arrayOf(it.entityId, it.documentId, it.claimId, it.typeId, it.name, nl.vdzon.hkh.zoekproeftuin.graph.internal.searchName(it.typeId, it.name))
         })
     }
 
@@ -64,13 +64,13 @@ internal class PostgresGraphRepository(
     private fun proposeNamesakes() {
         db.update("""
             with anchors as (
-              select m.*, min(m.node_id) over (partition by n.type_id, public.hkh_spelling(trim(n.label))) as anchor
-              from graph.match m join graph.node n on n.id=m.node_id
+              select m.*, min(m.node_id) over (partition by i.type_id, public.hkh_spelling(i.search_name)) as anchor
+              from graph.match m join pg_temp.graph_input i on i.entity_id=m.entity_id
               where m.active and m.decision='bevestigd'
             )
             insert into graph.match(entity_id,node_id,document_id,claim_id,decision,reason,confidence,decided_by)
             select a.entity_id,a.anchor,a.document_id,a.claim_id,'kandidaat',
-                   'Zelfde genormaliseerde naam en type in een andere bron. Controleer de identiteit.','laag','naam'
+                   'Zelfde zoeknaam en type in een andere bron. Controleer plaats, periode en identiteit.','laag','naam'
             from anchors a
             where a.node_id<>a.anchor and a.decided_by='lokaal'
               and not exists (
@@ -101,6 +101,14 @@ internal class PostgresGraphRepository(
             from graph.match where id=?
         """, decision.decision, decision.reason.trim(), matchId)
         return true
+    }
+
+    override fun replaceFacts(rows: List<FactRow>) {
+        db.update("delete from graph.fact")
+        db.batchUpdate("""
+            insert into graph.fact(claim_id,document_id,type_id,description,node_id)
+            values (?,?,?,?,?)
+        """, rows.map { arrayOf(it.claimId, it.documentId, it.typeId, it.description, it.nodeId) })
     }
 
     override fun replaceConnections(rows: List<ConnectionRow>): GraphBuild {

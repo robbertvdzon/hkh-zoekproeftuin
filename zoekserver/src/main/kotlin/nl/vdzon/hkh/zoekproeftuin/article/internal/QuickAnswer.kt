@@ -24,11 +24,14 @@ internal class QuickAnswer(private val graph: GraphIndex, private val steps: Sea
         val subject = terms.filterNot { it in events }
         if (subject.isEmpty()) return null
         val current = sources.currentIds().toSet()
-        val ids = graph.evidence().asSequence().filter { it.documentId in current }
-            .filter { row -> subject.all { compact(row.label).contains(it) } }
-            .map { it.documentId }.distinct().take(50).toList()
+        val matchesByClaim = graph.evidence().asSequence().filter { it.documentId in current }
+            .filter { row -> row.description != null && subject.all { compact(row.label).contains(it) } }
+            .filter { row -> matches(question, terms, row.description.orEmpty()) }
+            .associateBy { it.claimId }
+        if (matchesByClaim.isEmpty()) return null
+        val ids = matchesByClaim.values.map { it.documentId }.distinct().take(50)
         return readings.findings(ids).firstOrNull {
-            it.modality == "gesteld" && matches(question, terms, it.description)
+            it.claimId in matchesByClaim && it.modality == "gesteld" && matches(question, terms, it.description)
         }?.let { Proposal(it.documentId, it.description) }
     }
 

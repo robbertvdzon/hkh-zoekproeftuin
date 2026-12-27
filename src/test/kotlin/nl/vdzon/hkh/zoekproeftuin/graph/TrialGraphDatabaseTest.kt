@@ -95,6 +95,37 @@ class TrialGraphDatabaseTest {
         }
     }
 
+    @Test
+    fun `zoek ook zonder lijn en houd gelijknamige kerken apart tot beoordeling`() {
+        Flyway.configure().locations("classpath:trial").dataSource(data).load().migrate()
+        TransactionTemplate(DataSourceTransactionManager(data)).executeWithoutResult { tx ->
+            tx.setRollbackOnly()
+            fixtures()
+            val repo = PostgresGraphRepository(db)
+            val graph = TrialGraphService(source, repo)
+            val church = GraphParticipant(1, "E241", "R.K. Voorbeeld Kerk", "gebouw")
+            val other = church.copy(entityId = 2, name = "Sint-Voorbeeldkerk")
+            source.facts = listOf(
+                GraphFact(1, 1, "R025", "Eén deelnemer", listOf(church)),
+                GraphFact(2, 2, "R025", "Drie deelnemers", listOf(other) + source.facts[1].participants.mapIndexed { i, p ->
+                    p.copy(entityId = if (i == 0) 3 else 12)
+                })
+            )
+            assertEquals(GraphBuild(4, 0, 1), graph.rebuild())
+            val rows = repo.evidence().filter { it.description != null }
+            assertEquals(4, rows.size)
+            assertEquals("voorbeeldkerk", rows.first().searchName)
+            assertEquals(rows.toSet(), graph.preview(false).filter { it.description != null }.toSet())
+            val match = graph.explore(2)!!.candidates.single()
+            graph.decide(match.id, GraphDecision("afgewezen", "Verschillende plaatsen"))
+            graph.rebuild()
+            assertTrue(graph.explore(2)!!.candidates.isEmpty())
+            source.facts = emptyList()
+            graph.rebuild()
+            assertTrue(repo.evidence().isEmpty())
+        }
+    }
+
     private fun fixtures() {
         db.execute("""
             insert into source.record(id,collection,number) select i,'test',i::text from generate_series(1,3) i;

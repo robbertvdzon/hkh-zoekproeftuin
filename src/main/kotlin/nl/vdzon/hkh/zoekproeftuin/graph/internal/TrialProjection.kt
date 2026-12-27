@@ -3,6 +3,7 @@ package nl.vdzon.hkh.zoekproeftuin.graph.internal
 import nl.vdzon.hkh.zoekproeftuin.extraction.model.GraphFact
 import nl.vdzon.hkh.zoekproeftuin.graph.internal.database.model.ConnectionRow
 import nl.vdzon.hkh.zoekproeftuin.graph.internal.database.model.LocalIdentity
+import nl.vdzon.hkh.zoekproeftuin.graph.internal.database.model.FactRow
 
 /** De volledige bewering, ook als zij één of juist veel deelnemers heeft, blijft bij extraction. */
 internal class TrialProjection(private val facts: List<GraphFact>) {
@@ -11,6 +12,16 @@ internal class TrialProjection(private val facts: List<GraphFact>) {
             LocalIdentity(it.entityId, fact.documentId, fact.claimId, it.typeId, it.name)
         }
     }.sortedBy { it.claimId }.distinctBy { it.entityId }
+
+    /** Bewaar alle andere beweringen per knoop zonder kunstmatige paren te maken. */
+    fun standalone(assignments: Map<Long, Long>, links: List<ConnectionRow>): List<FactRow> {
+        val linked = links.map { it.claimId }.toSet()
+        return facts.filterNot { it.claimId in linked }.flatMap { fact ->
+            fact.participants.map { assignments.getValue(it.entityId) }.distinct().map { node ->
+                FactRow(fact.claimId, fact.documentId, fact.typeId, fact.description, node)
+            }
+        }
+    }
 
     fun connections(assignments: Map<Long, Long>): List<ConnectionRow> = facts.mapNotNull { fact ->
         val pair = fact.participants.map { assignments.getValue(it.entityId) }

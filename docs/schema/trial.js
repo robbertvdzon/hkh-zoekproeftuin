@@ -20,6 +20,7 @@ Object.assign(relaties, {
   "trial-graph": [
     "graph_connection (from_node) → graph_node (id)",
     "graph_connection (to_node) → graph_node (id)",
+    "graph_fact (node_id) → graph_node (id)",
     "graph_match (node_id) → graph_node (id)"
   ],
   "trial-ontology": [
@@ -66,6 +67,11 @@ Object.assign(relaties, {
     "graph_connection (from_node) → graph_node (id)",
     "graph_connection (to_node) → graph_node (id)",
     "graph_connection (type_id) → ontology_type (id)",
+    "graph_fact (claim_id) → extraction_claim (id)",
+    "graph_fact (claim_id, type_id) → extraction_claim (id, type_id)",
+    "graph_fact (document_id) → source_document (id)",
+    "graph_fact (node_id) → graph_node (id)",
+    "graph_fact (type_id) → ontology_type (id)",
     "graph_match (claim_id) → extraction_claim (id)",
     "graph_match (document_id) → source_document (id)",
     "graph_match (entity_id) → extraction_entity (id)",

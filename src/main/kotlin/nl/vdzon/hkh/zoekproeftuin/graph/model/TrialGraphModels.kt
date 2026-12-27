@@ -4,7 +4,9 @@ data class RelatedSource(val documentId: Long, val nodeId: Long, val label: Stri
 
 data class GraphQuery(val text: String = "", val offset: Int = 0, val limit: Int = 25)
 
-data class GraphNode(val id: Long, val typeId: String, val label: String)
+data class GraphNode(val id: Long, val typeId: String, val label: String) {
+    val searchName get() = nl.vdzon.hkh.zoekproeftuin.graph.internal.searchName(typeId, label)
+}
 
 data class GraphBuild(val nodes: Int, val connections: Int, val candidates: Int)
 

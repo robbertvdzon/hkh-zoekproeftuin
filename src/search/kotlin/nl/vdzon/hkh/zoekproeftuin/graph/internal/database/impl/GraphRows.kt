@@ -7,16 +7,19 @@ import org.springframework.jdbc.core.JdbcTemplate
 internal class GraphRows(private val db: JdbcTemplate, private val observer: QueryObserver? = null) {
     fun evidence(): List<GraphEvidence> {
         val sql = """
-        select m.document_id,n.id,n.label,m.claim_id,null::text
+        select m.document_id,n.id,n.label,m.claim_id,null::text,n.type_id
         from graph.match m join graph.node n on n.id=m.node_id
         where m.active and m.decision='bevestigd'
         union all
-        select c.document_id,n.id,n.label,c.claim_id,c.description
+        select c.document_id,n.id,n.label,c.claim_id,c.description,n.type_id
         from graph.connection c join graph.node n on n.id in (c.from_node,c.to_node)
+        union all
+        select f.document_id,n.id,n.label,f.claim_id,f.description,n.type_id
+        from graph.fact f join graph.node n on n.id=f.node_id
         order by 1,4,2
     """
         return db.query(sql) { row, _ ->
-            GraphEvidence(row.getLong(1), row.getLong(2), row.getString(3), row.getLong(4), row.getString(5))
+            GraphEvidence(row.getLong(1), row.getLong(2), row.getString(3), row.getLong(4), row.getString(5), row.getString(6))
         }.also { observer?.rows(sql, emptyList(), it) }
     }
 }

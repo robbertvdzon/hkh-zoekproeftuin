@@ -35,15 +35,20 @@ internal class TrialGraphService(
         val labels = repository.evidence().associate { it.nodeId to it.label }
         val nodes = identities.map {
             val node = assignments.getValue(it.entityId)
-            GraphEvidence(it.documentId, node, labels[node] ?: it.name, it.claimId, null)
+            GraphEvidence(it.documentId, node, labels[node] ?: it.name, it.claimId, null, it.typeId)
         }
         val byId = nodes.associate { it.nodeId to it.label }
-        val links = projection.connections(assignments).flatMap { row ->
+        val types = nodes.associate { it.nodeId to it.nodeType }
+        val connections = projection.connections(assignments)
+        val standalone = projection.standalone(assignments, connections).map {
+            GraphEvidence(it.documentId, it.nodeId, byId.getValue(it.nodeId), it.claimId, it.description, types[it.nodeId])
+        }
+        val links = connections.flatMap { row ->
             listOf(row.fromNode, row.toNode).map { node ->
-                GraphEvidence(row.documentId, node, byId.getValue(node), row.claimId, row.description)
+                GraphEvidence(row.documentId, node, byId.getValue(node), row.claimId, row.description, types[node])
             }
         }
-        return (nodes + links).sortedWith(compareBy({ it.documentId }, { it.claimId }, { it.nodeId }))
+        return (nodes + links + standalone).sortedWith(compareBy({ it.documentId }, { it.claimId }, { it.nodeId }))
     }
 
     @Transactional
@@ -61,7 +66,11 @@ internal class TrialGraphService(
     }
 
     private fun publish(projection: TrialProjection): GraphBuild {
-        val connections = projection.connections(repository.assignments())
+        val assignments = repository.assignments()
+        val connections = projection.connections(assignments)
+        val standalone = projection.standalone(assignments, connections)
+        repository.replaceFacts(standalone)
+        log.info("stap=graph_beweringen zonder_lijn={} knoopkoppelingen={}", standalone.distinctBy { it.claimId }.size, standalone.size)
         val result = repository.replaceConnections(connections)
         log.info("stap=graph_opbouwen knopen={} verbindingen={} kandidaten={}",
             result.nodes, result.connections, result.candidates)

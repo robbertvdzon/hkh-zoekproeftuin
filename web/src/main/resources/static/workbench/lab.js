@@ -13,7 +13,7 @@ byId('restore').hidden=byId('rebuild').hidden=mode==='combined'
 async function coverage() {
   const x=await api(base+'stats?version='+version.value)
   const data={'Documenten':x.documents}
-  if(mode!=='vector') Object.assign(data,{'In graph':x.covered,'Knopen':x.nodes,'Verbonden claims':x.connections})
+  if(mode!=='vector') Object.assign(data,{'In graph':x.covered,'Knopen':x.nodes,'Doorzoekbare claims':x.connections})
   if(mode!=='graph') Object.assign(data,{'Geïndexeerd':x.vector.indexed,'Fragmenten':x.vector.passages})
   metricsBar(data)
 }

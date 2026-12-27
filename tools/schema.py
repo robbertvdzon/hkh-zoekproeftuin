@@ -39,8 +39,8 @@ def postgres(database, trial=False):
         owner, name, kind, columns, keys, views = json.loads(row)
         result[name] = (owner, kind, columns, keys or [], views or [])
     if trial:
-        if len(result) != 18 or "summary_run" not in result:
-            raise ValueError("Verwacht de 18 proeftabellen vanaf V10")
+        if len(result) != 19 or "graph_fact" not in result or "summary_run" not in result:
+            raise ValueError("Verwacht de 19 proeftabellen vanaf V11")
         return result
     if {r[0] for r in result.values()} != OWNERS or "article_reading" not in result:
         raise ValueError("Gebruik een database met alle modules vanaf Flyway V20")

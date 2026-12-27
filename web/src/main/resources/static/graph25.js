@@ -145,7 +145,7 @@ function showPage(view, start) {
   $('#proof').replaceChildren(...links.map(evidence))
   $('#count').textContent = links.length
     ? (start+1)+'–'+(start+links.length)+' van '+view.links.length+'. Klik op een buur. Een lijn zonder pijl geeft geen richting aan.'
-    : 'Geen verbinding met een tweede knoop. Bekijk de beweringen via de bronverwijzingen.'
+    : 'Geen lijn tussen twee knopen. Beweringen met één of meer dan twee deelnemers blijven doorzoekbaar.'
   $('#pager').hidden = view.links.length <= perPage
   $('#earlier').disabled = start === 0
   $('#later').disabled = start + perPage >= view.links.length
@@ -206,7 +206,7 @@ get('/types').then(types => { names = types; return load() }).catch(errorMessage
 function groupedResults(nodes, focus) {
   const groups=new Map()
   for (const node of nodes) {
-    const key=node.typeId+' '+node.label.toLowerCase()
+    const key=node.typeId+' '+node.searchName
     if (!groups.has(key)) groups.set(key,[])
     groups.get(key).push(node)
   }
@@ -216,11 +216,14 @@ function groupedResults(nodes, focus) {
       const first=group[0]
       box=make('details','')
       box.open=group.some(n=>n.id===focus)
+      const variants=new Set(group.map(n=>n.label))
       box.append(make('summary',first.label+' · '+(names[first.typeId]||first.typeId)+' · '+group.length+' op deze pagina'))
+      if (variants.size>1) box.append(make('small',[...variants].join(' · ')))
       $('#results').append(box)
     }
     for (const node of group) {
       const entry=link(group.length>1?'#'+node.id:node.label,nodeUrl(node.id))
+      if (group.length>1 && node.label!==group[0].label) entry.append(' '+node.label)
       if (group.length===1) entry.append(make('small',(names[node.typeId]||node.typeId)+' · #'+node.id))
       if (node.id===focus) entry.setAttribute('aria-current','true')
       box.append(entry)
@@ -240,7 +243,7 @@ async function showClaims({node,sources},options) {
   const panel=$('#claims')
   panel.textContent='Beweringen ophalen…'
   const ids=new Set(sources.map(s=>s.entityId))
-  const query=new URLSearchParams({name:node.label.slice(0,200),selected:sources[0]?.entityId||node.id})
+  const query=new URLSearchParams({name:node.searchName.slice(0,200),selected:sources[0]?.entityId||node.id})
   try {
     const response=await hkhFetch('/api/management/types/'+node.typeId+'/claims?'+query,options)
     if (!response.ok) throw Error()
@@ -249,6 +252,7 @@ async function showClaims({node,sources},options) {
     const hits=rows.slice(0,100)
     const own=hits.filter(c=>ids.has(c.entityId))
     panel.replaceChildren(make('h3','Beweringen bij deze knoop'),...own.map(claimCard))
+    panel.append(link('Bekijk graph.fact voor deze knoop','tabellen.html#table=graph.fact&field=node_id&value='+node.id))
     if (!own.length) panel.append(make('p','Geen bewering gevonden in de getoonde selectie.'))
     if (rows.length>100) panel.append(make('p','Alleen de eerste 100 vermeldingen worden getoond.'))
     const groups=new Map()
@@ -259,7 +263,7 @@ async function showClaims({node,sources},options) {
     }
     if (!groups.size) return
     panel.append(make('h3','Vergelijkbare namen in de extractie'),
-      make('p','Zelfde type met ‘'+node.label+'’ in de naam. Controleer per bron of het om dezelfde identiteit gaat.'))
+      make('p','Zelfde type met ‘'+node.searchName+'’ in de naam. Controleer per bron of het om dezelfde identiteit gaat.'))
     for (const title of [...groups.keys()].sort((a,b)=>a.localeCompare(b,'nl'))) {
       const group=groups.get(title)
       const box=make('details','')

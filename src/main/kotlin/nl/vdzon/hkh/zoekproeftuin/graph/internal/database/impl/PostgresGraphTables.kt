@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository
 @Repository
 @Profile("trial")
 internal class PostgresGraphTables(private val jdbc: JdbcClient) : GraphTablesRepository {
-    override val tables = setOf("graph.node", "graph.match", "graph.connection")
+    override val tables = setOf("graph.node", "graph.match", "graph.connection", "graph.fact")
 
     override fun search(query: PageQuery): TablePage {
         require(query.table in tables)
