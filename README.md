@@ -896,10 +896,23 @@ is op zichzelf geen bevestiging van een bewering. Test met
 Zie [proef 62](docs/proef62.html).
 
 Bij artikelwijzigingen zoekt de server aanvullend met onderwerp en redactiewens.
+Per tekstwens zoekt hij daarnaast met een eigen trefwoord in de eerste honderd
+openbare treffers. Hij wisselt de wensen af bij het aanvullen van de selectie.
+Bij clubs met een jaartal kan een afkorting met punten binnen 200 tekens
+van het trefwoord ook een bron opleveren. De redactie controleert het verband
+in het document. Dit verandert geen identiteiten in de graph.
 Eerdere bronnummers blijven gelijk. Maximaal zes extra hele documenten per
 wijziging passen binnen 160.000 tekens aan bronvelden. Alleen een geslaagde
 bewerking krijgt een nieuwe versie met de uitgebreide selectie. De kosten van
 de extra zoekvector tellen mee. Na controle keert de browser terug naar het artikelbegin.
+
+Probeer bij een clubartikel bijvoorbeeld “Voeg foto’s uit de beginjaren toe,
+vertel meer over de wedstrijd tegen Lentewind en over het bestuur”.
+De beeldselectie neemt de vroegste eenduidig gedateerde treffers uit de
+beeldbank en kijkt tot tien jaar na de eerste foto. Controleer in het
+wijzigingslog per onderdeel de toegevoegde informatie en vergelijk de alinea
+met de gekoppelde bronnen. Iedere tekstwens houdt haar nummer bij hervatting.
+Een ontbrekend oordeel blijft zichtbaar als ‘Niet aangetoond’.
 
 ### Broncontrole hervatten
 

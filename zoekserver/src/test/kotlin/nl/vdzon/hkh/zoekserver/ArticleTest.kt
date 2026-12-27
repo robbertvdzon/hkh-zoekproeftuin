@@ -3,6 +3,8 @@ package nl.vdzon.hkh.zoekserver
 import nl.vdzon.hkh.zoekproeftuin.article.internal.Research
 import nl.vdzon.hkh.zoekproeftuin.article.internal.imageCaption
 import nl.vdzon.hkh.zoekproeftuin.article.internal.parseEdit
+import nl.vdzon.hkh.zoekproeftuin.article.internal.readEdit
+import nl.vdzon.hkh.zoekproeftuin.article.internal.earlyPhotos
 import nl.vdzon.hkh.zoekproeftuin.article.internal.supportsEdit
 import nl.vdzon.hkh.zoekproeftuin.article.internal.EditSources
 import nl.vdzon.hkh.zoekproeftuin.article.internal.JsonRecords
@@ -271,5 +273,38 @@ class ArticleTest {
         val big = doc.copy(id = 9, fields = mapOf("ocr" to "Lentekerk".repeat(20000)))
         val result = EditSources.append(listOf(doc), sequenceOf(doc, big, doc.copy(id=10), extra, extra), "Lentekerk")
         assertEquals(listOf(doc,extra), result)
+    }
+
+    @Test
+    fun `afkorting alleen in de buurt van een gezochte naam`() {
+        val article = doc.copy(fields=mapOf("ocr" to "L.V.V. won de Stormwedstrijd"))
+        assertTrue(EditSources.matches(article.fields.getValue("ocr"),"lvv23","Storm"))
+        assertFalse(EditSources.matches("L.V.V. " + "x".repeat(220) + " Storm","lvv23","Storm"))
+        assertFalse(EditSources.matches("L.V.V. won de Stormwedstrijd","lvb23","Storm"))
+        assertEquals(listOf(article),EditSources.append(emptyList(),sequenceOf(article),"lvv23",listOf("Storm")))
+        assertEquals(1,EditSources.excerpts(listOf(article),"storm").single()["bron"])
+    }
+
+    @Test
+    fun `opmaak en andere formulering behouden alle wensen ook bij onvolledig oordeel`() {
+        val plan = readEdit("Meer foto's over het begin en meer over Storm en bestuur",listOf("```json",
+            """{"beeld":"*","onderdelen":[{"wens":"uitbreiding over Storm","zoekterm":"Storm"},{"wens":"bestuur","zoekterm":"bestuur"}]}""","```"),json)
+        assertTrue(plan.early)
+        val explanation = parseEdit("Geef uitleg bij de foto uit de beginjaren",json.readTree("""{"tekst":"uitleg","beeld":""}"""))
+        assertTrue(explanation.image.isEmpty())
+        assertEquals(listOf("Storm","bestuur"),plan.tasks.map { it.term })
+        research("""{"id":2,"fragment":"verzonnen"}""").reportEdit(plan.text,emptyList(),plan.tasks)
+        val rows = json.readTree(json.writeValueAsString(events.last().data))
+        assertEquals(2,rows.size())
+        assertEquals("uitbreiding over Storm",rows[0].path("label").asString())
+        assertEquals("Niet aangetoond",rows[1].path("status").asString())
+    }
+
+    @Test
+    fun `vroege beelden sluiten latere en tegenstrijdige dateringen uit`() {
+        fun picture(date: String, text: String) = doc.copy(collection="beeldbank",fields=mapOf("photo_date" to date,"description" to text))
+        val first = picture("1923","Lentewind op het veld")
+        val photos = earlyPhotos(listOf(picture("1960","Lentewind"),picture("1924","Lentewind in 1933"),first),"Lentewind")
+        assertEquals(listOf(1923 to first),photos)
     }
 }

@@ -126,7 +126,7 @@ private class AnswerRun(private val quick: QuickAnswer, private val search: Sear
             val research = Research(question, docs, router, json, send, reading.topic, reading.plan)
             guard("audit", send) { research.resume(pending) }
             if (pending.request != null && research.pending == null) {
-                research.reportEdit(pending.request,reading.paragraphs)
+                research.reportEdit(pending.request,reading.paragraphs,pending.tasks)
                 send(Update("references", docs.mapIndexed { i,d -> Reference(i+1,d.collection,d.number,d.title) }))
             }
             saveArticle(reading.copy(pending = null), research, send)
@@ -179,16 +179,21 @@ private class AnswerRun(private val quick: QuickAnswer, private val search: Sear
             .asSequence().map { it.documentId }.filterNot { it in reading.ids }.distinct()
             .mapNotNull(sources::find)
         val subject = reading.topic.name ?: reading.plan.subject
-        val literal = if (edit.keyword.isBlank() || subject.isNullOrBlank()) emptyList()
-            else sources.search(edit.keyword, 0).filter { doc ->
-                doc.fields.values.any { it.contains(edit.keyword, ignoreCase = true) && Topics.mentions(it, subject) }
-            }.take(2)
-        val expanded = EditSources.append(docs, literal.asSequence() + extras, subject)
+        val terms = edit.tasks.map { it.term }.filter { it.isNotBlank() }.distinct()
+            .ifEmpty { listOf(edit.keyword).filter { it.isNotBlank() } }
+        val targeted = if (subject.isNullOrBlank()) emptyList() else terms.map { term ->
+            sources.search(term,0).filter { doc ->
+                doc.id !in reading.ids && doc.fields.values.any { EditSources.matches(it,subject,term) }
+            }.take(6)
+        }
+        // Eerst één bron per wens, dan de tweede per wens, enzovoort.
+        val literal = (0 until 6).asSequence().flatMap { rank -> targeted.mapNotNull { it.getOrNull(rank) } }
+        val expanded = EditSources.append(docs, literal + extras, subject, terms)
         send(Update("additional", if (result == null) -1 else expanded.size - docs.size))
         val research = Research(question, expanded, router, json, send, reading.topic, reading.plan)
         guard("adjustment", send) {
-            research.adjust(reading.paragraphs, reading.facts, edit.text)
-            research.reportEdit(request,reading.paragraphs)
+            research.adjust(reading.paragraphs, reading.facts, edit.text, edit.tasks)
+            research.reportEdit(request,reading.paragraphs,edit.tasks)
             if (research.checkedArticle.isEmpty() || research.checkedArticle == reading.paragraphs) {
                 send(Update("unchanged", true))
             } else {

@@ -15,7 +15,28 @@ internal object EditSources {
         return (subject.take(95) + " " + terms).trim().take(200)
     }
 
-    fun append(existing: List<TrialDocument>, candidates: Sequence<TrialDocument>, subject: String?): List<TrialDocument> {
+    // Een historische afkorting is alleen een zoekaanwijzing bij een nabije treffer.
+    fun matches(text: String, subject: String, term: String): Boolean {
+        if (term.isBlank() || !text.contains(term,true)) return false
+        if (Topics.mentions(text,subject)) return true
+        val club = Regex("""(?i)([a-z]{3,5})[ ’'.-]*\d{2,4}""").matchEntire(subject) ?: return false
+        val initials = club.groupValues[1].toList().joinToString("""\.\s*""")
+        return Regex("""(?i)(?<!\p{L})$initials\.""").findAll(text).any {
+            text.substring(maxOf(0,it.range.first-200),minOf(text.length,it.range.last+201)).contains(term,true)
+        }
+    }
+
+    fun excerpts(documents: List<TrialDocument>, term: String): List<Map<String,Any>> {
+        if (term.isBlank()) return emptyList()
+        return documents.mapIndexedNotNull { i,doc ->
+            val field = doc.fields.values.filter { it.contains(term,true) }.maxByOrNull { it.length }
+                ?: return@mapIndexedNotNull null
+            val start = field.indexOf(term,ignoreCase=true)
+            mapOf("bron" to i+1, "fragment" to field.substring(maxOf(0,start-200),minOf(field.length,start+term.length+240)))
+        }.takeLast(10)
+    }
+
+    fun append(existing: List<TrialDocument>, candidates: Sequence<TrialDocument>, subject: String?, terms: List<String> = emptyList()): List<TrialDocument> {
         val result = existing.toMutableList()
         val seen = existing.mapTo(mutableSetOf()) { it.id }
         var remaining = 160000 - existing.sumOf { it.fields.values.sumOf(String::length) }
@@ -23,7 +44,9 @@ internal object EditSources {
             if (!seen.add(doc.id)) continue
             val length = doc.fields.values.sumOf(String::length)
             if (length == 0 || length > remaining) continue
-            if (!subject.isNullOrBlank() && doc.fields.values.none { Topics.mentions(it, subject) }) continue
+            if (!subject.isNullOrBlank() && doc.fields.values.none { field ->
+                Topics.mentions(field, subject) || terms.any { matches(field,subject,it) }
+            }) continue
             result.add(doc)
             remaining -= length
             if (result.size == existing.size + 6) break

@@ -126,9 +126,11 @@ internal class Research(
     var articleFacts: List<Fact> = emptyList()
         private set
 
-    fun adjust(paragraphs: List<Paragraph>, previous: List<Fact>, request: String) {
+    fun adjust(paragraphs: List<Paragraph>, previous: List<Fact>, request: String, tasks: List<EditTask> = emptyList()) {
         val changes = ArticleChanges(paragraphs, previous)
         val input = mapOf("wijziging" to request,
+            "onderdelen" to tasks.map { task -> mapOf("wens" to task.label,
+                "vindplaatsen" to EditSources.excerpts(documents,task.term)) },
             "artikel" to paragraphs.mapIndexed { i, p -> mapOf("nummer" to i+1, "inhoud" to p) },
             "feiten" to previous.mapIndexed { i, f -> mapOf("nummer" to i+1, "inhoud" to f) })
         var rejected = 0
@@ -145,7 +147,7 @@ internal class Research(
             if (!row.path("onvoldoende").asBoolean(false)) send(Update("proposed", ++accepted))
         }
         val draft = changes.result()
-        if (draft != paragraphs) resume(PendingAudit(draft, changes.facts, request, originals = changes.originalsByPosition()))
+        if (draft != paragraphs) resume(PendingAudit(draft, changes.facts, request, originals = changes.originalsByPosition(), tasks = tasks))
         else require(rejected == 0) { "Geen geldige wijzigingen" }
     }
 
@@ -357,16 +359,18 @@ internal class Research(
     }
 
     /** Vergelijk het daadwerkelijk gecontroleerde resultaat met de invoer, per deelwens. */
-    fun reportEdit(request: String, before: List<Paragraph>) {
+    fun reportEdit(request: String, before: List<Paragraph>, tasks: List<EditTask>) {
+        val parts = tasks.ifEmpty { listOf(EditTask(1,request,"")) }
         val after = checkedArticle.ifEmpty { before }
         val added = after.map { it.text } - before.map { it.text }.toSet()
         val removed = before.map { it.text } - after.map { it.text }.toSet()
-        val input = mapOf("verzoek" to request,"voor" to removed,"na" to added)
-        val results = linkedMapOf<String,Map<String,String>>()
+        val input = mapOf("verzoek" to request,"onderdelen" to parts,"voor" to removed,"na" to added)
+        val results = parts.associate { it.id to mapOf("label" to it.label,"status" to "Niet aangetoond",
+            "detail" to "Geen passende nieuwe tekst vastgesteld.") }.toMutableMap()
         try {
             generate(instructions("edit-result"),input,1800,indices=emptyList()) { row ->
-                val label = row.path("onderdeel").asString("").trim()
-                if (label.length !in 2..150 || !request.contains(label,true)) return@generate
+                val id = row.path("id").asInt(0)
+                val label = parts.firstOrNull { it.id == id }?.label ?: return@generate
                 val quote = row.path("fragment").asString("").trim()
                 val found = supportsEdit(label,quote,added,before)
                 val status = when {
@@ -374,7 +378,7 @@ internal class Research(
                     row.path("deels").asBoolean(false) -> "Deels gelukt"
                     else -> "Gelukt"
                 }
-                results[label] = mapOf("label" to label,"status" to status,
+                results[id] = mapOf("label" to label,"status" to status,
                     "detail" to if (found) quote else "Geen passende nieuwe tekst vastgesteld.")
             }
         } catch (_: Exception) {
