@@ -16,7 +16,7 @@ audit.DATABASE = "hkh_full"
 audit.BASE = "http://127.0.0.1:8875/api/trial/"
 ROOT = Path("prive/full")
 MARK = ROOT / "verified"
-RESERVE = 40
+RESERVE = 25
 
 
 def log(**fields):

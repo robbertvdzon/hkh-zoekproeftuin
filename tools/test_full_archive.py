@@ -43,7 +43,7 @@ class ReserveTest(unittest.TestCase):
                 patch.object(archive.audit, "get", side_effect=[running]*3 + [{"state": "PAUSED"}]), \
                 patch.object(archive.time, "sleep"), patch.object(archive, "post") as post, \
                 patch.object(archive, "limits", side_effect=[
-                    [{"usedPercent": 59}], [{"usedPercent": 10}, {"usedPercent": 60}]
+                    [{"usedPercent": 74}], [{"usedPercent": 10}, {"usedPercent": 75}]
                 ]):
             archive.wait_for_group()
             post.assert_called_once_with("readings/pause")
@@ -61,12 +61,12 @@ class MonitorTest(unittest.TestCase):
         after = dict(state, processed=22)
         with TemporaryDirectory() as folder, patch.object(archive, "ROOT", Path(folder)), \
                 patch.object(archive, "verify"), patch.object(archive, "wait_for_group", return_value=after), \
-                patch.object(archive, "status", side_effect=[(state,[{"usedPercent":50}]),(after,[{"usedPercent":60}])]), \
+                patch.object(archive, "status", side_effect=[(state,[{"usedPercent":50}]),(after,[{"usedPercent":75}])]), \
                 patch.object(archive.audit, "rows", return_value=iter([20])), \
                 patch.object(archive, "post", return_value=dict(limit=2,retry=False)) as post:
             (Path(folder) / "collection").write_text("artikelen archief")
             archive.run()
-            post.assert_called_once_with("readings/advance?readers=7&room=10&retried=false&selection=artikelen,archief")
+            post.assert_called_once_with("readings/advance?readers=7&room=25&retried=false&selection=artikelen,archief")
             self.assertTrue((Path(folder) / "pause").exists())
 
 

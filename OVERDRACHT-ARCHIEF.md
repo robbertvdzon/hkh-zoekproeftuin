@@ -9,7 +9,7 @@ hkh_review8082 bevat ook fictieve documenten. Gebruik deze nooit als bron voor d
 
 De [importgids](http://127.0.0.1:8876/) volgt de geïnstalleerde code. Gebruik de
 [wachtrij](http://127.0.0.1:8876/?table=ingestion.job) voor de actuele versies.
-ArchivePlan beslist per groep op basis van de ruimte boven 40% reserve.
+ArchivePlan beslist per groep op basis van de ruimte boven 25% reserve.
 De Mac-bewaker meet het verbruik, vraagt via readings/advance één groep en controleert
 gekozen resultaten inclusief de verwijzing vanuit summary.run. Gebruik geen losse groepsstart
 naast deze bewaker. Bij onleesbare limieten tijdens de groep pauzeert hij.
@@ -104,7 +104,7 @@ Artikelen, Archief en Objecten zijn klaar. Startstand 7.802 van 20.158.
 Verwerk Beeldbank, Bibliotheek, Bidprentjes en Transcripties afzonderlijk per
 document met maximaal 14 lezers. De selectiefile `prive/full/collection`
 is opzijgezet zodat alle resterende collecties de wachtrij delen.
-Bij 60% gemeten verbruik stopt de bewaker met een reserve van 40%.
+Bij 75% gemeten verbruik stopt de bewaker met een reserve van 25%.
 Laat de pauzemarkering dan staan. Geen automatische hervatting of bundelproef.
 
 Bij de omschakeling waren 241 van de 499 artikelen verwerkt en 633 van de
@@ -165,7 +165,7 @@ het actuele tempo en het weekverbruik bij overdracht.
 
 ## Abonnement en stoppen
 
-`usedPercent` is het verbruik. Trek het af van 100. `resetsAt` is Unix-tijd. Bekijk op de Mac met `date -r GETAL`. De eerste meting liet alleen een weekvenster zien. Na ten minste 200 extra documenten en twee procentpunten verschil geeft de bewaker een grove prognose voor het resterende werk. Ook ander accountgebruik telt mee. Bij 40% of minder resterend budget in een van de vensters schrijft de bewaker `prive/full/pause` en stopt hij de import. Ook tijdens een groep controleert hij ongeveer elke tien seconden. Lopende aanroepen kunnen nog verbruik opleveren. Na een reset is handmatig hervatten nodig. Bij een eerdere CLI-fout kan hij gestopt zijn. Controleer de echte toestand voordat je hervat.
+`usedPercent` is het verbruik. Trek het af van 100. `resetsAt` is Unix-tijd. Bekijk op de Mac met `date -r GETAL`. De eerste meting liet alleen een weekvenster zien. Na ten minste 200 extra documenten en twee procentpunten verschil geeft de bewaker een grove prognose voor het resterende werk. Ook ander accountgebruik telt mee. Bij 25% of minder resterend budget in een van de vensters schrijft de bewaker `prive/full/pause` en stopt hij de import. Ook tijdens een groep controleert hij ongeveer elke tien seconden. Lopende aanroepen kunnen nog verbruik opleveren. Na een reset is handmatig hervatten nodig. Bij een eerdere CLI-fout kan hij gestopt zijn. Controleer de echte toestand voordat je hervat.
 
 Voor een bewuste pauze eerst de volgende groep blokkeren en daarna de huidige groep laten uitlopen.
 
