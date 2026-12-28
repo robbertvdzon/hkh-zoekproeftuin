@@ -124,7 +124,11 @@ internal class Evidence(private val fields: Map<String,String>) {
 
     private fun locate(quote: String): LocatedQuote? {
         if (quote.isBlank()) return null
-        fields.entries.singleOrNull { it.value == quote }?.let {
+        val exact = fields.filterValues { it == quote }
+        // Titel en thema zijn beide cataloguslabels. Bewaar één letterlijke vindplaats
+        // in de titel. Velden met een eigen rol, zoals geboorteplaats, vallen hier buiten.
+        if (exact.keys == setOf("title", "theme")) return LocatedQuote("title", 0, quote.length, quote)
+        exact.entries.singleOrNull()?.let {
             return LocatedQuote(it.key, 0, quote.length, quote)
         }
         return fields.mapNotNull { (column, field) ->

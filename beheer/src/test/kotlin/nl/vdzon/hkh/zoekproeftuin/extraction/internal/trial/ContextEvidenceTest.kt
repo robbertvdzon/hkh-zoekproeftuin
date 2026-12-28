@@ -38,4 +38,16 @@ class ContextEvidenceTest {
         val ambiguous = input.copy(entities = listOf(photo, person.copy(name = title)))
         assertEquals("ontbreekt", Evidence(fields).check(ambiguous, types).entityProof.getValue("foto").status)
     }
+
+    @Test
+    fun identicalCatalogueLabelsHaveOneLiteralLocation() {
+        val label = "Voorbeeldkasteel"
+        val fields = mapOf("theme" to label, "title" to label)
+        val proof = Evidence(fields).checkQuotes(listOf(label))
+        assertEquals("volledig", proof.status)
+        assertEquals(LocatedQuote("title", 0, label.length, label), proof.passages.single())
+        assertEquals("onvolledig", Evidence(fields).checkQuotes(listOf(label, "Anders")).status)
+        val ambiguous = Evidence(fields + ("place" to label))
+        assertEquals("ontbreekt", ambiguous.checkQuotes(listOf(label)).status)
+    }
 }
