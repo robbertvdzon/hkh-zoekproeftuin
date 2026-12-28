@@ -1032,3 +1032,25 @@ om de ontbrekende vectoren via OpenRouter te maken.
 Zie de [zoekgids](http://127.0.0.1:8876/?zoeken=1#grenzen) voor de standaardroute en de
 [importgids](http://127.0.0.1:8876/#dagelijks) voor de dagronde. De zoekgebruiker heeft ook
 leesrechten nodig op summary.run, summary.summary, extraction.run en extraction.claim.
+
+### Proef 67 · vaste velden van bidprentjes
+
+Vergelijk de zes vaste feitsoorten met de gekozen lezingen in de lokale importdatabase.
+De test leest de oorspronkelijke openbare modelinvoer. Hij wijzigt geen records en doet geen modelaanroepen.
+Voer dit vanaf de projectroot uit met Java 21 en een draaiende lokale database.
+De tijdelijke invoer bevat persoonsgegevens en wordt bij het verlaten van de subshell verwijderd.
+
+```sh
+(
+  set -eu
+  umask 077
+  input=$(mktemp)
+  trap 'rm -f "$input"' EXIT
+  docker compose exec -T database psql -XAtq -v ON_ERROR_STOP=1 -U proeftuin -d hkh_full <tools/bidprent67.sql >"$input"
+  HKH_BIDPRENT_INPUT="$input" mvn -B -pl beheer -am test -Dtest=MemorialComparisonTest -Dsurefire.failIfNoSpecifiedTests=false
+)
+```
+
+De regel `proef67` bevat alleen totalen. Een overeenkomst zegt dat de ingevulde kernwaarden bij
+deelnemers en waarden van één bewering terugkomen. De test controleert geen rolrichting,
+historische juistheid, volledigheid van de vrije tekst of identiteiten tussen documenten.

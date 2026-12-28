@@ -30,6 +30,7 @@
   <aside aria-label="Voortgang">
     <small>Stand van de proeftuin</small>
     <div>
+      <p><a href="#proef-67">Proef 67 · Bidprentjes zonder AI? →</a></p>
       <p><a href="#proef-66">Proef 66 · Eerder beginnen met lezen →</a></p>
       <p><a href="#proef-65">Proef 65 · Hoeveel korte bronnen kan Terra tegelijk lezen? →</a></p>
       <p><a href="proef64.html">Proef 64 · Hoe goed zijn de artikelen? →</a></p>
@@ -215,6 +216,24 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-67">
+        <small>Proef 67 · 28 december 2026 · Afgerond</small>
+        <h3>Kan gewone code de bidprentjes lezen?</h3>
+        <p>Ik verwachtte dat vaste velden bijna dezelfde basisfeiten zouden opleveren als Terra. Een aparte Kotlin-test las de invoervelden van alle 1.341 bidprentjes in de selectie. Pas daarna vergeleek ik de uitkomst met de 7.703 al bewaarde beweringen van Terra uit vier promptversies. Geen nieuwe modelaanroepen of wijzigingen in de import.</p>
+        <p><strong>7.026 van de 7.205 basisfeiten (97,5%)</strong> kwamen met dezelfde ingevulde kernwaarden bij Terra voor. Op 1.248 van de 1.341 prentjes gold dat voor alle door de code gemaakte basisfeiten. Bij 921 daarvan hield Terra ook geen extra beweringen over.</p>
+        <ul>
+          <li>Geboorte · 951 van 965, inclusief 13 vermeldingen met alleen een geboorteplaats.</li>
+          <li>Overlijden · 1.316 van 1.340.</li>
+          <li>Geslacht · 1.314 van 1.341.</li>
+          <li>Religie · 1.315 van 1.340.</li>
+          <li>Rustplaats · 1.198 van 1.269. Twee onbekende waarden zijn weggelaten.</li>
+          <li>Partner · 932 van 950. De veldlezer neemt geen huwelijk of trouwdatum aan.</li>
+        </ul>
+        <p><strong>Vergelijking.</strong> Per bron en soort zocht ik één bewering met de volledige persoonsnaam en de ingevulde datum, plaats, partner of waarde. Hoofdletters, witruimte en enkele schrijfwijzen voor religie zijn gelijkgetrokken. Voor partners telden ook huwelijksrelaties mee. Rollen en extra details kunnen verschillen. Alle 952 geboortedatums en 1.340 overlijdensdatums kwamen terug bij de juiste gebeurtenissoort op hetzelfde prentje.</p>
+        <p>Bij 40 basisfeiten ontbrak een overeenkomstige soort. Bij 139 weken de waarden of de schrijfwijze af. Bij 96 van die 139 ontbrak de exacte naam van de overledene onder de deelnemers van die soort. Een rustplaats kan bijvoorbeeld als één naam zijn opgeslagen of zijn gesplitst in een begraafplaats en een plaats. De vergelijking meet overeenkomst met Terra, geen historische juistheid.</p>
+        <p><strong>Wat valt buiten die zes soorten?</strong> De leeftijd stond in 422 invoerrecords en kwam bij 328 letterlijk terug in een bewering. Deze controle telt apart. Van de 677 Terra-beweringen die na het koppelen overbleven verwezen er 520 naar opmerkingen. Daaronder vallen ook verschillen in de basisfeiten. In totaal citeerden 469 beweringen buiten de vergeleken typen het opmerkingenveld, bijvoorbeeld voor lidmaatschappen en beroepen.</p>
+        <p><strong>Besluit.</strong> Test bij een volgende import een combinatie van vaste velden en AI voor opmerkingen en uitzonderingen. Vergelijk ook de deelnemersrollen en bewijsplaatsen voordat we de huidige route vervangen. De bestaande import blijft intact. <a href="code.html#extraction">Bekijk de extractiemodule</a>.</p>
+      </article>
       <article id="proef-66">
         <small>Proef 66 · 28 december 2026 · Afgerond</small>
         <h3>Hoe snel kan de lezer beginnen?</h3>
