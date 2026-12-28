@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><title><!--title--> · HKH</title>
+<!doctype html><html lang="nl"><meta charset="utf-8"><title><!--title--> · HKH</title><!--target-->
 <style>
 *{box-sizing:border-box}body{margin:0 auto;width:min(94%,1350px);background:#f8f6ef;color:#183636;font:17px/1.58 system-ui;padding-bottom:5em}
 nav,form{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid #becdc6}nav b,small{font:600 14px ui-monospace,monospace;color:#805334}
@@ -24,8 +24,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:66vh;overflow:auto;ba
 .loop{font-size:16px;margin:18px 0}.loop b{color:#984121;margin-right:12px}
 .step{padding-top:21px;scroll-margin:105px}.step:target{border-color:#00665d}
 .stepbar{display:flex;gap:22px;align-items:center;font-size:15px}.stepbar small{margin-right:auto}
-.step h2{margin-top:12px}.io{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:#edf3ef;padding:14px 20px;border-radius:6px;position:relative}
-.io small{display:block;color:#00665d;margin-bottom:4px}.io:before{content:"→";position:absolute;left:calc(50% - 16px);top:calc(50% - 20px);color:#00665d;font-size:25px}
+.step h2{margin-top:12px}
+.io{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:8px;overflow:hidden;background:#edf3ef;margin-bottom:20px}
+.io div{padding:16px 21px 20px;overflow-wrap:anywhere;line-height:1.5}
+.io div:nth-child(2){background:#eef2f8}.io div:last-child{background:#fff2de}
+.io h3{margin:0 0 8px;font-size:17px;color:#00665d}.io div:nth-child(2) h3{color:#365687}.io div:last-child h3{color:#883c1b}
+.writes{min-width:0;width:100%;table-layout:fixed;margin:14px 0}
+.writes caption{text-align:left;font:600 21px Georgia;margin-bottom:10px}
+.writes th{position:static}.writes th a{color:white}.writes td{border:1px solid #d5dfda}
+.writes tr:nth-child(even){background:#f6f7f3}
 #dagelijks{padding-top:22px}#dagelijks h2{margin-top:12px}#dagelijks p{max-width:none}
 .branches{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .branches a,.decision{display:block;border-radius:7px;padding:14px 18px;font-size:15px;text-decoration:none}

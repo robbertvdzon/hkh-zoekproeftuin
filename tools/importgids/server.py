@@ -354,7 +354,10 @@ class Reader(BaseHTTPRequestHandler):
             return self.send_error(503,'Controleer Docker en hkh_full')
         searching = 'zoeken' in params or 'searches' in params
         title = 'Zoekgids' if searching else 'Importgids'
-        page = (HERE/'layout.html').read_text().replace('<!--title-->',title).replace('<!--content-->',content).encode()
+        # Alleen de importgids behoudt de leesplek bij doorklikken, ook voor dynamische tabellinks.
+        target = '<base target="_blank">' if content.startswith('<header id="overzicht">') else ''
+        layout = (HERE/'layout.html').read_text().replace('<!--title-->', title)
+        page = layout.replace('<!--target-->', target).replace('<!--content-->', content).encode()
         self.send_response(200)
         self.send_header('Content-Type','text/html; charset=utf-8')
         self.send_header('Cache-Control','no-store')

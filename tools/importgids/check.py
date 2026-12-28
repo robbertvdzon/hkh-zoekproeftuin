@@ -17,7 +17,11 @@ def check():
     steps = re.findall(r'<section class="step" id="(\w+)">',home)
     links = re.findall(r'<li><a href="#(\w+)"><small>',home)
     assert len(set(steps)) == 12 and steps == links
-    assert home.count('class="io"') == len(steps)
+    assert '<base target="_blank">' in home
+    for step in steps:
+        section = home.split(f'<section class="step" id="{step}">')[1].split('</section>')[0]
+        assert re.findall(r'<h3>(.*?)</h3>', section) == ['Invoer en herkomst', 'Logica', 'Uitvoer en wijzigingen'], step
+    assert 'source.document.record_id' in home and 'source.record.id' in home
     assert home.count('href="#overzicht"') == len(steps) + 1
     assert home.count('href="#dagelijks"') == 2
     daily = home.split('<section id="dagelijks">')[1].split('</section>')[0]
