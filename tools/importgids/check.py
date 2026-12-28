@@ -35,6 +35,10 @@ def check():
     guide = page('/?zoeken=1')
     assert '{{' not in guide and 'SourceSelection.kt' in guide and 'GraphRows.kt' in guide
     assert 'zoekserver/src/main/kotlin/' in guide and 'core/src/main/kotlin/' in guide
+    assert 'id="importgrenzen"' in home and 'id="grenzen"' in guide
+    assert 'class="missing"' not in guide
+    for limit in ('120000', 'selected.size == 28', '.div(7).coerceIn(1,4)'):
+        assert f'<mark>{limit}</mark>' in guide, limit
     history = page('/?searches=')
     for job in re.findall(r'href="/\?searches=([a-f0-9-]+)"',history):
         detail = page('/?searches='+job)
