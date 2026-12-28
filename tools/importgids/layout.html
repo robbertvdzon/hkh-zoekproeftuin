@@ -26,6 +26,17 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:66vh;overflow:auto;ba
 .stepbar{display:flex;gap:22px;align-items:center;font-size:15px}.stepbar small{margin-right:auto}
 .step h2{margin-top:12px}.io{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:#edf3ef;padding:14px 20px;border-radius:6px;position:relative}
 .io small{display:block;color:#00665d;margin-bottom:4px}.io:before{content:"→";position:absolute;left:calc(50% - 16px);top:calc(50% - 20px);color:#00665d;font-size:25px}
+#dagelijks{padding-top:22px}#dagelijks h2{margin-top:12px}#dagelijks p{max-width:none}
+.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.branches a,.decision{display:block;border-radius:7px;padding:14px 18px;font-size:15px;text-decoration:none}
+.branches a{position:relative;background:#edf3ef;color:#183636;border:1px solid #ccdcd5}
+.branches b{display:block;font:600 20px Georgia;margin:5px 0}
+.branches a:hover b,.decision:hover{text-decoration:underline}
+.branches a:after{content:"↓";position:absolute;top:100%;left:49%;font:24px/32px system-ui;color:#527168}
+.decision,.decision:hover{margin:32px 0;color:white;background:#00665d;text-align:center;font-weight:650;font-size:18px}
+.decision span{font-size:15px;font-weight:400;margin-left:20px}
+.results a{background:#f1f4fa}.results a:after{top:auto;bottom:100%}
+.refresh{margin:16px 0;background:#fff2de;padding:12px 18px;border-left:4px solid #984121}
 </style>
 <nav><b>HKH / lokaal</b><a href="/">Importgids</a><a href="/?zoeken=1">Zoekgids</a><a href="/?searches=">Zoekacties</a><a href="/?quality=">Importkwaliteit</a><a href="/?calls=1">Importpogingen</a><a href="/#tabellen">Importtabellen</a><a href="http://127.0.0.1:8875/api/trial/readings">Voortgang</a><small>Alleen lezen</small></nav>
 <main><!--content--></main></html>

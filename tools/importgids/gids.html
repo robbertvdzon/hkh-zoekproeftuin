@@ -14,7 +14,7 @@
 <li><a href="#bewaking"><small>11 · Lokale bewaker</small><strong>Groep controleren</strong><span>Volgende groep of pauze</span></a></li>
 <li><a href="#graph"><small>12 · graph</small><strong>Graph opbouwen</strong><span>Alleen na de eindcontrole</span></a></li>
 </ol><div class="loop"><b>↻ Na iedere groep</b> <a href="#bewaking">Stap 11</a> controleert het resultaat. Nog werk en voldoende quotum? Terug naar <a href="#groep">stap 6</a>. Alleen na de eindcontrole volgt stap 12.</div>
-<p><a href="#controle">Zelf de kwaliteit beoordelen</a> · <a href="#tabellen">Alle tabellen bekijken</a></p>
+<p><a href="#dagelijks"><b>Na stap 12 · Dagelijkse import en late OCR ↓</b></a> · <a href="#controle">Zelf de kwaliteit beoordelen</a> · <a href="#tabellen">Alle tabellen bekijken</a></p>
 <div class="flow"><b>Volg één artikel</b> &nbsp; <a href="/?quality=artikelen&amp;mode=long">Kies een lang artikel</a> → klik op <b>document_id</b> → vergelijk OCR en compacte tekst → controleer de feiten → open de <b>poging</b> voor het modelantwoord.</div>
 <p>Leesgids voor de volledige HKH-import van 27–28 december 2026. De tabellen en pogingen komen bij elke klik uit <b>hkh_full</b>. De zoeksite op 8600 werkt nog met de eerdere selectie in hkh_trial25. De cijfers in deze tekst beschrijven de start van de verwerking.</p>
 <details><summary>Architectuur en leeswijzer</summary>
@@ -126,12 +126,32 @@ ORDER BY c.id, p.id</pre>{{ReadingStore.kt}}{{PostgresExtractionRepository.kt}}{
 {{full_archive.py}}{{check_trial.py}}</details>
 </section>
 <section class="step" id="graph">
-<div class="stepbar"><small>12 / 12 · graph</small><a href="#overzicht">↑ Alle stappen</a></div>
+<div class="stepbar"><small>12 / 12 · graph</small><a href="#overzicht">↑ Alle stappen</a><a href="#dagelijks">Dagelijkse import →</a></div>
 <h2>Graph opbouwen</h2>
 <div class="io"><div><small>Invoer</small>Gekozen, getypeerde claims met bruikbare deelnemers</div><div><small>Resultaat</small>Knopen, koppelingen, verbindingen en losse feiten</div></div>
 <p>Pas na afronding van de volledige wachtrij en eindcontrole vraagt de bewaker via <code>POST /api/trial/graph/rebuild</code> een nieuwe graph aan. Tijdens de import kunnen graph en feiten dus een verschillende stand hebben. <a href="/?table=graph.node">node</a> is een identiteit, <a href="/?table=graph.match">match</a> verbindt een lokale entiteit met een identiteit, <a href="/?table=graph.connection">connection</a> verbindt knopen en <a href="/?table=graph.fact">fact</a> houdt ook losse feiten bereikbaar.</p><p>Een claim met precies twee verschillende knopen en alle deelnemers kan een verbinding opleveren. Bij één, meer dan twee of onvolledige deelnemers blijft het feit bij de bruikbare knopen staan. Zo ontstaat er geen willekeurige lijn tussen twee personen.</p><p>De bewaker maakt geen nieuwe <a href="/?table=vector.chunk">tekstblokken</a> of <a href="/?table=vector.embedding">embeddings</a> en schakelt de bestaande zoeksite niet automatisch om. Controleer een historisch antwoord altijd in de originele bron.</p>
 <details><summary>Implementatie · graphselectie en opslag</summary><p>De extractiemodule selecteert gekozen lezingen met getypeerde claims in status proef. De graph bouwt een projectie met rollen en identiteiten. Dezelfde naam is op zichzelf onvoldoende om twee mensen gelijk te stellen. Zoek de selectiequery bij PostgresExtractionRepository in stap 6.</p>
 {{TrialGraphService.kt}}{{TrialProjection.kt}}{{PostgresGraphRepository.kt}}</details>
+</section>
+<section id="dagelijks">
+<div class="stepbar"><small>Voorstel · Geen automatische planning actief</small><a href="#overzicht">↑ Volledige import</a></div>
+<h2>Dagelijkse import en late OCR</h2>
+<p>De huidige import leest een vaste kopie. Na stap 12 gebeurt er pas iets als je de bijgewerkte invoer opnieuw laat inlezen. Dit schema laat zien hoe we die controle straks willen plannen. Klik op een vak voor de bestaande verwerking.</p>
+<div class="branches">
+<a href="#invoer"><small>Dagelijks · metadata</small><b>Export en updates lezen</b>Vergelijk per collectie en nummer de nieuwste regel met de opgeslagen metadata.</a>
+<a href="#ocr"><small>Dagelijks · ontbrekende OCR</small><b>Nieuwe tekst zoeken</b>Controleer ook nummers zonder nieuwe exportregel. Is er inmiddels een OCR-bestand?</a>
+<a href="#versie"><small>Wekelijks · bestaande OCR</small><b>Tekst opnieuw controleren</b>Bereken de checksum opnieuw. Zo ontdekken we ook correcties onder dezelfde bestandsnaam.</a>
+</div>
+<a class="decision" href="#versie">Nieuw record of gewijzigde metadata of OCR? <span>Vergelijk beide checksums per record</span></a>
+<div class="branches results">
+<a href="#lezers"><small>Nee · versie behouden</small><b>Geen nieuwe opdracht</b>Een afgeronde lezing blijft geldig. Een eerder onderbroken opdracht kan wel verder.</a>
+<a href="#selectie"><small>Ja · vrijgegeven</small><b>Nieuwe versie verwerken</b>Stappen 4–11 controleren de toegang, lezen het hele document en bewaren de nieuwe resultaten.</a>
+<a href="#selectie"><small>Ja · uitgesloten</small><b>Geen AI-aanroep</b>Sluit de bron uit van de openbare selectie. Ook de oude versie mag dan niet meer in de zoekresultaten verschijnen.</a>
+</div>
+<div class="refresh"><b>Na de controle van de groep</b> &nbsp; → &nbsp; Bij gewijzigde openbare gegevens de <a href="#graph">graph opnieuw opbouwen</a> en straks ook de vectorindex bijwerken. Een intrekking moet ook zonder nieuwe lezing doorwerken.</div>
+<p><b>Voorbeeld · Een artikel krijgt drie dagen later OCR.</b> Maandag leest Terra alleen de vrijgegeven metadata. Donderdag staat er tekst bij hetzelfde nummer, terwijl de exportregel gelijk is gebleven. De dagelijkse controle vindt het bestand. De app behoudt het <a href="/?table=source.record">record</a> en maakt een <a href="/?table=source.document">tweede documentversie</a>. Blijft die openbaar, dan volgt een <a href="/?table=ingestion.job">nieuwe opdracht</a> voor de volledige tekst. De oude lezing blijft in de historie. Na de herbouw gebruikt de graph de feiten van de tweede versie.</p>
+<details><summary>Wat als een bestand verdwijnt of een controle mislukt?</summary>
+<p>Bij oudere metadata of plotseling ontbrekende OCR op een nog publiceerbare bron beschermt de <a href="#versie">versiecontrole</a> de eerdere invoer. Controleer dan de export. Een ingetrokken publicatiecode mag wel doorwerken als de OCR tegelijk verdwijnt. Bekijk mislukte lezingen bij de <a href="/?calls=1">importpogingen</a> en volg de <a href="#bewaking">groepscontrole</a> voor het hervatten.</p></details>
 </section>
 <section id="controle"><h2>Zelf de kwaliteit beoordelen</h2>
 <p>Open de <a href="/?quality=">actuele kwaliteitscijfers</a>. Kies per collectie één recente lezing, één oudere en één twijfelgeval. Deze gerichte steekproef helpt fouten ontdekken. Hij levert geen representatief foutpercentage op.</p>

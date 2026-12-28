@@ -16,7 +16,13 @@ def check():
     steps = re.findall(r'<section class="step" id="(\w+)">',home)
     links = re.findall(r'<li><a href="#(\w+)"><small>',home)
     assert len(set(steps)) == 12 and steps == links
-    assert home.count('class="io"') == home.count('href="#overzicht"') == 12
+    assert home.count('class="io"') == len(steps)
+    assert home.count('href="#overzicht"') == len(steps) + 1
+    assert home.count('href="#dagelijks"') == 2
+    daily = home.split('<section id="dagelijks">')[1].split('</section>')[0]
+    assert 'Geen automatische planning actief' in daily
+    assert all(f'href="#{step}"' in daily for step in ('invoer','ocr','versie','lezers','selectie','graph'))
+    assert set(re.findall(r'href="#([\w-]+)"',home)) <= set(re.findall(r' id="([\w-]+)"',home))
     guide = page('/?zoeken=1')
     assert '{{' not in guide and 'SourceSelection.kt' in guide and 'GraphRows.kt' in guide
     history = page('/?searches=')
