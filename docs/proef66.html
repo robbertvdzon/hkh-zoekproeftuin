@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proef 66 · Eerder beginnen met lezen</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="proef28.css">
+<style>
+main .chart {box-sizing:border-box;max-width:65rem;width:100%;margin-inline:auto}
+.chart td, .chart th {font-size: .92rem; white-space:nowrap}
+.chart tbody th {font-weight:normal}
+.chart td b {color:var(--teal)}
+.chart td:last-child {font-weight:400;color:inherit}
+.chart tr:nth-child(even) {background:#075e5409}
+
+</style></head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+<main>
+<div class="intro">
+<small>Proef 66 · 28 december 2026 · Afgerond</small>
+<h1>Eerder beginnen met lezen</h1>
+<p>Bij drie open vragen verscheen de eerste alinea na mediaan <b>20,6 seconden</b>. De vorige aanpak vergde 72,1 seconden. Een technische versnelling bij het ophalen van documenten verklaart een deel van het verschil. We kunnen de winst dus niet alleen aan de compacte tekst toeschrijven.</p>
+<h2>Dezelfde vijf vragen, zeven keer</h2>
+<p>We verwachten dat compact lezen en vroeg schrijven de wachttijd verkorten. We testten op een stilgezette kopie met 10.937 verwerkte documenten en 68.282 beweringen. De graph is opnieuw opgebouwd. De vectorindex was leeg. Gemini 2.5 Flash Lite en GPT-6 Luna werkten via OpenRouter.</p>
+<p>De drie artikelvragen gingen over een kerk, de aardbeienteelt en een voetbalclub. Daarnaast testten we een concrete bouwvraag en een persoonsvraag zonder voldoende bewijs. Elke variant draaide één keer per vraag. Mislukte starts door een volle databasepool zijn herhaald.</p></div>
+<div class="chart"><table><thead><tr><th>Variant</th><th>Feedback</th><th>Feit</th><th>Alinea</th><th>Artikelen</th><th>Feiten</th><th>Correcties</th><th>US$</th></tr></thead>
+<tbody>
+<tr><th>A · Vorige aanpak</th><td>0,35</td><td>59,1</td><td>72,1</td><td>3/3</td><td>74</td><td>5</td><td>0,064</td></tr>
+<tr><th>B · Ook feiten</th><td>0,35</td><td>14,6</td><td>37,0</td><td>3/3</td><td>62</td><td>6</td><td>0,068</td></tr>
+<tr><th>C · Compact</th><td>0,36</td><td>9,7</td><td>19,2</td><td>3/3</td><td>43</td><td>7</td><td>0,069</td></tr>
+<tr><th>D · Ook originelen</th><td>0,32</td><td>13,5</td><td>23,0</td><td>2/3</td><td>28</td><td>2</td><td>0,043</td></tr>
+<tr><th>E · Vroeg schrijven</th><td>0,34</td><td>17,1</td><td>19,4</td><td>2/3</td><td>43</td><td>5</td><td>0,082</td></tr>
+<tr><th>F · Opnieuw lezen</th><td>0,32</td><td>16,2</td><td>23,7</td><td>3/3</td><td>87</td><td>10</td><td>0,118</td></tr>
+<tr><th><b>G · Naamcontrole</b></th><td>0,33</td><td>17,5</td><td>20,6</td><td>3/3</td><td>109</td><td>4</td><td>0,134</td></tr>
+</tbody></table></div>
+<div class="intro"><p>Seconden vanaf de aanvraag tot het eerste bericht over het onderwerp (mediaan over vijf vragen), feit en alinea (medianen over de drie artikelvragen, bij D en E alleen de twee met resultaat). Feiten zijn gestreamde meldingen. Correcties tellen gewijzigde alinea’s. Kosten per vijf vragen volgens de app. De bewaarde aanroeplogs en aanvullende kostenmeldingen geven samen circa US$ 0,60 voor de proef. Afgebroken aanvragen kunnen ontbreken.</p>
+<h2>Waarom G?</h2>
+<p>B haalt documenten gericht op en doorzoekt beweringen ook buiten de graph. C gebruikt samenvattingen en compacte tekst voor de tekstzoekactie en leest compact waar dat loont. D zoekt daarnaast in de volledige tekst. E laat de grens van 28 documenten los en kan al beginnen na drie feiten uit twee bronnen. Bij D en E ontbrak het artikel over de aardbeienteelt. F probeert kleinere groepen met originele tekst als compact lezen mislukt of geen bruikbaar citaat geeft.</p>
+<p>B, E en F schreven over de verkeerde persoon op basis van een voornaam. Zelfs de artikelcontrole liet dat door. G controleert bij een meerdelige persoonsnaam ook de naam in de bron en onthield zich hier van een antwoord. Dat kan bronnen met alleen initialen missen. De concrete vraag doorliep in G de verificatie in 25 seconden. Bij A mislukte die controle.</p>
+<p>In G kwam de eerste alinea over de club na 13,2 seconden, de kerk na 20,6 en de teelt na 24,1. De drie opdrachten waren na respectievelijk 56,7, 57,3 en 117,1 seconden klaar. De teksten bevatten onder meer een wedstrijd uit 1943 en een familieverhaal over de teelt. Er kwamen 22 fotomeldingen binnen. De plaatsing van de foto’s is niet beoordeeld. Meer meldingen garanderen geen grotere historische juistheid. Dit is een kleine praktijkproef zonder onafhankelijke controle van elk feit.</p>
+<h2>Wat past er in een artikel?</h2>
+<p>G koos 30, 37 en 55 bronnen. Binnen 120.000 UTF-16-eenheden telt per document de kortste leesvorm inclusief bewijs. Een te lange bron kan afvallen. De selectie begint bij 5% van de beste gecombineerde score, met aanvullingen voor namen en het voorlopige antwoord. Zes foto’s krijgen voorrang. Maximaal vier groepen lezen parallel. De eindcontrole krijgt de geselecteerde originele documenten per vijf alinea’s, met maximaal twee pogingen per groep.</p>
+<p><a href="zoeken.html">Zoekproces</a> · <a href="index.html#proef-66">Alle proeven</a></p></div></main></body></html>

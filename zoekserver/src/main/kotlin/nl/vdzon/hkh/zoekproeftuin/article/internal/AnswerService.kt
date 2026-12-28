@@ -97,7 +97,7 @@ private class AnswerRun(private val quick: QuickAnswer, private val search: Sear
             val docs = selection.select(topic, result, proposal?.documentId, extra, plan)
             val refs = docs.mapIndexed { i,d -> Reference(i+1,d.collection,d.number,d.title) }
             send(Update("sources",refs))
-            val research = Research(topic.question, docs, router, json, send, topic, plan, cost, compact = selection.excerpts(docs), dynamic = selection.dynamic)
+            val research = Research(topic.question, docs, router, json, send, topic, plan, cost, compact = selection.excerpts(docs))
             if (docs.isEmpty()) return send(Update("cost",research.cost(result.vectorCostUsd)))
             if (plan.concrete) {
                 guard("verification", send) { research.verify(proposal?.text) }
@@ -135,7 +135,7 @@ private class AnswerRun(private val quick: QuickAnswer, private val search: Sear
         }
         if (reading.paragraphs.isNotEmpty()) return send(Update("expired", true))
         val plan = reading.plan.copy(concrete = false)
-        val research = Research(question, docs, router, json, send, reading.topic, plan, expanded = true, compact = selection.excerpts(docs), dynamic = selection.dynamic)
+        val research = Research(question, docs, router, json, send, reading.topic, plan, expanded = true, compact = selection.excerpts(docs))
         send(Update("plan", plan))
         Executors.newVirtualThreadPerTaskExecutor().use { pool ->
             loadPhotos(pool, docs.mapIndexed { i, d -> Reference(i+1, d.collection, d.number, d.title) }, send)

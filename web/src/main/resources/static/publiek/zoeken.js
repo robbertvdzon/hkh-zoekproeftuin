@@ -316,6 +316,7 @@ function study(text) {
 
   function addFact(fact) {
     facts.push(fact)
+    if (paragraphs.length) return
     if (facts.length===1) reader.start()
     reader.advance(0,'Bronnen lezen · '+facts.length+' '+(facts.length===1?'feit':'feiten')+' gevonden')
     el('stage').textContent='Feiten verzamelen…'

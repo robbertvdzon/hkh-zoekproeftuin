@@ -21,7 +21,6 @@ internal class SearchService(
     private val details: SearchDetails,
     private val facts: nl.vdzon.hkh.zoekproeftuin.extraction.FactTexts,
     private val compact: nl.vdzon.hkh.zoekproeftuin.summary.CompactTexts,
-    @org.springframework.beans.factory.annotation.Value("\${hkh.search.variant:E}") private val variant: String
 ) : Search, nl.vdzon.hkh.zoekproeftuin.search.SearchSteps {
     override fun terms(question: String) = words(question)
     override fun graphHits(rows: List<nl.vdzon.hkh.zoekproeftuin.graph.model.GraphEvidence>, terms: List<String>) =
@@ -37,17 +36,14 @@ internal class SearchService(
         require(query.text.length in 1..200 && terms.isNotEmpty())
         var cost: java.math.BigDecimal? = java.math.BigDecimal.ZERO
         val routes = parallelSearch(query.text, terms) { cost = it }
-        val rankings = details.current(routes).map(::experimentLimit)
-        val combined = measure("combined") { fuse(rankings) }.let(::experimentLimit)
+        val rankings = details.current(routes)
+        val combined = measure("combined") { fuse(rankings) }
         val selected = shortlist(combined, rankings, terms.size)
         log.info("stap=selectie kandidaten={} gekozen={}", combined.hits.take(10).size, selected?.size)
         val documents = details.describe(rankings, terms)
         return SearchResult(terms, listOf(combined) + rankings, documents, start.elapsedNow().inWholeMilliseconds,
             selected, if (routes.any { it.method=="vector" && it.issue!=null }) null else cost)
     }
-
-    private fun experimentLimit(route: Ranking) =
-        if (variant == "E") route else route.copy(hits = route.hits.take(50))
 
     private fun ranked(texts: Map<Long,String>, terms: List<String>, label: String) =
         text.rank(texts, terms).map { Hit(it.documentId,it.score,"$label · " + it.matches, matchedTerms = it.matchedTerms) }
@@ -60,16 +56,10 @@ internal class SearchService(
             "graph" to { rankGraph(graph.evidence(), terms) },
             "vector" to { semantic(query,cost) }
         )
-        if (variant != "A") routes["facts"] = { ranked(facts.searchable(), terms, "Feiten") }
-        if (variant in setOf("C","D","E")) {
-            routes["compact"] = { ranked(compact.searchable(), terms, "Samenvatting en compacte tekst") }
-            routes["compact-fuzzy"] = {
-                compact.fuzzy(terms).map { Hit(it.key,it.value,"Compact · trigrammen") }.top()
-            }
-        }
-        if (variant == "C") {
-            routes.remove("exact")
-            routes.remove("fuzzy")
+        routes["facts"] = { ranked(facts.searchable(), terms, "Feiten") }
+        routes["compact"] = { ranked(compact.searchable(), terms, "Samenvatting en compacte tekst") }
+        routes["compact-fuzzy"] = {
+            compact.fuzzy(terms).map { Hit(it.key,it.value,"Compact · trigrammen") }.top()
         }
         return Executors.newVirtualThreadPerTaskExecutor().use { executor ->
             routes.map { (name, action) ->

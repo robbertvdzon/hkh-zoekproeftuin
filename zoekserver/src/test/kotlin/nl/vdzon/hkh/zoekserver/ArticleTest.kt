@@ -321,7 +321,7 @@ class ArticleTest {
             }
         }
         val test = Research("Vertel over de zaal", listOf(doc), fake, json, events::add,
-            compact = mapOf(doc.id to "Alleen compact"), dynamic = true)
+            compact = mapOf(doc.id to "Alleen compact"))
         test.write()
         assertTrue(inputs.first().contains("Alleen compact"))
         assertTrue(inputs.last().contains(doc.fields.getValue("ocr")))

@@ -17,8 +17,7 @@ internal class Research(
     private val plan: QuestionPlan = QuestionAnalysis.fallback(topic),
     analysisCost: java.math.BigDecimal? = java.math.BigDecimal.ZERO,
     private val expanded: Boolean = false,
-    private val compact: Map<Long,String> = emptyMap(),
-    private val dynamic: Boolean = false
+    private val compact: Map<Long,String> = emptyMap()
 ) {
     private val costs = mutableListOf(analysisCost)
 
@@ -223,8 +222,6 @@ internal class Research(
     // Alleen een open vraag met genoeg bewijs krijgt een lang artikel.
     private val extensive = !topic.residents && !plan.concrete
 
-    private val factLimit = if (extensive) 16 else 10
-
     private val guidance = when {
         topic.office != null -> instructions("tenure")
         topic.residents -> instructions("residents")
@@ -238,7 +235,7 @@ internal class Research(
     /** Verdeel hele documenten naar lengte. De nummers blijven gelijk in alle deelonderzoeken. */
     private fun groups(): List<List<Int>> {
         val sizes = documents.map { doc -> compact[doc.id]?.length ?: doc.fields.values.sumOf { it.length } }
-        val readers = if (dynamic) (sizes.sum()+14999)/15000 else (documents.size+6).div(7)
+        val readers = (sizes.sum()+14999)/15000
         val groups = List(readers.coerceIn(1,4)) { mutableListOf<Int>() }
         for (index in documents.indices.sortedByDescending { sizes[it] }) {
             groups.minBy { group -> group.sumOf { sizes[it] } }.add(index)
@@ -255,7 +252,7 @@ internal class Research(
             val started = java.util.concurrent.atomic.AtomicBoolean()
             val tasks = groups().map { group -> pool.submit {
                 val onFact: () -> Unit = {
-                    if (dynamic && extensive && facts.size >= 3 && facts.map { it.proof.source }.distinct().size > 1 && started.compareAndSet(false,true)) {
+                    if (extensive && facts.size >= 3 && facts.map { it.proof.source }.distinct().size > 1 && started.compareAndSet(false,true)) {
                         val first = facts.toList()
                         openingTask = pool.submit<Paragraph?> { introduction(first) }
                     }
@@ -295,10 +292,10 @@ internal class Research(
     private fun readWithFallback(group: List<Int>, facts: MutableList<Fact>, previous: List<Fact>, onFact: () -> Unit) {
         try {
             readGroup(group, facts, previous, true, onFact)
-            if (!dynamic || group.none { documents[it].id in compact }) return
+            if (group.none { documents[it].id in compact }) return
             if (synchronized(facts) { facts.any { it.proof.source-1 in group && it !in previous } }) return
         } catch (failure: Exception) {
-            if (!dynamic || failure is InterruptedException || Thread.currentThread().isInterrupted) throw failure
+            if (failure is InterruptedException || Thread.currentThread().isInterrupted) throw failure
             org.slf4j.LoggerFactory.getLogger(javaClass).warn("stap=herlezen fout={}", failure.javaClass.simpleName)
         }
         // Een uitgelopen antwoord opnieuw in kleinere delen lezen voorkomt dezelfde afbreking.
@@ -309,13 +306,10 @@ internal class Research(
     }
 
     private fun readGroup(group: List<Int>, facts: MutableList<Fact>, previous: List<Fact>, useCompact: Boolean, onFact: () -> Unit) {
-        val base = instructions("facts").replace("{focus}", guidance)
-            .replace("{limit}", factLimit.toString())
-        val prompt = (if (dynamic) base.replace("maximaal $factLimit unieke feiten over het gevraagde onderwerp. Stop daarna.",
-            "unieke feiten over het hoofdonderwerp. Kies eerst de kern. Bundel details over hetzelfde voorval. Vermijd herhaling en rond tijdig af.") else base) +
+        val prompt = instructions("facts").replace("{focus}", guidance) +
             if (!useCompact || compact.isEmpty()) "" else "\nBij compact komen citaten uitsluitend uit de letterlijke passages onderaan."
         val known = previous.filter { it.proof.source - 1 in group }
-        generate(prompt,known,if (dynamic && extensive) 6400 else if (extensive) 4400 else 3000,group,reading=useCompact) { row ->
+        generate(prompt,known,if (extensive) 6400 else 3000,group,reading=useCompact) { row ->
             val text = row.path("feit").asString("").trim()
             val evidence = proof(row) ?: originalSpacing(row) ?: return@generate
             if (text.isEmpty() || evidence.source-1 !in group) return@generate
@@ -326,7 +320,7 @@ internal class Research(
                 if (!EvidenceRules.resident(topic,person,evidence.quote,street)) return@generate
             }
             synchronized(facts) {
-                if ((!dynamic && facts.size >= 4 * factLimit) || facts.any { it.text == text || (it.proof.source == evidence.source && it.proof.quote == evidence.quote) }) return@generate
+                if (facts.any { it.text == text || (it.proof.source == evidence.source && it.proof.quote == evidence.quote) }) return@generate
                 facts.add(Fact(text,evidence))
                 send(Update("fact",facts.last()))
                 onFact()
@@ -349,15 +343,14 @@ internal class Research(
         }
         val base = instructions(format).replace("{focus}", focus) +
             if (plan.concrete) "\nSchrijf twee tot vier korte alinea’s. Beantwoord de vraag direct." else ""
-        val prompt = if (!dynamic) base else base
-            .replace("tot circa 1100 woorden in maximaal twaalf alinea’s", "naar verhouding van de beschikbare feiten") +
+        val prompt = base +
             if (lead == null) "" else "\nDe eerste alinea is al getoond. Schrijf alleen het vervolg. Herhaal deze tekst niet: " + json.writeValueAsString(lead)
         val numbered = facts.mapIndexed { i,fact -> mapOf("nummer" to i+1, "feit" to fact) }
         generate(prompt,numbered,9000,indices=emptyList(),edit=true) { row ->
             val text = row.path("alinea").asString("").trim()
             val refs = row.path("feiten").toList().map { it.asInt() }.distinct()
             if (text.isBlank() || refs.isEmpty() || refs.any { it !in 1..facts.size }) return@generate
-            if ((!dynamic && draft.size >= 12) || draft.any { it.text == text }) return@generate
+            if (draft.any { it.text == text }) return@generate
             draft.add(Paragraph(text,refs,row.path("kop").asString("").take(100)))
             send(Update("paragraph",draft.last()))
         }
