@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Ontwerp 12 · Archiefkennis · HKH-zoekproeftuin</title>
   <link rel="stylesheet" href="stijl.css?v=6">
-  <link rel="stylesheet" href="kennis.css">
+  <link rel="stylesheet" href="kennis.css?v=2">
 </head>
 <body id="home">
 <header>
@@ -27,8 +27,80 @@
 <h1>Een bron één keer lezen,<br>de kennis <em>blijven verbeteren</em></h1>
 <p class="lead">Wanneer trouwden Jan de Wit en Gerda Bakker? Twee bronnen geven verschillende jaren. Wat moet er gebeuren als er morgen een betere scan binnenkomt?</p>
 <p>Mijn voorstel is om elke oorspronkelijke lezing te bewaren. Een aparte module <code>knowledge</code> bepaalt welke personen en beweringen bij elkaar horen. Zo kunnen we andere koppelregels testen op precies dezelfde invoer.</p>
-<div class="jump"><a href="#architectuur">01 Architectuur</a><a href="#voorbeeld">02 Probeer de versies</a><a href="#model">03 Datamodel</a><a href="#overgang">04 Overgang</a></div></div>
+<div class="jump"><a href="#lagen">Vier datalagen</a><a href="#architectuur">01 Architectuur</a><a href="#voorbeeld">02 Probeer de versies</a><a href="#model">03 Datamodel</a><a href="#overgang">04 Overgang</a></div></div>
 <div class="notice"><b>Ontwerp, nog niet ingevoerd.</b> Alle namen, citaten en records hieronder zijn fictief. De <a href="databases.html">huidige database</a> verwijdert bij een nieuwe documentversie nog de oude gestructureerde feiten. De import draait met die bestaande regels.</div>
+
+<figure id="lagen" aria-labelledby="lagenkop">
+  <figcaption id="lagenkop">Van bronbestand tot zoekresultaat</figcaption>
+  <div class="paths" role="group" aria-label="Volg een route door de gegevens">
+    <button data-route="alles" aria-pressed="true">Overzicht</button>
+    <button data-route="feit" aria-pressed="false">Feiten en graph</button>
+    <button data-route="tekst" aria-pressed="false">Tekst zoeken</button>
+    <button data-route="vector" aria-pressed="false">Vector zoeken</button>
+    <button data-route="bewijs" aria-pressed="false">Bron controleren</button>
+  </div>
+  <div class="layers">
+    <div class="layer files">
+      <div class="label"><small>01 · Bestanden</small><b>Brondata</b></div>
+      <a href="#record" data-path="feit tekst vector bewijs"><b>ZCBS-export</b>7 collecties · vaste velden</a>
+      <a href="#record" data-path="feit tekst vector bewijs"><b>updates.txt</b>Nieuwe en gewijzigde regels</a>
+      <a href="#document" data-path="feit tekst vector bewijs"><b>OCR-bestanden</b>Volledige tekst indien aanwezig</a>
+    </div>
+    <div class="bridge">Importeren · kies de nieuwste regel per archiefnummer</div>
+    <div class="layer source">
+      <div class="label"><small>02 · PostgreSQL</small><b>Bronkopie 1 op 1</b></div>
+      <a href="#record" data-path="feit tekst vector bewijs"><b>Record</b>Collectie + archiefnummer</a>
+      <a class="wide" href="#document" data-path="feit tekst vector bewijs"><b>Document per versie</b>Ruwe regel, alle metadata, volledige OCR en controlesommen</a>
+    </div>
+    <div class="bridge">Uitlezen · veldregels en AI op de openbare inhoud</div>
+    <div class="layer extraction">
+      <div class="label"><small>03 · Bewaren</small><b>Ruwe extractie</b></div>
+      <a href="#claim" data-path="feit bewijs"><b>Feiten en bewijs</b>Entiteiten, rollen, citaten en anekdotes</a>
+      <a href="#summary" data-path="tekst"><b>Samenvatting</b>Korte beschrijving voor de lezer</a>
+      <a href="#summary" data-path="tekst"><b>Compacte tekst</b>Namen, datums en details voor AI</a>
+    </div>
+    <div class="bridge">Selecteren · één actuele lezing per bron</div>
+    <div class="layer knowledge">
+      <div class="label"><small>04 · Herbouwbaar</small><b>Klaar voor zoeken</b></div>
+      <a href="#fact" data-path="feit bewijs"><b>Kennis en graph</b>Identiteiten, gecombineerde feiten en verbindingen</a>
+      <a href="#zoekroutes" data-path="tekst feit"><b>Tekstindexen</b>Woorden en spellingvarianten in bron, teksten en feiten</a>
+      <a href="#chunk" data-path="vector"><b>Vectorindex</b>Embeddings van originele tekstfragmenten uit laag 2</a>
+    </div>
+  </div>
+  <div class="route-info" id="zoekroutes" aria-live="polite">
+    <b>Wat leest de zoekmachine?</b>
+    <span>De zoekserver combineert de ranglijsten uit laag 4. Voor de controle van het antwoord gaat hij terug naar het originele document uit laag 2.</span>
+  </div>
+  <div class="catalog"><a href="typenlijst.html">Typenlijst ↗</a><span>Entiteiten · gebeurtenissen · relaties</span><strong>→</strong> Gedeelde invoer voor laag 3 en 4</div>
+</figure>
+<script>
+{
+  const diagram = document.getElementById('lagen')
+  const description = diagram.querySelector('.route-info span')
+  const heading = diagram.querySelector('.route-info b')
+  const routes = {
+    alles: [heading.textContent, description.textContent],
+    feit: ['Van bewering naar verbinding', 'De feitenroute doorzoekt de gekozen bronbeweringen rechtstreeks. De graph voegt via gekoppelde identiteiten andere bronnen toe. De typenlijst bepaalt wat bijvoorbeeld ‘huwelijk’ betekent.'],
+    tekst: ['Welke woorden komen voor?', 'Exact en fuzzy zoeken in de openbare oorspronkelijke tekst uit laag 2 én in de samenvatting en compacte tekst uit laag 3. Elke route geeft een ranglijst per document.'],
+    vector: ['Van laag 2 direct naar laag 4', 'De vectorindex gebruikt fragmenten van de openbare brontekst. Je kunt embeddings opnieuw maken zonder de feiten of de samenvatting opnieuw te laten maken.'],
+    bewijs: ['Van laag 4 terug naar laag 2', 'Volg een samengesteld feit via de oorspronkelijke bewering en het citaat naar de juiste documentversie. Lees de passage in context. Een samenvatting geldt nooit als bewijs.']
+  }
+  for (const button of diagram.querySelectorAll('button')) button.onclick = () => {
+    const route = button.dataset.route
+    for (const other of diagram.querySelectorAll('button')) other.setAttribute('aria-pressed',String(other === button))
+    for (const card of diagram.querySelectorAll('[data-path]')) {
+      card.classList.toggle('muted',route !== 'alles' && !card.dataset.path.split(' ').includes(route))
+    }
+    const vector = route === 'vector'
+    diagram.classList.toggle('bypass',vector)
+    const bridges = diagram.querySelectorAll('.bridge')
+    bridges[1].textContent = vector ? 'Direct naar de vectorindex in laag 4' : 'Uitlezen · veldregels en AI op de openbare inhoud'
+    bridges[2].textContent = vector ? 'Fragmenten maken · embeddings berekenen' : 'Selecteren · één actuele lezing per bron'
+    heading.textContent = routes[route][0]
+    description.textContent = routes[route][1]
+  }
+}
+</script>
 
 <section id="architectuur"><small>01 / Architectuur</small>
 <h2>Welke stap wil je opnieuw uitvoeren?</h2>

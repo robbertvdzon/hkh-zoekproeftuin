@@ -49,3 +49,32 @@ article tr:nth-child(even) td {background:#f3f5ef}
 article tr:target td {background:#fff0ce}
 tr {scroll-margin-top:12rem}
 @media(max-width:850px){.pipeline,.columns {display:block}.pipeline>span{display:none}.box{margin:.5rem 0}}
+
+/* Vier gegevenslagen met afzonderlijk te volgen zoekroutes. */
+#lagen,#zoekroutes {scroll-margin-top:4.5rem}
+#lagen {border:1px solid var(--line);border-radius:12px;padding:1.2rem}
+#lagen figcaption {font:1.75rem Georgia,serif}
+.paths,.catalog {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.paths {margin:.85rem 0 1.15rem}
+.paths button {font-size:.84rem;padding:.45rem .8rem;border-radius:2rem}
+.files {--accent:#425960}
+.layer {display:grid;grid-template-columns:21% repeat(3,minmax(0,1fr));gap:7px;font-size:.84rem;line-height:1.38}
+.layer>* {display:flex;flex-direction:column;justify-content:center;padding:.65rem .78rem;border-radius:7px}
+.layer .label {color:white;background:var(--accent)}
+.label small {color:white;font-size:.69rem}
+.label b {font:1.19rem Georgia,serif;margin-top:.32rem}
+.layer a {background:color-mix(in srgb,var(--accent) 7%,white);border:1px solid color-mix(in srgb,var(--accent) 28%,white);color:var(--ink);text-decoration:none}
+.layer a b {font-size:.95rem;color:var(--accent);margin-bottom:.12rem}
+.layer a:hover,.layer a:focus-visible {border-color:var(--accent);text-decoration:underline}
+.layer .wide {grid-column:span 2}
+.bridge {font-size:.77rem;line-height:1.4;padding:.33rem 0;color:#435b5b;font-weight:550;display:flex;align-items:center}
+.bridge::before {content:"↓";text-align:center;flex:0 0 21%;margin-right:7px;font:1.2rem/1 system-ui;color:var(--teal)}
+.route-info {display:grid;grid-template-columns:21% 1fr;gap:7px;background:#152f31;color:white;border-radius:7px;margin-top:.9rem;font-size:.86rem;line-height:1.47}
+.route-info>* {padding:.72rem .78rem;align-self:center}
+.route-info b {color:#bce6d6}
+.catalog {font-size:.82rem;margin-top:.85rem;color:#664719}
+.catalog a {font-weight:bold;color:inherit}
+.layer a.muted,.bypass .extraction .label {background:#f6f5f0;color:#5a625f;border-color:#e0e2db}
+.layer a.muted b,.bypass .extraction small {color:inherit}
+.bypass .bridge:nth-child(4)::before {content:"↳"}
+@media(max-width:850px){.layer,.route-info {grid-template-columns:1fr}.layer .wide{grid-column:auto}.bridge::before{flex-basis:10%}}
