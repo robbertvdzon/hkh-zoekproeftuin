@@ -6,7 +6,7 @@ from compare_fields import ROOT, coverage, hits, query
 
 HERE = Path(__file__).resolve().parent
 DATABASES = ("nieuw", "proef09", "proef11")
-PROMPTS = ROOT / "src/main/resources/prompts"
+PROMPTS = ROOT / "beheer/src/main/resources/prompts"
 
 
 def validate_trials():

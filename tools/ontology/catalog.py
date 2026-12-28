@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-resources = Path("src/main/resources")
+resources = Path("beheer/src/main/resources")
 tables = {"E": "entity_type", "G": "event_type", "R": "relation_type"}
 
 

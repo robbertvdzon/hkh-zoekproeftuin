@@ -12,11 +12,13 @@
     <artifactId>actief-beheer</artifactId>
     <properties>
         <hkh.main>nl.vdzon.hkh.zoekproeftuin.ZoekproeftuinApplicationKt</hkh.main>
-        <hkh.kotlin>${project.basedir}/../src/main/kotlin</hkh.kotlin>
-        <hkh.extra>${project.basedir}/../src/workbench/kotlin</hkh.extra>
-        <hkh.tests>${project.basedir}/../src/test/kotlin</hkh.tests>
     </properties>
     <dependencies>
+        <dependency>
+            <groupId>nl.vdzon</groupId>
+            <artifactId>hkh-core</artifactId>
+            <version>${project.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
@@ -33,13 +35,7 @@
         </dependency>
     </dependencies>
     <build>
-        <directory>${project.basedir}/../target</directory>
         <finalName>hkh-zoekproeftuin-${project.version}</finalName>
-        <sourceDirectory>${project.basedir}/../src/main/java</sourceDirectory>
-        <resources>
-            <resource><directory>../src/main/resources</directory></resource>
-            <resource><directory>../src/workbench/resources</directory></resource>
-        </resources>
         <plugins>
             <plugin>
                 <groupId>org.jetbrains.kotlin</groupId>

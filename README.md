@@ -17,20 +17,21 @@ De [tekst](tools/importgids/gids.html) en de uitklapbare bestanden komen uit de 
 De tabellen tonen de live stand per opvraag. Klik op document_id om de volledige OCR, samenvatting,
 compacte tekst en gekozen feiten te vergelijken. Klik op een poging om ook de instructies en respons te lezen.
 
-## Drie afzonderlijke Maven-applicaties
+## Vier Maven-modules en drie applicaties
 
 Bouw met JDK 21 en `mvn clean verify` in de hoofdmap. Start elke opdracht in een eigen terminal vanuit diezelfde map.
 Voor de eerste installatie van de lokale database zie proef 25 hieronder.
 
 | Maven-module | Lokaal | Wat zit erin? |
 |---|---|---|
+| [core](core) | Bibliotheek | Gedeelde zoeklogica, bronselectie, graphqueries en OpenRouter-client. |
 | [web](web) | [Startpagina](http://localhost:8600/) | HTML, CSS en JavaScript. Deze server heeft geen database of modelsleutels. |
 | [beheer](beheer) | 127.0.0.1:8598 | REST voor import, extractie, zoeken, inspectie en actief beheer. De bestaande jarnaam blijft behouden. |
 | [zoekserver](zoekserver) | 127.0.0.1:8599 | POST /api/search en POST /api/search/stream. Geen schrijfroute, Flyway, CLI of directe OpenAI-client. |
 
 ```sh
 java -jar web/target/hkh-web-0.0.1-SNAPSHOT.jar
-java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --spring.profiles.active=trial
+java -jar beheer/target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --spring.profiles.active=trial
 java -jar zoekserver/target/zoekserver-0.0.1-SNAPSHOT.jar
 ```
 
@@ -75,8 +76,10 @@ aanvraaglimieten en een uitgavenplafond. Zet nooit een token in de HTML of in co
 
 De Mac en de Windows-server hebben nog geen automatische gegevensoverdracht.
 
-Beide API’s compileren dezelfde [zoekcode](src/search/kotlin/nl/vdzon/hkh/zoekproeftuin).
-De Maven-module beheer voegt de import uit src/main en de lokale hulpmiddelen uit src/workbench toe.
+Beide API’s gebruiken [de gedeelde zoekcode](core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin) via de Maven-dependency `hkh-core`.
+De [beheerapp](beheer/src/main) bevat de import, migraties en lokale hulpmiddelen.
+Bouw één applicatie met `mvn -pl beheer -am verify` of `mvn -pl zoekserver -am verify`.
+Met `-am` bouwt Maven ook de benodigde bibliotheek. Start de applicaties vanuit de hoofdmap.
 Alle schermen staan onder web. De browser leest de lokale API’s via expliciet toegestane origins.
 
 ### Lokale zoekgids
@@ -128,7 +131,7 @@ docker compose exec -T database createdb -U proeftuin hkh_trial25
 python3 tools/select_trial.py 7
 codex login status
 mvn clean verify
-java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --spring.profiles.active=trial
+java -jar beheer/target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --spring.profiles.active=trial
 ```
 
 Open [de proeftuin](http://localhost:8600/proeftuin.html). Importeer, start de lezing met
@@ -183,7 +186,7 @@ Genereer de schema’s met `python3 tools/schema.py --trial hkh_trial25` met
 
 ## Eerder profiel op poort 8097
 
-We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De Spring Modulith-app bevat bronimport, extractie, ontologiebeheer, database-inspectie, feitimport en een graphviewer. [DatabaseCatalog](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
+We onderzoeken stap voor stap hoe de Historische Kring Heemskerk bronnen en historische relaties doorzoekbaar kan maken. De Spring Modulith-app bevat bronimport, extractie, ontologiebeheer, database-inspectie, feitimport en een graphviewer. [DatabaseCatalog](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/DatabaseCatalog.kt) beschrijft wat je al kunt opvragen.
 
 De [interactieve vergelijking](https://robbertvdzon.github.io/hkh-zoekproeftuin/#module-3) en [meetresultaten](ARCHITECTUUR.md) horen bij [module 3](https://github.com/robbertvdzon/hkh-zoekproeftuin/tree/module-3-baseline). De [overdracht](POC-OVERDRACHT.md) bevat de onderzoeksvragen. De oorspronkelijke graph blijft apart. De nieuwe app koppelt nog geen personen tussen bronnen.
 
@@ -221,14 +224,14 @@ NODE_PATH="$PWD/prive/schema/node_modules" python3 tools/schema.py proeftuin
 ### Handmatig één bron importeren · proef 22
 
 Open [de vier processen](docs/code.html#processen) of volg in de code
-[SampleController](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/api/SampleController.kt).
+[SampleController](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/api/SampleController.kt).
 Gebruik een eigen lokale database en de map `zcbs-archief` (instelbaar met
 `--hkh.zcbs=...`). Start bijvoorbeeld na het aanmaken van de lege testdatabase met
 
 ```sh
 docker compose exec -T database createdb -U proeftuin hkh_one_test
 mvn clean package
-java -jar target/*.jar --server.port=8398 --spring.datasource.url=jdbc:postgresql://127.0.0.1:54330/hkh_one_test --hkh.article.enabled=true
+java -jar beheer/target/*.jar --server.port=8398 --spring.datasource.url=jdbc:postgresql://127.0.0.1:54330/hkh_one_test --hkh.article.enabled=true
 ```
 
 Ga naar [de lokale proef](http://127.0.0.1:8398/proef.html) of gebruik
@@ -298,7 +301,7 @@ Gebruik JDK 21, Maven en Docker Compose. De tests werken zonder draaiende databa
 ```sh
 mvn clean verify
 docker compose up -d --wait
-java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --logging.level.nl.vdzon.hkh.zoekproeftuin=DEBUG
+java -jar beheer/target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --logging.level.nl.vdzon.hkh.zoekproeftuin=DEBUG
 ```
 
 ### Lokale tabelweergave van ontwerp 11
@@ -334,7 +337,7 @@ Na de migraties zie je de tabellen voor de bronrecords, analyses, beweringen en 
 grep -F 'query=PLAK-HIER-HET-ID' target/logs/zoekproeftuin.log
 ```
 
-Volg de aanvraag van [filter](src/workbench/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt) via [controller](src/workbench/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/DatabaseController.kt) naar [SQL](src/workbench/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/database/impl/PostgresDatabaseCatalog.kt). DEBUG toont ook de query. De laatste regel bevat de HTTP-status en totale duur in milliseconden. Maven clean verwijdert deze lokale logs.
+Volg de aanvraag van [filter](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/QueryTraceFilter.kt) via [controller](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/api/DatabaseController.kt) naar [SQL](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/inspection/internal/database/impl/PostgresDatabaseCatalog.kt). DEBUG toont ook de query. De laatste regel bevat de HTTP-status en totale duur in milliseconden. Maven clean verwijdert deze lokale logs.
 
 Stop met Ctrl+C en `docker compose stop`. Het volume blijft bewaard.
 
@@ -345,7 +348,7 @@ Start één webapp. De oude opstartprofielen zijn vervangen door REST-calls.
 de app op 8097. De REST-voorbeelden gebruiken dezelfde poort.
 De twee onderstaande shellscripts zijn kleine REST-clients en gebruiken HKH_PORT.
 
-De zeven Windows-1252-bestanden blijven buiten Git. [ExportLayout](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/ExportLayout.kt)
+De zeven Windows-1252-bestanden blijven buiten Git. [ExportLayout](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/ExportLayout.kt)
 beschrijft de kolommen. Stel bij het starten van de server HKH_ARCHIVE in als de map
 afwijkt van bronmateriaal. HKH_ANALYSES verwijst standaard naar prive/analyses.jsonl.
 De HTTP-client kan geen willekeurig bestand op de server aanwijzen.
@@ -363,12 +366,12 @@ tools/trial
 tools/sql nieuw < tools/quality.sql
 ```
 
-[ExtractionController](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/api/ExtractionController.kt)
+[ExtractionController](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/api/ExtractionController.kt)
 wacht bij import en de oude lokale proef tot de opdracht klaar is. De app blijft daarna draaien.
 
-[Archive](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/Archive.kt) bewaart de kopregel, de regel zonder regeleinde, het regelnummer en de leesversie. Het oorspronkelijke bestand blijft lokaal nodig. De combinatie van collectie en nummer identificeert de bron. De import accepteert één vaste momentopname en draait bij een afwijking de transactie terug.
+[Archive](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/Archive.kt) bewaart de kopregel, de regel zonder regeleinde, het regelnummer en de leesversie. Het oorspronkelijke bestand blijft lokaal nodig. De combinatie van collectie en nummer identificeert de bron. De import accepteert één vaste momentopname en draait bij een afwijking de transactie terug.
 
-[ClaimExtractor](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/ClaimExtractor.kt) leest de twee datumvelden van bidprentjes. De oude modelanalyses worden alleen overgenomen bij een identieke teksthash. Eerder afgekeurde voorstellen blijven in het oorspronkelijke JSON-antwoord. De nieuwe lokale proef voert twee [prompts](src/main/resources/prompts) uit op veld 6 van de eerste twaalf geschikte artikelen, maximaal drie beweringen per antwoord. Wijzig bij aanpassingen ook de methodeversie. Een herhaling slaat bestaande lokale antwoorden over. Er is geen externe terugval.
+[ClaimExtractor](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/ClaimExtractor.kt) leest de twee datumvelden van bidprentjes. De oude modelanalyses worden alleen overgenomen bij een identieke teksthash. Eerder afgekeurde voorstellen blijven in het oorspronkelijke JSON-antwoord. De nieuwe lokale proef voert twee [prompts](beheer/src/main/resources/prompts) uit op veld 6 van de eerste twaalf geschikte artikelen, maximaal drie beweringen per antwoord. Wijzig bij aanpassingen ook de methodeversie. Een herhaling slaat bestaande lokale antwoorden over. Er is geen externe terugval.
 
 In de viewer zoek je op een bronnummer, tekst of relatie zoals `geboren_op`. Filter op model en status. Klap het veld open om de vindplaats te zien. Onderwerp en object zijn lokale vermeldingen. Gelijke namen worden niet samengevoegd. Verschillende methoden kunnen dezelfde bewering opleveren.
 
@@ -403,13 +406,13 @@ Gebruik in psql `\x auto` voor brede resultaten, `\timing on` voor de looptijd e
 
 Open [Feiten en verbanden](http://localhost:8600/feiten.html) na het starten. Kies **Nieuwe bronnen importeren**. De lokale invoer is het bestand `prive/p18/archief.sqlite` van proef 18. Stel een ander pad bij het starten in met `--hkh.archive.path=/pad/archief.sqlite`. De REST-call accepteert geen bestandspad.
 
-De module [archive](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/FactArchive.kt) leest een consistente momentopname van de beschikbare lezingen. Elke groep van maximaal 40 bronnen wordt in één transactie opgeslagen. Bij een fout blijven eerdere groepen behouden. Opnieuw importeren verwerkt alleen nieuwe of gewijzigde versies op basis van versie, tijdstempel en selectie. Een ontbrekende bron wordt niet verwijderd. Er zijn geen modelaanroepen.
+De module [archive](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/FactArchive.kt) leest een consistente momentopname van de beschikbare lezingen. Elke groep van maximaal 40 bronnen wordt in één transactie opgeslagen. Bij een fout blijven eerdere groepen behouden. Opnieuw importeren verwerkt alleen nieuwe of gewijzigde versies op basis van versie, tijdstempel en selectie. Een ontbrekende bron wordt niet verwijderd. Er zijn geen modelaanroepen.
 
 1. Zoek bij **Feiten in de database** op een woord uit een citaat, een naam of een bronnummer. Filter eventueel op relatie en modelzekerheid. De letterlijke zoekopdracht negeert hoofdletters. Resultaten staan op bronsleutel en feitnummer.
 2. Kies **Toon in graph** om het onderwerp te verkennen. Je kunt ook direct een naam, type, bronnummer of uitgaande relatie zoeken in **Knowledge graph**. Exacte namen staan bovenaan. Geen van beide zoekmethoden kent een relevantiescore toe.
-3. [graph](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/KnowledgeGraph.kt) volgt ingaande of uitgaande verbindingen tot drie stappen binnen één document. Een klik op een knoop verplaatst het startpunt. Een klik op een relatie opent het bewijs. Lees de passage in context. De modelzekerheid is geen verificatie van de historische juistheid.
+3. [graph](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/KnowledgeGraph.kt) volgt ingaande of uitgaande verbindingen tot drie stappen binnen één document. Een klik op een knoop verplaatst het startpunt. Een klik op een relatie opent het bewijs. Lees de passage in context. De modelzekerheid is geen verificatie van de historische juistheid.
 
-Bekijk [REST-voorbeelden](proeftuin.http) en [de tabellen en views](src/main/resources/db/migration/V12__archive_graph.sql). De graph is direct actueel na de import. Dezelfde lokale sleutel kan in verschillende documenten voorkomen. Gebruik daarom altijd beide delen van de sleutel in joins.
+Bekijk [REST-voorbeelden](proeftuin.http) en [de tabellen en views](beheer/src/main/resources/db/migration/V12__archive_graph.sql). De graph is direct actueel na de import. Dezelfde lokale sleutel kan in verschillende documenten voorkomen. Gebruik daarom altijd beide delen van de sleutel in joins.
 
 ```sql
 select e.document, a.name, e.predicate, b.name, e.confidence, p.quote
@@ -496,7 +499,7 @@ dus gebruikt het `low`. Bij opschoning gebruiken alle drie `low`.
 
 ## De gedeelde typenlijst
 
-[Typen op Pages](docs/typenlijst.html) · [Lokale viewer](http://localhost:8600/ontologie.html) · [Ontology.kt](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/Ontology.kt)
+[Typen op Pages](docs/typenlijst.html) · [Lokale viewer](http://localhost:8600/ontologie.html) · [Ontology.kt](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ontology/Ontology.kt)
 
 V18 bewaart de eerdere proefgegevens in `ontology_history` en installeert drie tabellen in `ontology`.
 De historische code en instructies voor de typenproeven staan bij [versie d9b220c](https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/d9b220c/README.md).
@@ -509,7 +512,7 @@ De actieve applicatie kan deze oude experimenten niet starten.
 | relation_type | 40 | Proef 14, inclusief omgekeerde formuleringen |
 
 De bronverwijzingen zelf blijven lokaal. De tellingen geven het aantal bronnen uit het oorspronkelijke onderzoek.
-De oorspronkelijke 119 typen in `src/main/resources/startlist.jsonl` leveren alleen uitleg en richting bij gelijke naam en soort.
+De oorspronkelijke 119 typen in `beheer/src/main/resources/startlist.jsonl` leveren alleen uitleg en richting bij gelijke naam en soort.
 Ontbrekende definities blijven leeg. De 580 entiteitcodes volgen de volgorde van de invoer voor Terra.
 Gebeurtenissen en relaties hebben geen extra controleronde uit proef 15 gehad.
 
@@ -560,7 +563,7 @@ sqlite3 -readonly prive/p18/archief.sqlite "select collection, count(r.key) as o
 ## Verwerkte bronnen
 
 Open [de bronviewer](http://localhost:8600/bronnen.html) na het starten van de app.
-[DocumentIndex](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/DocumentIndex.kt)
+[DocumentIndex](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/archive/DocumentIndex.kt)
 zoekt in de bestaande import van proef 18. De lijst bevat ook bronnen zonder beweringen.
 Klik op een feit voor de gemarkeerde passages in de volledige beschikbare brontekst.
 De tab Andere bronnen zoekt op gedeelde knoopnamen van minimaal drie tekens binnen
@@ -676,8 +679,9 @@ gebruikt de bewaarde modelantwoorden en meet de lokale zoektijden opnieuw.
 
 ```sh
 (cd prive/p39 && shasum -c frozen)
-mvn -q compile dependency:build-classpath -Dmdep.outputFile=prive/p39/classpath
-cp39="target/classes:$(cat prive/p39/classpath):prive/p39"
+mvn -q -pl beheer -am install -DskipTests
+mvn -q -pl beheer dependency:build-classpath -Dmdep.outputFile="$PWD/prive/p39/classpath"
+cp39="beheer/target/classes:core/target/classes:$(cat prive/p39/classpath):prive/p39"
 javac -proc:none -cp "$cp39" -d prive/p39 tools/relevance/TrialSearch.java
 java -cp "$cp39" TrialSearch
 python3 -B tools/relevance/quality39.py
@@ -752,8 +756,9 @@ in de graph. Gebruik ze alleen bij dezelfde graph. De mappen `analysis`,
 In `review` staan de aanvullende beoordelingen van extra directe treffers.
 
 ```sh
-mvn -q compile dependency:build-classpath -Dmdep.outputFile=prive/p42/classpath
-cp42="target/classes:$(cat prive/p42/classpath):prive/p42"
+mvn -q -pl beheer -am install -DskipTests
+mvn -q -pl beheer dependency:build-classpath -Dmdep.outputFile="$PWD/prive/p42/classpath"
+cp42="beheer/target/classes:core/target/classes:$(cat prive/p42/classpath):prive/p42"
 javac -proc:none -cp "$cp42" -d prive/p42 tools/relevance/TrialSearch.java tools/relevance/QueryTrial.java
 java -cp "$cp42" QueryTrial
 python3 -B -m unittest discover -s tools/relevance
@@ -784,10 +789,9 @@ python3 -B tools/relevance/quality45.py
 |---|---|
 | Import | `source` leest de export en OCR. `extraction` kiest via `ontology` de typen, leest via `codex` of `openai` en levert beide teksten aan `summary`. Daarna bouwt `graph` de verbindingen. |
 | Zoeken | `search` gebruikt `source`, `graph`, `vector` en `extraction`. Voor afzonderlijke stappen is er `SearchSteps`. |
-| Inspectie | [Lokale werkbank](http://localhost:8600/werkbank.html) met de schermen in [web/src/main/resources/static](web/src/main/resources/static), de queryregistratie en inspectie in [src/workbench/kotlin](src/workbench/kotlin). |
+| Inspectie | [Lokale werkbank](http://localhost:8600/werkbank.html) met de schermen in [web/src/main/resources/static](web/src/main/resources/static), de queryregistratie en inspectie in [werkbankcode](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/workbench). |
 
-De gebruikelijke code staat in [src/main/kotlin](src/main/kotlin/nl/vdzon/hkh/zoekproeftuin).
-Maven compileert beide mappen in dezelfde applicatie. De kern importeert geen werkbankklassen.
+De [beheerapp](beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin) bevat de werkbank. De gedeelde bibliotheek en de publieke zoekserver hebben geen dependency op beheer.
 In het proefprofiel leest de werkbank uit `zcbs-archief` en voegt ze één regel toe aan
 `zcbs-proeftuin/<collectie>/updates.txt`, plus eventuele OCR en de sleutel in selectie.json.
 De hoofdexport blijft intact. Onder Import start je per document handmatig één lezing.
@@ -898,7 +902,7 @@ Kies in de lokale bronviewer een openbaar bidprentje met een partner en een over
 Stel in de publieke zoekpagina de vraag “Wanneer overleed de partner van Noor Vos?” met
 de volledige naam van de partner uit dat document. De gewone zoekpagina gebruikt OpenRouter
 voor de vervolgcontrole. Voor een offline test van de paden en foutgevallen volstaat
-`mvn -pl zoekserver -Dtest=GraphPathTest test`. Bekijk in beheer de relaties R012 en
+`mvn -pl zoekserver -am -Dsurefire.failIfNoSpecifiedTests=false -Dtest=GraphPathTest test`. Bekijk in beheer de relaties R012 en
 G164 en controleer of dezelfde persoon de twee stappen verbindt. Bij twee exacte
 bronnen geeft de gerichte functie geen voorstel. [Metingen en grenzen](docs/proef61.html).
 
@@ -909,7 +913,7 @@ versies zolang deze vraag openstaat. Dezelfde invoer werkt voor tekst en beeld.
 Wijzigingen sturen de oorspronkelijke vraag, de tijdelijke versiesleutel en de wijzigingswens
 naar dezelfde streamingroute. De server herleest dezelfde openbare documentversies, controleert
 nieuwe citaten en laat het concept nakijken. Een verlopen versie start geen nieuwe zoekactie.
-Test de redactie offline met `mvn -pl zoekserver -Dtest=ArticleTest test`.
+Test de redactie offline met `mvn -pl zoekserver -am -Dsurefire.failIfNoSpecifiedTests=false -Dtest=ArticleTest test`.
 
 ### Foto’s en wijzigingslog in de zoekpagina
 

@@ -47,7 +47,7 @@ def pre(data):
 
 def source(match):
     name = match[1]
-    paths = [p for base in ('src/main','src/search','tools','zoekserver/src/main','web/src/main') for p in (ROOT/base).rglob(name)]
+    paths = [p for base in ('beheer/src/main','core/src/main','tools','zoekserver/src/main','web/src/main') for p in (ROOT/base).rglob(name)]
     if len(paths) != 1:
         raise ValueError(name)
     path, = paths

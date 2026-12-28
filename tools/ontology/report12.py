@@ -31,7 +31,7 @@ def validate_sample():
 
 
 def validate_labels(data):
-    initial = [json.loads(row) for row in (ROOT / 'src/main/resources/startlist.jsonl').read_text().splitlines()]
+    initial = [json.loads(row) for row in (ROOT / 'beheer/src/main/resources/startlist.jsonl').read_text().splitlines()]
     names = {(t['kind'], t['name']) for t in initial}
     rows = data['labels']
     assert len(names) == 119 and names == {(r['kind'], r['name']) for r in rows if not r['position']}

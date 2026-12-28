@@ -12,10 +12,14 @@
     <artifactId>zoekserver</artifactId>
     <properties>
         <hkh.main>nl.vdzon.hkh.zoekserver.ZoekserverKt</hkh.main>
-        <hkh.kotlin>${project.basedir}/src/main/kotlin</hkh.kotlin>
-        <hkh.extra>${project.basedir}/src/main/java</hkh.extra>
-        <hkh.tests>${project.basedir}/src/test/kotlin</hkh.tests>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>nl.vdzon</groupId>
+            <artifactId>hkh-core</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
     <build>
         <plugins>
             <plugin>

@@ -13,6 +13,7 @@ def page(path):
 def check():
     home = page('/')
     assert '{{' not in home and 'PostgresExtractionRepository.kt' in home
+    assert 'beheer/src/main/kotlin/' in home and 'core/src/main/kotlin/' in home
     steps = re.findall(r'<section class="step" id="(\w+)">',home)
     links = re.findall(r'<li><a href="#(\w+)"><small>',home)
     assert len(set(steps)) == 12 and steps == links
@@ -25,6 +26,7 @@ def check():
     assert set(re.findall(r'href="#([\w-]+)"',home)) <= set(re.findall(r' id="([\w-]+)"',home))
     guide = page('/?zoeken=1')
     assert '{{' not in guide and 'SourceSelection.kt' in guide and 'GraphRows.kt' in guide
+    assert 'zoekserver/src/main/kotlin/' in guide and 'core/src/main/kotlin/' in guide
     history = page('/?searches=')
     for job in re.findall(r'href="/\?searches=([a-f0-9-]+)"',history):
         detail = page('/?searches='+job)

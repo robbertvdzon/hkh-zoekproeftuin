@@ -52,7 +52,7 @@ def by_kind(left, right):
 
 
 def compare_types():
-    start = [json.loads(s) for s in (ROOT/'src/main/resources/startlist.jsonl').read_text().splitlines()]
+    start = [json.loads(s) for s in (ROOT/'beheer/src/main/resources/startlist.jsonl').read_text().splitlines()]
     allowed = set((HERE/'reviewed12.txt').read_text().splitlines())
     allowed.update((HERE/'reviewed13.txt').read_text().splitlines())
     allowed.update(t['name'] for t in start)

@@ -15,6 +15,7 @@
     <artifactId>hkh-parent</artifactId>
     <packaging>pom</packaging>
     <modules>
+        <module>core</module>
         <module>beheer</module>
         <module>zoekserver</module>
         <module>web</module>
@@ -120,9 +121,7 @@
                         <phase>process-sources</phase>
                         <configuration>
                             <sourceDirs>
-                                <sourceDir>${project.basedir}/../src/search/kotlin</sourceDir>
-                                <sourceDir>${hkh.kotlin}</sourceDir>
-                                <sourceDir>${hkh.extra}</sourceDir>
+                                <sourceDir>${project.basedir}/src/main/kotlin</sourceDir>
                             </sourceDirs>
                         </configuration>
                         <goals><goal>compile</goal></goals>
@@ -130,7 +129,7 @@
                     <execution>
                         <id>test-compile</id>
                         <phase>process-test-sources</phase>
-                        <configuration><sourceDirs><sourceDir>${hkh.tests}</sourceDir></sourceDirs></configuration>
+                        <configuration><sourceDirs><sourceDir>${project.basedir}/src/test/kotlin</sourceDir></sourceDirs></configuration>
                         <goals><goal>test-compile</goal></goals>
                     </execution>
                 </executions>
