@@ -1,7 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.api
 
-import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.TrialRepository
-import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.DocumentReader
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.ExtractionRepository
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.BundleExperiment
 import nl.vdzon.hkh.zoekproeftuin.source.TrialSources
 import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*
 @RestController
 @RequestMapping("/api/trial/bundles", headers = ["X-HKH=local"])
 internal class TrialBundleController(
-    private val sources: TrialSources, private val db: TrialRepository, private val reader: DocumentReader
+    private val sources: TrialSources, private val db: ExtractionRepository, private val reader: BundleExperiment
 ) {
     @GetMapping
     fun ids(@RequestParam collection: String, @RequestParam pilot: Boolean): List<Long> {

@@ -50,50 +50,21 @@ class ReserveTest(unittest.TestCase):
             self.assertTrue((Path(folder) / "pause").exists())
 
 
-class CollectionTest(unittest.TestCase):
-    def test_only_remaining_articles_then_stop(self):
+class MonitorTest(unittest.TestCase):
+    def test_passes_selection_and_stops_when_reserve_reached(self):
         import full_archive as archive
         from pathlib import Path
         from tempfile import TemporaryDirectory
         from unittest.mock import patch
 
-        def status(count):
-            return dict(state="PAUSED", processed=20+count, total=100, issue=None, failed=0,
-                        collections={"artikelen": dict(processed=count, total=5)}), [{"usedPercent": 50}]
-
+        state = dict(state="PAUSED", processed=20, issue=None, failed=0)
+        after = dict(state, processed=22)
         with TemporaryDirectory() as folder, patch.object(archive, "ROOT", Path(folder)), \
-                patch.object(archive, "verify"), patch.object(archive, "wait_for_group", return_value=status(5)[0]), \
-                patch.object(archive, "status", side_effect=[status(3), status(5)]), \
-                patch.object(archive.audit, "rows", return_value=iter([23])), patch.object(archive, "post") as post:
-            (Path(folder) / "collection").write_text("artikelen")
+                patch.object(archive, "verify"), patch.object(archive, "wait_for_group", return_value=after), \
+                patch.object(archive, "status", side_effect=[(state,[{"usedPercent":50}]),(after,[{"usedPercent":60}])]), \
+                patch.object(archive.audit, "rows", return_value=iter([20])), \
+                patch.object(archive, "post", return_value=dict(limit=2,retry=False)) as post:
+            (Path(folder) / "collection").write_text("artikelen archief")
             archive.run()
-            post.assert_called_once_with("readings?limit=2&readers=7&collection=artikelen")
-
-    def test_order_and_budget_between_collections(self):
-        import full_archive as archive
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        from unittest.mock import patch, call
-
-        def state(articles, records):
-            return dict(state="PAUSED", processed=articles+records, total=100, issue=None, failed=0,
-                        collections={"artikelen": dict(processed=articles, total=5),
-                                     "archief": dict(processed=records, total=10),
-                                     "beeldbank": dict(processed=0, total=85)})
-
-        first, second, last = state(4, 7), state(5, 7), state(5, 10)
-        for used in (50, 60):
-            samples = [(first, [{"usedPercent": 50}]), (second, [{"usedPercent": used}]),
-                       (last, [{"usedPercent": 60}])]
-            with self.subTest(used=used), TemporaryDirectory() as folder, \
-                    patch.object(archive, "ROOT", Path(folder)), patch.object(archive, "verify"), \
-                    patch.object(archive, "wait_for_group", side_effect=[first, second, second, last, last]), \
-                    patch.object(archive, "status", side_effect=samples), \
-                    patch.object(archive.audit, "rows", side_effect=[iter([11]), iter([12])]), \
-                    patch.object(archive, "post") as post:
-                (Path(folder) / "collection").write_text("artikelen\narchief\n")
-                archive.run()
-                expected = [call("readings?limit=1&readers=7&collection=artikelen")]
-                if used < 60:
-                    expected.append(call("readings?limit=3&readers=7&collection=archief"))
-                self.assertEqual(expected, post.call_args_list)
+            post.assert_called_once_with("readings/advance?readers=7&room=10&retried=false&selection=artikelen,archief")
+            self.assertTrue((Path(folder) / "pause").exists())

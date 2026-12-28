@@ -17,14 +17,10 @@ internal data class LocatedQuote(val column_name: String, val start: Int, val en
 internal data class Proof(val passages: List<LocatedQuote>, val status: String)
 internal data class CheckedReading(
     val reading: Reading, val proof: Map<List<String>,Proof>, val types: Map<String,String>,
-    val claimProof: List<Proof> = reading.claims.map { proof.getValue(it.quotes) }
+    val claimProof: List<Proof> = reading.claims.map { proof.getValue(it.quotes) },
+    val entityProof: Map<String, Proof> = reading.entities.associate { it.key to proof.getValue(it.quotes) }
 )
 internal data class Attempt(
     val documentId: Long, val model: String, val prompt: String, val input: String, val raw: String?,
     val inputTokens: Long?, val outputTokens: Long?, val duration: Long, val issue: String?, val method: String = "Codex"
-)
-internal data class CollectionStatus(val processed: Int, val total: Int)
-internal data class Progress(
-    val state: String, val processed: Int, val total: Int, val failed: Int,
-    val collections: Map<String,CollectionStatus>, val issue: String?
 )

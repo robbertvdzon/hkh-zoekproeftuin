@@ -1,4 +1,4 @@
-package nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial
+package nl.vdzon.hkh.zoekproeftuin.ingestion.internal
 
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test

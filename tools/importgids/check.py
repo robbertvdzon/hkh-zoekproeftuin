@@ -12,7 +12,7 @@ def page(path):
 
 def check():
     home = page('/')
-    assert '{{' not in home and 'PostgresTrialRepository.kt' in home
+    assert '{{' not in home and 'PostgresExtractionRepository.kt' in home
     paths = {unescape(p) for p in re.findall('href="(/[^"]*)"',home)}
     for path in sorted(paths):
         page(path)

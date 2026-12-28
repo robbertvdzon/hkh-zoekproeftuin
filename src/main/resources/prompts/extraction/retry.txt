@@ -1,0 +1,1 @@
+De vorige lezing gebruikte ongeldige codes: %s. Gebruik die nergens. Gebruik bij twijfel een gewoon Nederlands tekstlabel zonder nummer.

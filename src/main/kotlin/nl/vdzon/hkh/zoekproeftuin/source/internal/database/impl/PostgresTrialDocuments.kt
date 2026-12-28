@@ -15,7 +15,8 @@ import org.springframework.transaction.annotation.Transactional
 @Profile("trial")
 internal class PostgresTrialDocuments(
     private val db: JdbcTemplate,
-    observer: nl.vdzon.hkh.zoekproeftuin.inspection.QueryObserver? = null
+    observer: nl.vdzon.hkh.zoekproeftuin.inspection.QueryObserver? = null,
+    private val events: org.springframework.context.ApplicationEventPublisher? = null
 ) : TrialDocumentRepository,
     nl.vdzon.hkh.zoekproeftuin.source.internal.database.PublicDocumentRepository by PostgresPublicDocuments(db, observer) {
     override fun imported() = db.query("""
@@ -29,7 +30,9 @@ internal class PostgresTrialDocuments(
         val previous = latestVersion(record)
         previous?.reuse(source)?.let { return it }
         val version = (previous?.version ?: 0) + 1
-        return TrialImport(append(record, version, source), true)
+        val id = append(record, version, source)
+        events?.publishEvent(nl.vdzon.hkh.zoekproeftuin.source.model.SourceImported())
+        return TrialImport(id, true)
     }
 
     private fun lockRecord(source: SourceVersion): Long {

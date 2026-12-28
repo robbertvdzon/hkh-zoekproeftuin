@@ -1,4 +1,4 @@
-package nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial
+package nl.vdzon.hkh.zoekproeftuin.ingestion.internal
 
 /** Iedere lezer begint bij de eigen collectie en helpt daarna de langste resterende rij.
  * De optionele grens geldt voor de hele groep, inclusief nog lopende en mislukte pogingen. */

@@ -1,0 +1,4 @@
+Controleer iedere code op betekenis en categorie. Alleen E voor entiteiten, G of R voor gebeurtenissen of relaties. Geen verzonnen codes. Elk @kenmerk vereist een niet-lege value. R007 Eigenaar van vereist expliciet eigendom (eigenaar naar bezit). R002 Beheerd door loopt van object naar beheerder. Gebruik, huur, bewoning of vestiging bewijzen geen eigendom of beheer. Kies bij alleen gebruik desnoods het tekstlabel "Gebruikt".
+Een kenmerk staat uitsluitend in claims. Voorbeeld bij de bestaande persoon met key p:
+{"type":"@beroep","value":"bakker","text":"Jan was bakker.","roles":{"p":"persoon"},"quotes":["Jan was bakker."]}
+Zet nooit @, G of R in entities. Maak geen entiteit voor geslacht, religie, beroep of afmetingen. Gebruik geen algemeen type "Kenmerk". Een uitdrukking zoals "de boerderij van Jan" of "zijn paard" bewijst geen eigendom. Noem Jan alleen eigenaar als de tekst dat expliciet aangeeft.

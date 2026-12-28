@@ -1,5 +1,27 @@
 # Overdracht voor Claude en Codex • volledige archiefverwerking
 
+## Actuele route sinds V12
+
+De import is voor onderhoud stilgezet na 8.082 van 20.158 publieke documenten.
+Dit is een meetpunt. Vraag de actuele stand op via [readings](http://127.0.0.1:8875/api/trial/readings).
+De herstelkopie staat lokaal in prive/full/pre-ingestion-8082.dump. De testdatabase
+hkh_review8082 bevat ook fictieve documenten. Gebruik deze nooit als bron voor de import.
+
+De [importgids](http://127.0.0.1:8876/) volgt de geïnstalleerde code. Gebruik de
+[wachtrij](http://127.0.0.1:8876/?table=ingestion.job) voor de actuele versies.
+ArchivePlan beslist per groep op basis van de ruimte boven 40% reserve.
+De Mac-bewaker meet het verbruik, vraagt via readings/advance één groep en controleert
+gekozen resultaten inclusief de verwijzing vanuit summary.run. Gebruik geen losse groepsstart
+naast deze bewaker. Bij onleesbare limieten tijdens de groep pauzeert hij.
+De reguliere route blijft één document per opdracht met 14 lezers via het abonnement.
+Geen bundels, geen API. Nieuwe lezingen gebruiken archive-1. De app herleest
+oude resultaten niet vanwege alleen een promptwijziging. De teller attempts begint bij V12.
+Na een crash herstelt de app RUNNING uit gekozen lezingen. Controleer REVIEW en de
+[modelpogingen](http://127.0.0.1:8876/?calls=1) voordat je handmatig herstart.
+Vervang een draaiend jar-bestand altijd met een nieuwe bestandsnaam en een atomaire
+hernoeming. Herstart daarna de server. Houd het pauzebestand aan tot de controles slagen.
+
+
 **Stand op 28 december 2026. De import is klaar. De feitextractie loopt.** Haal altijd de actuele stand op. De huidige zoeksite gebruikt nog de aparte 10%-selectie.
 
 ## Begin met deze vier controles

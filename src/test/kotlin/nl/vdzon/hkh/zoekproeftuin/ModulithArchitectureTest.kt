@@ -17,6 +17,7 @@ class ModulithArchitectureTest {
     @Test
     fun `alle modules hebben expliciet goedgekeurde afhankelijkheden`() {
         val dependencies = mapOf(
+            "ingestion" to setOf("source", "source::model", "extraction"),
             "management" to setOf("summary", "summary::model", "vector", "vector::model", "search", "search::model", "extraction", "extraction::model", "source", "source::model", "ontology", "ontology::model", "codex", "codex::model", "graph", "graph::model"),
             "workbench" to setOf("source", "source::model", "graph", "graph::model", "search", "search::model", "codex", "codex::model", "inspection"),
             "vector" to setOf("source", "source::model", "inspection", "inspection::model"),

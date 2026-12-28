@@ -26,10 +26,34 @@ internal class Evidence(private val fields: Map<String,String>) {
         }
         val quotes = reading.entities.map { it.quotes } + reading.claims.map { it.quotes } + reading.stories.map { it.quotes }
         val proofs = quotes.distinct().associateWith(::checkQuotes)
-        return CheckedReading(reading, proofs, types, reading.claims.map { claim ->
+        val claims = reading.claims.map { claim ->
             val proof = proofs.getValue(claim.quotes)
             if (proof.status == "volledig") proof else checkEvent(claim,proof)
-        })
+        }
+        val entities = reading.entities.associate { entity ->
+            val original = proofs.getValue(entity.quotes)
+            val proof = contextualProof(entity, original, reading, claims)
+            entity.key to proof
+        }
+        return CheckedReading(reading, proofs, types, claims, entities)
+    }
+
+    /** Alleen een letterlijk herhaalde naam mag de unieke vindplaats van zijn eigen claim lenen.
+     * Dezelfde naam voor meerdere personen of meerdere vindplaatsen blijft onzeker. */
+    private fun contextualProof(entity: NamedEntity, original: Proof, reading: Reading, claims: List<Proof>): Proof {
+        val name = entity.name
+        if (original.status != "ontbreekt" || entity.quotes != listOf(name) || name.length < 5) return original
+        if (reading.entities.count { it.name.equals(name, ignoreCase = true) } != 1) return original
+        val context = reading.claims.indices
+            .filter { entity.key in reading.claims[it].roles }
+            .map { claims[it] }
+            .filter { it.status == "volledig" }
+            .flatMap { it.passages }
+            .filter { name in it.quote }
+            .distinct()
+            .singleOrNull() ?: return original
+        val proof = Proof(listOf(context), "volledig")
+        return if (verifiedMentions(name, proof) == 1) proof else original
     }
 
     /** Een gedeelde geboorte- en overlijdensplaats is alleen eenduidig voor een

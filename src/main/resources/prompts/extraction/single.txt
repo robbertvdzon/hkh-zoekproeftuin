@@ -1,0 +1,1 @@
+Geef voor dit ene document alleen het JSON-object terug, zonder de buitenste array.

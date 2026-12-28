@@ -1,7 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.api
 
-import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.TrialService
-import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.Progress
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.FactIndex
 import nl.vdzon.hkh.zoekproeftuin.summary.Digests
 import org.springframework.context.annotation.Profile
 import org.springframework.http.HttpStatus
@@ -11,27 +10,9 @@ import org.springframework.web.bind.annotation.*
 @RestController
 @Profile("trial")
 @RequestMapping("/api/trial/readings")
-internal class TrialReadingController(private val service: TrialService, private val digests: Digests) {
+internal class TrialReadingController(private val service: FactIndex, private val digests: Digests) {
     @GetMapping("/completed") fun completed() = service.completed()
 
-    @PostMapping("/{id}", headers=["X-HKH=local"])
-    fun read(@PathVariable id: Long, @RequestParam method: String) = service.readOne(id, method)
-
-    @GetMapping fun status() = service.progress()
-    /** Lees hoogstens limit nieuwe documenten. Met collection blijven alle lezers binnen die collectie. */
-    @PostMapping(headers=["X-HKH=local"])
-    fun start(@RequestParam(required = false) limit: Int? = null,
-              @RequestParam(defaultValue = "7") readers: Int = 7,
-              @RequestParam(required = false) collection: String? = null): Progress {
-        if (readers != 7 && readers != 14) throw ResponseStatusException(HttpStatus.BAD_REQUEST)
-        if (limit != null && limit <= 0) throw ResponseStatusException(HttpStatus.BAD_REQUEST)
-        return try {
-            service.start(limit, readers, collection)
-        } catch (e: IllegalArgumentException) {
-            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Onbekende collectie", e)
-        }
-    }
-    @PostMapping("/pause", headers=["X-HKH=local"]) fun pause() = service.requestPause()
     @PostMapping("/claims/{id}/flag", headers=["X-HKH=local"], consumes=["text/plain"])
     fun flag(@PathVariable id: Long, @RequestBody reason: String) =
         if (reason.isBlank() || reason.length > 500) org.springframework.http.ResponseEntity.badRequest().build<Void>()

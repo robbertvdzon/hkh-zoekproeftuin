@@ -2,7 +2,7 @@ package nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial
 
 import nl.vdzon.hkh.zoekproeftuin.codex.Codex
 import nl.vdzon.hkh.zoekproeftuin.codex.model.CodexAnswer
-import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.TrialRepository
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.ExtractionRepository
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.*
 import nl.vdzon.hkh.zoekproeftuin.source.TrialSources
 import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
@@ -53,7 +53,7 @@ class LongOcrTest {
     @Test
     fun `na onderbreking alleen resterende delen lezen met metadata en volledige oorspronkelijke invoer bewaren`() {
         val long = doc.copy(fields = doc.fields + ("ocr" to "a".repeat(24_000).plus("einde")))
-        val db = mock(TrialRepository::class.java)
+        val db = mock(ExtractionRepository::class.java)
         val sources = mock(TrialSources::class.java)
         `when`(sources.findCurrent(42)).thenReturn(long)
         val inputs = mutableListOf<String>()

@@ -1,0 +1,9 @@
+Controleer elk ID als een zelfstandig document, ook het laatste. Gebruik geen gegevens uit andere IDs.
+Neem per bron in compressed alle inhoudelijke velden mee, met alle namen, locaties, jaren, nummers,
+makers, onderwerpen en bijzonderheden. Behoud de oorspronkelijke bewoording waar mogelijk.
+Loop voor elk ID de afzonderlijke zinnen én de metadata langs. Splits verschillende relaties en
+gebeurtenissen uit. Controleer expliciet wie of wat is afgebeeld, waar het ligt, wie er woonde,
+wanneer iets veranderde, maker en datering, en bij boeken auteur, onderwerp, uitgave en jaar.
+Alleen wat letterlijk is onderbouwd. Geen opvulling. Citeer precies uit één veld per citaat.
+Voor iedere naam en iedere bewering moet het citaat uniek terug te vinden zijn in dit ID.
+Gebruik bij een herhaald woord de hele unieke zin of de exacte volledige veldwaarde.

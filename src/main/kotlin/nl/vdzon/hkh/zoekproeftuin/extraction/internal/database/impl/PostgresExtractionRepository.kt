@@ -1,6 +1,6 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.impl
 
-import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.TrialRepository
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.ExtractionRepository
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.*
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.exactDate
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial.reviewReason
@@ -16,7 +16,7 @@ import tools.jackson.databind.ObjectMapper
 
 @Repository
 @Profile("trial")
-internal class PostgresTrialRepository(private val db: JdbcTemplate, private val json: ObjectMapper) : TrialRepository {
+internal class PostgresExtractionRepository(private val db: JdbcTemplate, private val json: ObjectMapper) : ExtractionRepository {
     override fun completed() = db.queryForList(
         "select document_id from extraction.run where status='gekozen'", Long::class.java
     ).toSet()
@@ -24,49 +24,60 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
     override fun partial(documentId: Long, model: String, prompt: String): String? =
         db.queryForList("""
             select raw_result from (
-                select raw_result,status,model,prompt_version from extraction.run
+                select raw_result, status, model, prompt_version from extraction.run
                 where document_id=? order by id desc limit 1
             ) last_attempt where status in ('gepauzeerd','ongeldig') and model=? and prompt_version=?
         """, String::class.java, documentId, model, prompt).singleOrNull()
 
-    override fun record(attempt: Attempt, checked: CheckedReading?) {
+    override fun record(attempt: Attempt, checked: CheckedReading?): Long {
         require((attempt.raw != null && attempt.issue == null) == (checked != null))
         require(checked == null || checked.reading.id == attempt.documentId)
         val run = insertRun(attempt)
-        if (checked == null) return
-        val entities = checked.reading.entities.associate { it.key to insertEntity(checked, run, it) }
+        if (checked == null) return run
+        val entityIds = checked.reading.entities.associate { entity ->
+            entity.key to insertEntity(checked, run, entity)
+        }
         checked.reading.claims.forEachIndexed { index, claim ->
-            val id = insertClaim(checked, run, claim, index)
-            claim.roles.forEach { (key, role) ->
-                db.update("""
-                    insert into extraction.participant(document_id,run_id,claim_id,role,entity_id) values(?,?,?,?,?)
-                """, attempt.documentId, run, id, role, entities.getValue(key))
-            }
+            val claimId = insertClaim(checked, run, claim, index)
+            insertParticipants(attempt.documentId, run, claimId, claim.roles, entityIds)
         }
         checked.reading.stories.forEach { insertStory(checked, run, it) }
+        return run
     }
 
-    private fun insertRun(a: Attempt): Long {
+    private fun insertParticipants(
+        documentId: Long, runId: Long, claimId: Long, roles: Map<String, String>, entityIds: Map<String, Long>
+    ) {
+        for ((key, role) in roles) {
+            db.update("""
+                insert into extraction.participant(document_id, run_id, claim_id, role, entity_id)
+                values (?, ?, ?, ?, ?)
+            """, documentId, runId, claimId, role, entityIds.getValue(key))
+        }
+    }
+
+    private fun insertRun(attempt: Attempt): Long {
         val status = when {
-            a.raw == null || a.issue?.startsWith("Codex") == true -> "gepauzeerd"
-            a.issue != null -> "ongeldig"
+            attempt.raw == null || attempt.issue?.startsWith("Codex") == true -> "gepauzeerd"
+            attempt.issue != null -> "ongeldig"
             else -> "gekozen"
         }
         return id("""
-            insert into extraction.run(document_id,method,model,prompt_version,catalog_version,status,
-              input_snapshot,raw_result,input_tokens,output_tokens,duration_ms,error)
+            insert into extraction.run(document_id, method, model, prompt_version, catalog_version, status,
+              input_snapshot, raw_result, input_tokens, output_tokens, duration_ms, error)
             values(?,?,?,?,'14-15',?,?::jsonb,?,?,?,?,?) returning id
-        """, a.documentId,a.method,a.model,a.prompt,status,a.input,a.raw,a.inputTokens,a.outputTokens,a.duration,a.issue)
+        """, attempt.documentId, attempt.method, attempt.model, attempt.prompt, status,
+            attempt.input, attempt.raw, attempt.inputTokens, attempt.outputTokens, attempt.duration, attempt.issue)
     }
 
     private fun insertEntity(result: CheckedReading, run: Long, e: NamedEntity): Long {
-        val proof = result.proof.getValue(e.quotes)
+        val proof = result.entityProof.getValue(e.key)
         val type = result.types[e.type]?.takeIf { it.startsWith("E") }
         return id("""
-            insert into extraction.entity(document_id,run_id,type_id,name,confidence,original_type,
-                proof_status,passages,source_key,mention_count,reason) values(?,?,?,?,?,?,?,?::jsonb,?,?,?) returning id
-        """, result.reading.id,run,type,e.name,e.confidence,e.type,proof.status,json.writeValueAsString(proof.passages),e.key,
-            verifiedMentions(e.name,proof),reviewReason(proof.status,e.confidence,type == null))
+            insert into extraction.entity(document_id, run_id, type_id, name, confidence, original_type,
+                proof_status, passages, source_key, mention_count, reason) values(?,?,?,?,?,?,?,?::jsonb,?,?,?) returning id
+        """, result.reading.id, run, type, e.name, e.confidence, e.type, proof.status, json.writeValueAsString(proof.passages), e.key,
+            verifiedMentions(e.name, proof), reviewReason(proof.status, e.confidence, type == null))
     }
 
     private fun insertClaim(result: CheckedReading, run: Long, fact: Assertion, index: Int): Long {
@@ -79,23 +90,23 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
             fact.type == "Gaat over" -> "onderwerp"
             else -> "voorstel"
         }
-        val reason = reviewReason(proof.status,fact.confidence,kind == "voorstel",fact.modality)
+        val reason = reviewReason(proof.status, fact.confidence, kind == "voorstel", fact.modality)
         val status = if (reason == null) "proef" else "te beoordelen"
         return id("""
-            insert into extraction.claim(document_id,run_id,type_id,description,time_text,modality,confidence,
-              passages,kind,original_type,value_text,date,proof_status,source_key,status,reason)
+            insert into extraction.claim(document_id, run_id, type_id, description, time_text, modality, confidence,
+              passages, kind, original_type, value_text, date, proof_status, source_key, status, reason)
             values(?,?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?,?,?) returning id
-        """, result.reading.id,run,type,fact.text,fact.time,fact.modality,fact.confidence,
-            json.writeValueAsString(proof.passages),kind,fact.type,fact.value,exactDate(fact.time),
-            proof.status,"f$index",status,reason)
+        """, result.reading.id, run, type, fact.text, fact.time, fact.modality, fact.confidence,
+            json.writeValueAsString(proof.passages), kind, fact.type, fact.value, exactDate(fact.time),
+            proof.status,"f$index", status, reason)
     }
 
     private fun insertStory(result: CheckedReading, run: Long, story: Story) {
         val proof = result.proof.getValue(story.quotes)
         db.update("""
-            insert into extraction.anecdote(document_id,run_id,title,detail,confidence,passages,proof_status)
+            insert into extraction.anecdote(document_id, run_id, title, detail, confidence, passages, proof_status)
             values(?,?,?,?,?,?::jsonb,?)
-        """, result.reading.id,run,story.title,story.text,story.confidence,json.writeValueAsString(proof.passages),proof.status)
+        """, result.reading.id, run, story.title, story.text, story.confidence, json.writeValueAsString(proof.passages), proof.status)
     }
 
     private fun id(sql: String, vararg args: Any?) = requireNotNull(db.queryForObject(sql, Long::class.java,*args))
@@ -108,16 +119,23 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
 
     override fun graph(current: Set<Long>): List<GraphFact> {
         val records = db.query("""
-            select c.id,c.document_id,c.type_id,c.description,e.id,e.type_id,e.name,p.role,
+            select c.id, c.document_id, c.type_id, c.description,
+                   e.id as entity_id, e.type_id as entity_type, e.name, p.role,
                 e.confidence='hoog' and e.proof_status='volledig' as verified
             from extraction.claim c join extraction.run r on r.id=c.run_id
             join extraction.participant p on p.claim_id=c.id join extraction.entity e on e.id=p.entity_id
             where r.status='gekozen' and c.status='proef' and c.type_id is not null
-            order by c.id,p.id
+            order by c.id, p.id
         """) { row, _ ->
-            val entity = GraphParticipant(row.getLong(5),row.getString(6).orEmpty(),row.getString(7),row.getString(8))
-            val fact = GraphFact(row.getLong(1),row.getLong(2),row.getString(3),row.getString(4), emptyList())
-            fact to entity.takeIf { row.getBoolean(9) && it.typeId.isNotBlank() }
+            val entity = GraphParticipant(
+                row.getLong("entity_id"), row.getString("entity_type").orEmpty(),
+                row.getString("name"), row.getString("role")
+            )
+            val fact = GraphFact(
+                row.getLong("id"), row.getLong("document_id"), row.getString("type_id"),
+                row.getString("description"), emptyList()
+            )
+            fact to entity.takeIf { row.getBoolean("verified") && it.typeId.isNotBlank() }
         }
         return records.groupBy({ it.first }, { it.second }).mapNotNull { (claim, participants) ->
             val verified = participants.filterNotNull()
@@ -133,21 +151,21 @@ internal class PostgresTrialRepository(private val db: JdbcTemplate, private val
         if (current.isEmpty()) return emptyList()
         return JdbcClient.create(db).sql("""
             with findings as (
-                select document_id,run_id,id as claim_id,description,kind,confidence,status,passages,reason,proof_status,modality
+                select document_id, run_id, id as claim_id, description, kind, confidence, status, passages, reason, proof_status, modality
                 from extraction.claim
                 union all
-                select document_id,run_id,claim_id,title||' · '||detail,'anekdote',confidence,'verhaal',passages,null,proof_status,null
+                select document_id, run_id, claim_id, title||' · '||detail,'anekdote', confidence,'verhaal', passages, null, proof_status, null
                 from extraction.anecdote
             )
-            select f.document_id,f.claim_id,f.description,f.kind,f.confidence,f.status,f.passages::text,
-                   f.reason,f.proof_status,f.modality
+            select f.document_id, f.claim_id, f.description, f.kind, f.confidence, f.status, f.passages::text,
+                   f.reason, f.proof_status, f.modality
             from findings f join extraction.run r on r.id=f.run_id
             where r.status='gekozen' and f.document_id in (:ids) and (
               public.hkh_contains(f.description, :q) or exists (
                 select 1 from extraction.participant p join extraction.entity e on e.id=p.entity_id
                 where p.claim_id=f.claim_id and public.hkh_contains(e.name, :q)
               ))
-            order by f.document_id desc,f.claim_id limit :n
-        """).param("n",limit).param("ids",current).param("q",query).query(ReadingHit::class.java).list().requireNoNulls()
+            order by f.document_id desc, f.claim_id limit :n
+        """).param("n", limit).param("ids", current).param("q", query).query(ReadingHit::class.java).list().requireNoNulls()
     }
 }

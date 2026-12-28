@@ -1,7 +1,7 @@
 package nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial
 
 import nl.vdzon.hkh.zoekproeftuin.codex.Codex
-import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.TrialRepository
+import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.ExtractionRepository
 import nl.vdzon.hkh.zoekproeftuin.extraction.internal.model.*
 import nl.vdzon.hkh.zoekproeftuin.source.TrialSources
 import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
@@ -14,7 +14,7 @@ internal fun isLongOcr(doc: TrialDocument) = doc.fields["ocr"].orEmpty().length 
 /** Eén instantie per lang document. Tussenstanden bevatten alle ruwe deelantwoorden.
  * Alleen de laatst verrichte aanroep telt mee voor het tokenverbruik van elke rij. */
 internal class LongOcrReader(
-    private val json: ObjectMapper, private val db: TrialRepository, private val sources: TrialSources,
+    private val json: ObjectMapper, private val db: ExtractionRepository, private val sources: TrialSources,
     private val codex: Codex, private val types: Map<String,String>,
     private val decode: (TrialDocument,String) -> CheckedReading?
 ) {
@@ -25,7 +25,7 @@ internal class LongOcrReader(
     fun read(doc: TrialDocument, model: String, prompt: String, pause: () -> Boolean): Pair<Attempt,CheckedReading?> {
         val text = doc.fields.getValue("ocr")
         val parts = splitOcr(text)
-        val version = DocumentReader.VERSION + "-parts1"
+        val version = ReadingPrompts.VERSION + "-parts1"
         val instructions = prompt + "\n" + javaClass.getResource("/prompts/long-ocr.txt")!!.readText()
         val snapshot = json.writeValueAsString(mapOf("instructions" to instructions,
             "input" to modelInput(json,doc), "parts" to parts))

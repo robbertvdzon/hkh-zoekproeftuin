@@ -1,6 +1,8 @@
-package nl.vdzon.hkh.zoekproeftuin.extraction.internal.trial
+package nl.vdzon.hkh.zoekproeftuin.ingestion.internal
 
-import nl.vdzon.hkh.zoekproeftuin.extraction.internal.database.TrialRepository
+import nl.vdzon.hkh.zoekproeftuin.extraction.DocumentExtraction
+import nl.vdzon.hkh.zoekproeftuin.ingestion.internal.database.JobRepository
+import nl.vdzon.hkh.zoekproeftuin.ingestion.internal.model.CollectionStatus
 import nl.vdzon.hkh.zoekproeftuin.source.TrialSources
 import nl.vdzon.hkh.zoekproeftuin.source.model.TrialDocument
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -9,34 +11,42 @@ import org.junit.jupiter.api.Test
 import org.mockito.Mockito.*
 import java.util.concurrent.ConcurrentHashMap
 
-class TrialServiceTest {
+class ImportCoordinatorTest {
     private val sources = mock(TrialSources::class.java)
-    private val db = mock(TrialRepository::class.java)
-    private val reader = mock(DocumentReader::class.java)
-    private val service = TrialService(sources, db, reader)
+    private val jobs = mock(JobRepository::class.java)
+    private val reader = mock(DocumentExtraction::class.java)
+    private val service = ImportCoordinator(sources, reader, jobs)
+    private val signal: () -> Boolean = { false }
+    init {
+        `when`(jobs.lock()).thenReturn(AutoCloseable {})
+        `when`(jobs.begin(anyLong(), anyBoolean())).thenReturn(true)
+        `when`(jobs.pending()).thenReturn((1L..14L).toSet())
+    }
     private val current = TrialDocument(3L, "archief", "001", "Zaal", mapOf("ocr" to "Lentewind"))
 
     @Test
     fun `hervatten slaat gekozen en intussen vervangen versies over`() {
         val done = ConcurrentHashMap.newKeySet<Long>()
         done.add(1L)
-        `when`(db.completed()).thenAnswer { done.toSet() }
+        `when`(jobs.pending()).thenAnswer { setOf(1L,2L,3L) - done }
+        `when`(jobs.counts()).thenAnswer { mapOf("archief" to CollectionStatus(done.size, 2)) }
+        `when`(reader.completed()).thenAnswer { done.toSet() }
         `when`(sources.current("archief")).thenReturn(listOf(1L, 2L, 3L))
         `when`(sources.findCurrent(2L)).thenReturn(null)
         `when`(sources.findCurrent(3L)).thenReturn(current)
-        `when`(reader.read(current, "Codex")).thenAnswer { done.add(3L); null }
+        `when`(reader.read(eq(current) ?: current, eq("Codex") ?: "", anySignal())).thenAnswer { done.add(3L); null }
 
         service.start(limit = 1)
         awaitStop()
         assertEquals("PAUSED",service.progress().state)
-        verifyNoInteractions(reader)
+        verify(reader, never()).read(anyDoc(), anyString(), anySignal())
 
         `when`(sources.current("archief")).thenReturn(listOf(1L,3L))
         service.start(limit = 1)
         awaitStop()
         assertEquals("DONE",service.progress().state)
-        verify(reader).read(current, "Codex")
-        verifyNoMoreInteractions(reader)
+        verify(reader).read(eq(current) ?: current, eq("Codex") ?: "", anySignal())
+        verify(reader, atLeastOnce()).completed()
         verify(sources, never()).findCurrent(1L)
     }
 
@@ -44,7 +54,7 @@ class TrialServiceTest {
     fun `oude versie kan ook handmatig niet worden gelezen`() {
         `when`(sources.findCurrent(2L)).thenReturn(null)
         assertThrows(IllegalArgumentException::class.java) { service.readOne(2L,"Codex") }
-        verifyNoInteractions(reader)
+        verify(reader, never()).read(anyDoc(), anyString(), anySignal())
     }
 
     @Test
@@ -57,7 +67,7 @@ class TrialServiceTest {
         for (id in ids) {
             val doc = current.copy(id=id)
             `when`(sources.findCurrent(id)).thenReturn(doc)
-            `when`(reader.read(doc, "Codex")).thenAnswer {
+            `when`(reader.read(eq(doc) ?: doc, eq("Codex") ?: "", anySignal())).thenAnswer {
                 seen.add(doc.id)
                 ready.countDown()
                 release.await(10, java.util.concurrent.TimeUnit.SECONDS)
@@ -85,9 +95,12 @@ class TrialServiceTest {
         assertThrows(IllegalArgumentException::class.java) { service.start(collection = "onbekend") }
         service.start(limit = 100, readers = 14, collection = "artikelen")
         awaitStop()
-        verify(reader).read(article, "Codex")
+        verify(reader).read(eq(article) ?: article, eq("Codex") ?: "", anySignal())
         verify(sources, never()).findCurrent(4L)
     }
+
+    private fun anySignal(): () -> Boolean = any<() -> Boolean>() ?: signal
+    private fun anyDoc(): TrialDocument = any<TrialDocument>() ?: current
 
     private fun awaitStop() {
         repeat(300) {

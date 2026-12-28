@@ -10,11 +10,11 @@ from urllib.parse import urlsplit, parse_qsl, urlencode
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 HOST = '127.0.0.1:8876'
-TABLES = """source.record source.document ontology.type ontology.alias
+TABLES = """ingestion.job source.record source.document ontology.type ontology.alias
 extraction.run summary.run summary.summary extraction.entity extraction.claim
 extraction.participant extraction.anecdote extraction.adjustment extraction.assessment
 graph.node graph.match graph.fact graph.connection vector.chunk vector.embedding""".split()
-FK = dict(record_id='source.record', document_id='source.document', type_id='ontology.type',
+FK = dict(extraction_run_id='extraction.run', record_id='source.record', document_id='source.document', type_id='ontology.type',
           claim_id='extraction.claim', entity_id='extraction.entity', node_id='graph.node',
           from_node='graph.node', to_node='graph.node', chunk_id='vector.chunk')
 COLLECTIONS = 'artikelen archief beeldbank bidprent library objecten transcripties'.split()
@@ -214,7 +214,7 @@ def quality(params):
           sum(controle) AS nakijken,sum(bewijs) AS bewijs_niet_volledig,
           count(*) FILTER(WHERE claims=0) AS zonder_feit,
           count(*) FILTER(WHERE NOT EXISTS (SELECT FROM summary.run s JOIN summary.summary a ON a.run_id=s.id
-            WHERE s.document_id=p.document_id AND s.status='gekozen')) AS zonder_samenvatting
+            WHERE s.extraction_run_id=p.id AND s.status='gekozen')) AS zonder_samenvatting
         FROM per_run p GROUP BY collection ORDER BY collection"""
         return ('<h1>Kwaliteit per collectie</h1><p>Actuele versies met een gekozen lezing. Nakijken en onvolledig bewijs kunnen overlappen. '
                 'Geen feit kan terecht zijn. Klik een collectie aan om door te lezen.</p>'+

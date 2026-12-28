@@ -123,7 +123,20 @@ java -jar target/hkh-zoekproeftuin-0.0.1-SNAPSHOT.jar --spring.profiles.active=t
 Open [de proeftuin](http://localhost:8600/proeftuin.html). Importeer, start de lezing met
 ChatGPT-login en bouw na afloop de graph. Alles gaat via [REST](proeftuin.http).
 Er is geen planning of betaalde terugvalroute. Bij pauzeren maken lopende lezers hun
-document af. Hervatten slaat geslaagde lezingen met dezelfde promptversie over.
+document af. Hervatten slaat alle versies met een gekozen lezing over, ook bij een nieuwe prompt.
+De [lokale importgids](http://127.0.0.1:8876/) toont de echte documenten, tabellen en modelpogingen.
+Start hem op de import-Mac met `python3 -B tools/importgids/server.py` als hij nog niet draait.
+
+De route loopt van `source` via `ingestion` naar `extraction` en `summary`.
+Migratie V12 voegt `ingestion.job` en `summary.run.extraction_run_id` toe.
+Volg een document via de [wachtrij](http://127.0.0.1:8876/?table=ingestion.job).
+Een latere OCR of gewijzigde metadata krijgt na bronimport een eigen document-ID.
+De eerste statusvraag na een wijziging en iedere groepsstart synchroniseren de wachtrij.
+Bij herstel telt de gekozen lezing. Een onderbroken modelaanroep kan opnieuw nodig zijn.
+Controleer REVIEW handmatig voordat je via REST één document opnieuw laat lezen.
+
+De lokale bewaker gebruikt `POST /api/trial/readings/advance` en controleert de reserve.
+De handmatige route hieronder meet zelf geen abonnementsruimte.
 Iedere lezer start bij de eigen collectie en helpt daarna bij de langste wachtrij.
 Standaard start de app zeven lezers. Met `POST /api/trial/readings?readers=14&limit=100`
 en de header `X-HKH: local` starten per collectie twee Codex-lezers die de grens van

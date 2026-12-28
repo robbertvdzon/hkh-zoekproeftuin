@@ -42,7 +42,7 @@ internal class LongOcr(private val document: TrialDocument) {
         val keys = mutableMapOf<String,String>()
         val used = mutableSetOf<String>()
         for (entity in reading.entities) {
-            val proof = checked.proof.getValue(entity.quotes)
+            val proof = checked.entityProof.getValue(entity.key)
             val signature = entity.copy(key = "") to absolute(proof,part.start)
             val existing = known[signature]?.takeUnless { it in used }
             val key = existing ?: "e${entities.size+1}"

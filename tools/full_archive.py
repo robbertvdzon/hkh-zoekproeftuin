@@ -4,6 +4,7 @@ import fcntl
 import json
 import subprocess
 import time
+from threading import Timer
 import urllib.request
 from collections import Counter
 from datetime import datetime
@@ -15,7 +16,6 @@ audit.DATABASE = "hkh_full"
 audit.BASE = "http://127.0.0.1:8875/api/trial/"
 ROOT = Path("prive/full")
 MARK = ROOT / "verified"
-BATCH = 100
 RESERVE = 40
 
 
@@ -37,6 +37,9 @@ def read_limits():
     # Alleen de twee limietvensters, nooit inloggegevens of modelberichten.
     with subprocess.Popen(["codex", "app-server"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL, text=True) as proc:
+        # Een vastgelopen CLI mag de budgetbewaking niet onbeperkt blokkeren.
+        timeout = Timer(10, proc.kill)
+        timeout.start()
         try:
             def call(method, params, number=None):
                 message = dict(method=method, params=params)
@@ -56,6 +59,7 @@ def read_limits():
             result = call("account/rateLimits/read", {}, 2)["rateLimitsByLimitId"]["codex"]
             return [result[k] for k in ("primary", "secondary") if result.get(k)]
         finally:
+            timeout.cancel()
             proc.terminate()
 
 
@@ -100,7 +104,9 @@ def status(save=False):
 def inspect(since):
     # Gebruik alleen na afloop van een groep, terwijl er geen schrijvers actief zijn.
     chosen = list(audit.rows(f"""SELECT json_build_array(id,document_id)
-        FROM extraction.run WHERE status='gekozen' AND id>{int(since)} ORDER BY id"""))
+        FROM extraction.run x WHERE status='gekozen' AND EXISTS (
+            SELECT FROM ingestion.job j WHERE j.document_id=x.document_id AND j.status='DONE'
+        ) AND id>{int(since)} ORDER BY id"""))
     if not chosen:
         return since
     docs = {key: audit.get(f"sources/{key}")["fields"] for _, key in chosen}
@@ -155,8 +161,9 @@ def wait_for_group():
             return state
         if not stopping:
             try:
-                stopping = stop_for_budget(limits())
+                stopping = (ROOT / "pause").exists() or stop_for_budget(limits())
             except Exception:
+                (ROOT / "pause").touch()
                 post("readings/pause")
                 raise
             if stopping:
@@ -187,59 +194,54 @@ def selected_collections(path):
     return names
 
 
+def check_current(processed):
+    """Alleen actuele versies tellen. Controleer ook de herkomst van de twee teksten."""
+    linked, = audit.rows("""SELECT count(*) FROM ingestion.job j
+        JOIN extraction.run x ON x.document_id=j.document_id AND x.status='gekozen'
+        JOIN summary.run s ON s.extraction_run_id=x.id AND s.status='gekozen'
+        JOIN summary.summary t ON t.run_id=s.id WHERE j.status='DONE'""")
+    if linked != processed:
+        raise RuntimeError("Controleer de actuele lezingen en samenvattingen")
+
+
+def finish():
+    documents = audit.current_documents()
+    counts = Counter(documents=len(documents))
+    runs = audit.check_inputs(documents, counts)
+    audit.check_evidence(documents, runs, counts)
+    log(final=dict(counts))
+    if not (ROOT / "pause").exists():
+        post("graph/rebuild")
+        log(graph="rebuilt")
+
+
 def run():
     plan = selected_collections(ROOT / "collection")
-    log(plan=plan or "alle collecties", reserve=RESERVE, stopAtUsed=100 - RESERVE)
+    log(plan=plan or "alle collecties", reserve=RESERVE)
     retried = False
     while True:
         wait_for_group()
         verify()
         state, windows = status(save=True)
-        if plan:
-            collections = state["collections"]
-            if any(name not in collections for name in plan):
-                raise ValueError("Onbekende collectie in de selectie")
-            collection = next((name for name in plan
-                               if collections[name]["processed"] < collections[name]["total"]), None)
-            if collection is None:
-                log(stop="selectie klaar", plan=plan)
-                return
-            selection = collections[collection]
-        else:
-            collection = None
-            selection = state
-        if state["state"] == "DONE":
-            documents = audit.current_documents()
-            counts = Counter(documents=len(documents))
-            audit.check_evidence(documents, audit.check_inputs(documents, counts), counts)
-            log(final=dict(counts))
-            post("graph/rebuild")
-            log(graph="rebuilt")
+        if (ROOT / "pause").exists() or stop_for_budget(windows):
             return
-        if (ROOT / "pause").exists():
-            log(stop="handmatig")
-            return
-        if stop_for_budget(windows):
-            return
-        retry = state["issue"] == "Codex heeft geen antwoord gegeven" and not retried
-        if not retry and state["issue"] and not state["issue"].startswith("Ongeldige"):
-            log(stop="Controleer de laatste lezing of de Codex-login")
-            return
-        if state["failed"] > 10:
-            raise RuntimeError("Te veel ongeldige lezingen")
-        if state["processed"] != next(audit.rows("SELECT count(*) FROM extraction.run WHERE status='gekozen'")):
-            raise RuntimeError("Controleer database en versie van de invoer")
         before = state["processed"]
-        retried = retry
-        target = min(1 if retry else BATCH, selection["total"] - selection["processed"])
-        if target <= 0:
-            raise RuntimeError("Controleer de status van de selectie")
+        check_current(before)
+        if not plan and state["state"] == "DONE":
+            finish()
+            return
         readers = reader_count(ROOT / "readers.json")
-        if remaining(windows) <= RESERVE + 1:
-            target = min(target, readers)
-        log(readers=readers, limit=target, before=before, collection=collection)
-        query = f"readings?limit={target}&readers={readers}"
-        post(query + (f"&collection={collection}" if collection else ""))
+        query = f"readings/advance?readers={readers}&room={remaining(windows)-RESERVE}&retried={str(retried).lower()}"
+        if plan:
+            query += "&selection=" + ",".join(plan)
+        if (ROOT / "pause").exists():
+            return
+        batch = post(query)
+        log(readers=readers, before=before, **batch)
+        target = batch["limit"]
+        if not target:
+            return
+        retried = batch["retry"]
         current = wait_for_group()
         if current["processed"] == before and (current["issue"] or "").startswith("Ongeldige"):
             log(stop="herhaalde ongeldige lezing")
