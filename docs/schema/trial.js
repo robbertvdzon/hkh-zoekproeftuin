@@ -7,6 +7,7 @@ Object.assign(relaties, {
     "extraction_adjustment (run_id) → extraction_run (id)",
     "extraction_anecdote (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
     "extraction_anecdote (run_id, document_id) → extraction_run (id, document_id)",
+    "extraction_assessment (batch_id, run_id) → extraction_review_batch (id, run_id)",
     "extraction_assessment (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
     "extraction_assessment (claim_id) → extraction_claim (id)",
     "extraction_assessment (run_id, document_id) → extraction_run (id, document_id)",
@@ -15,7 +16,8 @@ Object.assign(relaties, {
     "extraction_entity (run_id, document_id) → extraction_run (id, document_id)",
     "extraction_participant (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
     "extraction_participant (entity_id, document_id, run_id) → extraction_entity (id, document_id, run_id)",
-    "extraction_participant (run_id, document_id) → extraction_run (id, document_id)"
+    "extraction_participant (run_id, document_id) → extraction_run (id, document_id)",
+    "extraction_review_batch (run_id) → extraction_run (id)"
   ],
   "trial-graph": [
     "graph_connection (from_node) → graph_node (id)",
@@ -46,6 +48,7 @@ Object.assign(relaties, {
     "extraction_anecdote (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
     "extraction_anecdote (document_id) → source_document (id)",
     "extraction_anecdote (run_id, document_id) → extraction_run (id, document_id)",
+    "extraction_assessment (batch_id, run_id) → extraction_review_batch (id, run_id)",
     "extraction_assessment (claim_id, document_id, run_id) → extraction_claim (id, document_id, run_id)",
     "extraction_assessment (claim_id) → extraction_claim (id)",
     "extraction_assessment (document_id) → source_document (id)",
@@ -61,6 +64,7 @@ Object.assign(relaties, {
     "extraction_participant (document_id) → source_document (id)",
     "extraction_participant (entity_id, document_id, run_id) → extraction_entity (id, document_id, run_id)",
     "extraction_participant (run_id, document_id) → extraction_run (id, document_id)",
+    "extraction_review_batch (run_id) → extraction_run (id)",
     "extraction_run (document_id) → source_document (id)",
     "graph_connection (claim_id) → extraction_claim (id)",
     "graph_connection (claim_id, type_id) → extraction_claim (id, type_id)",
