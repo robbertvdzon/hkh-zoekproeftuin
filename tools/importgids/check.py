@@ -13,6 +13,12 @@ def page(path):
 def check():
     home = page('/')
     assert '{{' not in home and 'PostgresExtractionRepository.kt' in home
+    guide = page('/?zoeken=1')
+    assert '{{' not in guide and 'SourceSelection.kt' in guide and 'GraphRows.kt' in guide
+    history = page('/?searches=')
+    for job in re.findall(r'href="/\?searches=([a-f0-9-]+)"',history):
+        detail = page('/?searches='+job)
+        assert 'Opgeslagen modelantwoorden' in detail
     paths = {unescape(p) for p in re.findall('href="(/[^"]*)"',home)}
     for path in sorted(paths):
         page(path)
@@ -27,14 +33,14 @@ def check():
         assert f'href="/?doc={doc}"' in answer and 'Ruw modelantwoord' in answer
         assert 'Poging ' in page('/?calls=1&docid='+doc)
         assert 'Hele inhoud' in page('/?table=extraction.run&field=document_id&value='+doc)
-    for invalid in ['/?table=pg_roles','/?doc=-1','/?table=source.document&field=unknown','/?quality=unknown']:
+    for invalid in ['/?searches=..','/?table=pg_roles','/?doc=-1','/?table=source.document&field=unknown','/?quality=unknown']:
         try:
             page(invalid)
         except HTTPError as exc:
             assert exc.code==400
         else:
             raise AssertionError(invalid)
-    print(len(paths),'lokale links,',len(TABLES),'tabellen,',len(COLLECTIONS),'documentroutes en 4 foutgevallen gecontroleerd')
+    print(len(paths),'lokale links,',len(TABLES),'tabellen,',len(COLLECTIONS),'documentroutes en 5 foutgevallen gecontroleerd')
 
 if __name__ == '__main__':
     check()

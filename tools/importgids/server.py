@@ -1,5 +1,6 @@
 """Lokale leesgids voor hkh_full. Start vanuit de repository, zonder extra packages."""
 import json
+import search_sessions
 import re
 import subprocess
 from html import escape
@@ -46,15 +47,15 @@ def pre(data):
 
 def source(match):
     name = match[1]
-    paths = [p for base in ('src/main','src/search','tools') for p in (ROOT/base).rglob(name)]
+    paths = [p for base in ('src/main','src/search','tools','zoekserver/src/main','web/src/main') for p in (ROOT/base).rglob(name)]
     if len(paths) != 1:
         raise ValueError(name)
     path, = paths
     return fold(name, f'<small>{path.relative_to(ROOT)}</small>'+pre(path.read_text()))
 
 
-def guide():
-    html = (HERE/'gids.html').read_text()
+def guide(name='gids.html'):
+    html = (HERE/name).read_text()
     html = re.sub(r'\{\{([\w.-]+)\}\}',source,html)
     return html.replace('<!--tables-->', ' · '.join(link(t,table=t) for t in TABLES))
 
@@ -71,6 +72,10 @@ def grid(rows, table=''):
     def cell(key, value):
         if value is None:
             return '<small>NULL</small>'
+        if key == 'bekijken':
+            return link('Bekijk', searches=value)
+        if key == 'zoekdocument':
+            return f'<a href="http://localhost:8600/tabellen.html#table=source.document&amp;field=id&amp;value={int(value)}">{int(value)}</a>'
         target = FK.get(key)
         if key == 'run_id':
             target = 'summary.run' if table.startswith('summary.') else 'extraction.run'
@@ -80,7 +85,7 @@ def grid(rows, table=''):
             return link(value,doc=value)
         if target:
             return link(value,table=target,field='id',value=value)
-        if key == 'collection' and value in COLLECTIONS:
+        if key == 'collection' and table != 'search-references' and value in COLLECTIONS:
             return link(value,quality=value)
         if key == 'call':
             return link(f'Poging {value}',call=value)
@@ -243,7 +248,77 @@ def quality(params):
             ' · '.join(link(v,quality=collection,mode=k) for k,v in items.items())+paged(params,sql))
 
 
+def search_history(selected):
+    jobs = sorted(search_sessions.recent(), reverse=True)
+    if not selected:
+        rows = [dict(tijd=t, soort=kind, vraag=req['question'], bekijken=folder.name)
+                for t, folder, kind, req in jobs]
+        return ('<h1>Recente zoekacties</h1><p>Lokale opdrachten van de afgelopen 24 uur. '
+                'Open een vraag om de ranglijsten, gekozen bronnen en beschikbare modelantwoorden te vergelijken. '
+                'Hiermee start je geen nieuwe zoekactie.</p>' + grid(rows))
+    for stamp, folder, kind, request in jobs:
+        if selected == folder.name:
+            return search_detail(stamp, folder, kind, request)
+    raise ValueError()
+
+
+def search_detail(stamp, folder, kind, request):
+    result = search_sessions.read(folder/'search')
+    plan = search_sessions.read(folder/'classification')
+    events = (search_sessions.read(folder/'done') or {}).get('events', [])
+    html = link('← Recente zoekacties', searches='') + f'<h1>{escape(request["question"])}</h1>'
+    html += f'<p>{stamp} · {kind} · ' + ('Afgerond' if events else 'Geen eindverslag') + '</p>'
+    message = request.get('chat') or request.get('adjustment')
+    if message:
+        html += pre(message)
+    if plan:
+        html += fold('Vraaganalyse', pre(plan))
+    if result:
+        html += rankings(result)
+    else:
+        html += '<p>Geen aparte ranglijst opgeslagen. Een verdieping kan eerdere bronnen hergebruiken.</p>'
+    html += '<section><h2>Bronnen en antwoord</h2>'
+    for event in events:
+        name, data = event['event'], event['data']
+        if name in ('sources','references') and isinstance(data,list):
+            html += fold('Bronnen in het antwoord · ' + str(len(data)), grid(data, 'search-references'))
+        elif name == 'cost':
+            html += '<p>Gemelde kosten · ' + escape(str(data.get('usd'))) + ' USD · '
+            html += ('volledig' if data.get('complete') else 'onvolledig') + '</p>'
+    for name, title in [('fact','Feiten'),('paragraph','Conceptalinea’s'),('revision','Broncontrole'),
+                        ('editResults','Wijzigingen'),('reply','Chatantwoord')]:
+        items = [e['data'] for e in events if e['event']==name]
+        if items:
+            html += fold(title,pre(items))
+    html += '</section><section><h2>Opgeslagen modelantwoorden</h2><p>In volgorde van opslag. '
+    html += 'De cache bevat het antwoord en de gemelde kosten. Modelnaam, volledige invoer en duur per '
+    html += 'aanroep ontbreken. De actuele promptteksten staan in de <a href="/?zoeken=1#modellen">zoekgids</a>.</p>'
+    for i, (cost, parts) in enumerate(search_sessions.calls(folder), 1):
+        price = f'{cost} USD' if cost is not None else 'kostprijs onbekend'
+        html += fold(f'Antwoord {i} · {price}', pre(''.join(parts)))
+    return html + '</section>'
+
+
+def rankings(result):
+    html = '<section><h2>Van zoekwoorden naar ranglijst</h2>'
+    html += '<p>' + escape(' · '.join(result['terms'])) + f' · {result["durationMs"]} ms voor het zoeken</p>'
+    for route in result['rankings']:
+        rows = []
+        for rank, hit in enumerate(route['hits'],1):
+            doc = result['documents'].get(str(hit['documentId']),{})
+            points = ' · '.join(f"{c['method']} #{c['rank']} +{c['points']:.4f}" for c in hit['contributions'])
+            rows.append(dict(positie=rank, zoekdocument=hit['documentId'], titel=doc.get('title',''),
+                             score=round(hit['score'],5), uitleg=points or hit['reason']))
+        label = f"{route['method']} · {len(rows)} treffers · {route['durationMs']} ms"
+        html += fold(label, escape(route['issue']) if route.get('issue') else grid(rows))
+    return html + fold('Alle scores, fragmenten en graphverwijzingen',pre(result)) + '</section>'
+
+
 def render(params):
+    if 'zoeken' in params:
+        return guide("zoeken.html")
+    if 'searches' in params:
+        return search_history(params['searches'])
     if 'table' in params:
         return browse(params)
     if 'quality' in params:
@@ -269,12 +344,17 @@ class Reader(BaseHTTPRequestHandler):
         if url.path != '/':
             return self.send_error(404)
         try:
-            content = render(dict(parse_qsl(url.query,keep_blank_values=True,max_num_fields=10)))
+            params = dict(parse_qsl(url.query,keep_blank_values=True,max_num_fields=10))
+            content = render(params)
+        except FileNotFoundError:
+            return self.send_error(404, "Sessie niet meer beschikbaar")
         except ValueError:
             return self.send_error(400,'Controleer de selectie of sleutel')
         except (OSError,subprocess.SubprocessError):
             return self.send_error(503,'Controleer Docker en hkh_full')
-        page = (HERE/'layout.html').read_text().replace('<!--content-->',content).encode()
+        searching = 'zoeken' in params or 'searches' in params
+        title = 'Zoekgids' if searching else 'Importgids'
+        page = (HERE/'layout.html').read_text().replace('<!--title-->',title).replace('<!--content-->',content).encode()
         self.send_response(200)
         self.send_header('Content-Type','text/html; charset=utf-8')
         self.send_header('Cache-Control','no-store')

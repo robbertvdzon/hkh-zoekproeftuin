@@ -79,6 +79,17 @@ Beide API’s compileren dezelfde [zoekcode](src/search/kotlin/nl/vdzon/hkh/zoek
 De Maven-module beheer voegt de import uit src/main en de lokale hulpmiddelen uit src/workbench toe.
 Alle schermen staan onder web. De browser leest de lokale API’s via expliciet toegestane origins.
 
+### Lokale zoekgids
+
+Start indien nodig de lokale gids met <code>python3 -B tools/importgids/server.py</code>.
+De [zoekgids](http://127.0.0.1:8876/?zoeken=1) volgt de publieke zoekroute en toont de
+actuele SQL, promptbestanden en code. [Zoekacties](http://127.0.0.1:8876/?searches=)
+leest alleen opdrachten uit de laatste 24 uur in de standaardmap ~/.hkh/search-sessions.
+Bij een andere sessiemap of een zoekserver op een andere machine zie je die opdrachten hier niet.
+De lokale gids toont privévragen en antwoorden. Laat hem uitsluitend op de loopbackinterface draaien.
+De tabelkoppelingen in deze gids verwijzen naar de beheerapp op poort 8600.
+Controleer beide gidsen met <code>python3 -B tools/importgids/check.py</code>.
+
 ### Lokale bediening en publicatie
 
 - [Werkbank](http://localhost:8600/werkbank.html) voor import, modelinvoer en SQL.
