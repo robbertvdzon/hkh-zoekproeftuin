@@ -1,0 +1,40 @@
+"""Controleer de draaiende lokale gids. Schrijf uitsluitend tellingen naar stdout."""
+from html import unescape
+import re
+from urllib.error import HTTPError
+from urllib.request import urlopen
+from server import HOST, COLLECTIONS, TABLES
+
+def page(path):
+    with urlopen('http://' + HOST + path, timeout=20) as response:
+        assert response.headers['Cache-Control']=='no-store'
+        return response.read().decode()
+
+def check():
+    home = page('/')
+    assert '{{' not in home and 'PostgresTrialRepository.kt' in home
+    paths = {unescape(p) for p in re.findall('href="(/[^"]*)"',home)}
+    for path in sorted(paths):
+        page(path)
+    for name in TABLES:
+        assert '/?table='+name in paths
+    for collection in COLLECTIONS:
+        html = page('/?quality='+collection)
+        doc = re.search(r'href="/\?doc=(\d+)"',html)[1]
+        call = re.search(r'href="/\?call=(\d+)"',html)[1]
+        assert 'Compacte tekst' in page('/?doc='+doc)
+        answer = page('/?call='+call)
+        assert f'href="/?doc={doc}"' in answer and 'Ruw modelantwoord' in answer
+        assert 'Poging ' in page('/?calls=1&docid='+doc)
+        assert 'Hele inhoud' in page('/?table=extraction.run&field=document_id&value='+doc)
+    for invalid in ['/?table=pg_roles','/?doc=-1','/?table=source.document&field=unknown','/?quality=unknown']:
+        try:
+            page(invalid)
+        except HTTPError as exc:
+            assert exc.code==400
+        else:
+            raise AssertionError(invalid)
+    print(len(paths),'lokale links,',len(TABLES),'tabellen,',len(COLLECTIONS),'documentroutes en 4 foutgevallen gecontroleerd')
+
+if __name__ == '__main__':
+    check()

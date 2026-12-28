@@ -5,6 +5,18 @@
 
 [Onderzoeksverslag](https://robbertvdzon.github.io/hkh-zoekproeftuin/) · [Experimenten](https://robbertvdzon.github.io/hkh-zoekproeftuin/#experimenten)
 
+## Volledige import beoordelen
+
+Open de [lokale importgids](http://127.0.0.1:8876/), [kwaliteitsselectie](http://127.0.0.1:8876/?quality=),
+[AI-pogingen](http://127.0.0.1:8876/?calls=1) of [tabellen](http://127.0.0.1:8876/#tabellen).
+De gids leest alleen `hkh_full` via Docker Compose en toont ook interne bronvelden.
+Houd de pagina op de Mac. De controle start geen AI-aanroepen. De REST-links gebruiken de trial-app op 8875.
+
+Als de gids nog niet draait, start vanuit deze repository met `python3 tools/importgids/server.py`.
+De [tekst](tools/importgids/gids.html) en de uitklapbare bestanden komen uit de werkmap.
+De tabellen tonen de live stand per opvraag. Klik op document_id om de volledige OCR, samenvatting,
+compacte tekst en gekozen feiten te vergelijken. Klik op een poging om ook de instructies en respons te lezen.
+
 ## Drie afzonderlijke Maven-applicaties
 
 Bouw met JDK 21 en `mvn clean verify` in de hoofdmap. Start elke opdracht in een eigen terminal vanuit diezelfde map.
