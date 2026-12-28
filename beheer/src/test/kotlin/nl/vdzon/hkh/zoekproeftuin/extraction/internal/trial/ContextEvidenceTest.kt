@@ -22,4 +22,20 @@ class ContextEvidenceTest {
         val another = claim.copy(quotes = listOf("Testnaam verhuisde."))
         assertEquals("ontbreekt", proof(reading.copy(claims = listOf(claim, another))).status)
     }
+
+    @Test
+    fun repeatedStreetOnlyIdentifiesTheParticipatingPhoto() {
+        val title = "Voorbeeldstraat"
+        val fields = mapOf("title" to title, "street" to title, "place" to "Voorbeelddorp")
+        val photo = NamedEntity("foto", "E144", title, listOf(title))
+        val at = Assertion("R030", "Opname in het dorp", mapOf("foto" to "foto"), listOf(title, "Voorbeelddorp"))
+        val types = mapOf("E144" to "Foto", "R030" to "Locatie", "E358" to "Persoon")
+        val input = reading.copy(entities = listOf(photo, person), claims = listOf(at,
+            at.copy(roles = mapOf("p" to "persoon")), at.copy(quotes = listOf(title, "Onbekend"))))
+        val checked = Evidence(fields).check(input, types)
+        assertEquals("title", checked.entityProof.getValue("foto").passages.single().column_name)
+        assertEquals(listOf("volledig", "onvolledig", "onvolledig"), checked.claimProof.map { it.status })
+        val ambiguous = input.copy(entities = listOf(photo, person.copy(name = title)))
+        assertEquals("ontbreekt", Evidence(fields).check(ambiguous, types).entityProof.getValue("foto").status)
+    }
 }

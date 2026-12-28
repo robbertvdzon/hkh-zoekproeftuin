@@ -26,17 +26,35 @@ internal class Evidence(private val fields: Map<String,String>) {
         }
         val quotes = reading.entities.map { it.quotes } + reading.claims.map { it.quotes } + reading.stories.map { it.quotes }
         val proofs = quotes.distinct().associateWith(::checkQuotes)
+        val photo = titledPhoto(reading)
         val claims = reading.claims.map { claim ->
             val proof = proofs.getValue(claim.quotes)
-            if (proof.status == "volledig") proof else checkEvent(claim,proof)
+            when {
+                proof.status == "volledig" -> proof
+                photo != null && photo.key in claim.roles && photo.name in claim.quotes ->
+                    withPhotoTitle(claim.quotes, photo.name)
+                else -> checkEvent(claim,proof)
+            }
         }
         val entities = reading.entities.associate { entity ->
             val original = proofs.getValue(entity.quotes)
-            val proof = contextualProof(entity, original, reading, claims)
+            val proof = if (entity == photo) withPhotoTitle(entity.quotes, entity.name)
+                else contextualProof(entity, original, reading, claims)
             entity.key to proof
         }
         return CheckedReading(reading, proofs, types, claims, entities)
     }
+
+    /** In de beeldbank kan de straat ook de fototitel zijn. Alleen de foto zelf
+     * en claims met die foto als deelnemer mogen de titel als vindplaats gebruiken. */
+    private fun titledPhoto(reading: Reading): NamedEntity? {
+        val title = fields["title"]?.takeIf { it.isNotBlank() && it == fields["street"] } ?: return null
+        return reading.entities.singleOrNull { it.name == title }
+            ?.takeIf { it.type == "E144" && it.quotes == listOf(title) }
+    }
+
+    private fun withPhotoTitle(quotes: List<String>, title: String): Proof =
+        locateAll(quotes) { if (it == title) LocatedQuote("title", 0, title.length, title) else locate(it) }
 
     /** Alleen een letterlijk herhaalde naam mag de unieke vindplaats van zijn eigen claim lenen.
      * Dezelfde naam voor meerdere personen of meerdere vindplaatsen blijft onzeker. */
