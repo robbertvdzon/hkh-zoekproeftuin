@@ -3,6 +3,7 @@ import json
 import search_sessions
 import re
 import subprocess
+from textwrap import dedent
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -45,17 +46,49 @@ def pre(data):
     return '<pre>' + escape(text) + '</pre>'
 
 
-def source(match):
-    name = match[1]
+def source_path(name):
     paths = [p for base in ('beheer/src/main','core/src/main','tools','zoekserver/src/main','web/src/main') for p in (ROOT/base).rglob(name)]
     if len(paths) != 1:
         raise ValueError(name)
     path, = paths
+    return path
+
+
+def source(match):
+    name = match[1]
+    path = source_path(name)
     return fold(name, f'<small>{path.relative_to(ROOT)}</small>'+pre(path.read_text()))
+
+
+def fragment(match):
+    """Zoek het fragment op tekst zodat regelnummers mee veranderen met de code."""
+    name, start, end, *focus = match[1].split('|')
+    path = source_path(name)
+    lines = path.read_text().splitlines()
+    try:
+        first, = [i for i, line in enumerate(lines) if line.strip().startswith(start)]
+        last = next(i for i in range(first, len(lines)) if lines[i].strip().startswith(end))
+        snippet = dedent('\n'.join(lines[first:last+1]))
+        if not focus or not all(item in snippet for item in focus):
+            raise ValueError
+    except (ValueError, StopIteration):
+        return f'<p class="missing">Fragment van {escape(name)} is gewijzigd. Zie het volledige bestand.</p>'
+
+    pattern = re.compile('(' + '|'.join(map(re.escape, focus)) + ')')
+    rows = []
+    for number, line in enumerate(snippet.splitlines(), first + 1):
+        parts = pattern.split(line)
+        code = ''.join(f'<mark>{escape(part)}</mark>' if i % 2 else escape(part)
+                       for i, part in enumerate(parts))
+        rows.append(f'<span data-line="{number}">{code}</span>')
+    module = path.relative_to(ROOT).parts[0]
+    return (f'<figure class="snippet"><figcaption>{escape(module)} / {escape(name)} · '
+            f'regels {first+1}–{last+1}</figcaption><pre>{"".join(rows)}</pre></figure>')
 
 
 def guide(name='gids.html'):
     html = (HERE/name).read_text()
+    html = re.sub(r'\{\{code:([^\n]+?)\}\}', fragment, html)
     html = re.sub(r'\{\{([\w.-]+)\}\}',source,html)
     return html.replace('<!--tables-->', ' · '.join(link(t,table=t) for t in TABLES))
 

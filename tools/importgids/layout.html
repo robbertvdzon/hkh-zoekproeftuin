@@ -44,6 +44,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:66vh;overflow:auto;ba
 .decision span{font-size:15px;font-weight:400;margin-left:20px}
 .results a{background:#f1f4fa}.results a:after{top:auto;bottom:100%}
 .refresh{margin:16px 0;background:#fff2de;padding:12px 18px;border-left:4px solid #984121}
+details.walk{background:#f2f5f7;border:1px solid #d5e0e5;padding:13px 18px}
+.walk p{margin:12px 0;max-width:102ch}
+.snippet{margin:12px 0 16px;border:1px solid #d5e0e5;background:white;border-radius:6px;overflow:hidden}
+.snippet figcaption{font:600 14px ui-monospace,monospace;color:#365687;padding:9px 16px;border-bottom:1px solid #e2e8eb}
+.snippet pre{margin:0;padding:10px 0;color:#233c47;line-height:1.72}
+.snippet pre span{display:block;position:relative;padding:0 12px 0 64px;min-height:1.72em}
+.snippet pre span:before{content:attr(data-line);position:absolute;left:0;width:44px;text-align:right;color:#667582;user-select:none}
+.snippet mark{background:#ffdf89;color:#442d09;border-radius:3px;box-shadow:0 0 0 2px #ffdf89}
+.snippet span:has(mark){background:#fff8e4;box-shadow:inset 4px 0 #c87b12}
 </style>
 <nav><b>HKH / lokaal</b><a href="/">Importgids</a><a href="/?zoeken=1">Zoekgids</a><a href="/?searches=">Zoekacties</a><a href="/?quality=">Importkwaliteit</a><a href="/?calls=1">Importpogingen</a><a href="/#tabellen">Importtabellen</a><a href="http://127.0.0.1:8875/api/trial/readings">Voortgang</a><small>Alleen lezen</small></nav>
 <main><!--content--></main></html>

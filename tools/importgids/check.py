@@ -21,7 +21,11 @@ def check():
     for step in steps:
         section = home.split(f'<section class="step" id="{step}">')[1].split('</section>')[0]
         assert re.findall(r'<h3>(.*?)</h3>', section) == ['Invoer en herkomst', 'Logica', 'Uitvoer en wijzigingen'], step
+        walk = section.split('<details class="walk">')[1].split('</details>')[0]
+        assert '<mark>' in walk and 'data-line=' in walk and 'class="missing"' not in walk, step
     assert 'source.document.record_id' in home and 'source.record.id' in home
+    assert '<mark>latestRows(layout, number)</mark>' in home
+    assert '<mark>documents::store</mark>' in home
     assert home.count('href="#overzicht"') == len(steps) + 1
     assert home.count('href="#dagelijks"') == 2
     daily = home.split('<section id="dagelijks">')[1].split('</section>')[0]
