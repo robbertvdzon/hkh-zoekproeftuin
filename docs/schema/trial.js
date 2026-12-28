@@ -23,6 +23,7 @@ Object.assign(relaties, {
     "graph_fact (node_id) → graph_node (id)",
     "graph_match (node_id) → graph_node (id)"
   ],
+  "trial-ingestion": [],
   "trial-ontology": [
     "ontology_alias (type_id) → ontology_type (id)"
   ],
@@ -77,9 +78,11 @@ Object.assign(relaties, {
     "graph_match (entity_id) → extraction_entity (id)",
     "graph_match (node_id) → graph_node (id)",
     "graph_node (type_id) → ontology_type (id)",
+    "ingestion_job (document_id) → source_document (id)",
     "ontology_alias (type_id) → ontology_type (id)",
     "source_document (record_id) → source_record (id)",
     "summary_run (document_id) → source_document (id)",
+    "summary_run (extraction_run_id, document_id) → extraction_run (id, document_id)",
     "summary_summary (document_id) → source_document (id)",
     "summary_summary (run_id, document_id) → summary_run (id, document_id)",
     "vector_chunk (document_id) → source_document (id)",
