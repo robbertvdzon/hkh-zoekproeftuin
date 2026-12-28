@@ -14,6 +14,10 @@
     li+li {margin-top:.5em}.plan li {margin:0}
     #prompts {scroll-margin-top:5rem} #prompts details {background:#fffdf8;padding:8px 14px;border-bottom:1px solid var(--line)}
     summary {cursor:pointer;color:var(--teal);font-weight:600}pre {white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 ui-monospace,monospace}
+  .plan a{height:100%;box-sizing:border-box;font-size:1.04rem}.plan span{display:block;color:var(--ink);font-weight:400;font-size:.92rem;margin-top:.5rem}
+    .phase{background:var(--teal);color:white;padding:1.5rem 2rem;margin-top:3rem;scroll-margin-top:5rem;border-radius:10px}
+    #fase2{background:#795013}#fase3{background:#314e80}.phase small{color:white}.phase h2{margin:.4em 0}.phase p{max-width:76ch;margin-bottom:0}
+    .ready{border-left:4px solid var(--teal);background:#e6eee6;padding:1rem}
   </style>
 </head>
 <body id="home">
@@ -33,36 +37,35 @@
 </nav>
 <main>
 <div class="intro">
-  <small>Werkplan · 27 en 28 december 2026</small>
-  <h1>Van bron tot <em>antwoord</em></h1>
-  <p class="lead">Hoe verbeteren we een feit zonder het hele archief opnieuw door AI te laten lezen?</p>
-  <p>De <a href="kennis.html#lagen">vier datalagen van ontwerp 12</a> beschrijven wat we bewaren. De vijf processen hieronder laten zien hoe die gegevens ontstaan. De huidige import heeft nog twaalf technische stappen.</p>
+  <small>Werkplan · 28 december 2026</small>
+  <h1>Drie fasen voor een <em>doorzoekbaar archief</em></h1>
+  <p class="lead">Eerst de bron en de feiten controleren. Dan de gegevens voor snelle zoekopdrachten opbouwen. Pas daarna het hele antwoordproces verbeteren.</p>
+  <p>De fasen bepalen de volgorde van het werk. Ze verwijzen naar de <a href="kennis.html#lagen">vier datalagen in het ontwerp</a>. De twaalf stappen in de lokale importgids beschrijven de huidige uitvoering.</p>
 </div>
-<aside>
-  <small>Eerstvolgende stap</small>
-  <div><p><strong>Maak de bestaande extracties veilig voor hergebruik.</strong> Rond de lopende import af met de huidige controles. Leg daarna op een kopie vast welke bronversies, modelantwoorden en resultaten er zijn. Test eerst wat er bij een nieuwe OCR-versie behouden blijft.</p>
-  <p>Daarna volgt een proef met inhoudelijke beoordeling. Pas na die proef besluiten we of de nachtelijke taak aan mag.</p></div>
-</aside>
 <ol class="plan">
-  <li><a href="#bron"><small>01 · Werkt</small>Bronimport</a></li>
-  <li><a href="#extractie"><small>02 · Aanpassen</small>Ruwe extractie</a></li>
-  <li><a href="#validatie"><small>03 · Proef nodig</small>Validatie</a></li>
-  <li><a href="#verrijking"><small>04 · Ontwerp</small>Verrijking</a></li>
-  <li><a href="#zoeken"><small>05 · Hertesten</small>Zoekindexen</a></li>
+<li><a href="#fase1"><small>Fase 1 · Lagen 1–3</small>Ruwe extractie valideren<span>Bestanden → bronkopie → extractie en beoordeling</span></a></li>
+<li><a href="#fase2"><small>Fase 2 · Laag 4</small>Zoekgegevens opbouwen<span>Kennis, graph, tekst en vectoren apart testen</span></a></li>
+<li><a href="#fase3"><small>Fase 3 · Vraag tot antwoord</small>Zoekopdrachten combineren<span>Queries, AI, parallel werk en snelle feedback</span></a></li>
 </ol>
-<p><a href="#snelheid">Snelheid · wanneer ziet de bezoeker het eerste feit?</a> · <a href="#prompts">Lees de instructies voor Terra per collectie →</a></p>
-<section id="bron"><small>01 / Bronimport<br>Huidige stappen 1–5</small><div>
+<aside>
+<small>Eerstvolgende test</small>
+<div><p>Leg de stand van alle zeven collecties vast en vergelijk de bestanden met de database. Maak per document zichtbaar welke versie is ingelezen, welke lezing erbij hoort en wat nog gecontroleerd moet worden. Test vervanging en late OCR op een kopie.</p>
+<a href="#prompts">Prompts van Terra</a> · <a href="#validatie">Nachtelijke controle</a> · <a href="#snelheid">Snelheidsmetingen</a></div>
+</aside>
+<div class="phase" id="fase1"><small>Fase 1 · Lagen 1, 2 en 3</small><h2>Zijn de bronkopie en de ruwe extractie betrouwbaar?</h2>
+<p>Controleer de hele bestaande collectie. Voer voortaan dezelfde controles uit bij elk nieuw of gewijzigd document, ook als de OCR pas later komt.</p></div>
+<section id="bron"><small>Laag 1 en 2 / Bronimport<br>Huidige stappen 1–5</small><div>
 <h2>Welke versie van de bron lezen we?</h2>
 <p><b>Werkt al.</b> De app combineert de zeven collectie-exporten met eventuele updates en OCR. Eén collectie en nummer vormen één record. Bij gewijzigde gegevens komt er een nieuwe documentversie. De handmatige dagimport kan ook later ontvangen OCR verwerken. Automatische planning staat uit.</p>
-<p><b>Nog doen.</b> Controleer per collectie de aantallen openbare, verwerkte, mislukte en nog openstaande documenten. Houd een bron die niet langer openbaar is direct buiten zoekresultaten, ook tijdens een herbouw.</p>
+<p><b>Nog doen.</b> Vergelijk per archiefnummer de ruwe regel, metadata en OCR met de bestanden. Rapporteer ontbrekende en dubbele records en onverklaarde afwijkingen in controlesommen. Controleer per collectie de aantallen openbare, verwerkte, mislukte en nog openstaande documenten. Houd een bron die niet langer openbaar is direct buiten zoekresultaten, ook tijdens een herbouw.</p>
 <p><b>Test.</b> Bied dezelfde export twee keer aan, wijzig daarna de metadata en voeg ten slotte OCR toe. Verwacht één record, drie versies en één actuele versie. Controleer ook een onderbroken import.</p>
 <a href="kennis.html#overgang">Overgang van het huidige model naar ontwerp 12 →</a>
 </div></section>
-<section id="extractie"><small>02 / Ruwe extractie<br>Huidige stappen 6–10</small><div>
+<section id="extractie"><small>Laag 3 / Ruwe extractie<br>Huidige stappen 6–10</small><div>
 <h2>Bewaar wat Terra oorspronkelijk heeft gelezen</h2>
 <p><b>Werkt al.</b> Eén opdracht per documentversie. Maximaal 14 lezers delen een grens van 100 pogingen per groep. Terra maakt doorgaans in één aanroep de samenvatting, compacte tekst, entiteiten, claims, rollen en anekdotes. Boven 100.000 UTF-16-eenheden OCR volgt een aanroep per deel. De app controleert onder meer JSON, ID’s, typen en deelnemers.</p>
 <p><b>Eerst aanpassen.</b> Bij een vervangende versie ruimt de huidige import oude gestructureerde feiten op. Bewaar voortaan de oorspronkelijke lezing mét de bijbehorende tabellen, citaten, modelinvoer, promptversie en modeluitvoer. Laat alleen de geselecteerde versie meetellen voor zoeken. Inventariseer welke oudere resultaten nog uit ruwe antwoorden te herstellen zijn.</p>
-<p><b>Test.</b> Herhaal de versieproef uit stap 1. Controleer of alle oorspronkelijke feiten, bewijsplaatsen en beide teksten ongewijzigd terug te lezen zijn. Draai de volgende drie processen opnieuw zonder Terra opnieuw om extractie te vragen.</p>
+<p><b>Test.</b> Herhaal de versieproef uit stap 1. Controleer of alle oorspronkelijke feiten, bewijsplaatsen en beide teksten ongewijzigd terug te lezen zijn. Controleer bij elke openbare versie de koppeling met de gekozen lezing, deelnemers, citaten, samenvatting en compacte tekst. Meld ontbrekende gegevens ook wanneer de taak als afgerond staat.</p>
 <div id="prompts">
 <h3>Wat vraagt de app precies aan Terra?</h3>
 <p>Bij één reguliere poging gaan de volgende instructies samen in één opdracht. Alleen stap 8 van de huidige import roept Terra aan. De telling betreft opdrachten van de app aan Codex. Herkansingen kunnen extra aanroepen kosten.</p>
@@ -99,7 +102,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p><b>5 · Broninvoer.</b> Daarna volgt de JSON met de openbare documentvelden. De lokale importgids toont per poging de toen gebruikte instructies, typenlijst, invoer en het antwoord. Echte documentgegevens blijven lokaal.</p></div>
 <a href="kennis.html#run">Wat bewaren we per lezing? →</a>
 </div></section>
-<section id="validatie"><small>03 / Validatie<br>Huidige stappen 9 en 11</small><div>
+<section id="validatie"><small>Laag 3 / Validatie<br>Huidige stappen 9 en 11</small><div>
 <h2>Ondersteunt de bron de bewering?</h2>
 <p><b>Nu.</b> Stap 9 zoekt citaten letterlijk terug. Stap 11 controleert de opgeslagen plaatsen opnieuw. Vanaf 100 claims sinds het laatste controlepunt moet minstens 80% alle opgegeven fragmenten hebben. Dit meet vindbaarheid. Een citaat met Heemskerk kan letterlijk kloppen terwijl de claim ten onrechte Beverwijk noemt.</p>
 <p><b>Voorstel voor de nacht.</b> Laat de bestaande technische controle tijdens deze import staan. Laat later een zwaarder model alle actuele claims met status <code>te beoordelen</code> behandelen, gegroepeerd per document. Geef de volledige openbare bron, de betrokken entiteiten, rollen en alle passages mee. Bewaar de beoordeling apart met model, tijdstip, reden en verwijzing naar de oorspronkelijke claim.</p>
@@ -111,21 +114,40 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 </ul>
 <p>Bewaar bij een afleiding alle benodigde passages met bronveld en positie. Noteer hoe de conclusie volgt en hoe precies ze is. Een geboortejaar en leeftijd geven bijvoorbeeld zelden één exact kalenderjaar.</p>
 <p><b>Eerste proef.</b> Beoordeel handmatig voorbeelden per collectie, inclusief claims met volledig gevonden citaten. Vergelijk met de AI en tel gemiste fouten, onterechte wijzigingen, open gevallen, tijd en kosten. Controleer ook of belangrijke feiten en namen uit de compacte tekst ontbreken. Kies daarna model, budget en controlefrequentie. Er is nog geen nachtelijke AI-taak actief.</p>
+<p><b>Vast proces na de proef.</b> Verwerk elke nacht de volledige openstaande lijst. Controleer voorgestelde citaten opnieuw in de bijbehorende bronversie. Laat een onderbroken controle hervatten en toon in actief beheer de oude en nieuwe tekst naast elkaar. Een nieuwe versie krijgt een eigen beoordeling.</p>
+<p class="ready"><b>Door naar fase 2 wanneer</b> elk document een verklaarde status heeft, alle gemarkeerde claims zijn behandeld en onbesliste gevallen apart staan. Alleen goedgekeurde resultaten mogen verder. Leg de gemeten kwaliteit per collectie naast vooraf afgesproken normen. Herhaal de controles na verbeteringen, ook voor nieuwe bronnen.</p>
 <a href="kennis.html#decision">Beslissingen vastleggen in het voorgestelde model →</a>
 </div></section>
-<section id="verrijking"><small>04 / Verrijking<br>Nieuwe kennismodule</small><div>
+<div class="phase" id="fase2"><small>Fase 2 · Laag 4</small><h2>Kunnen we alle zoekgegevens wissen en snel terugbouwen?</h2>
+<p>Gebruik één vastgelegde selectie van gecontroleerde extracties. Behandel het voorgestelde datamodel en de code als eerste variant. Verander tabellen, indexen of algoritmen en herhaal steeds dezelfde losse queries.</p></div>
+<section id="verrijking"><small>Laag 4 / Verrijking</small><div>
 <h2>Welke vermeldingen horen bij elkaar?</h2>
 <p><b>Ontwerp.</b> Leg per opbouw de gekozen bronversies, extracties en beoordelingen vast. Koppel lokale entiteiten aan identiteiten. Normaliseer namen en datums, voeg dubbele feiten samen en bewaar per feit welke bronnen het ondersteunen of tegenspreken. Behoud menselijke beslissingen bij herbouw.</p>
 <p><b>Test.</b> Toon de verbindingen van de Laurentiuskerk uit meerdere bronnen bij elkaar. Houd twee naamgenoten met onverenigbare levensdata uit elkaar. Toon bij conflicterende trouwjaren beide lezingen en hun bronnen. Controleer dat een vervallen versie geen extra stem krijgt.</p>
 <p><a href="kennis.html#voorbeeld">Probeer het voorbeeld met twee trouwjaren</a> · <a href="kennis.html#model">Bekijk tabellen en voorbeeldrecords</a></p>
 </div></section>
-<section id="zoeken"><small>05 / Indexering<br>Huidige stap 12 en verder</small><div>
-<h2>Bouw de graph opnieuw op en vergelijk de antwoorden</h2>
-<p><b>Nu.</b> Na de eindcontrole kan de huidige import de graph opnieuw opbouwen. De vectorindex heeft een eigen opdracht. De zoekproeven op een selectie zeggen nog niet hoe goed alle routes werken op het hele archief.</p>
-<p><b>Voorstel.</b> Bouw na validatie en verrijking een nieuwe graph. Laat de tekstindex, graph en vectorindex dezelfde gepubliceerde selectie gebruiken. Meet wat rechtstreeks zoeken in feiten, exacte en fuzzy tekst, compacte tekst, graph en vectoren afzonderlijk en samen bijdragen.</p>
-<p><b>Test.</b> Herhaal de 160 zoekvragen en de 30 artikelvragen op een vaste archiefstand. Vergelijk gevonden bronnen, verkeerde persoonskoppelingen, tegenspraak, tijd tot eerste feit en eerste alinea, eindcontrole en kosten. Controleer een kort antwoord en een artikelwijziging met extra bronnen. Gebruik bij de eindcontrole de originele documenten.</p>
-<p><b>Publiceren.</b> Activeer de nieuwe selectie pas na vergelijking. Test terugschakelen en controleer of een lopende vraag tijdens een herstart dezelfde bronversies behoudt.</p>
-<p><a href="proef66.html">Eerder beginnen met schrijven</a> · <a href="kennis.html#publication">Publicatie en terugval</a></p>
+<section id="zoeken"><small>Laag 4 / Losse queries</small><div>
+<h2>Test elk onderdeel afzonderlijk</h2>
+<p>De bestaande graph en vectorindex zijn het vertrekpunt. Bewaar per test de vraag, verwachte bronnen, uitgevoerde query, gevonden rijen, fouten en tijd. Zo zien we waar een andere structuur helpt.</p>
+<ul>
+<li><b>Feiten.</b> Zoek rechtstreeks op persoon, rol en tijdvak. Controleer per resultaat de passages en de gekozen bronversie.</li>
+<li><b>Graph.</b> Vraag alle verbindingen van één kerk op. Controleer ook gebeurtenissen met één deelnemer en koppelingen tussen documenten.</li>
+<li><b>Tekst.</b> Vergelijk exact en fuzzy zoeken in origineel, compacte tekst en samenvatting. Welke namen, datums of spellingsvarianten vallen weg?</li>
+<li><b>Vectoren.</b> Test omschrijvingen zonder letterlijke trefwoorden. Meet welke extra relevante passages boven komen en hoeveel tijd de indexopbouw kost.</li>
+</ul>
+<h3>Bewijs dat laag 4 vervangbaar is</h3>
+<p>Bewaar de ruwe extractie, originele bronnen, menselijke beslissingen en beoordelingen buiten de te wissen laag. Leg ook de gebruikte regels en modelversies vast. Onderzoek hergebruik van embeddings per ongewijzigd tekstfragment. Meet een volledige herbouw ook zonder hergebruik, inclusief eventuele AI-kosten.</p>
+<p>Wis op een testkopie de hele afgeleide laag. Bouw haar vanuit de gecontroleerde extractie opnieuw op, met de gekoppelde bronversies voor originele tekst en bewijs. Vergelijk beide uitkomsten met dezelfde queries. Meet tijd, opslag, nieuwe modelaanroepen en afwijkingen. Herhaal dit na elke aanpassing.</p>
+<p class="ready"><b>Door naar fase 3 wanneer</b> een volledige herbouw binnen de afgesproken tijd lukt zonder nieuwe feitextractie, de bronverwijzingen intact blijven en elke zoekroute afzonderlijk de kwaliteits- en snelheidstests haalt. Bepaal de tijdsgrens na de eerste meting.</p>
+<a href="kennis.html#publication">Voorstel voor wisselen van zoekversie →</a>
+</div></section>
+<div class="phase" id="fase3"><small>Fase 3 · Querylaag</small><h2>Hoe krijgt de bezoeker snel een goed antwoord?</h2>
+<p>Combineer nu de geteste onderdelen. Leg voor concrete en open vragen afzonderlijk vast welke queries en AI-aanroepen nodig zijn, wat parallel kan en welke resultaten op elkaar moeten wachten.</p></div>
+<section id="volgorde"><small>Uitvoering per vraag</small><div>
+<h2>Volg de vraag van klik tot broncontrole</h2>
+<p>Vergelijk eerst zoeken met en zonder AI-vraaganalyse. Test daarna de volgorde van graph, feiten, tekst en vectoren, het samenvoegen en rangschikken van bronnen en het moment waarop de schrijver begint. Meet per AI-aanroep de invoer, het model, de wachttijd, het resultaat en de kosten.</p>
+<p>Herhaal de 160 zoekvragen en de 30 artikelvragen op een vaste archiefstand. Vergelijk met HKH en met de losse resultaten uit fase 2. Controleer ook uitbreiden van een kort antwoord, een artikel wijzigen met extra bronnen en hervatten na een herstart.</p>
+<p class="ready"><b>Klaar voor gebruik wanneer</b> de bezoeker vroeg bruikbare informatie ziet, de kwaliteit van het uiteindelijke antwoord op peil blijft en beweringen naar de originele bronnen leiden. Test het wisselen van zoekversie en terugschakelen zonder lopende vragen te verstoren.</p>
 </div></section>
 <section id="snelheid"><small>Zoekervaring<br>Volgende vergelijking</small><div>
 <h2>Hoe snel kan de bezoeker beginnen met lezen?</h2>
