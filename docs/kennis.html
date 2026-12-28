@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ontwerp 12 · Archiefkennis · HKH-zoekproeftuin</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="kennis.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="collecties.html">Collecties</a>
+  <a href="typenlijst.html">Typenlijst</a>
+  <a href="code.html">Code</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Databases</a>
+</nav>
+
+<main>
+<div class="opening"><small>Ontwerp 12 · ter bespreking · 28 december 2026</small>
+<h1>Een bron één keer lezen,<br>de kennis <em>blijven verbeteren</em></h1>
+<p class="lead">Wanneer trouwden Jan de Wit en Gerda Bakker? Twee bronnen geven verschillende jaren. Wat moet er gebeuren als er morgen een betere scan binnenkomt?</p>
+<p>Mijn voorstel is om elke oorspronkelijke lezing te bewaren. Een aparte module <code>knowledge</code> bepaalt welke personen en beweringen bij elkaar horen. Zo kunnen we andere koppelregels testen op precies dezelfde invoer.</p>
+<div class="jump"><a href="#architectuur">01 Architectuur</a><a href="#voorbeeld">02 Probeer de versies</a><a href="#model">03 Datamodel</a><a href="#overgang">04 Overgang</a></div></div>
+<div class="notice"><b>Ontwerp, nog niet ingevoerd.</b> Alle namen, citaten en records hieronder zijn fictief. De <a href="databases.html">huidige database</a> verwijdert bij een nieuwe documentversie nog de oude gestructureerde feiten. De import draait met die bestaande regels.</div>
+
+<section id="architectuur"><small>01 / Architectuur</small>
+<h2>Welke stap wil je opnieuw uitvoeren?</h2>
+<p>De drie processen krijgen ieder een eigen ingang. Binnen de bestaande Maven-applicaties krijgt iedere module een eigen interface en beheert zij haar eigen tabellen in PostgreSQL. De pijlen volgen de gegevens van invoer naar resultaat.</p>
+<figure class="pipeline">
+<div><small>01 · Beheer</small><b>Importeren en lezen</b><span>Nieuwe of gewijzigde bron</span></div>
+<div class="box source"><b>source</b>ZCBS + updates + OCR</div><span>→</span>
+<div class="box extraction"><b>extraction</b>Veldregels + AI + typenlijst</div><span>→</span>
+<div class="box summary"><b>Bewaren</b>Feiten, bewijs en teksten</div>
+<div><small>02 · Beheer</small><b>Kennis opbouwen</b><span>Dezelfde invoer hergebruiken</span></div>
+<div class="box extraction"><b>Lezingen kiezen</b>Eén versie per bron</div><span>→</span>
+<div class="box knowledge"><b>knowledge</b>Koppelen en vergelijken</div><span>→</span>
+<div class="box graph"><b>graph</b>Knopen en verbindingen</div>
+<div><small>03 · Zoekserver</small><b>Zoeken en schrijven</b><span>Per vraag één publicatie</span></div>
+<div class="box vector"><b>Zoekroutes</b>Tekst, feiten, graph, vector</div><span>→</span>
+<div class="box knowledge"><b>Bronselectie</b>Rangschik per document</div><span>→</span>
+<div class="box source"><b>Antwoord</b>Controleer in originelen</div>
+<figcaption>De vectorindex heeft een eigen invoer. <code>source</code> → openbare tekstfragmenten → <code>vector</code> → zoekserver. Nieuwe koppelregels vereisen geen nieuwe embeddings.</figcaption>
+</figure>
+<div class="columns">
+<div><h3>Wat blijft staan?</h3><p>Documentversies, modelinvoer en antwoord, typenlijst per lezing, entiteiten, beweringen, rollen, citaten, anekdotes, samenvatting en compacte tekst. Ook een fout in de oorspronkelijke extractie blijft achteraf verklaarbaar.</p></div>
+<div><h3>Wat mag opnieuw?</h3><p>Een opbouw is een momentopname van de gekozen bronnen, regels en resultaten. Een andere interpretatie krijgt een eigen nummer. We bewaren menselijke beslissingen apart. Automatische koppelingen, samengestelde feiten, graph en zoekindexen kunnen opnieuw worden berekend.</p></div>
+</div>
+<details><summary>Wie voert dit uit en waar draaien de modellen?</summary>
+<p>De beheerapp op de Mac start de import handmatig. <code>ingestion.job</code> houdt de voortgang bij. <code>source</code> kiest per collectie en nummer de nieuwste exportregel en vergelijkt metadata en OCR afzonderlijk. Dezelfde inhoud opnieuw aanbieden voegt niets toe. Later ontvangen OCR of gewijzigde metadata levert een nieuwe documentversie op.</p>
+<p><code>extraction</code> leest uitsluitend de betreffende bron. Voor vaste velden kunnen we Kotlin-regels inzetten, voor vrije tekst Codex via het abonnement of een expliciet gekozen API. De <a href="index.html#proef-67">bidprentjesproef</a> testte die scheiding. De route, modelversie, regels en prompt horen bij de lezing. <code>summary</code> kan onafhankelijk een nieuwe tekstversie maken.</p>
+<p><code>knowledge</code> krijgt de gekozen gegevens via module-interfaces. <code>graph</code> maakt daaruit de verbindingen. Beheer vergelijkt twee opbouwen en geeft de gekozen versie vrij. De zoekserver op Windows gebruikt alleen de gepubliceerde selectie met leestoegang en OpenRouter voor modelaanroepen. De losse website vraagt via REST het antwoord op. Beheerfuncties en ruwe modelberichten horen niet op de publieke server.</p>
+</details>
+<details><summary>Waarom blijft de typenlijst nodig?</summary>
+<p><code>ontology</code> geeft vaste betekenissen aan codes. E358 is een persoon, G103 een huwelijk en R012 de relatie ‘gehuwd met’. De relatie alleen geeft geen trouwdatum. Leg per catalogusversie naam, betekenis, richting en aliassen vast. Behoud de oorspronkelijke code en modelterm. Een vertaling naar een aangepast type hoort bij de nieuwe opbouw.</p>
+</details>
+</section>
+<section id="voorbeeld"><small>02 / Fictief voorbeeld</small><h2>Eén huwelijk, twee jaartallen</h2>
+<p>Wissel tussen drie momenten. Het tweede artikel krijgt een nieuwe OCR-tekst. Dezelfde twee personen blijven gekoppeld na controle van de nieuwe lezing. Alle oorspronkelijke citaten blijven leesbaar.</p>
+<div class="switch" role="group" aria-label="Kies een moment">
+<button data-step="0" aria-pressed="true">1 · Eerste lezing</button>
+<button data-step="1" aria-pressed="false">2 · OCR binnen</button>
+<button data-step="2" aria-pressed="false">3 · Vrijgegeven</button>
+</div>
+<figure class="demo">
+<div class="sources">
+<div><small>Artikel A · document 11</small><q>Jan de Wit en Gerda Bakker trouwden op 3 mei 1980.</q><b>In gebruik · claim 71</b></div>
+<div><small>Artikel B · document 12</small><q>J. de Wit trouwde in 1981 met Gerda Bakker.</q><b id="old">In gebruik · claim 72</b></div>
+<div id="newdoc" hidden><small>Artikel B · document 13</small><q>J. de Wit trouwde in 1980 met Gerda Bakker.</q><b id="new"></b></div></div>
+<div class="outcome" aria-live="polite"><small id="build">Zoekresultaat · opbouw 8</small>
+<h3 id="answer">De bronnen noemen 1980 en 1981.</h3>
+<p id="why">Artikel A geeft een precieze datum. Artikel B noemt een ander jaar. Toon beide lezingen met hun herkomst.</p></div>
+</figure>
+<p>De keuze om tijdens een herlezing de laatste goedgekeurde versie met een waarschuwing te tonen is onderdeel van dit voorstel. Bij intrekking van een bron of gewijzigde publicatierechten blokkeren we de bron direct, ook in caches en oude zoekresultaten.</p>
+<script>
+const byId = id => document.getElementById(id)
+for (const button of document.querySelectorAll('[data-step]')) {
+  button.onclick = () => {
+    const step = Number(button.dataset.step)
+    for (const other of document.querySelectorAll('[data-step]')) other.setAttribute('aria-pressed',String(other===button))
+    byId('newdoc').hidden = step===0
+    byId('old').textContent = step===2 ? 'Historie · claim 72' : 'In gebruik · claim 72'
+    byId('new').textContent = step===2 ? 'In gebruik · claim 73' : 'In controle · claim 73'
+    byId('build').textContent = ['Zoekresultaat · opbouw 8','Opbouw 8 · herlezing loopt','Zoekresultaat · opbouw 9'][step]
+    byId('answer').textContent = step===2 ? 'Beide artikelen noemen 1980.' : 'De bronnen noemen 1980 en 1981.'
+    byId('why').textContent = [
+      'Artikel A geeft een precieze datum. Artikel B noemt een ander jaar. Toon beide lezingen met hun herkomst.',
+      'Er is nieuwe OCR voor artikel B. Zolang de nieuwe lezing nog wordt gecontroleerd, ziet de lezer bij de vorige versie een waarschuwing.',
+      'Alleen artikel A noemt 3 mei. Van artikel B telt alleen de nieuwe OCR mee. Claim 72 is nog terug te vinden in beheer.'
+    ][step]
+  }
+}
+</script>
+</section>
+<section id="model"><small>03 / Datamodel</small><h2>Van tabel naar voorbeeldrecord</h2>
+<p>Klik op een tabel om de records te bekijken. De pijlen lopen van de verwijzende tabel naar de bijbehorende sleutel. De tekening toont de belangrijkste relaties. De tabellen eronder tonen ook de gedeelde sleutels.</p>
+
+<figure><svg viewBox="0 0 1030 496" role="group" aria-label="Klikbare relaties tussen de tabellen"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#587072" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+<path class="wire" d="M220 78H183"/>
+<path class="wire" d="M430 78H393"/>
+<path class="wire" d="M96 147V120H260V102"/>
+<path class="wire" d="M306 147V102"/>
+<path class="wire" d="M220 170H183"/>
+<path class="wire" d="M430 170H393"/>
+<path class="wire" d="M516 147V121H670V102"/>
+<path class="wire" d="M726 147V102"/>
+<path class="wire" d="M840 78H813"/>
+<path class="wire" d="M840 170H813"/>
+<path class="wire" d="M926 193V239"/>
+<path class="wire" d="M96 240V194"/>
+<path class="wire" d="M306 240V216H141V194"/>
+<path class="wire" d="M430 263H393"/>
+<path class="wire" d="M575 240L665 194"/>
+<path class="wire" d="M726 240V194"/>
+<path class="wire" d="M726 286V331"/>
+<path class="wire" d="M926 286V355H813"/>
+<path class="wire" d="M96 332V287"/>
+<path class="wire" d="M150 332V319H212M228 319H306V287"/>
+<path class="wire" d="M602 355H639"/>
+<path class="wire" d="M430 355H393"/>
+<path class="wire" d="M220 332V302L154 287"/>
+<path class="wire" d="M306 378V402H726V379"/>
+<path class="wire" d="M516 378V423H2V263H9"/>
+<a href="#record" class="source"><rect x="10" y="55" rx="7" width="172" height="46"/><text x="96" y="84" text-anchor="middle">record</text></a>
+<a href="#document" class="source"><rect x="220" y="55" rx="7" width="172" height="46"/><text x="306" y="84" text-anchor="middle">document</text></a>
+<a href="#chunk" class="vector"><rect x="430" y="55" rx="7" width="172" height="46"/><text x="516" y="84" text-anchor="middle">chunk</text></a>
+<a href="#build" class="knowledge"><rect x="640" y="55" rx="7" width="172" height="46"/><text x="726" y="84" text-anchor="middle">build</text></a>
+<a href="#publication" class="knowledge"><rect x="850" y="55" rx="7" width="172" height="46"/><text x="936" y="84" text-anchor="middle">publication</text></a>
+<a href="#run" class="extraction"><rect x="10" y="147" rx="7" width="172" height="46"/><text x="96" y="176" text-anchor="middle">run</text></a>
+<a href="#summary" class="summary"><rect x="220" y="147" rx="7" width="172" height="46"/><text x="306" y="176" text-anchor="middle">summary</text></a>
+<a href="#input" class="knowledge"><rect x="430" y="147" rx="7" width="172" height="46"/><text x="516" y="176" text-anchor="middle">input</text></a>
+<a href="#fact" class="knowledge"><rect x="640" y="147" rx="7" width="172" height="46"/><text x="726" y="176" text-anchor="middle">fact</text></a>
+<a href="#connection" class="graph"><rect x="850" y="147" rx="7" width="172" height="46"/><text x="936" y="176" text-anchor="middle">connection</text></a>
+<a href="#entity" class="extraction"><rect x="10" y="240" rx="7" width="172" height="46"/><text x="96" y="269" text-anchor="middle">entity</text></a>
+<a href="#claim" class="extraction"><rect x="220" y="240" rx="7" width="172" height="46"/><text x="306" y="269" text-anchor="middle">claim</text></a>
+<a href="#support" class="knowledge"><rect x="430" y="240" rx="7" width="172" height="46"/><text x="516" y="269" text-anchor="middle">support</text></a>
+<a href="#role" class="knowledge"><rect x="640" y="240" rx="7" width="172" height="46"/><text x="726" y="269" text-anchor="middle">role</text></a>
+<a href="#node" class="graph"><rect x="850" y="240" rx="7" width="172" height="46"/><text x="936" y="269" text-anchor="middle">node</text></a>
+<a href="#participant" class="extraction"><rect x="10" y="332" rx="7" width="172" height="46"/><text x="96" y="361" text-anchor="middle">participant</text></a>
+<a href="#decision" class="knowledge"><rect x="220" y="332" rx="7" width="172" height="46"/><text x="306" y="361" text-anchor="middle">decision</text></a>
+<a href="#assignment" class="knowledge"><rect x="430" y="332" rx="7" width="172" height="46"/><text x="516" y="361" text-anchor="middle">assignment</text></a>
+<a href="#identity" class="knowledge"><rect x="640" y="332" rx="7" width="172" height="46"/><text x="726" y="361" text-anchor="middle">identity</text></a>
+<rect class="source" style="fill:var(--accent)" x="14" y="459" width="17" height="17" rx="3"/><text x="39" y="474">Bron</text>
+<rect class="extraction" style="fill:var(--accent)" x="180" y="459" width="17" height="17" rx="3"/><text x="205" y="474">Extractie</text>
+<rect class="summary" style="fill:var(--accent)" x="346" y="459" width="17" height="17" rx="3"/><text x="371" y="474">Teksten</text>
+<rect class="knowledge" style="fill:var(--accent)" x="512" y="459" width="17" height="17" rx="3"/><text x="537" y="474">Kennis</text>
+<rect class="graph" style="fill:var(--accent)" x="678" y="459" width="17" height="17" rx="3"/><text x="703" y="474">Graph</text>
+<rect class="vector" style="fill:var(--accent)" x="844" y="459" width="17" height="17" rx="3"/><text x="869" y="474">Vector</text>
+</svg><figcaption>Elke pijl wijst naar de tabel die het ID levert. Gedeelde verwijzingen naar build, document en run zijn deels weggelaten. De kleuren geven de eigenaar aan.</figcaption></figure>
+<p>De tabellen tonen de kolommen die voor het voorbeeld nodig zijn. De onderstreepte waarden springen naar het bijbehorende record. De volledige bestaande veldlijsten staan op de <a href="databases.html">databasepagina</a>. Een streepje betekent dat er geen waarde is.</p>
+<h3>De oorspronkelijke lezing</h3>
+<article class="source" id="record"><a href="#model">↑ Tekening</a><h3>source.record</h3><p>Eén archiefnummer binnen één collectie. De combinatie is uniek, ook als het nummer van de regel in het exportbestand verandert.</p><div class="scroll"><table aria-label="source.record"><thead><tr>
+<th scope="col">id</th>
+<th scope="col">collectie</th>
+<th scope="col">nummer</th>
+</tr></thead><tbody>
+<tr id="record-1">
+<td>1</td>
+<td>Artikelen</td>
+<td>A</td>
+</tr>
+<tr id="record-2">
+<td>2</td>
+<td>Artikelen</td>
+<td>B</td>
+</tr>
+</tbody></table></div></article>
+<article class="source" id="document"><a href="#model">↑ Tekening</a><h3>source.document</h3><p>Uniek per record en versie. Bewaar alle bestaande velden, de ruwe regel en beide checksums. Alleen de relevante velden staan in dit voorbeeld. De oorspronkelijke scan blijft de laatste controle bij OCR-twijfel.</p><div class="scroll"><table aria-label="source.document"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#record">record_id ↗</a></th>
+<th scope="col">versie</th>
+<th scope="col">ocr</th>
+</tr></thead><tbody>
+<tr id="document-11">
+<td>11</td>
+<td><a href="#record-1">1</a></td>
+<td>1</td>
+<td>Jan de Wit en Gerda Bakker trouwden op 3 mei 1980.</td>
+</tr>
+<tr id="document-12">
+<td>12</td>
+<td><a href="#record-2">2</a></td>
+<td>1</td>
+<td>J. de Wit trouwde in 1981 met Gerda Bakker.</td>
+</tr>
+<tr id="document-13">
+<td>13</td>
+<td><a href="#record-2">2</a></td>
+<td>2</td>
+<td>J. de Wit trouwde in 1980 met Gerda Bakker.</td>
+</tr>
+</tbody></table></div></article>
+<article class="extraction" id="run"><a href="#model">↑ Tekening</a><h3>extraction.run</h3><p>Een afgesloten poging krijgt geen wijzigingen meer. Bewaar ook de exacte invoer, ruwe uitvoer, configuratie, tijd, tokens en kosten. Bij een herextractie van hetzelfde document komt er een nieuwe run. De keuze verhuist naar knowledge.input.</p><div class="scroll"><table aria-label="extraction.run"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#document">document_id ↗</a></th>
+<th scope="col">model</th>
+<th scope="col">prompt</th>
+<th scope="col">catalogus</th>
+<th scope="col">resultaat</th>
+</tr></thead><tbody>
+<tr id="run-41">
+<td>41</td>
+<td><a href="#document-11">11</a></td>
+<td>Terra</td>
+<td>p1</td>
+<td>v1</td>
+<td>geslaagd</td>
+</tr>
+<tr id="run-42">
+<td>42</td>
+<td><a href="#document-12">12</a></td>
+<td>Terra</td>
+<td>p1</td>
+<td>v1</td>
+<td>geslaagd</td>
+</tr>
+<tr id="run-43">
+<td>43</td>
+<td><a href="#document-13">13</a></td>
+<td>Terra</td>
+<td>p1</td>
+<td>v1</td>
+<td>geslaagd</td>
+</tr>
+</tbody></table></div></article>
+<article class="summary" id="summary"><a href="#model">↑ Tekening</a><h3>summary.summary</h3><p>De bestaande summary.run koppelt de tekst aan document en extractierun. Hier is die koppeling uitgeschreven. Eén samenvatting en compacte tekst per tekstrun. Een nieuwe compressiemethode levert een nieuwe tekstrun op.</p><div class="scroll"><table aria-label="summary.summary"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#document">document_id ↗</a></th>
+<th scope="col">tekstrun</th>
+<th scope="col"><a href="#run">extractierun ↗</a></th>
+<th scope="col">summary</th>
+<th scope="col">compressed_text</th>
+</tr></thead><tbody>
+<tr id="summary-51">
+<td>51</td>
+<td><a href="#document-11">11</a></td>
+<td>31</td>
+<td><a href="#run-41">41</a></td>
+<td>Huwelijk in mei.</td>
+<td>Jan de Wit × Gerda Bakker, 3 mei 1980</td>
+</tr>
+<tr id="summary-52">
+<td>52</td>
+<td><a href="#document-12">12</a></td>
+<td>32</td>
+<td><a href="#run-42">42</a></td>
+<td>Huwelijk in 1981.</td>
+<td>J. de Wit × Gerda Bakker, 1981</td>
+</tr>
+<tr id="summary-53">
+<td>53</td>
+<td><a href="#document-13">13</a></td>
+<td>33</td>
+<td><a href="#run-43">43</a></td>
+<td>Huwelijk in 1980.</td>
+<td>J. de Wit × Gerda Bakker, 1980</td>
+</tr>
+</tbody></table></div></article>
+<article class="extraction" id="entity"><a href="#model">↑ Tekening</a><h3>extraction.entity</h3><p>Een persoon binnen één lezing. Gelijke namen krijgen pas bij het koppelen een gezamenlijke identiteit. De ruwe naam en het door het model opgegeven type blijven bewaard.</p><div class="scroll"><table aria-label="extraction.entity"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#document">document_id ↗</a></th>
+<th scope="col"><a href="#run">run_id ↗</a></th>
+<th scope="col">type_id</th>
+<th scope="col">name</th>
+<th scope="col">mention_count</th>
+</tr></thead><tbody>
+<tr id="entity-61">
+<td>61</td>
+<td><a href="#document-11">11</a></td>
+<td><a href="#run-41">41</a></td>
+<td>E358</td>
+<td>Jan de Wit</td>
+<td>1</td>
+</tr>
+<tr id="entity-62">
+<td>62</td>
+<td><a href="#document-11">11</a></td>
+<td><a href="#run-41">41</a></td>
+<td>E358</td>
+<td>Gerda Bakker</td>
+<td>1</td>
+</tr>
+<tr id="entity-63">
+<td>63</td>
+<td><a href="#document-12">12</a></td>
+<td><a href="#run-42">42</a></td>
+<td>E358</td>
+<td>J. de Wit</td>
+<td>1</td>
+</tr>
+<tr id="entity-64">
+<td>64</td>
+<td><a href="#document-12">12</a></td>
+<td><a href="#run-42">42</a></td>
+<td>E358</td>
+<td>Gerda Bakker</td>
+<td>1</td>
+</tr>
+<tr id="entity-65">
+<td>65</td>
+<td><a href="#document-13">13</a></td>
+<td><a href="#run-43">43</a></td>
+<td>E358</td>
+<td>J. de Wit</td>
+<td>1</td>
+</tr>
+<tr id="entity-66">
+<td>66</td>
+<td><a href="#document-13">13</a></td>
+<td><a href="#run-43">43</a></td>
+<td>E358</td>
+<td>Gerda Bakker</td>
+<td>1</td>
+</tr>
+</tbody></table></div></article>
+<article class="extraction" id="claim"><a href="#model">↑ Tekening</a><h3>extraction.claim</h3><p>Bewaar per bewering ook modaliteit, tijdtekst, oorspronkelijke typecode, zekerheid en bewijsstatus. De passages verwijzen naar de originele documentkolom. Hier beslaat het citaat de hele OCR-regel. Posities tellen in UTF-16 vanaf nul, einde exclusief.</p><div class="scroll"><table aria-label="extraction.claim"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#document">document_id ↗</a></th>
+<th scope="col"><a href="#run">run_id ↗</a></th>
+<th scope="col">type_id</th>
+<th scope="col">description</th>
+<th scope="col">confidence</th>
+<th scope="col">passages</th>
+</tr></thead><tbody>
+<tr id="claim-71">
+<td>71</td>
+<td><a href="#document-11">11</a></td>
+<td><a href="#run-41">41</a></td>
+<td>G103</td>
+<td>Jan de Wit en Gerda Bakker trouwden op 3 mei 1980.</td>
+<td>hoog</td>
+<td>ocr [0,50)</td>
+</tr>
+<tr id="claim-72">
+<td>72</td>
+<td><a href="#document-12">12</a></td>
+<td><a href="#run-42">42</a></td>
+<td>G103</td>
+<td>J. de Wit trouwde in 1981 met Gerda Bakker.</td>
+<td>hoog</td>
+<td>ocr [0,43)</td>
+</tr>
+<tr id="claim-73">
+<td>73</td>
+<td><a href="#document-13">13</a></td>
+<td><a href="#run-43">43</a></td>
+<td>G103</td>
+<td>J. de Wit trouwde in 1980 met Gerda Bakker.</td>
+<td>hoog</td>
+<td>ocr [0,43)</td>
+</tr>
+</tbody></table></div></article>
+<article class="extraction" id="participant"><a href="#model">↑ Tekening</a><h3>extraction.participant</h3><p>Eén rol van een lokale entiteit bij één bewering. De samengestelde sleutels controleren dat beide bij hetzelfde document en dezelfde run horen. Dezelfde rol mag meerdere deelnemers hebben.</p><div class="scroll"><table aria-label="extraction.participant"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#document">document_id ↗</a></th>
+<th scope="col"><a href="#run">run_id ↗</a></th>
+<th scope="col"><a href="#claim">claim_id ↗</a></th>
+<th scope="col"><a href="#entity">entity_id ↗</a></th>
+<th scope="col">role</th>
+</tr></thead><tbody>
+<tr id="participant-81">
+<td>81</td>
+<td><a href="#document-11">11</a></td>
+<td><a href="#run-41">41</a></td>
+<td><a href="#claim-71">71</a></td>
+<td><a href="#entity-61">61</a></td>
+<td>partner</td>
+</tr>
+<tr id="participant-82">
+<td>82</td>
+<td><a href="#document-11">11</a></td>
+<td><a href="#run-41">41</a></td>
+<td><a href="#claim-71">71</a></td>
+<td><a href="#entity-62">62</a></td>
+<td>partner</td>
+</tr>
+<tr id="participant-83">
+<td>83</td>
+<td><a href="#document-12">12</a></td>
+<td><a href="#run-42">42</a></td>
+<td><a href="#claim-72">72</a></td>
+<td><a href="#entity-63">63</a></td>
+<td>partner</td>
+</tr>
+<tr id="participant-84">
+<td>84</td>
+<td><a href="#document-12">12</a></td>
+<td><a href="#run-42">42</a></td>
+<td><a href="#claim-72">72</a></td>
+<td><a href="#entity-64">64</a></td>
+<td>partner</td>
+</tr>
+<tr id="participant-85">
+<td>85</td>
+<td><a href="#document-13">13</a></td>
+<td><a href="#run-43">43</a></td>
+<td><a href="#claim-73">73</a></td>
+<td><a href="#entity-65">65</a></td>
+<td>partner</td>
+</tr>
+<tr id="participant-86">
+<td>86</td>
+<td><a href="#document-13">13</a></td>
+<td><a href="#run-43">43</a></td>
+<td><a href="#claim-73">73</a></td>
+<td><a href="#entity-66">66</a></td>
+<td>partner</td>
+</tr>
+</tbody></table></div></article>
+<h3>De nieuwe kennismodule</h3>
+<article class="knowledge" id="build"><a href="#model">↑ Tekening</a><h3>knowledge.build</h3><p>Nieuw. Eén reproduceerbare opbouw met bevroren invoer, versie van de koppellogica, catalogus en laatste meegenomen beheerbesluit. Leg ook configuratie en testresultaten vast. Een proef mag naast de publieke opbouw draaien.</p><div class="scroll"><table aria-label="knowledge.build"><thead><tr>
+<th scope="col">id</th>
+<th scope="col">regels</th>
+<th scope="col">catalogus</th>
+<th scope="col">besluiten_tot</th>
+<th scope="col">status</th>
+</tr></thead><tbody>
+<tr id="build-8">
+<td>8</td>
+<td>k1</td>
+<td>v1</td>
+<td>302</td>
+<td>gereed</td>
+</tr>
+<tr id="build-9">
+<td>9</td>
+<td>k1</td>
+<td>v1</td>
+<td>304</td>
+<td>gereed</td>
+</tr>
+<tr id="build-10">
+<td>10</td>
+<td>k2</td>
+<td>v1</td>
+<td>304</td>
+<td>proef</td>
+</tr>
+</tbody></table></div></article>
+<article class="knowledge" id="input"><a href="#model">↑ Tekening</a><h3>knowledge.input</h3><p>Nieuw. Sleutel (build_id, record_id). Eén document per record, één geslaagde extractie en hoogstens één bijpassende tekstselectie. Verifieer via samengestelde foreign keys dat record, document, extractie en samenvatting bij elkaar horen. Opbouw 10 verandert alleen de regels.</p><div class="scroll"><table aria-label="knowledge.input"><thead><tr>
+<th scope="col"><a href="#build">build_id ↗</a></th>
+<th scope="col"><a href="#record">record_id ↗</a></th>
+<th scope="col"><a href="#document">document_id ↗</a></th>
+<th scope="col"><a href="#run">run_id ↗</a></th>
+<th scope="col"><a href="#summary">summary_id ↗</a></th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#build-8">8</a></td>
+<td><a href="#record-1">1</a></td>
+<td><a href="#document-11">11</a></td>
+<td><a href="#run-41">41</a></td>
+<td><a href="#summary-51">51</a></td>
+</tr>
+<tr>
+<td><a href="#build-8">8</a></td>
+<td><a href="#record-2">2</a></td>
+<td><a href="#document-12">12</a></td>
+<td><a href="#run-42">42</a></td>
+<td><a href="#summary-52">52</a></td>
+</tr>
+<tr>
+<td><a href="#build-9">9</a></td>
+<td><a href="#record-1">1</a></td>
+<td><a href="#document-11">11</a></td>
+<td><a href="#run-41">41</a></td>
+<td><a href="#summary-51">51</a></td>
+</tr>
+<tr>
+<td><a href="#build-9">9</a></td>
+<td><a href="#record-2">2</a></td>
+<td><a href="#document-13">13</a></td>
+<td><a href="#run-43">43</a></td>
+<td><a href="#summary-53">53</a></td>
+</tr>
+<tr>
+<td><a href="#build-10">10</a></td>
+<td><a href="#record-1">1</a></td>
+<td><a href="#document-11">11</a></td>
+<td><a href="#run-41">41</a></td>
+<td><a href="#summary-51">51</a></td>
+</tr>
+<tr>
+<td><a href="#build-10">10</a></td>
+<td><a href="#record-2">2</a></td>
+<td><a href="#document-13">13</a></td>
+<td><a href="#run-43">43</a></td>
+<td><a href="#summary-53">53</a></td>
+</tr>
+</tbody></table></div></article>
+<article class="knowledge" id="identity"><a href="#model">↑ Tekening</a><h3>knowledge.identity</h3><p>Nieuw. Blijvend ID voor een persoon of object, ook na herbouw van de graph. Een naamswijziging verandert het ID niet. Bewaar naam en type per revisie en leg die revisie vast bij de opbouw, zodat eerdere resultaten reproduceerbaar blijven. Bewaar bij splitsen of samenvoegen ook de oude ID’s en de beslissing die de wijziging verklaart.</p><div class="scroll"><table aria-label="knowledge.identity"><thead><tr>
+<th scope="col">id</th>
+<th scope="col">type_id</th>
+<th scope="col">voorkeursnaam</th>
+</tr></thead><tbody>
+<tr id="identity-101">
+<td>101</td>
+<td>E358</td>
+<td>Jan de Wit</td>
+</tr>
+<tr id="identity-102">
+<td>102</td>
+<td>E358</td>
+<td>Gerda Bakker</td>
+</tr>
+</tbody></table></div></article>
+<article class="knowledge" id="decision"><a href="#model">↑ Tekening</a><h3>knowledge.decision</h3><p>Nieuw. Bewaar wie een koppeling, afwijzing of correctie motiveerde en wanneer. Een later besluit verwijst naar het vervangen besluit. Voor een claimcorrectie zijn claim_id en de gecorrigeerde waarde nodig in plaats van entity_id en identity_id. Toon origineel en correctie naast elkaar. Een nieuwe OCR-versie vereist herbevestiging.</p><div class="scroll"><table aria-label="knowledge.decision"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#entity">entity_id ↗</a></th>
+<th scope="col"><a href="#identity">identity_id ↗</a></th>
+<th scope="col">besluit</th>
+<th scope="col">door</th>
+<th scope="col">reden</th>
+</tr></thead><tbody>
+<tr id="decision-301">
+<td>301</td>
+<td><a href="#entity-63">63</a></td>
+<td><a href="#identity-101">101</a></td>
+<td>bevestigd</td>
+<td>redactie</td>
+<td>Beide partners en adres op scan gecontroleerd</td>
+</tr>
+<tr id="decision-302">
+<td>302</td>
+<td><a href="#entity-64">64</a></td>
+<td><a href="#identity-102">102</a></td>
+<td>bevestigd</td>
+<td>redactie</td>
+<td>Zelfde paar op scan</td>
+</tr>
+<tr id="decision-303">
+<td>303</td>
+<td><a href="#entity-65">65</a></td>
+<td><a href="#identity-101">101</a></td>
+<td>bevestigd</td>
+<td>redactie</td>
+<td>Nieuwe lezing bij dezelfde scan nagekeken</td>
+</tr>
+<tr id="decision-304">
+<td>304</td>
+<td><a href="#entity-66">66</a></td>
+<td><a href="#identity-102">102</a></td>
+<td>bevestigd</td>
+<td>redactie</td>
+<td>Partner opnieuw gecontroleerd</td>
+</tr>
+</tbody></table></div></article>
+<article class="knowledge" id="assignment"><a href="#model">↑ Tekening</a><h3>knowledge.assignment</h3><p>Nieuw. Vervangt de afgeleide koppeling in graph.match. Maximaal één bevestigde identiteit per entiteit per opbouw. Een afgewezen combinatie blijft uitgesloten. Kandidaten leveren geen bewijs voor een gezamenlijk feit. Alleen de rijen voor opbouw 9 zijn getoond.</p><div class="scroll"><table aria-label="knowledge.assignment"><thead><tr>
+<th scope="col"><a href="#build">build_id ↗</a></th>
+<th scope="col"><a href="#entity">entity_id ↗</a></th>
+<th scope="col"><a href="#identity">identity_id ↗</a></th>
+<th scope="col">status</th>
+<th scope="col"><a href="#decision">decision_id ↗</a></th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#build-9">9</a></td>
+<td><a href="#entity-61">61</a></td>
+<td><a href="#identity-101">101</a></td>
+<td>bevestigd</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#build-9">9</a></td>
+<td><a href="#entity-62">62</a></td>
+<td><a href="#identity-102">102</a></td>
+<td>bevestigd</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#build-9">9</a></td>
+<td><a href="#entity-65">65</a></td>
+<td><a href="#identity-101">101</a></td>
+<td>bevestigd</td>
+<td><a href="#decision-303">303</a></td>
+</tr>
+<tr>
+<td><a href="#build-9">9</a></td>
+<td><a href="#entity-66">66</a></td>
+<td><a href="#identity-102">102</a></td>
+<td>bevestigd</td>
+<td><a href="#decision-304">304</a></td>
+</tr>
+</tbody></table></div></article>
+<article class="knowledge" id="fact"><a href="#model">↑ Tekening</a><h3>knowledge.fact</h3><p>Nieuw. Eén toetsbare uitspraak per rij, met eigen precisie. Een jaar bevestigt geen exacte dag. Bewaar concurrerende waarden en hun conflictgroep apart. Een onzeker identiteitspaar mag nooit uitsluitend op naam worden samengevoegd.</p><div class="scroll"><table aria-label="knowledge.fact"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#build">build_id ↗</a></th>
+<th scope="col">type_id</th>
+<th scope="col">waarde</th>
+<th scope="col">precisie</th>
+<th scope="col">oordeel</th>
+<th scope="col">conflictgroep</th>
+</tr></thead><tbody>
+<tr id="fact-201">
+<td>201</td>
+<td><a href="#build-8">8</a></td>
+<td>G103</td>
+<td>1980</td>
+<td>jaar</td>
+<td>betwist</td>
+<td>K1</td>
+</tr>
+<tr id="fact-202">
+<td>202</td>
+<td><a href="#build-8">8</a></td>
+<td>G103</td>
+<td>1981</td>
+<td>jaar</td>
+<td>betwist</td>
+<td>K1</td>
+</tr>
+<tr id="fact-203">
+<td>203</td>
+<td><a href="#build-9">9</a></td>
+<td>G103</td>
+<td>1980</td>
+<td>jaar</td>
+<td>twee bronnen</td>
+<td>—</td>
+</tr>
+<tr id="fact-204">
+<td>204</td>
+<td><a href="#build-9">9</a></td>
+<td>G103</td>
+<td>1980-05-03</td>
+<td>dag</td>
+<td>één bron</td>
+<td>—</td>
+</tr>
+</tbody></table></div></article>
+<article class="knowledge" id="role"><a href="#model">↑ Tekening</a><h3>knowledge.role</h3><p>Nieuw. Elke deelnemer aan een samengesteld feit verwijst naar een identiteit. Hierdoor werken ook gebeurtenissen met één of meer dan twee deelnemers. De identiteit moet bij de bronbewering via een bevestigde koppeling bereikbaar zijn.</p><div class="scroll"><table aria-label="knowledge.role"><thead><tr>
+<th scope="col"><a href="#fact">fact_id ↗</a></th>
+<th scope="col"><a href="#identity">identity_id ↗</a></th>
+<th scope="col">rol</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#fact-201">201</a></td>
+<td><a href="#identity-101">101</a></td>
+<td>partner</td>
+</tr>
+<tr>
+<td><a href="#fact-201">201</a></td>
+<td><a href="#identity-102">102</a></td>
+<td>partner</td>
+</tr>
+<tr>
+<td><a href="#fact-202">202</a></td>
+<td><a href="#identity-101">101</a></td>
+<td>partner</td>
+</tr>
+<tr>
+<td><a href="#fact-202">202</a></td>
+<td><a href="#identity-102">102</a></td>
+<td>partner</td>
+</tr>
+<tr>
+<td><a href="#fact-203">203</a></td>
+<td><a href="#identity-101">101</a></td>
+<td>partner</td>
+</tr>
+<tr>
+<td><a href="#fact-203">203</a></td>
+<td><a href="#identity-102">102</a></td>
+<td>partner</td>
+</tr>
+<tr>
+<td><a href="#fact-204">204</a></td>
+<td><a href="#identity-101">101</a></td>
+<td>partner</td>
+</tr>
+<tr>
+<td><a href="#fact-204">204</a></td>
+<td><a href="#identity-102">102</a></td>
+<td>partner</td>
+</tr>
+</tbody></table></div></article>
+<article class="knowledge" id="support"><a href="#model">↑ Tekening</a><h3>knowledge.support</h3><p>Nieuw. Eén rij per feit en oorspronkelijke bewering. Alleen claims uit de geselecteerde invoer van deze opbouw zijn toegestaan. Tel unieke records per standpunt. Bewaar een herkomstgroep als twee publicaties dezelfde tekst overnemen. Twee bronrecords zijn geen garantie voor onafhankelijk bewijs.</p><div class="scroll"><table aria-label="knowledge.support"><thead><tr>
+<th scope="col"><a href="#fact">fact_id ↗</a></th>
+<th scope="col"><a href="#claim">claim_id ↗</a></th>
+<th scope="col">relatie</th>
+<th scope="col">reden</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#fact-201">201</a></td>
+<td><a href="#claim-71">71</a></td>
+<td>steunt</td>
+<td>Dag valt in 1980</td>
+</tr>
+<tr>
+<td><a href="#fact-201">201</a></td>
+<td><a href="#claim-72">72</a></td>
+<td>spreekt tegen</td>
+<td>Ander jaar</td>
+</tr>
+<tr>
+<td><a href="#fact-202">202</a></td>
+<td><a href="#claim-72">72</a></td>
+<td>steunt</td>
+<td>Expliciet 1981</td>
+</tr>
+<tr>
+<td><a href="#fact-202">202</a></td>
+<td><a href="#claim-71">71</a></td>
+<td>spreekt tegen</td>
+<td>Ander jaar</td>
+</tr>
+<tr>
+<td><a href="#fact-203">203</a></td>
+<td><a href="#claim-71">71</a></td>
+<td>steunt</td>
+<td>Expliciet 1980</td>
+</tr>
+<tr>
+<td><a href="#fact-203">203</a></td>
+<td><a href="#claim-73">73</a></td>
+<td>steunt</td>
+<td>Expliciet 1980</td>
+</tr>
+<tr>
+<td><a href="#fact-204">204</a></td>
+<td><a href="#claim-71">71</a></td>
+<td>steunt</td>
+<td>Alleen A noemt de dag</td>
+</tr>
+</tbody></table></div></article>
+<article class="knowledge" id="publication"><a href="#model">↑ Tekening</a><h3>knowledge.publication</h3><p>Nieuw. Eén actieve verwijzing per omgeving. Wissel na validatie in één transactie. Elke zoekopdracht houdt hetzelfde build_id aan tot en met de broncontrole. Een mislukte proef wijzigt de actieve verwijzing niet.</p><div class="scroll"><table aria-label="knowledge.publication"><thead><tr>
+<th scope="col">omgeving</th>
+<th scope="col"><a href="#build">build_id ↗</a></th>
+<th scope="col">embeddingmodel</th>
+</tr></thead><tbody>
+<tr>
+<td>publiek</td>
+<td><a href="#build-9">9</a></td>
+<td>m1</td>
+</tr>
+<tr>
+<td>vergelijking</td>
+<td><a href="#build-8">8</a></td>
+<td>—</td>
+</tr>
+</tbody></table></div></article>
+<h3>Opnieuw opbouwbare indexen</h3>
+<article class="graph" id="node"><a href="#model">↑ Tekening</a><h3>graph.node</h3><p>Afgeleid. De sleutel is (build_id, identity_id). Labels komen uit de gekozen opbouw. graph.fact houdt ook gebeurtenissen zonder tweede knoop vindbaar.</p><div class="scroll"><table aria-label="graph.node"><thead><tr>
+<th scope="col"><a href="#build">build_id ↗</a></th>
+<th scope="col"><a href="#identity">identity_id ↗</a></th>
+<th scope="col">label</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#build-9">9</a></td>
+<td><a href="#identity-101">101</a></td>
+<td>Jan de Wit</td>
+</tr>
+<tr>
+<td><a href="#build-9">9</a></td>
+<td><a href="#identity-102">102</a></td>
+<td>Gerda Bakker</td>
+</tr>
+</tbody></table></div></article>
+<article class="graph" id="connection"><a href="#model">↑ Tekening</a><h3>graph.connection</h3><p>Afgeleid. Beide eindpunten verwijzen naar graph.node binnen dezelfde opbouw. Eén verbinding voor het huwelijk, met het jaarfeit als ingang. De dagprecisie blijft bereikbaar via de rollen en onderbouwing. De relatie is hier symmetrisch.</p><div class="scroll"><table aria-label="graph.connection"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#build">build_id ↗</a></th>
+<th scope="col"><a href="#identity">from_id ↗</a></th>
+<th scope="col"><a href="#identity">to_id ↗</a></th>
+<th scope="col"><a href="#fact">fact_id ↗</a></th>
+<th scope="col">richting</th>
+</tr></thead><tbody>
+<tr id="connection-401">
+<td>401</td>
+<td><a href="#build-9">9</a></td>
+<td><a href="#identity-101">101</a></td>
+<td><a href="#identity-102">102</a></td>
+<td><a href="#fact-203">203</a></td>
+<td>symmetrisch</td>
+</tr>
+</tbody></table></div></article>
+<article class="vector" id="chunk"><a href="#model">↑ Tekening</a><h3>vector.chunk</h3><p>Afgeleid uit openbare velden van een document. Uniek per document, knipmethode en positie. vector.embedding voegt per fragment en model één vector toe. Alleen fragmenten van documenten in knowledge.input tellen mee.</p><div class="scroll"><table aria-label="vector.chunk"><thead><tr>
+<th scope="col">id</th>
+<th scope="col"><a href="#document">document_id ↗</a></th>
+<th scope="col">methode</th>
+<th scope="col">positie</th>
+</tr></thead><tbody>
+<tr id="chunk-501">
+<td>501</td>
+<td><a href="#document-11">11</a></td>
+<td>tekst-v1</td>
+<td>0</td>
+</tr>
+<tr id="chunk-502">
+<td>502</td>
+<td><a href="#document-12">12</a></td>
+<td>tekst-v1</td>
+<td>0</td>
+</tr>
+<tr id="chunk-503">
+<td>503</td>
+<td><a href="#document-13">13</a></td>
+<td>tekst-v1</td>
+<td>0</td>
+</tr>
+</tbody></table></div></article>
+</section>
+<section id="overgang"><small>04 / Overgang</small>
+<h2>Hoe komen we hier met de huidige gegevens?</h2>
+<p>De eerste stap is een kopie van de bestaande database. De lopende import blijft ongemoeid. We hoeven voor de eerste vergelijking geen nieuwe modelaanroepen te doen.</p>
+<ol>
+<li><b>Leg de huidige stand vast.</b> Maak van de gekozen runs en bijbehorende teksten opbouw 1. Controleer per bron de invoer, modelrespons, aantallen, rollen en citaten. Vergelijk ook met <code>extraction.adjustment</code> en <code>extraction.assessment</code>. Een eerder gewijzigde claim is niet vanzelf de oorspronkelijke uitvoer.</li>
+<li><b>Maak de bronlaag onveranderlijk.</b> Vervang bij invoering het opruimen van eerdere feiten in migratie V13 door het bewaren van versies. Vervang rechtstreekse updates van beweringen en typen door afzonderlijke besluiten. Geef afgesloten lezingen alleen leesrechten voor de applicatie. Bewaar anekdotes met bewijs, ook als ze geen match krijgen.</li>
+<li><b>Neem eerdere beslissingen mee.</b> Zet bevestigingen en afwijzingen uit <code>graph.match</code> over naar de kennismodule. Geef een identiteit een stabiel nummer. Verwijs vanuit een correctie naar de originele claim en de bewijsplaats. Toon verschillen in Actief beheer en laat twijfelgevallen opnieuw beoordelen. Herstel eerder verwijderde gegevens alleen uit aantoonbaar complete invoer en uitvoer. Markeer ontbrekende historie expliciet.</li>
+<li><b>Bouw en vergelijk naast elkaar.</b> Gebruik dezelfde invoer voor de oude en nieuwe koppelregels. Meet verkeerde samenvoegingen, gemiste koppelingen, conflicterende datums en vindbare bronnen op dezelfde testvragen. Controleer expliciet namen van verschillende personen en één feit met meerdere deelnemers.</li>
+<li><b>Publiceer pas na controle.</b> Vereis geldige verwijzingen, unieke bronselecties en werkende links tot aan de letterlijke passage. Maak de graph buiten de actieve versie af. Controleer per document of de juiste vectoren beschikbaar zijn. Bij een onvolledige vectorindex blijft die route uit. Zet bij regressie de actieve verwijzing terug.</li>
+</ol>
+<details open><summary>Wat gebeurt er zodra een bron wijzigt?</summary>
+<p>Voor een nieuw of gewijzigd document draait alleen de benodigde extractie. Bij een technische fout blijft de vorige complete publicatie beschikbaar. De nieuwe versie blijft in de wachtrij. De graph kan voorlopig na een geslaagde groep volledig worden herbouwd. Als dat te traag wordt, kunnen we per gewijzigde identiteit herberekenen. De vectorindex hergebruikt ongewijzigde fragmenten met dezelfde tekst, knipmethode en hetzelfde model.</p>
+<p>Een gewijzigde prompt is een expliciete aanleiding voor een proef, geen automatische opdracht om het hele archief te herlezen. Een nieuwe samenvatting vereist geen nieuwe feiten. Dagelijkse planning blijft een aparte beheerkeuze.</p></details>
+<details><summary>Welke gegevens gebruikt de zoekmachine?</summary>
+<p>Alle routes gebruiken dezelfde selectie. Exact en fuzzy zoeken in originelen én compacte teksten. De feitenroute zoekt in geselecteerde bronbeweringen, ook als de identiteit nog onzeker is. De graph volgt alleen bevestigde koppelingen. De vectorroute vergelijkt passages. Combineer de ranglijsten per bronrecord. Een samengestelde bewering is een ingang naar bewijs en telt nooit als extra bron.</p>
+<p>Een snel antwoord toont de voorlopige interpretatie met een waarschuwing bij tegenspraak. De schrijver kan compact beginnen. De controle gebruikt de geselecteerde originele versies. Via <code>support → claim → document</code> kan de lezer zien welke passages iets ondersteunen of tegenspreken. Bij een herstart blijven zoekopdracht, publicatie en bronselectie bij elkaar.</p></details>
+<details><summary>Welke keuzes liggen nog open?</summary>
+<p>Mijn voorkeur is om alle bronversies, oorspronkelijke lezingen en menselijke beslissingen te behouden, binnen de toegestane bewaartermijnen. Oude technische indexen kunnen weg zodra geen lopende vraag of terugvalversie ze nodig heeft. Ik zou een automatische koppeling alleen gebruiken na een geslaagde vergelijking met handmatig beoordeelde voorbeelden. De benodigde drempel per type moeten we nog bepalen.</p></details>
+</section>
+</main>
+<footer><a href="datamodel.html">← Ontwerp 11</a><a href="code.html">Huidige modules</a><a href="#home">Naar boven ↑</a></footer>
+</body></html>
