@@ -34,6 +34,7 @@
     <div>
       <p><a href="stappenplan.html">Stappenplan · Wat werkt al en wat pakken we hierna op? →</a></p>
       <p><a href="kennis.html#lagen">Ontwerp 12 · Vier datalagen →</a></p>
+      <p><a href="#proef-68">Proef 68 · Broncontrole, Astra en herbouw van de graph →</a></p>
       <p><a href="#proef-67">Proef 67 · Bidprentjes zonder AI? →</a></p>
       <p><a href="#proef-66">Proef 66 · Eerder beginnen met lezen →</a></p>
       <p><a href="#proef-65">Proef 65 · Hoeveel korte bronnen kan Terra tegelijk lezen? →</a></p>
@@ -119,6 +120,7 @@
     <small>02 / Brondata</small>
     <div>
       <h2>Wat staat er in de collectie?</h2>
+      <p><a href="#proef-68">Controle van alle zeven collecties</a> · 20.158 openbare lezingen, 26.633 claims om te beoordelen.</p>
       <p>De <a href="#proef-65">bundelproef</a> vergelijkt eerder gelezen foto’s en bibliotheekrecords per document. De proef laat de oorspronkelijke lezingen intact.</p>
       <p>De <a href="datamodel.html#behoud">overdrachtsproef</a> controleert de oude citaten per documentveld. De <a href="proef23.html#bron">controle van bronversies</a> laat zien waarom citaten aan één tekstversie gebonden blijven.</p>
       <p>De nieuwe map bevat 24.648 unieke bronsleutels en 7.635 bijpassende OCR-bestanden. De <a href="#proef-22">handmatige import</a> staat los van de eerdere momentopname.</p>
@@ -165,6 +167,7 @@
     <small>03 / Knowledge graph</small>
     <div>
       <h2>Van een zin naar een relatie</h2>
+      <p><a href="#proef-68">Herbouw op een lege kopie</a> · de vier graphtabellen leveren na een correctie dezelfde inhoud op de geteste velden.</p>
       <p>De <a href="proef64.html">vergelijking van 30 vragen</a> laat zien waar bronnen de tekst onvoldoende onderbouwen.</p>
       <p><a href="proef63.html">AI-beoordeling van 3.858 koppelingen</a> laat zien waarom we persoonsnamen voorzichtig behandelen.</p>
       <p><a href="proef62.html">Automatisch koppelen</a> brengt 759 vermeldingen samen in 91 gedeelde knopen.</p>
@@ -220,6 +223,30 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-68">
+        <small>Proef 68 · 28 december 2026 · Technische controle afgerond, inhoudelijke steekproef</small>
+        <h3>Wat kunnen we vertrouwen en opnieuw opbouwen?</h3>
+        <p>Ik verwachtte dat veel gemarkeerde claims wél letterlijke citaten hadden en dat de graph uit dezelfde lezingen dezelfde verbanden zou opleveren. De broncontrole beslaat alle zeven collecties. De herbouw en de AI-proef draaiden op een afzonderlijke kopie.</p>
+        <h4>1 · Van bestand naar bewering</h4>
+        <p>De controle van 24.648 records en 7.635 OCR-bestanden slaagde. Bij 20.158 actuele openbare lezingen kwam de opgeslagen invoer overeen met de openbare velden. Alle lezingen hadden een samenvatting en compacte tekst. Alle 393.840 opgeslagen fragmenten stonden op de opgegeven plek. Dat zegt niets over ontbrekende citaten of de juistheid van een conclusie.</p>
+        <p>Van 122.366 claims hadden 119.249 volledig vindbare passages. Toch stonden 26.633 claims uit 11.931 documenten open. Voor de telling geldt per claim alleen de eerste passende categorie in deze volgorde.</p>
+        <ul><li>3.117 met onvolledig bewijs</li><li>13.477 met een voorgesteld type</li><li>7.212 met lagere zekerheid</li><li>2.789 met een andere formulering, bijvoorbeeld een voornemen</li><li>38 overige</li></ul>
+        <p>De indeling is afgeleid uit de velden. Bij 71 lezingen zonder claims en vier langere archiefteksten met minder dan 10% van de OCR-lengte in de compacte tekst is nader lezen zinvol. Deze signalen zijn op zichzelf geen fouten.</p>
+        <h4>2 · Een apart advies bij de ruwe claim</h4>
+        <p>Eerst één document per collectie, daarna vier extra documenten en één al behandeld document. De herhaling sloeg bestaande adviezen over. Bij de tweede ronde gingen ook de bekende typedefinities mee. Twee eerder geprobeerde modelnamen waren niet beschikbaar. Met <code>gpt-6-astra</code> via het abonnement leverden 11 documenten 37 adviezen op. Het model stelde 33 bevestigingen en één correctie voor en liet drie claims open. De 11 bewaarde aanroepen kostten samen 169.759 invoertokens, 5.865 uitvoertokens en 170,8 seconden. Geen betaalde OpenRouter-aanroepen.</p>
+        <p>De code eist een advies per claim en controleert de aangehaalde passages letterlijk. Adviezen blijven apart. Geen automatische wijzigingen en geen schatting van de nauwkeurigheid uit deze kleine, gerichte selectie. Er resteren 11.920 documenten zonder advies op de kopie.</p>
+        <h4>3 · De graph helemaal opnieuw maken</h4>
+        <p>Bij de eerste vergelijking verschilden 3.195 toelichtingen bij kandidaatkoppelingen. De code ververst nu ook de reden bij automatisch voorgestelde naamkoppelingen. Na leegmaken en herbouwen in 13,74 seconden kwamen de controlesommen van de gekozen inhoudelijke velden overeen voor 100.383 knopen, 149.869 koppelingen, 55.318 feiten en 48.195 verbindingen. Deze kopie bevatte geen handmatige besluiten. Technische tijdstippen en gegenereerde rij-ID’s van verbanden vielen buiten deze vergelijking.</p>
+        <h4>4 · Waar staat het gezochte woord?</h4>
+        <p>Aantal verschillende documenten met het hele woord per onderdeel. Voor feiten en graph tellen alleen claims met status <code>proef</code>. Een document kan in meerdere kolommen staan.</p>
+        <table><thead><tr><th>Woord</th><th>Samenvatting</th><th>Compact</th><th>Feit</th><th>Graph</th><th>Uniek samen</th></tr></thead>
+        <tbody><tr><td>ADO</td><td>98</td><td>159</td><td>92</td><td>54</td><td>159</td></tr>
+        <tr><td>Kerklaan</td><td>159</td><td>352</td><td>231</td><td>127</td><td>354</td></tr>
+        <tr><td>Laurentiuskerk</td><td>198</td><td>409</td><td>237</td><td>123</td><td>412</td></tr>
+        <tr><td>Nielen</td><td>60</td><td>187</td><td>99</td><td>51</td><td>187</td></tr></tbody></table>
+        <p>Een tijdelijke PostgreSQL-tabel met 191.367 teksten en een GIN-index kostte samen circa twee seconden om te bouwen. Twee metingen voor alle vier woorden leverden dezelfde 2.636 combinaties van woord, onderdeel en document op. Zonder index duurde dit 100–107 ms, met index 7–8 ms. De tweede meting kan profiteren van geheugenbuffers. Dit meet alleen woordtreffers, zonder rangschikking, graphnavigatie of tijd tot het eerste antwoord. Slechts 2.465 actuele documenten hebben een vector.</p>
+        <p><strong>Besluit.</strong> Bewaar de ruwe lezing en vergelijk de adviezen eerst met onafhankelijke beoordelingen. Houd meerdere zoekvelden. Test vervolgens foutieve koppelingen, handmatige besluiten en volledigheid van de vectorindex voordat we de gecombineerde vraagroute kiezen. <a href="stappenplan.html#validatie">Naar het stappenplan →</a></p>
+      </article>
       <article id="proef-67">
         <small>Proef 67 · 28 december 2026 · Afgerond</small>
         <h3>Kan gewone code de bidprentjes lezen?</h3>
