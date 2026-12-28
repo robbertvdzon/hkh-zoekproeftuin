@@ -13,6 +13,10 @@ def page(path):
 def check():
     home = page('/')
     assert '{{' not in home and 'PostgresExtractionRepository.kt' in home
+    steps = re.findall(r'<section class="step" id="(\w+)">',home)
+    links = re.findall(r'<li><a href="#(\w+)"><small>',home)
+    assert len(set(steps)) == 12 and steps == links
+    assert home.count('class="io"') == home.count('href="#overzicht"') == 12
     guide = page('/?zoeken=1')
     assert '{{' not in guide and 'SourceSelection.kt' in guide and 'GraphRows.kt' in guide
     history = page('/?searches=')

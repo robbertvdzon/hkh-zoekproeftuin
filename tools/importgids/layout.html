@@ -7,6 +7,25 @@ h1,h2{font:600 43px/1.14 Georgia;margin:34px 0 15px}h2{font-size:29px}p,li{max-w
 details{margin:14px 0;padding:10px 15px;background:#edf2eb;border-radius:6px}summary{font-weight:600}pre,code{font:15px/1.5 ui-monospace,monospace}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:66vh;overflow:auto;background:white;padding:16px}code{color:#863a1e}input,select,button{padding:9px;font:inherit;border:1px solid #aac2b7;border-radius:6px}button{background:#00665d;color:white;cursor:pointer}
 .scroll{overflow:auto;max-height:72vh;margin:22px 0}table{border-spacing:0;font-size:15px;background:white;min-width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #d7e1d9;vertical-align:top;max-width:700px;overflow-wrap:break-word}th{position:sticky;top:0;background:#15564f;color:white}td details{min-width:19em;margin:0}td details[open]{width:580px}tr:hover{background:#fff3dc}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.pair>div{min-width:0}.flow{border-left:4px solid #ab4729;padding:18px;background:#fff1dc}
+#overzicht{scroll-margin:100px}#overzicht h1{margin:24px 0 6px}#overzicht p{margin:0;max-width:none}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:31px 36px;padding:0;list-style:none;margin:23px 0 15px}
+.route li{position:relative;--ink:#00665d}
+.route li:nth-child(n+5){--ink:#365687}
+.route li:nth-child(n+9){--ink:#984121}
+.route li:nth-child(5){grid-area:2/4}.route li:nth-child(6){grid-area:2/3}
+.route li:nth-child(7){grid-area:2/2}.route li:nth-child(8){grid-area:2/1}
+.route a{display:flex;flex-direction:column;justify-content:center;height:100%;padding:13px 15px;border:1px solid #c0d0c8;border-top:4px solid var(--ink);border-radius:8px;background:#fffefa;text-decoration:none}
+.route a:is(:hover,:focus-visible){box-shadow:0 3px 12px #164d4220;border-color:var(--ink);background:#fffaf0}
+.route small{color:var(--ink);font-size:13px}.route strong{font:600 clamp(17px,1.52vw,22px)/1.25 Georgia;color:#183636;margin:6px 0 4px}
+.route span{font-size:14px;color:#425853;line-height:1.35}
+.route li:not(:last-child)::after{content:"→";position:absolute;left:100%;width:36px;top:calc(50% - 15px);font:26px/30px system-ui;color:#527168;text-align:center}
+.route li:nth-child(n+5):nth-child(-n+7)::after{content:"←";left:-36px}
+.route li:is(:nth-child(4),:nth-child(8))::after{content:"↓";left:calc(50% - 18px);top:100%}
+.loop{font-size:16px;margin:18px 0}.loop b{color:#984121;margin-right:12px}
+.step{padding-top:21px;scroll-margin:105px}.step:target{border-color:#00665d}
+.stepbar{display:flex;gap:22px;align-items:center;font-size:15px}.stepbar small{margin-right:auto}
+.step h2{margin-top:12px}.io{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:#edf3ef;padding:14px 20px;border-radius:6px;position:relative}
+.io small{display:block;color:#00665d;margin-bottom:4px}.io:before{content:"→";position:absolute;left:calc(50% - 16px);top:calc(50% - 20px);color:#00665d;font-size:25px}
 </style>
 <nav><b>HKH / lokaal</b><a href="/">Importgids</a><a href="/?zoeken=1">Zoekgids</a><a href="/?searches=">Zoekacties</a><a href="/?quality=">Importkwaliteit</a><a href="/?calls=1">Importpogingen</a><a href="/#tabellen">Importtabellen</a><a href="http://127.0.0.1:8875/api/trial/readings">Voortgang</a><small>Alleen lezen</small></nav>
 <main><!--content--></main></html>
