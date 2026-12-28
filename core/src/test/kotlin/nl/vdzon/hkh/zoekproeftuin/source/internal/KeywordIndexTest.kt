@@ -18,9 +18,9 @@ class KeywordIndexTest {
         assertEquals(3, index.search(listOf("fc20", "februari", "1904")).first().matchedTerms)
     }
 
-    @Test fun `maximaal vijftig met stabiele volgorde`() {
+    @Test fun `alle treffers met stabiele volgorde`() {
         val index = KeywordIndex((70L downTo 1L).associateWith { "zaal" })
-        assertEquals((1L..50L).toList(), index.search(listOf("zaal")).map { it.documentId })
+        assertEquals((1L..70L).toList(), index.search(listOf("zaal")).map { it.documentId })
         assertTrue(index.search(emptyList()).isEmpty())
         assertTrue(index.search(listOf("brug")).isEmpty())
     }

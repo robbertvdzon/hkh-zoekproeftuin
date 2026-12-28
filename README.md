@@ -580,15 +580,16 @@ samengestelde invoer waarop de bewijsposities betrekking hebben. De kolom
 ### Proef 27 · Zoeken in de lokale selectie
 
 Start het profiel `trial` met dezelfde database als proef 25. Flyway V7 vereist
-pgvector en pg_trgm. Start Ollama op 127.0.0.1:11434 met `ollama serve` als het
-nog niet draait. Installeer zo nodig het model met `ollama pull bge-m3`.
+pgvector en pg_trgm. De actuele route gebruikt OpenRouter. Stel in beide apps
+`HKH_SEARCH_EMBEDDING_MODEL` in op hetzelfde model met 1.024 dimensies en configureer het token.
+Spreek vooraf een budget af. Zonder model blijft de vectorroute uit.
 Open [de zoekproef](http://localhost:8600/zoekproef.html) en vul de index aan.
 Dit is een expliciete actie. Al verwerkte documentversies worden overgeslagen.
 Gebruik steeds dezelfde modelgewichten bij indexeren en zoeken.
 
 In `proeftuin.http` staan de aanroepen voor status, indexering en zoeken.
 Zoek op het log-ID uit het scherm om de tijden en aantallen per route te zien.
-De combinatie telt posities uit maximaal 50 treffers per route. Bij een storing
+De combinatie telt elke bron eenmaal per route. Bij een storing
 zie je welke route ontbreekt. Er is geen betaalde terugvalroute.
 De [vergelijking](docs/proef27.html) bevat alleen geaggregeerde cijfers.
 
@@ -1015,3 +1016,19 @@ Gebruik geen gedeelde map voor meerdere serverprocessen.
 Controleer zonder betaalde modelaanroepen met `mvn clean verify` en `node --test web/src/test/*.cjs`.
 `SessionTest` heropent een opgeslagen aanvraag en controleert het hergebruik van modelantwoorden.
 De browsertest voor de stream simuleert een afgebroken antwoord en controleert de UUID en berichtvolgorde.
+
+### Dagronde en zoekproef 66
+
+De eerste import gebruikt een vaste selectie. Start de beheerapp voor volgende rondes met
+`--hkh.daily.sources=zcbs-archief` op de lokale importdatabase. Nadat de eerste import klaar is,
+leest `python3 tools/full_archive.py --daily` beide exports en alle aanwezige OCR opnieuw.
+Alleen gewijzigde invoer krijgt een nieuwe versie. Flyway V13 verwijdert binnen de transactie
+de feiten van de vorige versie, inclusief gekoppelde controles en graphverwijzingen.
+Bronversies, modelhistorie en vervangen samenvattingen blijven lokaal. De bewaker controleert
+het abonnement en bouwt na de wijzigingen de graph eenmaal op. Herhaal na uitval dezelfde
+opdracht. Er is geen planning actief. Voeg uitsluitend na een budgetafspraak `--vectors` toe
+om de ontbrekende vectoren via OpenRouter te maken.
+
+Zie de [zoekgids](http://127.0.0.1:8876/?zoeken=1#grenzen) voor de standaardroute en de
+[importgids](http://127.0.0.1:8876/#dagelijks) voor de dagronde. De zoekgebruiker heeft ook
+leesrechten nodig op summary.run, summary.summary, extraction.run en extraction.claim.

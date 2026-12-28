@@ -15,6 +15,8 @@ internal class PostgresKeywords(
 ) : KeywordRepository {
     private var snapshot: Pair<List<String>, KeywordIndex>? = null
 
+    override fun rank(texts: Map<Long, String>, words: List<String>) = KeywordIndex(texts).search(words)
+
     override fun exact(words: List<String>): List<TextHit> {
         if (words.isEmpty()) return emptyList()
         return currentIndex().search(words)
@@ -54,7 +56,7 @@ internal class PostgresKeywords(
                 select id,word,strict_word_similarity(word,body) as weight from documents cross join terms
             )
             select id,sum(weight),string_agg(word,', ' order by word)
-            from scores where weight >= 0.48 group by id order by 2 desc,id limit 50
+            from scores where weight >= 0.48 group by id order by 2 desc,id
         """
         val parameter = words.joinToString(" ")
         return db.query(sql, { row, _ -> TextHit(row.getLong(1),row.getDouble(2),row.getString(3)) }, parameter)

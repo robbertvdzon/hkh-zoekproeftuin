@@ -24,9 +24,7 @@ internal class SearchDetails(private val sources: TrialSources, private val read
         val ids = routes.flatMap { it.hits }.map { it.documentId }.distinct()
         if (ids.isEmpty()) return emptyMap()
         val findings = readings.findings(ids).groupBy { it.documentId }
-        // De proef bevat 250 bronnen. Lees ze per pagina om een query per treffer te vermijden.
-        val documents = generateSequence(0) { it + 100 }.map { sources.search("", it) }
-            .takeWhile { it.isNotEmpty() }.flatten().filter { it.id in ids }
+        val documents = sources.currentById(ids).values
         return documents.associate { doc ->
             val ranked = findings[doc.id].orEmpty().sortedByDescending { hit ->
                 terms.count { hit.description.contains(it, ignoreCase = true) }

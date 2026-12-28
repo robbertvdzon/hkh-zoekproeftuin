@@ -307,4 +307,34 @@ class ArticleTest {
         val photos = earlyPhotos(listOf(picture("1960","Lentewind"),picture("1924","Lentewind in 1933"),first),"Lentewind")
         assertEquals(listOf(1923 to first),photos)
     }
+
+    @Test
+    fun `een compacte parafrase wordt nooit een origineel citaat`() {
+        val inputs = mutableListOf<String>()
+        val fake = object : RouterStream {
+            val rows = listOf("""{"bron":1,"feit":"Onjuist","citaat":"Alleen compact"}""",
+                fact,paragraph,accepted(1)).iterator()
+            override fun lines(instructions: String, input: String, maxTokens: Int, receive: (String) -> Unit): java.math.BigDecimal? {
+                inputs.add(input)
+                receive(rows.next())
+                return null
+            }
+        }
+        val test = Research("Vertel over de zaal", listOf(doc), fake, json, events::add,
+            compact = mapOf(doc.id to "Alleen compact"), dynamic = true)
+        test.write()
+        assertTrue(inputs.first().contains("Alleen compact"))
+        assertTrue(inputs.last().contains(doc.fields.getValue("ocr")))
+        assertEquals(1, test.checkedArticle.size)
+        assertFalse(test.articleFacts.any { it.text == "Onjuist" })
+    }
+
+    @Test
+    fun `alleen de voornaam volstaat niet voor een biografie`() {
+        val question = "Wie was Jan de Wit?"
+        fun accepts(text: String) = nl.vdzon.hkh.zoekproeftuin.article.internal.matchesIdentity(
+            question,"Jan de Wit",doc.copy(fields = mapOf("ocr" to text)))
+        assertFalse(accepts("Jan van Dam opende de zaal."))
+        assertTrue(accepts("De Wit, Jan opende de zaal."))
+    }
 }

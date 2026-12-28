@@ -19,7 +19,7 @@ internal class PublishedVectors(private val db: JdbcClient) {
             where e.model=:model and c.document_id in (:ids)
             order by c.document_id,score desc,c.position
         )
-        select * from best order by score desc,document_id limit 50
+        select * from best order by score desc,document_id
     """).param("ids", documents).param("model", model).param("vector", vector.toString())
         .query(VectorHit::class.java).list().requireNoNulls()
 }

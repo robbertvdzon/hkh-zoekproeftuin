@@ -2,10 +2,10 @@ package nl.vdzon.hkh.zoekproeftuin.search
 
 import nl.vdzon.hkh.zoekproeftuin.search.model.*
 
-/** Vergelijk vier onafhankelijke ranglijsten en de gezamenlijke top 50 van actuele documenten. */
+/** Vergelijk de zoekroutes en de gezamenlijke ranglijst van actuele documenten. */
 interface Search {
     /**
-     * Eén tot 200 tekens, bijvoorbeeld 'VV20 kampioen'. Per route maximaal 50 unieke bronnen.
+     * Eén tot 200 tekens, bijvoorbeeld 'VV20 kampioen'. Een bron telt per route eenmaal.
      * Een uitgevallen route krijgt een melding en telt niet mee. Nul treffers geeft een lege lijst.
      * Gewogen Reciprocal Rank Fusion vanaf positie 1. Bij minstens twee exacte woorden geeft de woordroute 3 / (2 + positie).
      * Anders geeft elke route gewicht / (5 + positie).

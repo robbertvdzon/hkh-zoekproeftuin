@@ -44,6 +44,12 @@ class PostgresPublicDocuments(
         return db.query(sql, reader, name).also { observer?.rows(sql, listOf(name), it.map { doc -> doc.id }) }
     }
 
+    override fun currentById(ids: Collection<Long>): Map<Long,TrialDocument> {
+        if (ids.isEmpty()) return emptyMap()
+        val sql = "select d.id, $columns, r.collection, r.number $fromPublic where $latest and d.id=any(?)"
+        return db.query(sql,reader,ids.toTypedArray()).associateBy { it.id }
+    }
+
     override fun findCurrent(id: Long) = readVersion(id, latest)
 
     override fun find(id: Long) = readVersion(id, """

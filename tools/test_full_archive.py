@@ -68,3 +68,33 @@ class MonitorTest(unittest.TestCase):
             archive.run()
             post.assert_called_once_with("readings/advance?readers=7&room=10&retried=false&selection=artikelen,archief")
             self.assertTrue((Path(folder) / "pause").exists())
+
+
+class DailyTest(unittest.TestCase):
+    def test_only_changed_exports_rebuild_and_resume(self):
+        import full_archive as job
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+
+        with TemporaryDirectory() as folder, patch.object(job, "ROOT", Path(folder)), \
+                patch.object(job.audit, "get", return_value={"state": "DONE"}) as state, \
+                patch.object(job, "limits", return_value=[{"usedPercent": 50}]), \
+                patch.object(job, "post", return_value={"changed": 0}) as post, \
+                patch.object(job, "run") as process:
+            job.daily()
+            process.assert_not_called()
+            post.return_value = {"changed": 1}
+            process.side_effect = RuntimeError("uitval")
+            with self.assertRaises(RuntimeError):
+                job.daily()
+            self.assertTrue((job.ROOT / "daily-pending").exists())
+            post.side_effect = [{"changed": 0}, {"indexed": 2, "documents": 2}]
+            process.side_effect = None
+            job.daily(vectors=True)
+            self.assertEqual(2, process.call_count)
+            post.assert_called_with("vector")
+            self.assertFalse((job.ROOT / "daily-pending").exists())
+            state.return_value = {"state": "PAUSED"}
+            with self.assertRaises(RuntimeError):
+                job.daily()

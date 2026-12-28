@@ -16,7 +16,9 @@ internal class Research(
     private val topic: Topic = Topics.resolve(question,emptyList(),true),
     private val plan: QuestionPlan = QuestionAnalysis.fallback(topic),
     analysisCost: java.math.BigDecimal? = java.math.BigDecimal.ZERO,
-    private val expanded: Boolean = false
+    private val expanded: Boolean = false,
+    private val compact: Map<Long,String> = emptyMap(),
+    private val dynamic: Boolean = false
 ) {
     private val costs = mutableListOf(analysisCost)
 
@@ -31,8 +33,11 @@ internal class Research(
 
     private val rules = instructions("rules")
 
-    private fun generate(prompt: String, additional: Any, limit: Int, indices: List<Int> = documents.indices.toList(), edit: Boolean = false, accept: (JsonNode) -> Unit) {
-        val input = mapOf("vraag" to question, "bronnen" to indices.map { originals[it] }, "context" to additional)
+    private fun generate(prompt: String, additional: Any, limit: Int, indices: List<Int> = documents.indices.toList(), edit: Boolean = false, reading: Boolean = false, accept: (JsonNode) -> Unit) {
+        val input = mapOf("vraag" to question, "bronnen" to indices.map { index ->
+            val text = compact[documents[index].id]
+            if (reading && text != null) mapOf("bron" to index+1,"compact" to text) else originals[index]
+        }, "context" to additional)
         val records = JsonRecords(json,accept)
         var price: java.math.BigDecimal? = null
         try {
@@ -211,7 +216,7 @@ internal class Research(
             result
         }
         if (facts.isNotEmpty()) send(Update("writing",facts.size))
-        val draft = if (facts.isEmpty()) emptyList() else compose(facts)
+        val draft = if (facts.isEmpty()) emptyList() else compose(facts, opening)
         if (draft.isEmpty()) send(Update("empty",true)) else audit(facts,draft)
     }
 
@@ -232,31 +237,85 @@ internal class Research(
 
     /** Verdeel hele documenten naar lengte. De nummers blijven gelijk in alle deelonderzoeken. */
     private fun groups(): List<List<Int>> {
-        val sizes = documents.map { doc -> doc.fields.values.sumOf { it.length } }
-        val groups = List((documents.size+6).div(7).coerceIn(1,4)) { mutableListOf<Int>() }
+        val sizes = documents.map { doc -> compact[doc.id]?.length ?: doc.fields.values.sumOf { it.length } }
+        val readers = if (dynamic) (sizes.sum()+14999)/15000 else (documents.size+6).div(7)
+        val groups = List(readers.coerceIn(1,4)) { mutableListOf<Int>() }
         for (index in documents.indices.sortedByDescending { sizes[it] }) {
             groups.minBy { group -> group.sumOf { sizes[it] } }.add(index)
         }
         return groups.filter { it.isNotEmpty() }
     }
 
+    private var opening: Paragraph? = null
+
     private fun extract(previous: List<Fact>): List<Fact> {
         val facts = previous.toMutableList()
         facts.forEach { send(Update("fact", it)) }
         Executors.newVirtualThreadPerTaskExecutor().use { pool ->
-            val tasks = groups().map { group -> pool.submit { readGroup(group,facts,previous) } }
+            val started = java.util.concurrent.atomic.AtomicBoolean()
+            val tasks = groups().map { group -> pool.submit {
+                val onFact: () -> Unit = {
+                    if (dynamic && extensive && facts.size >= 3 && facts.map { it.proof.source }.distinct().size > 1 && started.compareAndSet(false,true)) {
+                        val first = facts.toList()
+                        openingTask = pool.submit<Paragraph?> { introduction(first) }
+                    }
+                }
+                readWithFallback(group, facts, previous, onFact)
+            } }
             val failures = tasks.count { runCatching { it.get() }.isFailure }
             if (failures > 0) send(Update("partial",failures))
             check(failures < tasks.size)
+            opening = openingTask?.get()
         }
         return facts
     }
 
-    private fun readGroup(group: List<Int>, facts: MutableList<Fact>, previous: List<Fact>) {
-        val prompt = instructions("facts").replace("{focus}", guidance)
+    @Volatile private var openingTask: java.util.concurrent.Future<Paragraph?>? = null
+
+    private fun introduction(first: List<Fact>): Paragraph? {
+        var lead: Paragraph? = null
+        try {
+            val input = first.mapIndexed { i,f -> mapOf("nummer" to i+1, "feit" to f) }
+            generate(instructions("opening"),input,900,indices=emptyList(),edit=true) { row ->
+                val refs = row.path("feiten").toList().map { it.asInt() }.distinct()
+                val text = row.path("alinea").asString("").trim()
+                if (lead == null && text.isNotEmpty() && refs.isNotEmpty() && refs.all { it in 1..first.size }) {
+                    lead = Paragraph(text,refs)
+                    send(Update("paragraph",lead!!))
+                }
+            }
+        } catch (failure: Exception) {
+            if (failure is InterruptedException) throw failure
+            org.slf4j.LoggerFactory.getLogger(javaClass).warn("stap=inleiding fout={}", failure.javaClass.simpleName)
+        }
+        return lead
+    }
+
+    /** Een parafrase is onvoldoende. Probeer de originelen bij een lege of afgebroken lezing. */
+    private fun readWithFallback(group: List<Int>, facts: MutableList<Fact>, previous: List<Fact>, onFact: () -> Unit) {
+        try {
+            readGroup(group, facts, previous, true, onFact)
+            if (!dynamic || group.none { documents[it].id in compact }) return
+            if (synchronized(facts) { facts.any { it.proof.source-1 in group && it !in previous } }) return
+        } catch (failure: Exception) {
+            if (!dynamic || failure is InterruptedException || Thread.currentThread().isInterrupted) throw failure
+            org.slf4j.LoggerFactory.getLogger(javaClass).warn("stap=herlezen fout={}", failure.javaClass.simpleName)
+        }
+        // Een uitgelopen antwoord opnieuw in kleinere delen lezen voorkomt dezelfde afbreking.
+        for (part in group.chunked((group.size + 1) / 2)) {
+            val known = synchronized(facts) { facts.toList() }
+            readGroup(part, facts, known, false, onFact)
+        }
+    }
+
+    private fun readGroup(group: List<Int>, facts: MutableList<Fact>, previous: List<Fact>, useCompact: Boolean, onFact: () -> Unit) {
+        val base = instructions("facts").replace("{focus}", guidance)
             .replace("{limit}", factLimit.toString())
+        val prompt = (if (dynamic) base.replace("maximaal $factLimit unieke feiten over het gevraagde onderwerp. Stop daarna.",
+            "unieke feiten over het hoofdonderwerp. Kies eerst de kern. Bundel details over hetzelfde voorval. Vermijd herhaling en rond tijdig af.") else base) +
+            if (!useCompact || compact.isEmpty()) "" else "\nBij compact komen citaten uitsluitend uit de letterlijke passages onderaan."
         val known = previous.filter { it.proof.source - 1 in group }
-        generate(prompt,known,if (extensive) 4400 else 3000,group) { row ->
+        generate(prompt,known,if (dynamic && extensive) 6400 else if (extensive) 4400 else 3000,group,reading=useCompact) { row ->
             val text = row.path("feit").asString("").trim()
             val evidence = proof(row) ?: originalSpacing(row) ?: return@generate
             if (text.isEmpty() || evidence.source-1 !in group) return@generate
@@ -267,9 +326,10 @@ internal class Research(
                 if (!EvidenceRules.resident(topic,person,evidence.quote,street)) return@generate
             }
             synchronized(facts) {
-                if (facts.size >= 4 * factLimit || facts.any { it.text == text || (it.proof.source == evidence.source && it.proof.quote == evidence.quote) }) return@generate
+                if ((!dynamic && facts.size >= 4 * factLimit) || facts.any { it.text == text || (it.proof.source == evidence.source && it.proof.quote == evidence.quote) }) return@generate
                 facts.add(Fact(text,evidence))
                 send(Update("fact",facts.last()))
+                onFact()
             }
         }
     }
@@ -278,8 +338,8 @@ internal class Research(
     internal fun supportsLongArticle(facts: Int, sources: Int) =
         facts >= 20 || (facts >= 12 && sources >= 4)
 
-    private fun compose(facts: List<Fact>): List<Paragraph> {
-        val draft = mutableListOf<Paragraph>()
+    private fun compose(facts: List<Fact>, lead: Paragraph?): List<Paragraph> {
+        val draft = listOfNotNull(lead).toMutableList()
         val sources = facts.map { it.proof.source }.distinct().size
         val format = if (extensive && !expanded && supportsLongArticle(facts.size,sources)) "chronicle" else "compose"
         val focus = when {
@@ -287,14 +347,17 @@ internal class Research(
             topic.residents -> "Beschrijf uitsluitend gedocumenteerde historische bewoning. Trek geen conclusies over huidige bewoners."
             else -> guidance
         }
-        val prompt = instructions(format).replace("{focus}", focus) +
+        val base = instructions(format).replace("{focus}", focus) +
             if (plan.concrete) "\nSchrijf twee tot vier korte alinea’s. Beantwoord de vraag direct." else ""
+        val prompt = if (!dynamic) base else base
+            .replace("tot circa 1100 woorden in maximaal twaalf alinea’s", "naar verhouding van de beschikbare feiten") +
+            if (lead == null) "" else "\nDe eerste alinea is al getoond. Schrijf alleen het vervolg. Herhaal deze tekst niet: " + json.writeValueAsString(lead)
         val numbered = facts.mapIndexed { i,fact -> mapOf("nummer" to i+1, "feit" to fact) }
         generate(prompt,numbered,9000,indices=emptyList(),edit=true) { row ->
             val text = row.path("alinea").asString("").trim()
             val refs = row.path("feiten").toList().map { it.asInt() }.distinct()
             if (text.isBlank() || refs.isEmpty() || refs.any { it !in 1..facts.size }) return@generate
-            if (draft.size >= 12 || draft.any { it.text == text }) return@generate
+            if ((!dynamic && draft.size >= 12) || draft.any { it.text == text }) return@generate
             draft.add(Paragraph(text,refs,row.path("kop").asString("").take(100)))
             send(Update("paragraph",draft.last()))
         }

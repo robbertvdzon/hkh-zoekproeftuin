@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 internal class LocalIndex(
     private val sources: TrialSources,
     private val store: VectorRepository,
-    private val encoder: LocalEncoder
+    private val encoder: RouterEncoder
 ) : VectorIndex {
     private val running = AtomicBoolean()
     private val log = LoggerFactory.getLogger(javaClass)
@@ -30,9 +30,9 @@ internal class LocalIndex(
         try {
             val pending = sources.currentIds() - store.indexed(encoder.model)
             pending.forEachIndexed { index, id ->
-                val doc = requireNotNull(sources.find(id))
+                val doc = requireNotNull(sources.findCurrent(id))
                 val chunks = passages(doc.fields)
-                val vectors = chunks.chunked(12).flatMap(encoder::encode)
+                val vectors = chunks.chunked(12).flatMap { encoder.encode(it) }
                 store.insert(id, encoder.model, chunks, vectors)
                 log.info("stap=indexeren positie={} totaal={} fragmenten={}", index+1, pending.size, chunks.size)
             }
@@ -42,11 +42,11 @@ internal class LocalIndex(
         return status()
     }
 
-    override fun searchWithCost(query: String, cost: (java.math.BigDecimal?) -> Unit) = search(query)
-
-    override fun search(query: String): List<VectorHit> {
+    override fun searchWithCost(query: String, cost: (java.math.BigDecimal?) -> Unit): List<VectorHit> {
         val current = sources.currentIds()
-        if (current.isEmpty() || store.indexed(encoder.model).isEmpty()) return emptyList()
-        return store.nearest(encoder.model, current, encoder.encode(listOf(query)).single())
+        if (current.isEmpty() || encoder.model.isBlank() || !store.indexed(encoder.model).containsAll(current)) return emptyList()
+        return store.nearest(encoder.model, current, encoder.encode(listOf(query),cost).single())
     }
+
+    override fun search(query: String) = searchWithCost(query) {}
 }

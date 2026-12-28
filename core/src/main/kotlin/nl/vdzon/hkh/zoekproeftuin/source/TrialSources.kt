@@ -14,6 +14,9 @@ interface TrialSources {
      * Geeft null bij vervallen, afgeschermde of onbekende ID's. Geschikt voor de leeswachtrij. */
     fun findCurrent(id: Long): TrialDocument?
 
+    /** Lees de nog actuele openbare documenten in één keer. Onbekende IDs vallen weg. */
+    fun currentById(ids: Collection<Long>): Map<Long,TrialDocument>
+
     /** Exact de gevraagde versie, inclusief volledige OCR. Geeft null bij een onbekende ID,
      * een afgeschermde versie of intrekking van de actuele publicatie. */
     fun find(id: Long): TrialDocument?

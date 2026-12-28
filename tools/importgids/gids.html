@@ -103,7 +103,7 @@
 <p><code>source.document.record_id</code> verwijst naar <code>source.record.id</code>. Elke versie bevat de kop, originele regel, herkomst, metadatavelden, eventuele OCR en checksums. Een ingetrokken publicatiecode kan ook bij weggevallen OCR worden opgeslagen.</p>
 <p>De kopie bevatte 24.648 records, waarvan 2.465 al uit de eerdere selectie kwamen. 7.635 OCR-bestanden pasten bij een record. 34 losse OCR-bestanden bleven ongekoppeld.</p><details><summary>Versiebeheer, vergrendeling en SQL</summary>
 <ul><li>Per record één transactie. Maak de sleutel zo nodig aan, vergrendel met FOR UPDATE, lees de laatste versie. Gelijke hashes geven hergebruik. Een oudere wijziging wordt overgeslagen. Als eerder aanwezige OCR ontbreekt en de bron openbaar blijft, wordt de update tegengehouden, ook bij gewijzigde metadata. Intrekking van publicatie mag wel doorgaan bij ontbrekende OCR.</li>
-<li>Nieuwe of veranderde OCR geeft bij een volgende import een nieuw document-ID. De eerdere versie blijft beschikbaar. Alleen het verdwijnen van een regel uit een export verwijdert geen record. De huidige bevroren invoer verandert niet vanzelf mee met de originele map.</li></ul>{{TrialImport.kt}}{{PostgresTrialDocuments.kt}}{{check_full_sources.py}}
+<li>Nieuwe of veranderde OCR geeft bij een volgende import een nieuw document-ID. De eerdere brontekst blijft beschikbaar. Binnen dezelfde transactie verwijdert V13 de oude feiten, deelnemers, entiteiten, anekdotes, controles en hun graphverwijzingen. Gedeelde knopen blijven staan. De lezing en samenvatting krijgen de status vervangen. Er kan tijdelijk geen doorzoekbaar feit zijn tot de nieuwe lezing klaar is. Alleen het verdwijnen van een regel uit een export verwijdert geen record. De huidige bevroren invoer verandert niet vanzelf mee met de originele map.</li></ul>{{TrialImport.kt}}{{PostgresTrialDocuments.kt}}{{check_full_sources.py}}
 </details>
 </section>
 <section class="step" id="selectie">
@@ -267,13 +267,14 @@ ORDER BY c.id, p.id</pre>{{ReadingStore.kt}}{{PostgresExtractionRepository.kt}}{
 {{TrialGraphService.kt}}{{TrialProjection.kt}}{{PostgresGraphRepository.kt}}</details>
 </section>
 <section id="dagelijks">
-<div class="stepbar"><small>Voorstel · Geen automatische planning actief</small><a href="#overzicht">↑ Volledige import</a></div>
+<details><summary>SQL voor het opruimen van oude feiten en bescherming tegen vertraagde lezers</summary>{{V13__only_current_facts.sql}}</details>
+<div class="stepbar"><small>Handmatig · Geen automatische planning actief</small><a href="#overzicht">↑ Volledige import</a></div>
 <h2>Dagelijkse import en late OCR</h2>
-<p>De huidige import leest een vaste kopie. Na stap 12 gebeurt er pas iets als je de bijgewerkte invoer opnieuw laat inlezen. Dit schema laat zien hoe we die controle straks willen plannen. Klik op een vak voor de bestaande verwerking.</p>
+<p>De huidige import leest een vaste kopie. Na stap 12 gebeurt er pas iets als je de bijgewerkte invoer opnieuw laat inlezen. Start na de eerste volledige import handmatig met <code>python3 tools/full_archive.py --daily</code>. De server leest via <code>POST /api/trial/sources/daily</code> de apart ingestelde map <code>hkh.daily.sources</code>. Na een onderbreking hervat dezelfde opdracht de ronde. Klik op een vak voor de bestaande verwerking.</p>
 <div class="branches">
 <a href="#invoer"><small>Dagelijks · metadata</small><b>Export en updates lezen</b>Vergelijk per collectie en nummer de nieuwste regel met de opgeslagen metadata.</a>
 <a href="#ocr"><small>Dagelijks · ontbrekende OCR</small><b>Nieuwe tekst zoeken</b>Controleer ook nummers zonder nieuwe exportregel. Is er inmiddels een OCR-bestand?</a>
-<a href="#versie"><small>Wekelijks · bestaande OCR</small><b>Tekst opnieuw controleren</b>Bereken de checksum opnieuw. Zo ontdekken we ook correcties onder dezelfde bestandsnaam.</a>
+<a href="#versie"><small>Elke ronde · bestaande OCR</small><b>Tekst opnieuw controleren</b>Bereken de checksum opnieuw. Zo ontdekken we ook correcties onder dezelfde bestandsnaam.</a>
 </div>
 <a class="decision" href="#versie">Nieuw record of gewijzigde metadata of OCR? <span>Vergelijk beide checksums per record</span></a>
 <div class="branches results">
@@ -281,7 +282,7 @@ ORDER BY c.id, p.id</pre>{{ReadingStore.kt}}{{PostgresExtractionRepository.kt}}{
 <a href="#selectie"><small>Ja · vrijgegeven</small><b>Nieuwe versie verwerken</b>Stappen 4–11 controleren de toegang, lezen het hele document en bewaren de nieuwe resultaten.</a>
 <a href="#selectie"><small>Ja · uitgesloten</small><b>Geen AI-aanroep</b>Sluit de bron uit van de openbare selectie. Ook de oude versie mag dan niet meer in de zoekresultaten verschijnen.</a>
 </div>
-<div class="refresh"><b>Na de controle van de groep</b> &nbsp; → &nbsp; Bij gewijzigde openbare gegevens de <a href="#graph">graph opnieuw opbouwen</a> en straks ook de vectorindex bijwerken. Een intrekking moet ook zonder nieuwe lezing doorwerken.</div>
+<div class="refresh"><b>Na de controle van de groep</b> &nbsp; → &nbsp; Bij gewijzigde openbare gegevens de <a href="#graph">graph opnieuw opbouwen</a> en optioneel de ontbrekende vectoren via OpenRouter toevoegen met <code>--vectors</code> en een ingesteld embeddingmodel na budgetafspraak. Een intrekking moet ook zonder nieuwe lezing doorwerken.</div>
 <p><b>Voorbeeld · Een artikel krijgt drie dagen later OCR.</b> Maandag leest Terra alleen de vrijgegeven metadata. Donderdag staat er tekst bij hetzelfde nummer, terwijl de exportregel gelijk is gebleven. De dagelijkse controle vindt het bestand. De app behoudt het <a href="/?table=source.record">record</a> en maakt een <a href="/?table=source.document">tweede documentversie</a>. Blijft die openbaar, dan volgt een <a href="/?table=ingestion.job">nieuwe opdracht</a> voor de volledige tekst. De oude lezing blijft in de historie. Na de herbouw gebruikt de graph de feiten van de tweede versie.</p>
 <details><summary>Wat als een bestand verdwijnt of een controle mislukt?</summary>
 <p>Bij oudere metadata of plotseling ontbrekende OCR op een nog publiceerbare bron beschermt de <a href="#versie">versiecontrole</a> de eerdere invoer. Controleer dan de export. Een ingetrokken publicatiecode mag wel doorwerken als de OCR tegelijk verdwijnt. Bekijk mislukte lezingen bij de <a href="/?calls=1">importpogingen</a> en volg de <a href="#bewaking">groepscontrole</a> voor het hervatten.</p></details>

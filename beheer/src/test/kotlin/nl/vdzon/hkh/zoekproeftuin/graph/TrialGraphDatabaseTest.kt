@@ -155,6 +155,31 @@ class TrialGraphDatabaseTest {
         }
     }
 
+    @Test
+    fun `nieuwe OCR verwijdert alleen oude feiten en bewaart de gedeelde identiteit`() {
+        Flyway.configure().locations("classpath:trial").dataSource(data).load().migrate()
+        TransactionTemplate(DataSourceTransactionManager(data)).executeWithoutResult { tx ->
+            tx.setRollbackOnly()
+            fixtures()
+            val graph = TrialGraphService(source, PostgresGraphRepository(db)) { emptyMap() }
+            graph.rebuild()
+            val same = graph.explore(2)!!.candidates.single()
+            graph.decide(same.id, GraphDecision("bevestigd", "Zelfde geboortedatum en adres"))
+            graph.rebuild()
+            db.update("""
+                insert into source.document(id,record_id,version,origin,metadata_hash,raw_header,raw_line,ocr,ocr_hash)
+                values(4,1,2,'test','test','test','test','Late tekst','nieuw')
+            """)
+            for (table in listOf("extraction.claim","extraction.entity","graph.match","graph.connection","graph.fact")) {
+                assertEquals(0,db.queryForObject("select count(*) from $table where document_id=1",Int::class.java))
+            }
+            assertEquals(2, db.queryForObject("select count(*) from extraction.claim",Int::class.java))
+            assertEquals(2, db.queryForObject("select count(*) from source.document where record_id=1",Int::class.java))
+            assertEquals(1, db.queryForObject("select count(*) from graph.node where id=1",Int::class.java))
+            assertEquals("vervangen", db.queryForObject("select status from extraction.run where id=1",String::class.java))
+        }
+    }
+
     private fun fixtures() {
         db.execute("""
             insert into source.record(id,collection,number) select i,'test',i::text from generate_series(1,3) i;

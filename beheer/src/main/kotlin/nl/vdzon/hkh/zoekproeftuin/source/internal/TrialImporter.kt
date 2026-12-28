@@ -11,7 +11,8 @@ import org.springframework.stereotype.Service
 @Profile("trial")
 internal class TrialImporter(
     private val documents: TrialDocumentRepository,
-    @Value("\${hkh.trial.sources:zcbs-proeftuin}") directory: String
+    @Value("\${hkh.trial.sources:zcbs-proeftuin}") directory: String,
+    @Value("\${hkh.daily.sources:}") private val daily: String = ""
 ) {
     private val files = ZcbsFiles(directory)
     private val log = LoggerFactory.getLogger(javaClass)
@@ -23,6 +24,16 @@ internal class TrialImporter(
         log.info("stap=proefimport collectie={} aantal={} gewijzigd={} overgeslagen={}",
             layout.collection, results.size, results.count { it.changed }, results.count { it.skipped })
         results
+    }
+
+    /** Alleen op verzoek. De lopende proef houdt zijn eigen bevroren invoermap. */
+    @Synchronized
+    fun importDaily(): List<TrialImport> {
+        check(daily.isNotBlank()) { "Dagmap is niet ingesteld" }
+        val exports = ZcbsFiles(daily)
+        return ExportLayout.entries.flatMap { layout ->
+            exports.readSelection(layout).map(documents::store).toList()
+        }
     }
 
     @Synchronized

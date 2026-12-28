@@ -7,8 +7,8 @@ import nl.vdzon.hkh.zoekproeftuin.search.model.Ranking
 /** Dezelfde losse bewerkingen als bij de gecombineerde zoekactie. */
 interface SearchSteps {
     fun terms(question: String): List<String>
-    /** Top 50 unieke documenten. Per directe treffer maximaal tien andere documenten bij de best
-     * passende knoop, op document-ID. Alleen vrije plekken worden aangevuld in volgorde van de
+    /** Unieke documenten op score. Per directe treffer maximaal tien andere documenten bij de best
+     * passende knoop, op document-ID. Aanvullingen volgen in volgorde van de
      * directe treffers. Bij ‘bouw Kerkzicht’ telt de naam voor 2 punten, een woord in de
      * beschrijving voor 1 en een bouwgebeurtenis bij het genoemde bouwwerk voor 3 extra.
      * Per gevonden term komt ln((hoogste bronfrequentie + 1) / (eigen bronfrequentie + 1))

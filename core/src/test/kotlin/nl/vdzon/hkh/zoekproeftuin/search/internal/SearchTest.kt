@@ -66,7 +66,7 @@ class SearchTest {
         val hits = fuse(listOf(vector, route("exact", 200), route("graph", 300), route("fuzzy", 400)))
         assertEquals(1L, hits.first().documentId)
         assertEquals(0.25, hits.first().contributions.single().points)
-        assertEquals(50, hits.size)
+        assertEquals(62, hits.size)
         assertTrue(hits.any { it.documentId == 2L })
     }
 

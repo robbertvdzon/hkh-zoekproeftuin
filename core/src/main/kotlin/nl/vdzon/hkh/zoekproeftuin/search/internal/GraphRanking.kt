@@ -25,11 +25,11 @@ internal fun rankGraph(rows: List<GraphEvidence>, terms: List<String>): List<Hit
         val others = linked.asSequence().map { it.documentId }.filter { it != hit.documentId }
             .distinct().sorted().take(10).toList()
 
-        if (direct.size < 50) addSuggestions(hit, linked, others, extra)
+        addSuggestions(hit, linked, others, extra)
         hit.copy(relatedDocumentIds = others, candidateDocumentIds = suggestions)
     }
     val directIds = direct.map { it.documentId }.toSet()
-    return (ranked + extra.values.filterNot { it.documentId in directIds }).take(50)
+    return (ranked + extra.values.filterNot { it.documentId in directIds })
 }
 
 /** Vul vrije plekken met context. Een bijkomende bron levert geen bewijs voor de eerste treffer. */

@@ -255,15 +255,48 @@ def run():
             return
 
 
+def daily(vectors=False):
+    """Eén handmatige dagronde. Hervat na uitval met dezelfde opdracht en invoer."""
+    pending = ROOT / "daily-pending"
+    if (ROOT / "pause").exists() or (ROOT / "collection").exists():
+        raise RuntimeError("Hervat eerst de volledige import zonder collectiefilter")
+    state = audit.get("readings")["state"]
+    if state == "RUNNING" or (state != "DONE" and not pending.exists()):
+        raise RuntimeError("Eerste import nog niet afgerond")
+    if stop_for_budget(limits()):
+        return
+    resume = pending.exists()
+    pending.touch()
+    report = post("sources/daily")
+    log(daily=report)
+    if resume or report["changed"]:
+        run()
+        if (ROOT / "pause").exists() or audit.get("readings")["state"] != "DONE":
+            return
+    if vectors:
+        result = post("vector")
+        log(vector=result)
+        if result["indexed"] != result["documents"]:
+            raise RuntimeError("Vectorindex onvolledig")
+    pending.unlink()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", action="store_true")
-    parser.add_argument("--verify", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--run", action="store_true")
+    mode.add_argument("--daily", action="store_true")
+    parser.add_argument("--vectors", action="store_true")
+    mode.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    if args.run or args.verify:
+    if args.vectors and not args.daily:
+        parser.error("--vectors vereist --daily")
+    if args.run or args.verify or args.daily:
         with (ROOT / "worker.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            if args.run:
+            if args.daily:
+                daily(args.vectors)
+            elif args.run:
                 run()
             elif audit.get("readings")["state"] != "RUNNING":
                 verify()

@@ -31,7 +31,7 @@ internal class KeywordIndex(documents: Map<Long, String>) {
             }
         }
         return scores.entries.sortedWith(compareByDescending<Map.Entry<Long, Double>> { it.value }.thenBy { it.key })
-            .take(50).map { (id, score) -> TextHit(id, score, matched.getValue(id).joinToString(), matched.getValue(id).size) }
+            .map { (id, score) -> TextHit(id, score, matched.getValue(id).joinToString(), matched.getValue(id).size) }
     }
 
     private fun frequency(count: Int, length: Int): Double {

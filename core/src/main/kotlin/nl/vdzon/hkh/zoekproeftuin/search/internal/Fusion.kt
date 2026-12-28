@@ -28,4 +28,4 @@ internal fun fuse(rankings: List<Ranking>): List<Hit> {
     }.top()
 }
 
-internal fun List<Hit>.top() = sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.documentId }).take(50)
+internal fun List<Hit>.top() = sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.documentId })

@@ -1,9 +1,12 @@
 const $ = id => document.getElementById(id)
 const input = document.querySelector('input')
-const labels = {combined:'Gecombineerd',exact:'Exact',fuzzy:'Fuzzy',graph:'Graph',vector:'Vector'}
+const labels = {combined:'Gecombineerd',facts:'Feiten',compact:'Compact','compact-fuzzy':'Compact fuzzy',exact:'Exact',fuzzy:'Fuzzy',graph:'Graph',vector:'Vector'}
 const help = {
   combined:'Punten per bron = gewicht / (5 + positie). Vector weegt 1,5 en de andere routes 1. Een score is geen zekerheid.',
-  exact:'Eén punt per gevonden zoekwoord met een kleine bonus voor herhaling.',
+  facts:'BM25 op claims met volledige vindplaatsen.',
+  compact:'BM25 op samenvatting en compacte tekst.',
+  'compact-fuzzy':'Woordgelijkenis vanaf 0,48 op beide teksten.',
+  exact:'BM25 op openbare velden en OCR.',
   fuzzy:'Som van woordgelijkenissen vanaf 0,48. De genoemde termen zijn je zoekwoorden.',
   graph:'Twee punten voor een woord in een knoopnaam of één in een verbinding. Elk woord telt eenmaal.',
   vector:'De beste passage per bron op basis van cosinusgelijkenis. Ook een zwakke overeenkomst kan in de lijst staan.'
@@ -23,10 +26,10 @@ async function index(build=false) {
     if (!response.ok) throw Error()
     const state = await response.json()
     $('index').textContent = 'Lokale vectorindex · '+state.indexed+' van '+state.documents+' bronnen · '+state.model
-    $('build').hidden = state.indexed === state.documents
+    $('build').hidden = !state.model || state.indexed === state.documents
   } catch {
-    $('index').textContent = 'Index niet beschikbaar. Controleer Ollama en de lokale toepassing.'
-    $('build').hidden = false
+    $('index').textContent = 'Index niet beschikbaar. Controleer de modelinstelling en de beheerapp.'
+    $('build').hidden = true
   } finally { $('build').disabled = false }
 }
 function card(hit,position) {
@@ -85,7 +88,7 @@ function show(selected,limit=10) {
     button.onclick = ()=>show(route.method)
     $('methods').append(button)
     if (method!==route.method) continue
-    $('info').textContent = (route.issue || help[method])+' · '+route.durationMs+' ms '+(method==='combined'?'voor samenvoegen':'')+' · maximaal 50 bronnen'
+    $('info').textContent = (route.issue || help[method])+' · '+route.durationMs+' ms '+(method==='combined'?'voor samenvoegen':'')
     const hits = visibleHits(route)
     $('results').replaceChildren(...hits.slice(0,count).map(hit=>card(hit,route.hits.indexOf(hit)+1)))
     if (!route.issue && !route.hits.length) $('results').append(element('p','Geen treffers.'))

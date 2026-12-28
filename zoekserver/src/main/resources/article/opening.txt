@@ -1,0 +1,5 @@
+Schrijf met de eerste genummerde feiten één korte, concrete openingsalinea over de vraag.
+Noem alleen details die de citaten bewijzen. Trek nog geen conclusies over de volledige geschiedenis.
+Geef {} bij onvoldoende relevante informatie. Anders precies één JSON-regel met de gebruikte feitnummers.
+{"alinea":"...","feiten":[1,2]}
+Open met het hoofdonderwerp zelf en een kenmerkende ontwikkeling. Als de feiten alleen gaan over een onderdeel, afbeelding, losse gebeurtenis of naamgenoot, geef dan {}. Vermijd een algemene inleidingszin.

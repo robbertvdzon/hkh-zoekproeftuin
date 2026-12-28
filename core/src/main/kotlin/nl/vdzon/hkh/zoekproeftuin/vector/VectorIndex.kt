@@ -8,7 +8,7 @@ interface VectorIndex {
     fun build(): IndexState
     /** Aantallen actuele documenten en daarvan volledig geïndexeerde documenten. */
     fun status(): IndexState
-    /** Beste passage per actuele bron op aflopende cosinusgelijkenis, maximaal 50. Leeg bij een lege index. */
+    /** Beste passage per actuele bron op aflopende cosinusgelijkenis. Leeg bij een lege index. */
     fun search(query: String): List<VectorHit>
 
     /** Geef de gerapporteerde prijs van de vraagvector mee. Een lokale berekening kost geen API-tegoed. */

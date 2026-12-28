@@ -17,8 +17,12 @@ internal class TrialSourceController(
     private val importer: TrialImporter
 ) {
     @PostMapping("/import", headers = ["X-HKH=local"])
-    fun importSelection(): TrialImportResponse {
-        val results = importer.importSelection()
+    fun importSelection() = report(importer.importSelection())
+
+    @PostMapping("/daily", headers = ["X-HKH=local"])
+    fun daily() = report(importer.importDaily())
+
+    private fun report(results: List<nl.vdzon.hkh.zoekproeftuin.source.internal.database.model.TrialImport>): TrialImportResponse {
         val changed = results.count { it.changed }
         val skipped = results.count { it.skipped }
         return TrialImportResponse(results.size, changed, results.size - changed - skipped, skipped)
