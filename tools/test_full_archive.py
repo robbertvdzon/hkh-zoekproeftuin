@@ -43,7 +43,7 @@ class ReserveTest(unittest.TestCase):
                 patch.object(archive.audit, "get", side_effect=[running]*3 + [{"state": "PAUSED"}]), \
                 patch.object(archive.time, "sleep"), patch.object(archive, "post") as post, \
                 patch.object(archive, "limits", side_effect=[
-                    [{"usedPercent": 94}], [{"usedPercent": 10}, {"usedPercent": 95}]
+                    [{"usedPercent": 59}], [{"usedPercent": 10}, {"usedPercent": 60}]
                 ]):
             archive.wait_for_group()
             post.assert_called_once_with("readings/pause")
@@ -82,7 +82,7 @@ class CollectionTest(unittest.TestCase):
                                      "beeldbank": dict(processed=0, total=85)})
 
         first, second, last = state(4, 7), state(5, 7), state(5, 10)
-        for used in (50, 95):
+        for used in (50, 60):
             samples = [(first, [{"usedPercent": 50}]), (second, [{"usedPercent": used}]),
                        (last, [{"usedPercent": 60}])]
             with self.subTest(used=used), TemporaryDirectory() as folder, \
@@ -94,6 +94,6 @@ class CollectionTest(unittest.TestCase):
                 (Path(folder) / "collection").write_text("artikelen\narchief\n")
                 archive.run()
                 expected = [call("readings?limit=1&readers=7&collection=artikelen")]
-                if used < 95:
+                if used < 60:
                     expected.append(call("readings?limit=3&readers=7&collection=archief"))
                 self.assertEqual(expected, post.call_args_list)

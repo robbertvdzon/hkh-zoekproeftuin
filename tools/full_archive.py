@@ -16,7 +16,7 @@ audit.BASE = "http://127.0.0.1:8875/api/trial/"
 ROOT = Path("prive/full")
 MARK = ROOT / "verified"
 BATCH = 100
-RESERVE = 5
+RESERVE = 40
 
 
 def log(**fields):
@@ -189,7 +189,7 @@ def selected_collections(path):
 
 def run():
     plan = selected_collections(ROOT / "collection")
-    log(plan=plan or "alle collecties")
+    log(plan=plan or "alle collecties", reserve=RESERVE, stopAtUsed=100 - RESERVE)
     retried = False
     while True:
         wait_for_group()

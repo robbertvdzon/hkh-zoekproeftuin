@@ -1,6 +1,6 @@
 # Overdracht voor Claude en Codex • volledige archiefverwerking
 
-**Stand op 27 december 2026. De import is klaar. De feitextractie loopt.** Haal altijd de actuele stand op. De huidige zoeksite gebruikt nog de aparte 10%-selectie.
+**Stand op 28 december 2026. De import is klaar. De feitextractie loopt.** Haal altijd de actuele stand op. De huidige zoeksite gebruikt nog de aparte 10%-selectie.
 
 ## Begin met deze vier controles
 
@@ -76,17 +76,14 @@ Op 27 december om 16.46 uur waren 2.565 documenten gekozen. De honderd nieuwe do
 6. Nieuwe `mention_count`-waarden zijn een ondergrens uit letterlijke naamvermeldingen in uniek gelokaliseerde bewijsfragmenten. NULL betekent onbekend. Oude tellingen blijven ongewijzigd. Na de eerste honderd nieuwe documenten is een correctie geactiveerd voor bidprentjes met dezelfde geboorte- en overlijdensplaats. Alleen een passende gebeurteniscode én een letterlijk bewezen datum uit het juiste veld lossen de dubbelzinnigheid op. Bestaande beoordelingen blijven behouden. Controleer bij beoordeling ook de reden en alle deelnemende entiteiten.
 7. Na DONE voert de bewaker een volledige controle uit en vraagt hij een graph-herbouw aan op 8875. Controleer in progress.log zowel `final` als `graph=rebuilt`. Controleer daarna zelf de graph. Er is geen automatische omschakeling van de zoeksite en geen uitbreiding van de vectorindex.
 
-## Eerst Artikelen, daarna Archief
+## Resterende collecties vanaf 28 december 2026
 
-Het lokale bestand `prive/full/collection` bevat twee regels, eerst `artikelen`
-en daarna `archief`. Laat dit bestand bij hervatten staan. Zonder dit bestand
-verwerkt een nieuwe bewaker weer alle collecties. De bewaker leest de volgorde
-bij het starten en kiest na iedere kwaliteitscontrole de eerste onvoltooide
-collectie. Bij 95% verbruik stopt hij ook als de selectie nog niet klaar is.
-Controleer `collections.artikelen`, `collections.archief` en de logregel
-`selectie klaar`. De globale status kan daarna IDLE of PAUSED zijn.
-Bij een ontbrekend Codex-antwoord probeert de bewaker één document opnieuw
-binnen de selectie. Bij herhaling stopt hij.
+Artikelen, Archief en Objecten zijn klaar. Startstand 7.802 van 20.158.
+Verwerk Beeldbank, Bibliotheek, Bidprentjes en Transcripties afzonderlijk per
+document met maximaal 14 lezers. De selectiefile `prive/full/collection`
+is opzijgezet zodat alle resterende collecties de wachtrij delen.
+Bij 60% gemeten verbruik stopt de bewaker met een reserve van 40%.
+Laat de pauzemarkering dan staan. Geen automatische hervatting of bundelproef.
 
 Bij de omschakeling waren 241 van de 499 artikelen verwerkt en 633 van de
 1.880 archiefstukken. Bij de start met 14 lezers op Java 21 bleef de
@@ -96,12 +93,8 @@ zowel de REST-status als de groei van het aantal verwerkte artikelen.
 
 ## Bundelproef
 
-**Besluit 27 december, 22.40 uur.** De eerste bundelproef bij foto's verloor
-te veel beweringen. De taken pilot, guided en follow en de extra proefserver
-zijn uitgeschakeld. Laat alleen de afzonderlijke verwerking van Archief
-doorlopen, met maximaal 14 lezers en de reserve van 5%. Daarna stoppen.
-Beeldbank en Bibliotheek wachten op overleg. Geen automatische hervatting.
-Objecten en Artikelen zijn klaar. Bidprentjes en Transcripties blijven staan.
+De eerste bundelproef bij foto's verloor te veel beweringen. De taken pilot,
+guided en follow en de extra proefserver zijn uitgeschakeld.
 
 De onderstaande beschrijving is alleen bedoeld om de proef te begrijpen.
 Start geen bundelverwerking zonder nieuw besluit.
@@ -150,7 +143,7 @@ het actuele tempo en het weekverbruik bij overdracht.
 
 ## Abonnement en stoppen
 
-`usedPercent` is het verbruik. Trek het af van 100. `resetsAt` is Unix-tijd. Bekijk op de Mac met `date -r GETAL`. De eerste meting liet alleen een weekvenster zien. Na ten minste 200 extra documenten en twee procentpunten verschil geeft de bewaker een grove prognose voor het resterende werk. Ook ander accountgebruik telt mee. Bij 5% of minder resterend budget in een van de vensters schrijft de bewaker `prive/full/pause` en stopt hij de import. Ook tijdens een groep controleert hij ongeveer elke tien seconden. Lopende aanroepen kunnen nog verbruik opleveren. Na een reset is handmatig hervatten nodig. Bij een eerdere CLI-fout kan hij gestopt zijn. Controleer de echte toestand voordat je hervat.
+`usedPercent` is het verbruik. Trek het af van 100. `resetsAt` is Unix-tijd. Bekijk op de Mac met `date -r GETAL`. De eerste meting liet alleen een weekvenster zien. Na ten minste 200 extra documenten en twee procentpunten verschil geeft de bewaker een grove prognose voor het resterende werk. Ook ander accountgebruik telt mee. Bij 40% of minder resterend budget in een van de vensters schrijft de bewaker `prive/full/pause` en stopt hij de import. Ook tijdens een groep controleert hij ongeveer elke tien seconden. Lopende aanroepen kunnen nog verbruik opleveren. Na een reset is handmatig hervatten nodig. Bij een eerdere CLI-fout kan hij gestopt zijn. Controleer de echte toestand voordat je hervat.
 
 Voor een bewuste pauze eerst de volgende groep blokkeren en daarna de huidige groep laten uitlopen.
 

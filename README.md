@@ -119,7 +119,7 @@ en de header `X-HKH: local` starten per collectie twee Codex-lezers die de grens
 Voeg `&collection=artikelen` toe om alle lezers tot die ene collectie te beperken.
 De voortgang blijft de aantallen van alle collecties tonen.
 Gebruik bij de volledige import uitsluitend de [bewaker](OVERDRACHT-ARCHIEF.md)
-voor groepsgrootte, kwaliteitscontroles en de abonnementsgrens. Bij 5% of minder
+voor groepsgrootte, kwaliteitscontroles en de abonnementsgrens. Bij 40% of minder
 resterend budget pauzeert de bewaker tot handmatige hervatting.
 Met één collectienaam per regel in `prive/full/collection` werkt de bewaker
 deze collecties op volgorde af en stopt na de laatste. Controleer het plan
