@@ -63,7 +63,7 @@
   <p class="lead">De zoekproef werkt. De eerste open vraag is welke stukken we mogen gebruiken. Daarna testen we ontbrekende namen, koppelingen en de kwaliteit van de antwoorden.</p>
   <div class="route"><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
-<aside class="priority"><small>Na proef 79</small><div><p><b>Veld 21 is verklaard. Hoe zit het met de bijlagen?</b> Een openbaar catalogusrecord kan een afgeschermde PDF hebben. Controleer bij Heemskring de rechten op de tekst en OCR voordat we de selectie uitbreiden. <a href="#rechten">Bekijk de telling per collectie →</a></p></div></aside>
+<aside class="priority"><small>Na proef 79</small><div><p><b>Verschijningsdatums van Heemskring vaststellen.</b> De termijn loopt per nummer. Controleer de echte verschijningsdatum voordat de volledige tekst of PDF beschikbaar komt. <a href="#rechten">Bekijk de afspraak en de telling →</a></p></div></aside>
 <ol class="plan">
 <li><a href="#fase1"><small>01 · Eerst</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
 <li><a href="#fase2"><small>02 · Daarna</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
@@ -92,7 +92,11 @@
 <p>Veld 22 met <code>Medium = Heemskring Magazine</code> identificeert de reeks. Het verschijningsjaar (8) en de aflevering (23) helpen het nummer vinden. Veld 21 heet <em>Plaatsing op internet</em> en betreft het catalogusrecord.</p>
 <p>Volgens de technische ZCBS-handleiding v4.0 (p. 5-7) betekent nul of leeg dat het record niet is vrijgegeven. Een positief getal, ook 1, betekent gepubliceerd. De dagcode uit de formulierdocumentatie is <code>372 × (jaar − 2000) + 31 × (maand − 1) + dag</code>. Elke maand heeft 31 posities. De lokale code controleert ook of de datum bestaat en niet in de toekomst ligt.</p>
 <p><b>Heemskring.</b> Van 536 artikelen horen er 446 bij deze reeks. Alle 68 uit 2023–2026 hebben een geldige dagcode. Daarvan staan er 59 in de selectie na het contactfilter. In de graph komen 302 verschillende claims uit 53 van die artikelen voor.</p>
-<p><b>Open vraag.</b> Het ZCBS-formulier kent een aparte instelling voor bijlagen. Die ontbreekt in de 35 velden van de artikelenexport. Controleer met de beheerder of de vijfjaarstermijn voor het nummer, de PDF of beide geldt. Bevestig ook hoe de OCR aan een bestand wordt gekoppeld. De telling bewijst geen toestemming voor tekstgebruik.</p>
+<h3>Besloten · vijf jaar per verschijningsdatum</h3>
+<p>Voor een redactioneel vrijgegeven Heemskring-artikel mogen we de feiten gebruiken in antwoorden. De volledige tekst, OCR en PDF blijven voor bezoekers afgeschermd tot vijf kalenderjaren na de verschijningsdatum van het nummer. Een nummer dat op 15 november 2024 verscheen, komt dus op 15 november 2029 in aanmerking voor vrijgave. De gewone toegangscontrole blijft gelden. Deze regel moet nog worden ingebouwd.</p>
+<p><b>Datum nog vaststellen.</b> Bij de artikelen uit 2021–2026 bevat veld 23 alleen een nummer of is het leeg. Nummer 75 staat bij twee verschillende jaren. Leg daarom per aflevering een gecontroleerde verschijningsdatum met herkomst vast. Gebruik hiervoor geen internetdatum, importdatum of geschatte eerste dag van het jaar. Bij twijfel blijft de volledige inhoud afgeschermd en tonen we geen geschatte vrijgavedatum.</p>
+<p><b>Bronvermelding.</b> Toon titel, jaar en nummer, de bevestigde vrijgavedatum zodra die bekend is en een uitnodiging om lid te worden en Heemskring thuis te ontvangen. Een vast, vooraf goedgekeurd kort fragment is nog een optie. Voorkom dat herhaald doorvragen het artikel alsnog prijsgeeft.</p>
+<p>De afzonderlijke bijlage-instelling van ZCBS betreft extra bestanden in <code>addenda</code> (handleiding §3.7.4 en §7.8). Of de artikel-PDF daaronder valt is onbevestigd. Controleer ook de directe toegang tot PDF en OCR.</p>
 <h3>Controle van de zeven collecties</h3>
 <p>Op 29 december 2026 kwamen de sleutels, actuele regels, publicatievelden en OCR-controlesommen overeen met de lokale bestanden inclusief updates. De laatste kolom toont hoeveel extra records met waarde 1 door het contactfilter zouden komen. Die zijn nog uitgesloten.</p>
 <table class="matrix"><thead><tr><th>Collectie</th><th>Actueel</th><th>Dagcode</th><th>Geselecteerd</th><th>Extra bij 1</th></tr></thead><tbody>
@@ -110,10 +114,10 @@
 <h3>Voorgestelde regels voor bezoekers</h3>
 <table class="matrix"><thead><tr><th>Bronstatus</th><th>Archief en media</th><th>AI en antwoord</th></tr></thead><tbody>
 <tr><th>Vrijgegeven</th><td>Openbare velden en toegestane bestanden.</td><td>Toegestane inhoud met herleidbare verwijzingen.</td></tr>
-<tr><th>Heemskring onder embargo</th><td>Geen gewone treffer, PDF, afbeelding of miniatuur.</td><td>Standaard uitgesloten. Na akkoord eventueel goedgekeurde feiten in eigen woorden met titel, jaar, nummer en melding over het embargo.</td></tr>
+<tr><th>Heemskring onder embargo</th><td>Geen gewone treffer, PDF, afbeelding of miniatuur.</td><td>Feiten in eigen woorden met bronvermelding. Geen volledige tekst of PDF.</td></tr>
 <tr><th>In bewerking, ingetrokken of onbekend</th><td>Geen vermelding.</td><td>Ook geen afgeleide feiten, samenvattingen of citaten.</td></tr>
 </tbody></table>
-<p><b>Keuze voor de HKH.</b> De API beschrijft <code>off</code> (niets), <code>find_only</code> (titel, datering en korte samenvatting) en <code>free</code> (ook de tekst). De optie met afzonderlijk goedgekeurde feiten is een aanvullend voorstel. Beslis apart over intern verwerken, versturen naar een externe aanbieder en tonen aan bezoekers. Controleer ook de instellingen voor gegevensgebruik.</p>
+<p><b>Externe verwerking nog afstemmen.</b> De API beschrijft <code>off</code> (niets), <code>find_only</code> (titel, datering en korte samenvatting) en <code>free</code> (ook de tekst). Toestemming om feiten te gebruiken is geen toestemming om afgeschermde teksten naar een externe aanbieder te sturen. Controleer ook de instellingen voor gegevensgebruik.</p>
 <p>Laat voorlopig letterlijke fragmenten weg. Met herhaalde vragen zou iemand het artikel kunnen reconstrueren. Zoek openbare bevestiging en markeer een onbevestigde aanwijzing als zodanig.</p>
 </div></section>
 <section id="toegang"><small>1.2 · Deels getest<br>Alle zeven collecties</small><div>
