@@ -75,7 +75,7 @@
   <p class="lead">We gaan verder met laag 4. Hoe vinden we de juiste bronnen, ook als een naam anders is geschreven of een feit nog op controle wacht?</p>
   <div class="route"><a href="#stand">Voortgang</a><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
-<aside class="priority"><small>Fase 2 · Proef 87</small><div><p><b>Naamgenoten apart houden.</b> De partnerregel vindt 53 extra mogelijke koppelingen. <a href="#proef87">Bekijk de uitkomsten →</a> · <a href="#verrijking">Volgende stap · verrijking →</a></p></div></aside>
+<aside class="priority"><small>Fase 2 · Proef 88</small><div><p><b>De kennislaag is lokaal herbouwbaar.</b> Alle bewijsverwijzingen kwamen na wissen terug. <a href="#proef88">Resultaten →</a> · <a href="#zoeken">Volgende stap · afzonderlijke zoekroutes →</a></p></div></aside>
 <ol class="plan">
 <li><a href="#fase1"><small>01 · Basis</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
 <li><a href="#fase2"><small>02 · Nu</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
@@ -89,11 +89,11 @@
 <tr><th><a href="#toegang">1.3 · Toegang</a></th><td>Deels getest</td><td>Intrekking van rechten op alle zoekroutes toetsen.</td></tr>
 <tr><th><a href="#namen">1.4 · Gemiste namen</a></th><td>Gepland</td><td>Na vrijgave op ontbrekende personen testen.</td></tr>
 <tr><th><a href="#controle85">Feitencontrole</a></th><td>Proeven klaar</td><td>Import en ruwe extractie werken. De volledige hercontrole staat op pauze.</td></tr>
-<tr><th><a href="#gebruik">2.1–2.2 · Zoeklaag</a></th><td>Ontwerp</td><td>Regels en herbouw beschreven. De nieuwe tabellen zijn nog niet ingevoerd.</td></tr>
+<tr><th><a href="#gebruik">2.1–2.2 · Zoeklaag</a></th><td>Ontwerp</td><td>Regels en herbouw beschreven. De kerntabellen zijn op de testkopie gebouwd.</td></tr>
 <tr><th><a href="#proef86">2.3 · Feitenindex</a></th><td>Proef afgerond</td><td>De huidige selectie blijft.</td></tr>
 <tr><th><a href="#proef87">2.4 · Naamgenoten</a></th><td>500 paren getest</td><td>Voorstellen beoordelen. Geen automatische samenvoeging.</td></tr>
-<tr><th><a href="#verrijking">2.5 · Verrijking</a></th><td><b>Volgende stap</b></td><td>Feiten combineren met behoud van bronnen en tegenstrijdigheden.</td></tr>
-<tr><th><a href="#zoeken">2.6 · Losse zoekroutes</a></th><td>Opnieuw testen</td><td>De nieuwe graph, tekstindex en vectorindex apart meten.</td></tr>
+<tr><th><a href="#verrijking">2.5 · Verrijking</a></th><td>Lokaal getest</td><td>Feiten, rollen en bewijs herbouwd. <a href="#proef88">Proef 88 →</a></td></tr>
+<tr><th><a href="#zoeken">2.6 · Losse zoekroutes</a></th><td><b>Volgende stap</b></td><td>De nieuwe graph, tekstindex en vectorindex apart meten.</td></tr>
 <tr><th><a href="#fase3">3 · Vraag en antwoord</a></th><td>Deels gebouwd</td><td><a href="#controle">Controle na correctie</a> afronden, <a href="#fotos">foto’s</a> apart selecteren en <a href="#snelheid">snelheid</a> opnieuw meten.</td></tr>
 <tr><th><a href="#later">4 · HKH-website</a></th><td>Uitgesteld</td><td>Profielen, capaciteit en automatisch modelbeheer.</td></tr>
 </tbody></table>
@@ -362,7 +362,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <div><small>Zoekserver · fase 3</small><b>Zoeken in één gepubliceerde versie</b>Controleer het antwoord tegen de originele bronnen.</div>
 </div>
 <p>De vier routes delen dezelfde lijst toegestane documenten. Tekst en vectoren kunnen al starten zodra die lijst vaststaat. Ze hoeven niet op de koppeling van personen te wachten.</p>
-<p><a href="#gebruik">Gebruiksregels</a> · <a href="#opbouw">Tabellen en stappen</a> · <a href="#proef86">Proef 86</a> · <a href="#proef87">Proef 87</a> · <a href="kennis.html#model">Voorbeeldrecords</a></p>
+<p><a href="#gebruik">Gebruiksregels</a> · <a href="#opbouw">Tabellen en stappen</a> · <a href="#proef86">Proef 86</a> · <a href="#proef87">Proef 87</a> · <a href="#proef88">Proef 88</a> · <a href="kennis.html#model">Voorbeeldrecords</a></p>
 </div></section>
 <section id="gebruik"><small>2.1 · Selectie<br>Voorgestelde regels</small><div>
 <h2>Wat mag een zoekresultaat bewijzen?</h2>
@@ -463,11 +463,37 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <details><summary>Hoe werken de twee proefregels?</summary><p>De eerste zoekt twee identieke volledige levensdatums zonder afwijkende partnernaam. Verschillen zowel geboortejaar als sterfjaar, dan stelt de regel verschillende personen voor. De tweede accepteert daarnaast gelijke namen én gelijke partnernamen met elk minstens twee woorden van drie letters of meer, zonder bekende datumconflicten. Beide regels laten andere gevallen open.</p></details>
 <p><a href="index.html#proef-87">Logboek en verbruik →</a> · <a href="specialisten.html#proef-77">Eerdere identiteitsproef →</a> · <a href="#verrijking">2.5 · Verrijking →</a></p>
 </div></section>
-<section id="verrijking"><small>2.5 · Verrijking</small><div>
-<h2>Welke vermeldingen horen bij elkaar?</h2>
-<p><b>Ontwerp.</b> Leg per opbouw de gekozen bronversies, extracties en beoordelingen vast. Koppel lokale entiteiten aan identiteiten. Normaliseer namen en datums, voeg dubbele feiten samen en bewaar per feit welke bronnen het ondersteunen of tegenspreken. Behoud menselijke beslissingen bij herbouw.</p>
-<p><b>Test.</b> Toon de verbindingen van de Laurentiuskerk uit meerdere bronnen bij elkaar. Houd twee naamgenoten met onverenigbare levensdata uit elkaar. Toon bij conflicterende trouwjaren beide lezingen en hun bronnen. Controleer dat een vervallen versie geen extra stem krijgt.</p>
-<p><a href="kennis.html#voorbeeld">Probeer het voorbeeld met twee trouwjaren</a> · <a href="kennis.html#model">Bekijk tabellen en voorbeeldrecords</a></p>
+<section id="verrijking"><small>2.5 · Proef 88<br>29 december 2026<br>Lokale proef</small><div id="proef88">
+<h2>Wat kun je veilig samenbrengen?</h2>
+<p class="ready"><b>De nieuwe kennislaag werkt naast de bestaande graph.</b> Na volledig wissen en opnieuw opbouwen in 10,3 seconden kwamen dezelfde koppelingen, rollen en bewijsverwijzingen terug. De publieke zoekfunctie blijft de bestaande selectie gebruiken. Bij de gecombineerde proef vonden we met de alternatieven geen extra bronverwijzingen per saldo.</p>
+<p><a href="http://127.0.0.1:8688/" target="_blank" rel="noopener">Open lokaal de vermeldingen en het bewijs ↗</a> · Alleen op de computer waarop de proef draait. Kies een type en een relatie. Klap vervolgens een bewering open om te zien wie welke rol heeft en in welk bronveld het bewijs staat.</p>
+<h3>Van bronversie naar feit</h3>
+<table class="matrix"><thead><tr><th>Stap</th><th>Uitkomst</th><th>Waar staat het?</th></tr></thead><tbody>
+<tr><th>Actuele invoer</th><td>19.733 documenten uit de selectie van proef 86</td><td><code>knowledge.input</code></td></tr>
+<tr><th>Vermeldingen</th><td>102.245 vermeldingen, 87.180 identiteiten</td><td><code>identity</code> en <code>assignment</code></td></tr>
+<tr><th>Bewijs</th><td>82.222 beweringen met 149.216 passages</td><td><code>support</code></td></tr>
+<tr><th>Gegroepeerd</th><td>82.012 feiten met 164.301 rollen. Bij 86 feiten leverden meerdere documenten bewijs.</td><td><code>fact</code> en <code>role</code></td></tr>
+<tr><th>Apart gehouden</th><td>31.964 aanwijzingen, waarvan 7.002 vanwege de deelnemers</td><td><code>hint</code></td></tr>
+</tbody></table>
+<p>Bij één deelnemer blijft een gebeurtenis zichtbaar. Dat geldt voor 18.872 feiten met één rol. De laag bewaart alle passages bij elkaar. Een identieke openbare veldinhoud telt één keer bij het tellen van verschillende teksten. Twee verschillende teksten kunnen nog steeds dezelfde oorspronkelijke bron hebben.</p>
+<details><summary>Wanneer worden vermeldingen gekoppeld?</summary>
+<p>Bij plaatsen, wegen, pleinen en wijken controleert de proef de naam en het soort tegen de locatievelden. Een afwijkende expliciete plaats blokkeert een automatische straatkoppeling. Een redactiebesluit gaat voor. De proef voegde geen personen automatisch samen. Een kerk, een foto van de kerk en een begraafplaats blijven verschillende typen.</p>
+<p>Een dossier toont ook losstaande vermeldingen. Zoeken zonder spaties en koppeltekens vanaf vijf tekens vond in de controle 273 in plaats van 267 beweringen bij het gekozen gebouwtype. Het aantal documenten ging van 159 naar 161 en het aantal bouwvermeldingen van 9 naar 10. De identiteit van elke vermelding blijft apart te controleren.</p>
+<p>De herbouw groepeert alleen als onder meer rollen in dezelfde volgorde, identiteiten, soort, waarde, datering, zekerheid en tekst na correctie van hoofdletters en witruimte overeenkomen. Dit verwijdert 210 herhalingen. Parafrases blijven apart. Volledig teruggevonden citaten garanderen op zichzelf geen juiste interpretatie.</p></details>
+<details><summary>Wat gebeurt er met tegenspraak, oude versies en rechten?</summary>
+<p>Verschillende jaren bij dezelfde geboorten, overlijdens of dezelfde huwelijkspartners leveren een waarschuwing op. De proef koos geen winnaar bij twee fictieve trouwjaren en bewaarde beide bronverwijzingen. Op de echte selectie waren er nul meldingen. Dat zegt weinig over de hoeveelheid tegenspraak zolang personen grotendeels apart staan. Onvolledige jaartallen en perioden worden niet naar één jaar geforceerd.</p>
+<p>Intrekking van de internetvlag en een nieuwere versie zonder extractie haalden de oude feiten direct uit de leesroute. Een tijdelijk redactiebesluit werd bij herbouw gerespecteerd. De twee zoekversies konden heen en terug worden gewisseld. Deze proeven draaiden op een afzonderlijke databasekopie. Heemskring bleef geheel buiten de selectie. De koppeling aan de publieke rechtencontrole en caches staat nog open.</p></details>
+<h3>Zoeken op dezelfde 160 vragen</h3>
+<p>Bij 11 vragen viel de verwachte bron buiten de selectie. Voor 149 vragen bleven 169 bekende bronverwijzingen over. De tweede kolom telt vragen met een bekende treffer op plek één in de losse feitenindex. De laatste kolommen gaan over de gecombineerde selectie binnen 120.000 tekens.</p>
+<table class="matrix"><thead><tr><th>Feitenindex</th><th>Plek 1</th><th>Vragen geraakt</th><th>Verwijzingen</th><th>Laatste 60 vragen</th></tr></thead><tbody>
+<tr><th>Huidige selectie</th><td>64</td><td>146</td><td>161</td><td>74 / 80</td></tr>
+<tr><th>Streng bewijs</th><td>56</td><td>146</td><td>160</td><td>73 / 80</td></tr>
+<tr><th>Streng met namen</th><td>62</td><td>147</td><td>161</td><td>73 / 80</td></tr>
+<tr><th>Huidig met unieke naamaanvullingen</th><td>71</td><td>147</td><td>161</td><td>73 / 80</td></tr>
+<tr><th>Huidig met aanvullingen per bewering</th><td>68</td><td>146</td><td>160</td><td>73 / 80</td></tr>
+</tbody></table>
+<p>De namen helpen de eerste treffer. Na combinatie wint één vraag een verwachte bron en verliest een andere een verwijzing. De tweede ronde met namen volgde op de eerste resultaten. Dit is een verkennende vergelijking op bekende vragen. Zoals in proef 86 bleven de andere ranglijsten vast en stond de vectorroute uit. Er zijn geen nieuwe artikelen geschreven of beoordeeld.</p>
+<p><a href="index.html#proef-88">Logboek en kosten →</a> · <a href="kennis.html#voorbeeld">Voorbeeld met twee trouwjaren →</a> · <a href="#zoeken">Volgende stap · afzonderlijke zoekroutes →</a></p>
 </div></section>
 <section id="zoeken"><small>2.6 · Losse queries</small><div>
 <h2>Test elk onderdeel afzonderlijk</h2>
