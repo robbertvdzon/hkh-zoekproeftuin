@@ -34,6 +34,7 @@
     <div>
       <p><a href="stappenplan.html">Stappenplan · Wat werkt al en wat pakken we hierna op? →</a></p>
       <p><a href="kennis.html#lagen">Ontwerp 12 · Vier datalagen →</a></p>
+      <p><a href="#proef-71">Proef 71 · Waarom bleven 12 artikelen uit? →</a></p>
       <p><a href="#proef-70">Proef 70 · Wanneer kun je beginnen met lezen? →</a></p>
       <p><a href="#proef-69">Proef 69 · Sneller zoeken in 20.158 documenten →</a></p>
       <p><a href="#proef-68">Proef 68 · Broncontrole, Astra en herbouw van de graph →</a></p>
@@ -169,6 +170,7 @@
     <small>03 / Knowledge graph</small>
     <div>
       <h2>Van een zin naar een relatie</h2>
+      <p><a href="#proef-71">Van bron naar artikel</a> · hoe bruikbare citaten onderweg verloren gingen.</p>
       <p><a href="#proef-70">Van graph naar kort antwoord</a> · bekijk ook de wachttijd tot de eerste alinea.</p>
       <p><a href="#proef-69">Een graph per generatie</a> · na een opgeslagen wijziging laadt de volgende vraag de nieuwe verbanden.</p>
       <p><a href="#proef-68">Herbouw op een lege kopie</a> · de vier graphtabellen leveren na een correctie dezelfde inhoud op de geteste velden.</p>
@@ -227,6 +229,35 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-71">
+        <small>Proef 71 · 29 december 2026 · Fase 3 · Afgerond</small>
+        <h3>Waarom bleven 12 van de 30 artikelen uit?</h3>
+        <p><b>11 van de 12 eerder uitgevallen vragen leverden in ronde C een artikel op.</b> De laatste vraag leverde onvoldoende bewijs voor de identiteit van een persoon op. Ons vermoeden dat bruikbare feiten tussen het vinden van de bronnen en het schrijven verloren gingen, bleek bij tien vragen te kloppen.</p>
+        <h4>Waar ging het mis?</h4>
+        <ul>
+          <li><b>10 vragen met bruikbare citaten.</b> De AI zette feiten soms in een lijst onder een tussenkop. De app controleerde alleen het buitenste object. Bij controle van de opgeslagen antwoorden vonden we in totaal 179 combinaties van bron en citaat terug, per vraag ontdubbeld en na gelijktrekken van spaties en regeleinden. De app controleert nu ook elk feit binnen zo’n lijst. Bronnummer, feit en citaat moeten bij elkaar staan. Het citaat moet in de juiste bron staan.</li>
+          <li><b>1 vraag over een vroegere woning.</b> In de scan plakte een voegwoord aan een naam. Een tweede bron beschreef de woning ten opzichte van twee gebouwen. De eerste reparatie hielp onvoldoende. Een punt in een afkorting brak het bijschrift nog in tweeën. Na herstel leverde een losse hertest een genuanceerd artikel op. Een beschrijving van een woning bewijst op zichzelf geen bewoning.</li>
+          <li><b>1 persoonsvraag zonder passende bron.</b> De gezochte achternaam kwam in die spelling nergens voor in de openbare velden. Een andere spelling blijft mogelijk. De interface geeft een zoektip en onderscheidt dit geval van een ontbrekend citaat of een technische onderbreking.</li>
+        </ul>
+        <h4>Dezelfde 30 vragen op dezelfde archiefkopie</h4>
+        <p>Per ronde startten drie zoekservers met maximaal zes gelijktijdige vragen. De kopie bevatte 20.158 openbare documenten en de volledige vectorindex. Bij concrete vragen volgde direct de keuze voor een artikel. De tijden zijn medianen vanaf de eerste aanvraag tot het bericht van de server, alleen voor vragen die de stap bereikten. De browser kan daarna nog wijzigingen laten oplichten.</p>
+        <table><thead><tr><th>Per ronde</th><th>70 C</th><th>71 A</th><th>71 B</th><th>71 C</th></tr></thead>
+        <tbody>
+        <tr><td>Artikel met afgeronde controle</td><td>18</td><td>28</td><td>28</td><td>29</td></tr>
+        <tr><td>Daarvan met deels afgebroken bronlezing</td><td>9</td><td>8</td><td>7</td><td>7</td></tr>
+        <tr><td>Eerste feit</td><td>5,66 s</td><td>2,57 s</td><td>2,42 s</td><td>2,40 s</td></tr>
+        <tr><td>Eerste alinea</td><td>11,67 s</td><td>6,28 s</td><td>6,67 s</td><td>6,75 s</td></tr>
+        <tr><td>Artikel klaar</td><td>67,41 s</td><td>77,48 s</td><td>60,77 s</td><td>68,82 s</td></tr>
+        </tbody></table>
+        <p><b>A</b> verwerkte ook geneste feiten. Twee zoekroutes kregen tijdens de proef geen databaseverbinding. Ook viel één controle van een kort antwoord uit. Het bijbehorende artikel kwam wel door de artikelcontrole. <b>B</b> deelde de compacte teksten tussen twee zoekroutes, wijzigde het wachten op de database en herkende bijschriften met twee locaties. Dezelfde twee vragen bleven uit. <b>C</b> hield de afkorting intact en gaf de feitenlezer een aparte opdracht zonder aanwijzingen voor het schrijven van hoofdstukken. Tussen B en C zijn de twee uitgevallen vragen ook apart getest. Die pogingen tellen niet mee in de tabel.</p>
+        <p>Bij vijf concrete vragen begon de proef met een korte antwoordronde op nog koude servers. Twee kregen een inhoudelijk kort antwoord, mediaan na 12,33 seconden. De drie overige vragen gingen ook door naar het artikel. Een snel kort antwoord blijft dus een afzonderlijk probleem.</p>
+        <p><b>De 18 eerdere successen bleven alle 18 behouden.</b> Vergelijken we alleen diezelfde vragen, dan verschoof het eerste feit van 5,66 naar 2,47 seconden en de eerste alinea van 11,67 naar 7,51 seconden. De eindcontrole was later klaar, na 76,28 in plaats van 67,41 seconden. Bij het langste artikel was de eerste alinea na 4,13 seconden beschikbaar en eindigde de controle na 226,80 seconden. De belasting, de modeluitvoer en de duur van de broncontrole variëren. De nieuwe rondes gebruiken ook de SQL-verbetering van na proef 70 C. De verschillen zijn dus niet uitsluitend aan één wijziging toe te schrijven.</p>
+        <h4>Hoe sterk is het bewijs?</h4>
+        <p>De 29 definitieve artikelen in C bevatten 208 alinea’s. Alle 786 verwijzingen konden we via het feitnummer herleiden tot een letterlijk citaat in het genoemde openbare veld van de actuele bronversie. Het ging om 689 verschillende combinaties van bron, veld en citaat. Dat bewijst dat de geciteerde tekst bestaat. Een citaat kan nog steeds verkeerd zijn geïnterpreteerd. Ook kan een deel van de geselecteerde bronnen ongelezen blijven als de AI de uitvoergrens bereikt, zelfs na herlezing in kleinere groepen.</p>
+        <p>Bij de woningvraag maakte de eindredactie in C de tekst onbedoeld stelliger. ‘Het is onbekend wanneer iemand er woonde’ veronderstelt al dat die persoon er woonde. De schrijver en de controleur krijgen nu dezelfde aanwijzing om die aanname te vermijden. In twee afzonderlijke hertests bleef de onzekerheid expliciet. De scores van C zijn daarbij ongewijzigd gelaten.</p>
+        <p>De drie rondes van 30 en vier losse hertests kostten volgens de beschikbare gebruiksregels samen circa US$ 2,70. Daarvan kwam US$ 1,03 voor rekening van ronde C. Gemini 2.5 Flash Lite en GPT-6 Luna gebruikten de bestaande zoekresultaten met BGE-M3. De vectorindex is hergebruikt. Afgebroken aanvragen en losse zoekvectoren zonder kostenregel kunnen ontbreken.</p>
+        <p><b>Besluit.</b> Behoud de verwerking van geneste feiten en de aparte leesopdracht. Onderzoek vervolgens hoe afgebroken bronlezingen per document zijn te hervatten en beoordeel per artikel of de aangehaalde passages de conclusies dragen. <a href="stappenplan.html#fase3">Bekijk fase 3 van het stappenplan →</a></p>
+      </article>
       <article id="proef-70">
         <small>Proef 70 · 29 december 2026 · Fase 2 en 3</small>
         <h3>Wanneer kan de bezoeker beginnen met lezen?</h3>
