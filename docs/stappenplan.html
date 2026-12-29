@@ -75,7 +75,7 @@
   <p class="lead">We gaan verder met laag 4. Hoe vinden we de juiste bronnen, ook als een naam anders is geschreven of een feit nog op controle wacht?</p>
   <div class="route"><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
-<aside class="priority"><small>Nu · Fase 2</small><div><p><b>Laag 4 ontwerpen en testen.</b> De ruwe extractie blijft staan. De bulkcontrole is gepauzeerd. <a href="#laag4">Bekijk het ontwerp →</a> · <a href="#proef86">Eerstvolgende proef →</a></p></div></aside>
+<aside class="priority"><small>Fase 2 · Proef 86 afgerond</small><div><p><b>De huidige feitenindex blijft.</b> Extra treffers verdringen ook relevante bronnen. <a href="#proef86">Bekijk de uitkomsten →</a> · <a href="#identiteiten">Volgende stap · identiteiten →</a></p></div></aside>
 <ol class="plan">
 <li><a href="#fase1"><small>01 · Basis</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
 <li><a href="#fase2"><small>02 · Nu</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
@@ -346,7 +346,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <div><small>Zoekserver · fase 3</small><b>Zoeken in één gepubliceerde versie</b>Controleer het antwoord tegen de originele bronnen.</div>
 </div>
 <p>De vier routes delen dezelfde lijst toegestane documenten. Tekst en vectoren kunnen al starten zodra die lijst vaststaat. Ze hoeven niet op de koppeling van personen te wachten.</p>
-<p><a href="#gebruik">Gebruiksregels</a> · <a href="#opbouw">Tabellen en stappen</a> · <a href="#proef86">Eerste proef</a> · <a href="kennis.html#model">Voorbeeldrecords</a></p>
+<p><a href="#gebruik">Gebruiksregels</a> · <a href="#opbouw">Tabellen en stappen</a> · <a href="#proef86">Proef 86</a> · <a href="kennis.html#model">Voorbeeldrecords</a></p>
 </div></section>
 <section id="gebruik"><small>2.1 · Selectie<br>Voorgestelde regels</small><div>
 <h2>Wat mag een zoekresultaat bewijzen?</h2>
@@ -377,16 +377,41 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>Bewaar bronversies, ruwe extracties, beoordelingen, expliciete koppelingen en afwijzingen in <code>knowledge.decision</code> of hun bestaande brontabellen. Verbind besluiten aan stabiele bronverwijzingen en controleer bij gewijzigde inhoud of ze nog gelden. Bewaar herbruikbare embeddings los van de vectorindex. Een lege voorraad vergt nieuwe modelaanvragen. Meet dat scenario apart.</p>
 <p>Begin met een volledige herbouw op een testkopie. Pas als de gemeten tijd dat nodig maakt, werken we alleen gewijzigde identiteiten en hun verbindingen bij. Verwijder oude zoekversies pas als geen lezer ze meer gebruikt en terugschakelen mogelijk blijft.</p></details>
 </div></section>
-<section id="proef86"><small>2.3 · Proef 86<br>Gepland</small><div>
-<h2>Vinden we meer goede bronnen zonder meer fouten te tonen?</h2>
-<p>Begin met de feitenindex en de gebruiksregels. Leg eerst de huidige resultaten vast op dezelfde bronversies. Verander de publieke zoekroute nog niet.</p>
-<ol>
-<li><b>Nulmeting.</b> Herhaal de 160 zoekvragen uit <a href="index.html#proef-69">proef 69</a>. Controleer vooraf welke bronnen nog actueel en toegestaan zijn. Leg per vraag relevante bronnen en verwachte ontbrekende antwoorden vast. Houd een deel apart voor de eindcontrole.</li>
-<li><b>Vergelijk drie selecties.</b> A gebruikt de huidige feitenzoeker. B voegt vermeldingen met alleen een onzeker type toe als zoekaanwijzing. C voegt ook inhoudelijke twijfelgevallen toe. Houd de overige zoekroutes en het tekstbudget gelijk.</li>
-<li><b>Meet de hele selectie.</b> Tel gevonden relevante bronnen, gemiste bronnen en onterechte toevoegingen, ook onderaan de lijst. Meet per collectie en vraagsoort. Rapporteer aantallen, mediane tijd en tijd voor de langzaamste 5%. Inspecteer verschillen in actief beheer met bron, regel en reden.</li>
-</ol>
-<p class="ready"><b>Voorgestelde beslisregel.</b> Geen verboden of oude versies, geen onzekere claim als direct bewijs en geen verloren bronverwijzingen. Kies de eenvoudigste variant die op de apart gehouden vragen meer relevante bronnen vindt zonder lagere precisie. Bij uitblijvende winst houden we A.</p>
-<p><b>Daarna</b> volgen <a href="#identiteiten">identiteiten</a>, <a href="#verrijking">gecombineerde feiten</a>, <a href="#zoeken">de vier losse zoekroutes en herbouw</a>. Test ook intrekking van rechten, vervangende OCR, afgebroken opbouw en terugschakelen. Meet de invloed op definitieve antwoorden pas in <a href="#fase3">fase 3</a>.</p>
+<section id="proef86"><small>2.3 · Proef 86<br>29 december 2026<br>Afgerond</small><div>
+<h2>Meer treffers in de feitenindex, maar wat houdt de lezer over?</h2>
+<p class="ready"><b>Besluit · behoud A.</b> Met C vinden we in de losse feitenindex voor 18 extra vragen een bekende bron. Aan het einde verliezen we twee bekende verwijzingen. Bij een vraag met twee onderdelen verdwijnt één bron terwijl de andere bovenaan blijft. Een meting die alleen de eerste treffer telt, mist dat verlies.</p>
+<p>We testten 19.733 actuele documenten. Alle drie de varianten zijn alleen gebruikt voor het vinden van documentnummers. De extra claims zijn niet als bewijs doorgegeven. De openbare zoekserver, graph en ruwe extractie zijn ongewijzigd.</p>
+<table class="matrix"><thead><tr><th>Variant</th><th>A · huidig</th><th>B · ook typevoorstellen</th><th>C · alle aanwijzingen</th></tr></thead><tbody>
+<tr><th>Claims in de index</th><td>89.224</td><td>98.550</td><td>114.186</td></tr>
+<tr><th>Feiten · top 1 / 10 / 50</th><td>64 / 96 / 109</td><td>65 / 94 / 109</td><td>83 / 113 / 127</td></tr>
+<tr><th>Combinatie · top 1 / 10 / 50</th><td>88 / 132 / 144</td><td>87 / 131 / 144</td><td>85 / 130 / 144</td></tr>
+<tr><th>Minstens één bron na budget · 149 vragen</th><td>146</td><td>146</td><td>145</td></tr>
+<tr><th>Alle gevonden verwijzingen · van 169</th><td>161</td><td>160</td><td>159</td></tr>
+<tr><th>Geselecteerde vraag-bronparen</th><td>16.425</td><td>16.390</td><td>16.445</td></tr>
+<tr><th>Feitenindex · mediaan / p95 in ms</th><td>0,86 / 5,05</td><td>1,11 / 4,37</td><td>0,97 / 4,06</td></tr>
+</tbody></table>
+<h3>Hoe relevant is de hele selectie?</h3>
+<p>Terra zag de vraag en de compacte tekst of, bij ontbreken daarvan, de oorspronkelijke tekst. De variant, rang en verwachte bronnen bleven verborgen. Alle 1.906 wisselende paren zijn beoordeeld. Bij de 15.537 gedeelde paren beoordeelden we 300 willekeurige voorbeelden. Daarvan waren er 14 duidelijk bruikbaar, 44 twijfelachtig en 242 zonder bruikbare informatie voor de specifieke vraag.</p>
+<p>Ten opzichte van A kreeg B er 11 duidelijk bruikbare paren bij en verloor er 12. C kreeg er 26 bij en verloor er 18. Van de 783 toevoegingen van C bleven 69 twijfelachtig en beoordeelde Terra er 688 als onvoldoende bruikbaar. De geschatte aandelen duidelijk bruikbaar zijn 4,54% voor A, 4,55% voor B en 4,59% voor C. Dit betreft de brede kandidatenlijsten vóór de redactionele selectie. Op de laatste 60 vragen won C volgens Terra per saldo vijf bruikbare paren, maar verloor het een vooraf vastgelegde bron. Die kleine geschatte winst rechtvaardigt nog geen overstap.</p>
+<p>Bij A staan 140 verwachte verwijzingen al bij de eerste tien per vraag. Verderop komen er nog 21 bij. Een harde grens van tien zou dus relevante bronnen kosten. Onderzoek of we de dekking van alle vraagonderdelen kunnen bewaken voordat we de rest van de ruimte vullen.</p>
+<details><summary>Bekijk de uitsplitsing per collectie en vraaggroep</summary>
+<p>Elke cel telt verwachte verwijzingen. Links staat de top 50 van de feitenindex, rechts de combinatie na het tekstbudget. Bij meerdere verwachte bronnen telt elke bron afzonderlijk.</p>
+<table class="matrix"><thead><tr><th>Collectie</th><th>Verwacht</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>
+<tr><th>Archief</th><td>34</td><td>20 / 33</td><td>19 / 33</td><td>28 / 33</td></tr>
+<tr><th>Artikelen</th><td>9</td><td>6 / 9</td><td>6 / 9</td><td>7 / 9</td></tr>
+<tr><th>Beeldbank</th><td>42</td><td>25 / 36</td><td>25 / 35</td><td>31 / 34</td></tr>
+<tr><th>Bidprentjes</th><td>22</td><td>22 / 22</td><td>22 / 22</td><td>22 / 22</td></tr>
+<tr><th>Bibliotheek</th><td>20</td><td>19 / 20</td><td>19 / 20</td><td>19 / 20</td></tr>
+<tr><th>Objecten</th><td>21</td><td>15 / 21</td><td>15 / 21</td><td>18 / 21</td></tr>
+<tr><th>Transcripties</th><td>21</td><td>11 / 20</td><td>11 / 20</td><td>12 / 20</td></tr>
+</tbody></table>
+<p>Bij de eerste 100 vragen waren er 89 beoordeelbaar. A en B vonden na het budget 87 van 89 verwachte verwijzingen, C vond er 86. De laatste 60 vragen bleven apart. A vond 74 van 80 verwijzingen en B en C elk 73. Dit zijn historisch bekende vragen. Van de 149 beoordeelbare vragen hebben er 129 één verwachte bron en 20 twee. Beide verliezen betreffen de beeldbank.</p></details>
+<details><summary>Hoe is dit gemeten en wat valt erbuiten?</summary>
+<p>De 160 vragen uit <a href="index.html#proef-69">proef 69</a> bevatten 180 verwijzingen naar 171 unieke documenten. Alle 171 koppelingen zijn vergeleken op collectie en archiefnummer. De proef sloot de Heemskring uit via het mediumveld. Bij 11 vragen viel daarmee de enige referentie weg. Deze tellen wel mee voor snelheid. Voor kwaliteit blijven 169 verwijzingen naar 160 documenten over. De referenties zijn geen volledige lijst van alle goede antwoorden.</p>
+<p>A gebruikt gekozen claims met status proef en volledig teruggevonden bewijs. B voegt alleen stellige nieuwe typevoorstellen met hoge zekerheid en volledig bewijs toe. C voegt ook de overige gemarkeerde claims toe. De proef sluit afgewezen claims uit. Alle varianten gebruiken dezelfde Kotlin-woordherkenning en BM25. De tijden betreffen het zoeken in de opgebouwde feitenindex in het geheugen. P95 is de grens waar 95% van de metingen onder of op valt.</p>
+<p>De overige ranglijsten komen uit proef 69, gefilterd op de toegestane documenten. De vectorroute stond in die meting uit. We herhaalden de gewogen combinatie en simuleerden de selectie met maximaal 120.000 UTF-16-eenheden, zonder dubbele brontekst. Er was geen extra vraaganalyse, fotovoorkeur of artikelgeneratie. De aantallen voorspellen dus niet hoeveel bronnen de schrijver in de publieke app krijgt.</p>
+<p>De relevantieschatting gebruikt het aandeel duidelijk bruikbare teksten in de gedeelde steekproef plus de volledig beoordeelde verschillen. Een ander model of een andere steekproef kan anders oordelen. Kleine verschillen zijn onvoldoende reden om te wisselen.</p></details>
+<p><a href="index.html#proef-86">Logboek en verbruik</a> · <a href="#identiteiten">Volgende stap · identiteiten →</a></p>
 </div></section>
 <section id="identiteiten"><small>2.4 · Proef gepland<br>Graph</small><div>
 <h2>Wanneer gaat het om dezelfde persoon?</h2>
