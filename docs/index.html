@@ -34,6 +34,7 @@
     <div>
       <p><a href="stappenplan.html">Stappenplan · Wat werkt al en wat pakken we hierna op? →</a></p>
       <p><a href="kennis.html#lagen">Ontwerp 12 · Vier datalagen →</a></p>
+      <p><a href="#proef-70">Proef 70 · Wanneer kun je beginnen met lezen? →</a></p>
       <p><a href="#proef-69">Proef 69 · Sneller zoeken in 20.158 documenten →</a></p>
       <p><a href="#proef-68">Proef 68 · Broncontrole, Astra en herbouw van de graph →</a></p>
       <p><a href="#proef-67">Proef 67 · Bidprentjes zonder AI? →</a></p>
@@ -168,6 +169,7 @@
     <small>03 / Knowledge graph</small>
     <div>
       <h2>Van een zin naar een relatie</h2>
+      <p><a href="#proef-70">Van graph naar kort antwoord</a> · bekijk ook de wachttijd tot de eerste alinea.</p>
       <p><a href="#proef-69">Een graph per generatie</a> · na een opgeslagen wijziging laadt de volgende vraag de nieuwe verbanden.</p>
       <p><a href="#proef-68">Herbouw op een lege kopie</a> · de vier graphtabellen leveren na een correctie dezelfde inhoud op de geteste velden.</p>
       <p>De <a href="proef64.html">vergelijking van 30 vragen</a> laat zien waar bronnen de tekst onvoldoende onderbouwen.</p>
@@ -225,6 +227,48 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-70">
+        <small>Proef 70 · 29 december 2026 · Fase 2 en 3</small>
+        <h3>Wanneer kan de bezoeker beginnen met lezen?</h3>
+        <p>Een snelle lijst met bronnen zegt nog weinig over de wachttijd voor een artikel. We verwachtten dat gericht herlezen meer bruikbare artikelen zou opleveren en dat een complete vectorindex ook moeilijk vindbare bronnen zou terugbrengen.</p>
+        <h4>Van klikken tot lezen in Chrome</h4>
+        <table><thead><tr><th>Vraag</th><th>Antwoord</th><th>Feit</th><th>Alinea</th><th>Klaar</th></tr></thead>
+        <tbody><tr><td>Bouwjaar · warme server</td><td>0,33 s</td><td>4,36 s</td><td>8,21 s</td><td>44,93 s</td></tr>
+        <tr><td>Clubgeschiedenis · warme server</td><td>—</td><td>2,35 s</td><td>5,32 s</td><td>54,30 s</td></tr>
+        <tr><td>Bouwjaar · eerste vraag</td><td>1,91 s</td><td>10,38 s</td><td>13,38 s</td><td>48,14 s</td></tr>
+        <tr><td>Clubgeschiedenis · tweede vraag</td><td>—</td><td>2,85 s</td><td>5,91 s</td><td>36,75 s</td></tr></tbody></table><p>Na de SQL-aanpassing zijn de twee vragen tweemaal na elkaar gesteld. Bij de herhaling was de knop voor het artikel over de bouw na 4,14 seconden beschikbaar. De alinea volgde 4,07 seconden later. Voor de SQL-aanpassing was de warm gemeten wachttijd tot de eerste alinea 9,41 en 4,08 seconden. Bij een gelijktijdige start onder belasting liep dat op tot 27,81 en 23,23 seconden. Deze voorbeelden zijn geen gemiddelde.</p>
+        <p>De browserproef gebruikte de lokale webinterface zonder externe afbeeldingen. Bij de concrete vraag ging de proef meteen door via ‘Meer informatie’. De tijd loopt vanaf de oorspronkelijke klik door, inclusief de zichtbare correcties. De aangeleverde testvragen en brongegevens blijven lokaal.</p>
+        <h4>Dezelfde 30 vragen, drie keer</h4>
+        <p>Elke ronde begon op drie nieuw gestarte zoekservers met maximaal zes vragen tegelijk. Bij concrete vragen volgde direct het verzoek om een artikel. De tabel toont per stap de mediaan vanaf de eerste aanvraag en hoeveel vragen de stap haalden. De klok stopt hier bij ontvangst van de serverberichten. Een lege reactie telt nooit als snel antwoord.</p>
+        <table><thead><tr><th>Meetpunt</th><th>A · origineel</th><th>B · herlezen</th><th>C · met vector</th></tr></thead>
+        <tbody><tr><td>Vraagsoort bekend</td><td>0,46 s · 30</td><td>0,46 s · 30</td><td>0,45 s · 30</td></tr>
+        <tr><td>Bronnenlijst</td><td>1,03 s · 30</td><td>1,03 s · 30</td><td>1,71 s · 30</td></tr>
+        <tr><td>Inhoudelijk kort antwoord</td><td>21,79 s · 2</td><td>9,86 s · 2</td><td>15,24 s · 2</td></tr>
+        <tr><td>Einde korte controle</td><td>11,46 s · 4</td><td>11,11 s · 2</td><td>17,56 s · 5</td></tr>
+        <tr><td>Eerste artikelfeit</td><td>2,80 s · 20</td><td>6,81 s · 21</td><td>5,66 s · 18</td></tr>
+        <tr><td>Eerste alinea</td><td>11,58 s · 20</td><td>22,06 s · 21</td><td>11,67 s · 18</td></tr>
+        <tr><td>Start artikelcontrole</td><td>33,40 s · 19</td><td>29,19 s · 21</td><td>47,54 s · 18</td></tr>
+        <tr><td>Gecontroleerd artikel klaar</td><td>49,22 s · 19</td><td>41,27 s · 21</td><td>67,41 s · 18</td></tr>
+        <tr><td>Einde inclusief uitval</td><td>41,03 s · 30</td><td>34,12 s · 30</td><td>43,08 s · 30</td></tr></tbody></table>
+        <p>In ronde A ontbraken de vectoren. De eerste vraag wachtte ruim 32 seconden op een lege graphreactie. In ronde B vroegen we om kortere citaten, behielden we volledige feiten bij een afgebroken lezing en lazen we ook de tweede helft als de eerste mislukte. Bij twee korte antwoorden brak de controle af.</p>
+        <p>In ronde C kregen afgebroken controles van korte antwoorden één nieuwe poging, met behoud van eerdere citaten. Een enkelvoudige vraag naar een vroegere locatie kreeg de korte route. De complete vectorindex was beschikbaar. Ook de 160 zoekvragen en een browserproef liepen mee. Door de verschillende belasting, wisselende modeluitvoer en gewijzigde vraagindeling is geen afzonderlijk effect van één wijziging bewezen.</p>
+        <p>Ronde C leverde 18 gecontroleerde artikelen op. Bij 9 daarvan was de lezing van een deel van de bronnen onvolledig. Eén vraag leverde geen geselecteerde bron op en 11 keer meldde de schrijver geen artikel, waarvan 3 keer met een onvolledige lezing. Dat bewijst niet dat het archief geen antwoord bevat. Alleen de controle van de geschreven tekst is afgerond. We hebben de historische juistheid niet onafhankelijk beoordeeld.</p>
+<p>Van de 25 open vragen kregen er 13 een eerste feit (mediaan 3,07 s), een eerste alinea (8,89 s) en een gecontroleerd artikel (68,65 s). De 5 concrete vragen vielen allemaal in de eerste, koude groep. Bij 2 verscheen een inhoudelijk kort antwoord (mediaan 15,24 s). Geen van de 5 kreeg meteen een niet-leeg graphantwoord. De aparte bouwvraag in Chrome viel buiten deze set.</p>
+<h4>Waarom bleef de vectorroute soms vier seconden hangen?</h4>
+<p>PostgreSQL kon hetzelfde uitvoeringsplan blijven gebruiken voor een lange lijst documentnummers. Bij drie paren met dezelfde invoer kostte die query mediaan 3,22 s. Met een plan voor de actuele lijst was dat 0,29 s. Een alternatieve query met een lijst als één parameter hielp onvoldoende. De keuze voor een nieuw plan geldt alleen tijdens de leestransactie.</p>
+<p>De eerste 80 zoekvragen zijn voor en na die SQL-wijziging gemeten. De mediaan van de totale zoektijd ging van 1,65 naar 0,99 s. De vectorroute zelf ging van 1,57 naar 0,91 s. Eerst duurde die route 35 keer langer dan drie seconden, daarna nul keer. De gecombineerde top 10 bleef gelijk. Bij alleen vectoren wisselde de top 10 drie keer. Voor elke vraag werd opnieuw een zoekvector opgehaald. De drie artikelrondes hierboven dateren van vóór de SQL-wijziging.</p>
+        <h4>Hoeveel bekende bronnen vinden we terug?</h4>
+        <p>Op de kopie zijn voor 17.693 extra documenten vectoren berekend. Alle 20.158 openbare documenten hebben nu samen 39.495 fragmenten voor BGE-M3. Per aanvraag gaan maximaal 96 losse teksten naar het model. De opslag blijft per document. De aanvulling kostte circa 7 dollarcent en duurde ruim zes minuten.</p>
+        <p>Elke cel telt vragen met minstens één vooraf bekende bron binnen de eerste resultaten. De 160 vragen zijn dezelfde als in proef 69. De zoekduur betreft alleen de rangschikking. De vergelijking zonder vector komt uit proef 69.</p>
+<table><thead><tr><th>Zoekroute</th><th>Top 1</th><th>Top 5</th><th>Top 10</th><th>Top 50</th><th>Mediaan</th></tr></thead>
+<tbody><tr><td>Zonder vector</td><td>96</td><td>123</td><td>140</td><td>154</td><td>294 ms</td></tr>
+<tr><td>Alleen vector</td><td>74</td><td>118</td><td>126</td><td>141</td><td>912 ms</td></tr>
+<tr><td>Met vector</td><td>96</td><td>129</td><td>145</td><td>156</td><td>997 ms</td></tr></tbody></table>
+<p>Met vectoren komen er vijf goede top 10-resultaten bij en valt er geen weg. Op positie één is er één winst en één verlies. Van de 15 resterende missers staan er 8 bij een afzonderlijke zoekmethode al in de top 10. Die verdienen als eerste aandacht bij het combineren van de resultaten.</p>
+        <p>De kosten zijn de som van beschikbare gebruiksregels voor Gemini 2.5 Flash Lite, GPT-6 Luna en BGE-M3, inclusief de tussentests en browserproeven. Ongeveer 2,34 dollar bij 21,95 miljoen invoertokens en 1,50 miljoen uitvoertokens. Een afgebroken stream of losse zoekvector zonder gebruiksregel kan ontbreken. Dit is geen factuur.</p>
+<p><strong>Besluit.</strong> Behoud de nieuwe SQL-instelling. Test vervolgens of de eerste tekst- en graphresultaten al voldoende zijn om bronnen te lezen terwijl de vectorroute nog loopt. Onderzoek per gemist antwoord of bronselectie, citaatcontrole of het model de oorzaak was. Een kortere wachttijd telt alleen als de lezer ook een onderbouwd antwoord krijgt.</p>
+        <p><a href="stappenplan.html#fase3">Bekijk de volgende stappen in de zoeklaag →</a></p>
+      </article>
       <article id="proef-69">
         <small>Proef 69 · 29 december 2026 · Lokale zoekmeting afgerond</small>
         <h3>Hoe snel vinden we de juiste bron tussen 20.158 documenten?</h3>
