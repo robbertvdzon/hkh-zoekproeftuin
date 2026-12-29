@@ -39,6 +39,18 @@
     tr[id]{scroll-margin-top:5rem}
     #later{background:#43595a}
     @media(max-width:760px){.plan{grid-template-columns:1fr 1fr}.matrix{font-size:.82rem}.matrix td,.matrix th{padding:.4rem .2rem}}
+  .flow4{display:grid;gap:.55rem;margin:1.5rem 0;font-size:.95rem}
+    .flow4 div,.flow4 li{border:1px solid var(--line);border-radius:8px;padding:1rem;background:#fffdf8}
+    .flow4 div:first-child{background:#e8eef8;color:#233f6b}
+    .flow4 div:nth-child(3){background:#fff1d7;color:#714611}
+    .flow4 div:last-child{background:#e2f1e9;color:#14514a}
+    .flow4 b,.flow4 small{display:block}
+    .flow4 span{padding-left:1rem;color:#445957;font-size:.88rem}
+    .flow4 ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+    .flow4 li{margin:0;border-top:4px solid #795013;padding:.8rem}
+    #gebruik table{table-layout:fixed;overflow-wrap:anywhere}
+    #gebruik th:first-child{width:26%}
+    #opbouw details{background:#f0f3ea;padding:1rem}
   </style>
 </head>
 <body id="home">
@@ -60,14 +72,14 @@
 <div class="intro">
   <small>Centraal stappenplan · 29 december 2026</small>
   <h1>Van archiefstuk tot <em>antwoord</em></h1>
-  <p class="lead">De zoekproef werkt. De eerste open vraag is welke stukken we mogen gebruiken. Daarna testen we ontbrekende namen, koppelingen en de kwaliteit van de antwoorden.</p>
+  <p class="lead">We gaan verder met laag 4. Hoe vinden we de juiste bronnen, ook als een naam anders is geschreven of een feit nog op controle wacht?</p>
   <div class="route"><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
-<aside class="priority"><small>Proef 85 · Afgerond</small><div><p><b>Beoordeel feit en type apart.</b> De helft van de signalen van Terra betreft alleen de typering. De bulkcontrole blijft gepauzeerd. <a href="#controle85">Bekijk de nieuwe steekproef →</a></p></div></aside>
+<aside class="priority"><small>Nu · Fase 2</small><div><p><b>Laag 4 ontwerpen en testen.</b> De ruwe extractie blijft staan. De bulkcontrole is gepauzeerd. <a href="#laag4">Bekijk het ontwerp →</a> · <a href="#proef86">Eerstvolgende proef →</a></p></div></aside>
 <ol class="plan">
-<li><a href="#fase1"><small>01 · Eerst</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
-<li><a href="#fase2"><small>02 · Daarna</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
-<li><a href="#fase3"><small>03 · Testen</small>Vraag en antwoord<span>Bronkeuze, voortgang, illustraties en correcties</span></a></li>
+<li><a href="#fase1"><small>01 · Basis</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
+<li><a href="#fase2"><small>02 · Nu</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
+<li><a href="#fase3"><small>03 · Daarna</small>Vraag en antwoord<span>Bronkeuze, voortgang, illustraties en correcties</span></a></li>
 <li><a href="#later"><small>04 · Later</small>HKH-website<span>Profielen, accounts, gelijktijdige vragen en modelbeheer</span></a></li>
 </ol>
 <section id="besluiten"><small>Besloten<br>Proeven 73–78</small><div>
@@ -303,7 +315,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <h2>Ondersteunt de bron de bewering?</h2>
 <p><a href="index.html#proef-68">Proef 68</a> controleerde alle openbare lezingen technisch. De aparte beoordelaar gaf op een kopie 37 adviezen. De bewaker kan een ronde starten. Toepassing van correcties en een vaste nachtelijke planning staan nog open.</p>
 <p><b>Nu.</b> Stap 9 zoekt citaten letterlijk terug. Stap 11 controleert de opgeslagen plaatsen opnieuw. Vanaf 100 claims sinds het laatste controlepunt moet minstens 80% alle opgegeven fragmenten hebben. Dit meet vindbaarheid. Een citaat met Heemskerk kan letterlijk kloppen terwijl de claim ten onrechte Beverwijk noemt.</p>
-<p><b>Controle na de import.</b> De technische controle blijft staan. Laat een zwaarder model alle actuele claims met status <code>te beoordelen</code> behandelen, gegroepeerd per document. Geef de volledige openbare bron, de betrokken entiteiten, rollen en alle passages mee. Bewaar de beoordeling apart met model, tijdstip, reden en verwijzing naar de oorspronkelijke claim.</p>
+<p><b>Controle na de import.</b> De technische controle blijft staan. Beoordeel inhoud en typering apart. Bewaar adviezen met model, tijdstip, reden en verwijzing naar de oorspronkelijke claim. Zie <a href="#controle85">proef 85</a> voor de vergelijking.</p>
 <ul>
 <li><b>Bevestigen</b> en waar nodig ontbrekende citaten aanvullen.</li>
 <li><b>Corrigeren</b> met een nieuwe formulering, juiste rollen of datum en controleerbaar bewijs.</li>
@@ -311,27 +323,83 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <li><b>Onbeslist</b> voorleggen aan een beheerder. Voorkom dat dezelfde twijfel iedere nacht opnieuw geld kost.</li>
 </ul>
 <p>Bewaar bij een afleiding alle benodigde passages met bronveld en positie. Noteer hoe de conclusie volgt en hoe precies ze is. Een geboortejaar en leeftijd geven bijvoorbeeld zelden één exact kalenderjaar.</p>
-<p><b>Eerste proef.</b> Beoordeel handmatig voorbeelden per collectie, inclusief claims met volledig gevonden citaten. Vergelijk met de AI en tel gemiste fouten, onterechte wijzigingen, open gevallen, tijd en kosten. Controleer ook of belangrijke feiten en namen uit de compacte tekst ontbreken. Kies daarna model, budget en controlefrequentie. Er is nog geen nachtelijke AI-taak actief.</p>
-<p><b>Vast proces na de proef.</b> Verwerk elke nacht de volledige openstaande lijst. Controleer voorgestelde citaten opnieuw in de bijbehorende bronversie. Laat een onderbroken controle hervatten en toon in actief beheer de oude en nieuwe tekst naast elkaar. Een nieuwe versie krijgt een eigen beoordeling.</p>
-<p class="ready"><b>Door naar fase 2 wanneer</b> elk document een verklaarde status heeft, alle gemarkeerde claims zijn behandeld en onbesliste gevallen apart staan. Alleen goedgekeurde resultaten mogen verder. Leg de gemeten kwaliteit per collectie naast vooraf afgesproken normen. Herhaal de controles na verbeteringen, ook voor nieuwe bronnen.</p>
+<p><b>Later.</b> Toets de adviezen ook met menselijke beoordelingen per collectie en meet gemiste fouten, onterechte wijzigingen en kosten.</p>
+<p>Een nachtelijke controle kan later onafhankelijk van de import draaien. Laat een onderbroken controle hervatten. Toon in actief beheer de oorspronkelijke tekst naast het voorstel. Controleer nieuwe bewijsplaatsen tegen de juiste bronversie.</p>
+<p class="ready"><b>Besluit.</b> Fase 2 kan starten terwijl de 26.633 gemarkeerde claims nog niet allemaal zijn behandeld. Van die claims hebben er 23.516 volledig teruggevonden bewijs. Dat zegt waar de tekst staat. De <a href="#gebruik">gebruiksregels van laag 4</a> bepalen wat de zoekmachine ermee mag.</p>
 <a href="kennis.html#decision">Beslissingen vastleggen in het voorgestelde model →</a>
 </div></section>
 <div class="phase" id="fase2"><small>Fase 2 · Laag 4</small><h2>Kunnen we alle zoekgegevens wissen en snel terugbouwen?</h2>
 <p><a href="specialisten.html#proef-73">Bronnen sorteren en identiteiten vergelijken · proeven 73–78 →</a></p>
 <p><a href="index.html#proef-72">Proef 72 · Levert een nieuwe graph dezelfde verbindingen op?</a></p>
-<p>Gebruik één vastgelegde selectie van gecontroleerde extracties. Behandel het voorgestelde datamodel en de code als eerste variant. Verander tabellen, indexen of algoritmen en herhaal steeds dezelfde losse queries.</p></div>
-<section id="verrijking"><small>Laag 4 / Verrijking</small><div>
+<p>Leg de invoer per zoekversie vast. Bouw eerst een proefversie op een kopie en vergelijk haar met de huidige zoekfunctie.</p></div>
+<section id="laag4"><small>Ontwerpvoorstel<br>Fase 2 · Laag 4<br>29 december 2026</small><div>
+<h2>Van losse vermeldingen naar doorzoekbare kennis</h2>
+<p>Wie de Laurentiuskerk opzoekt, wil het gebouw, de bouw, betrokken personen en foto’s samen zien. Een aquarel van de kerk blijft een apart voorwerp. Een klik op een persoon toont diens eigen verbindingen. Elke verbinding leidt terug naar de passage die haar ondersteunt.</p>
+<p><b>Uitgangspunt.</b> Bouw dit binnen PostgreSQL met de bestaande zoekserver. Beheer bouwt een nieuwe zoekversie naast de actieve versie. Eén module <code>knowledge</code> bepaalt welke vermeldingen bij elkaar horen en waarvoor een bewering bruikbaar is. Zo gebruiken de graphviewer en de publieke zoekfunctie dezelfde koppelingen.</p>
+<div class="flow4" aria-label="Opbouw van de zoekversie">
+<div><small>Blijft bewaard · laag 2 en 3</small><b>Actuele bronversie + gekozen extractie</b>Originele velden, OCR, feiten, rollen, citaten, samenvatting en compacte tekst.</div>
+<span>↓ &nbsp; Controleer rechten en verwerk bewaarde beoordelingen</span>
+<div><small>Herbouwbaar · laag 4</small><b>Identiteiten en verrijkte feiten</b>Koppel vermeldingen, onderscheid gebeurtenissen en leg per bewering bewijs en twijfel vast.</div>
+<span>↓ &nbsp; Vier zoekroutes voor dezelfde bronselectie</span>
+<ul><li><b>Feiten</b>Wie, wanneer en in welke rol?</li><li><b>Graph</b>Welke mensen en gebeurtenissen horen erbij?</li><li><b>Tekst</b>Waar staat die naam of een spellingvariant?</li><li><b>Vectoren</b>Welke originele passages gaan hierover?</li></ul>
+<span>↓ &nbsp; Test de routes afzonderlijk en geef ze samen vrij</span>
+<div><small>Zoekserver · fase 3</small><b>Zoeken in één gepubliceerde versie</b>Controleer het antwoord tegen de originele bronnen.</div>
+</div>
+<p>De vier routes delen dezelfde lijst toegestane documenten. Tekst en vectoren kunnen al starten zodra die lijst vaststaat. Ze hoeven niet op de koppeling van personen te wachten.</p>
+<p><a href="#gebruik">Gebruiksregels</a> · <a href="#opbouw">Tabellen en stappen</a> · <a href="#proef86">Eerste proef</a> · <a href="kennis.html#model">Voorbeeldrecords</a></p>
+</div></section>
+<section id="gebruik"><small>2.1 · Selectie<br>Voorgestelde regels</small><div>
+<h2>Wat mag een zoekresultaat bewijzen?</h2>
+<p>Vandaag leest de directe feitenzoeker alleen gekozen extracties met status <code>proef</code> en volledig teruggevonden bewijs. De nieuwe variant test een ruimere selectie voor het vinden van bronnen. De grens voor een voorlopig antwoord blijft streng.</p>
+<table class="matrix"><thead><tr><th>Signaal</th><th>Bron vinden</th><th>Graph</th><th>Kort antwoord</th></tr></thead><tbody>
+<tr><th>Actueel, volledig bewijs, passende rollen en type, geen open twijfel</th><td>Ja</td><td>Ja, met bewijs</td><td>Voorlopig, bij duidelijke identiteit en stellige bron</td></tr>
+<tr><th>Alleen typering onzeker</th><td>Ja, via tekst</td><td>Geen betwiste relatie</td><td>Geen antwoord uit die relatie</td></tr>
+<tr><th>Inhoud onzeker of bewijs ontbreekt</th><td>Alleen als aanwijzing om het origineel te lezen</td><td>Nee</td><td>Nee</td></tr>
+<tr><th>Bronnen spreken elkaar tegen</th><td>Beide lezingen</td><td>Beide met bron en conflictmarkering</td><td>Meld het verschil, kies geen winnaar</td></tr>
+<tr><th>Bewering afgewezen</th><td>Niet via die bewering</td><td>Nee</td><td>Nee</td></tr>
+<tr><th>Vervallen versie of gebruik verboden</th><td>Nee</td><td>Nee</td><td>Nee</td></tr>
+</tbody></table>
+<p>Een aanwijzing mag alleen een documentnummer aan de selectie toevoegen. Toon de onzekere bewering ook niet als voortgangsfeit en geef haar niet als bewijs aan de schrijver. Een zelfstandig gevonden origineel mag alsnog een antwoord onderbouwen. Een bevestiging door Terra is een advies. Zonder beoordeling van het type blijft een onbekend type onzeker.</p>
+<p><b>Rechten gaan voor.</b> Toets afzonderlijk of we een feit mogen gebruiken, tekst aan een model mogen sturen, een fragment mogen tonen en de bijlage mogen openen. Een toegestane Heemskringvermelding geeft geen toegang tot de PDF. Bij onbekende vrijgave blijft de bron afgeschermd. <a href="#rechten">Publicatieregels →</a></p>
+</div></section>
+<section id="opbouw"><small>2.2 · Architectuur<br>Voorstel voor beheer</small><div>
+<h2>Wat leest en schrijft elke stap?</h2>
+<p>De tabellen onder <code>knowledge</code> zijn voorgesteld in <a href="kennis.html#model">Ontwerp 12</a>. Begin met gewone SQL en vaste regels. Bewaar beslissingen en herbruikbare modeluitkomsten buiten de te wissen tabellen.</p>
+<ol>
+<li><b>Leg de invoer vast.</b> Lees per <code>source.record</code> de actuele toegestane <code>source.document</code>, gekozen <code>extraction.run</code> en bijbehorende samenvatting. Schrijf <code>knowledge.build</code> en <code>knowledge.input</code> met versies van regels, typenlijst en beoordelingen. Ontbreekt een extractie, rapporteer dat en houd toegestane originele tekst apart doorzoekbaar.</li>
+<li><b>Koppel vermeldingen.</b> Lees lokale entiteiten, rollen en vaste beheerbesluiten. Bewaar de oorspronkelijke spelling. Gebruik alternatieve schrijfwijzen om kandidaten te vinden. Gebruik voor samenvoegen ook onderscheidende gegevens, zoals levensdata of adres en periode. Een naam alleen is onvoldoende. Schrijf <code>knowledge.identity</code> en <code>knowledge.assignment</code>. Houd twijfel als voorstel in beheer.</li>
+<li><b>Groepeer claims.</b> Vergelijk gebeurtenis, deelnemers, rollen, tijd, plaats en zekerheid. Maak <code>knowledge.fact</code>, <code>knowledge.role</code> en <code>knowledge.support</code>. Koppel elk bewijs terug aan claim, documentversie, veld en citaatposities. Bewaar meerdere passages. Tel kopieën van één bron één keer. Behoud tegenstrijdige waarden en onderscheid een plan van een uitvoering.</li>
+<li><b>Bouw de indexen.</b> Indexeer feiten op identiteit, rol, type en periode. Leid graphknopen en verbindingen af uit diezelfde feiten. Maak een gebeurtenis met één deelnemer ook zichtbaar. Indexeer originele tekst, namen, compacte tekst en samenvatting apart. Hergebruik embeddings uitsluitend bij gelijk fragment, knipmethode en model.</li>
+<li><b>Controleer en publiceer.</b> Vergelijk de nieuwe versie met de actieve. Laat <code>knowledge.publication</code> in één transactie naar de geteste versie wijzen. Houd per zoekopdracht één versie aan. Bij fouten blijft de vorige beschikbaar. Controleer actuele rechten en bronversies ook bij terugschakelen en bij elke weergave uit de cache.</li>
+</ol>
+<details><summary>Wat verandert er dagelijks en wat mag weg?</summary>
+<p>Importeer alleen nieuwe en gewijzigde bronnen, inclusief nagekomen OCR. Start na de importgroep één herbouw. Valt een lezing weg, onderdruk dan direct de vervallen versie, ook als de nieuwe extractie nog ontbreekt. Dit vervangt voor deze proef de oudere optie om intussen de vorige lezing met een waarschuwing te tonen.</p>
+<p>Bewaar bronversies, ruwe extracties, beoordelingen, expliciete koppelingen en afwijzingen in <code>knowledge.decision</code> of hun bestaande brontabellen. Verbind besluiten aan stabiele bronverwijzingen en controleer bij gewijzigde inhoud of ze nog gelden. Bewaar herbruikbare embeddings los van de vectorindex. Een lege voorraad vergt nieuwe modelaanvragen. Meet dat scenario apart.</p>
+<p>Begin met een volledige herbouw op een testkopie. Pas als de gemeten tijd dat nodig maakt, werken we alleen gewijzigde identiteiten en hun verbindingen bij. Verwijder oude zoekversies pas als geen lezer ze meer gebruikt en terugschakelen mogelijk blijft.</p></details>
+</div></section>
+<section id="proef86"><small>2.3 · Proef 86<br>Gepland</small><div>
+<h2>Vinden we meer goede bronnen zonder meer fouten te tonen?</h2>
+<p>Begin met de feitenindex en de gebruiksregels. Leg eerst de huidige resultaten vast op dezelfde bronversies. Verander de publieke zoekroute nog niet.</p>
+<ol>
+<li><b>Nulmeting.</b> Herhaal de 160 zoekvragen uit <a href="index.html#proef-69">proef 69</a>. Controleer vooraf welke bronnen nog actueel en toegestaan zijn. Leg per vraag relevante bronnen en verwachte ontbrekende antwoorden vast. Houd een deel apart voor de eindcontrole.</li>
+<li><b>Vergelijk drie selecties.</b> A gebruikt de huidige feitenzoeker. B voegt vermeldingen met alleen een onzeker type toe als zoekaanwijzing. C voegt ook inhoudelijke twijfelgevallen toe. Houd de overige zoekroutes en het tekstbudget gelijk.</li>
+<li><b>Meet de hele selectie.</b> Tel gevonden relevante bronnen, gemiste bronnen en onterechte toevoegingen, ook onderaan de lijst. Meet per collectie en vraagsoort. Rapporteer aantallen, mediane tijd en tijd voor de langzaamste 5%. Inspecteer verschillen in actief beheer met bron, regel en reden.</li>
+</ol>
+<p class="ready"><b>Voorgestelde beslisregel.</b> Geen verboden of oude versies, geen onzekere claim als direct bewijs en geen verloren bronverwijzingen. Kies de eenvoudigste variant die op de apart gehouden vragen meer relevante bronnen vindt zonder lagere precisie. Bij uitblijvende winst houden we A.</p>
+<p><b>Daarna</b> volgen <a href="#identiteiten">identiteiten</a>, <a href="#verrijking">gecombineerde feiten</a>, <a href="#zoeken">de vier losse zoekroutes en herbouw</a>. Test ook intrekking van rechten, vervangende OCR, afgebroken opbouw en terugschakelen. Meet de invloed op definitieve antwoorden pas in <a href="#fase3">fase 3</a>.</p>
+</div></section>
+<section id="identiteiten"><small>2.4 · Proef gepland<br>Graph</small><div>
+<h2>Wanneer gaat het om dezelfde persoon?</h2>
+<p>Behoud de vaste regels voor duidelijke gevallen. Laat onafhankelijke beoordelaars bijvoorbeeld 500 echte koppelvoorstellen bekijken, verdeeld over makkelijke en lastige gevallen. Neem ook naamgenoten zonder datums en vermeldingen met conflicterende partners op.</p>
+<p>Vergelijk code en Jev op foutieve koppelingen, gemiste koppelingen en twijfel. Meet tijd en kosten. Laat moeilijke gevallen eventueel door een sterker model beoordelen en houd onbesliste gevallen in beheer. Tijdens deze proef voegen we niemand automatisch samen. <a href="specialisten.html#proef-77">Eerdere identiteitsproef →</a></p>
+</div></section>
+<section id="verrijking"><small>2.5 · Verrijking</small><div>
 <h2>Welke vermeldingen horen bij elkaar?</h2>
 <p><b>Ontwerp.</b> Leg per opbouw de gekozen bronversies, extracties en beoordelingen vast. Koppel lokale entiteiten aan identiteiten. Normaliseer namen en datums, voeg dubbele feiten samen en bewaar per feit welke bronnen het ondersteunen of tegenspreken. Behoud menselijke beslissingen bij herbouw.</p>
 <p><b>Test.</b> Toon de verbindingen van de Laurentiuskerk uit meerdere bronnen bij elkaar. Houd twee naamgenoten met onverenigbare levensdata uit elkaar. Toon bij conflicterende trouwjaren beide lezingen en hun bronnen. Controleer dat een vervallen versie geen extra stem krijgt.</p>
 <p><a href="kennis.html#voorbeeld">Probeer het voorbeeld met twee trouwjaren</a> · <a href="kennis.html#model">Bekijk tabellen en voorbeeldrecords</a></p>
 </div></section>
-<section id="identiteiten"><small>2.1 · Proef gepland<br>Graph</small><div>
-<h2>Wanneer gaat het om dezelfde persoon?</h2>
-<p>Behoud de vaste regels voor duidelijke gevallen. Laat onafhankelijke beoordelaars bijvoorbeeld 500 echte koppelvoorstellen bekijken, verdeeld over makkelijke en lastige gevallen. Neem ook naamgenoten zonder datums en vermeldingen met conflicterende partners op.</p>
-<p>Vergelijk code en Jev op foutieve koppelingen, gemiste koppelingen en twijfel. Meet tijd en kosten. Laat moeilijke gevallen eventueel door een sterker model beoordelen en houd onbesliste gevallen in beheer. Tijdens deze proef voegen we niemand automatisch samen. <a href="specialisten.html#proef-77">Eerdere identiteitsproef →</a></p>
-</div></section>
-<section id="zoeken"><small>Laag 4 / Losse queries</small><div>
+<section id="zoeken"><small>2.6 · Losse queries</small><div>
 <h2>Test elk onderdeel afzonderlijk</h2>
 <p><a href="index.html#proef-69">Proef 69</a> testte zes routes op alle openbare documenten. De losse vectorproef beperkte zich tot 2.465 documenten. <a href="index.html#proef-70">Proef 70</a> meet ook de volledige vectorindex op de kopie.</p>
 <p>De bestaande graph en vectorindex zijn het vertrekpunt. Bewaar per test de vraag, verwachte bronnen, uitgevoerde query, gevonden rijen, fouten en tijd. Zo zien we waar een andere structuur helpt.</p>
@@ -343,7 +411,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 </ul>
 <h3>Bewijs dat laag 4 vervangbaar is</h3>
 <p>Bewaar de ruwe extractie, originele bronnen, menselijke beslissingen en beoordelingen buiten de te wissen laag. Leg ook de gebruikte regels en modelversies vast. Onderzoek hergebruik van embeddings per ongewijzigd tekstfragment. Meet een volledige herbouw ook zonder hergebruik, inclusief eventuele AI-kosten.</p>
-<p>Wis op een testkopie de hele afgeleide laag. Bouw haar vanuit de gecontroleerde extractie opnieuw op, met de gekoppelde bronversies voor originele tekst en bewijs. Vergelijk beide uitkomsten met dezelfde queries. Meet tijd, opslag, nieuwe modelaanroepen en afwijkingen. Herhaal dit na elke aanpassing.</p>
+<p>Wis op een testkopie de hele afgeleide laag. Bouw haar vanuit de vastgelegde extracties en besluiten opnieuw op, met de gekoppelde bronversies voor originele tekst en bewijs. Vergelijk beide uitkomsten met dezelfde queries. Meet tijd, opslag, nieuwe modelaanroepen en afwijkingen. Herhaal dit na elke aanpassing.</p>
 <p class="ready"><b>Door naar fase 3 wanneer</b> een volledige herbouw binnen de afgesproken tijd lukt zonder nieuwe feitextractie, de bronverwijzingen intact blijven en elke zoekroute afzonderlijk de kwaliteits- en snelheidstests haalt. Bepaal de tijdsgrens na de eerste meting.</p>
 <a href="kennis.html#publication">Voorstel voor wisselen van zoekversie →</a>
 </div></section>
