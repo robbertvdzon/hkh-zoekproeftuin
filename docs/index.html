@@ -34,6 +34,7 @@
     <div>
       <p><a href="stappenplan.html">Stappenplan · Wat werkt al en wat pakken we hierna op? →</a></p>
       <p><a href="kennis.html#lagen">Ontwerp 12 · Vier datalagen →</a></p>
+      <p><a href="#proef-72">Proef 72 · Van broncontrole tot leesbaar artikel →</a></p>
       <p><a href="#proef-71">Proef 71 · Waarom bleven 12 artikelen uit? →</a></p>
       <p><a href="#proef-70">Proef 70 · Wanneer kun je beginnen met lezen? →</a></p>
       <p><a href="#proef-69">Proef 69 · Sneller zoeken in 20.158 documenten →</a></p>
@@ -123,6 +124,7 @@
     <small>02 / Brondata</small>
     <div>
       <h2>Wat staat er in de collectie?</h2>
+      <p><a href="#proef-72">Nieuwe controle van de bronselectie en compacte teksten</a></p>
       <p><a href="#proef-68">Controle van alle zeven collecties</a> · 20.158 openbare lezingen, 26.633 claims om te beoordelen.</p>
       <p>De <a href="#proef-65">bundelproef</a> vergelijkt eerder gelezen foto’s en bibliotheekrecords per document. De proef laat de oorspronkelijke lezingen intact.</p>
       <p>De <a href="datamodel.html#behoud">overdrachtsproef</a> controleert de oude citaten per documentveld. De <a href="proef23.html#bron">controle van bronversies</a> laat zien waarom citaten aan één tekstversie gebonden blijven.</p>
@@ -170,6 +172,7 @@
     <small>03 / Knowledge graph</small>
     <div>
       <h2>Van een zin naar een relatie</h2>
+      <p><a href="#proef-72">Herbouw, zoekresultaten en herstel per bron</a></p>
       <p><a href="#proef-71">Van bron naar artikel</a> · hoe bruikbare citaten onderweg verloren gingen.</p>
       <p><a href="#proef-70">Van graph naar kort antwoord</a> · bekijk ook de wachttijd tot de eerste alinea.</p>
       <p><a href="#proef-69">Een graph per generatie</a> · na een opgeslagen wijziging laadt de volgende vraag de nieuwe verbanden.</p>
@@ -229,6 +232,38 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Hier volgen de proeven sinds de herstart. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-72">
+        <small>Proef 72 · 29 december 2026 · Fasen 1–3 · Meting afgerond</small>
+        <h3>Kunnen we afgebroken bronlezingen herstellen?</h3>
+        <p><b>29 van de 30 vragen leverden opnieuw een gecontroleerd artikel op.</b> In de vorige ronde waren bij zeven artikelen bronnen deels ongelezen. In de laatste ronde gebeurde dat bij geen enkel artikel. Voor één persoonsvraag bleef er onvoldoende bewijs om een artikel te schrijven.</p>
+        <p>Mijn verwachting was dat het opnieuw lezen van alleen het mislukte deel de dekking zou verbeteren zonder veel vertraging. Ik controleerde ook de invoer en bouwde de graph opnieuw op een aparte databasekopie.</p>
+        <h4>1 · Wat komt er door de import?</h4>
+        <p>Alle 24.648 records en 7.635 OCR-bestanden kwamen overeen met de bewaarde invoer. Volgens de publicatie- en contactfilters waren er 20.158 openbare documenten en 4.490 uitgesloten documenten. Elk openbaar document had één actuele lezing met samenvatting en compacte tekst. Geen uitgesloten document had een gekozen actuele lezing.</p>
+        <p>Van 173.158 verschillende namen binnen een document stonden er 151.328 letterlijk in de compacte tekst (87,4%). We vergeleken namen vanaf vier tekens, zonder verschil tussen hoofdletters en kleine letters. Schrijfvarianten kunnen als gemist tellen. Daarom blijven ook de originele velden en de feiten nodig.</p>
+        <p>Van 122.366 claims waren er 26.633 gemarkeerd voor beoordeling. Voor zeven documenten met onvolledig bewijs, één per collectie, gaf Astra via het abonnement 23 bevestigingen en één onbeslist advies. Eén aanvraag bereikte de tijdslimiet en slaagde bij herhaling. De adviezen blijven apart van de oorspronkelijke claims. Deze kleine gerichte steekproef zegt weinig over de rest van het archief.</p>
+        <h4>2 · Kan de graph opnieuw worden opgebouwd?</h4>
+        <p>De eerste poging stopte na 20 seconden. Bij losse schrijfacties werkte de database steeds dezelfde versieteller bij. De transactie werd volledig teruggedraaid. Met maximaal 500 rijen per SQL-opdracht duurde de herbouw 12,33 seconden. Vergelijking vóór de fout, na de fout en na herbouw gaf dezelfde inhoud voor 100.383 knopen, 149.869 koppelingen inclusief voorstellen, 55.318 losse feiten en 48.195 verbindingen. Technische volgnummers van de laatste drie tabellen en beslismomenten telden niet mee.</p>
+        <p>Geen verouderde verwijzingen bij feiten of verbindingen, geen ontbrekende deelnemers bij verbindingen en geen dubbele actieve bevestigingen. Van de knopen waren er 90.929 in gebruik bij bevestigde koppelingen. Er bleven 49.486 voorstellen. Een consistente graph kan nog steeds naamgenoten verwarren.</p>
+        <p>Alle 39.495 actuele fragmenten hadden een geldige vector. Bij 30 bestaande vectoren vergeleken we de tien dichtste fragmenten uit andere documenten. Een tijdelijke HNSW-index (308 MB, opbouw 130,46 seconden) vond bij beide zoekbreedtes 40 en 100 dezelfde 300 treffers als exacte vergelijking. De 30 vergelijkingen duurden samen 90 en 141 ms tegenover 6.757 ms exact. Dit meet technische overeenkomst, geen relevantie voor nieuwe vragen. De tijdelijke index is na de proef verwijderd.</p>
+        <p>Op de bewaarde ranglijsten van 160 vragen bevatte de gecombineerde top tien 145 keer een verwachte bron. Een extra voorkeurspositie voor de eerste drie graphtreffers na de gecombineerde top vijf kostte drie treffers en won er geen. De oorspronkelijke volgorde blijft staan.</p>
+        <h4>3 · Wat merkt de bezoeker?</h4>
+        <p>Twee herhalingen met dezelfde 30 vragen als proef 71, op drie lokale zoekservers per ronde. Er liepen maximaal zes vragen tegelijk per ronde. De rondes overlapten deels, waardoor de belasting varieerde. Bij concrete vragen volgde direct de keuze voor meer informatie. De tabel toont medianen vanaf de eerste aanvraag, zonder schermopbouw. Alleen vragen met het betreffende resultaat tellen mee.</p>
+        <table><thead><tr><th>Resultaat</th><th>71 · laatste</th><th>72 · A</th><th>72 · B</th></tr></thead>
+        <tbody>
+        <tr><td>Gecontroleerd artikel</td><td>29</td><td>28</td><td>29</td></tr>
+        <tr><td>Daarvan deels gelezen</td><td>7</td><td>1</td><td>0</td></tr>
+        <tr><td>Kort antwoord (2 van 5)</td><td>12,33 s</td><td>12,45 s</td><td>12,57 s</td></tr>
+        <tr><td>Eerste feit</td><td>2,40 s</td><td>2,72 s</td><td>2,36 s</td></tr>
+        <tr><td>Eerste alinea</td><td>6,75 s</td><td>6,75 s</td><td>8,22 s</td></tr>
+        <tr><td>Artikel gecontroleerd</td><td>68,82 s</td><td>70,60 s</td><td>82,23 s</td></tr>
+        </tbody></table>
+        <p>In A splitste de app afgebroken leesopdrachten en probeerde alleen mislukte delen opnieuw met de originele tekst. Twee losse aanvragen bereikten nog de uitvoergrens en één antwoord strandde op een inhoudsfilter. Een woningvraag mislukte doordat de verwijzing over twee zinnen liep.</p>
+        <p>In B kon de app beide zinnen samen als bewijs herkennen. Een losse herkansing ging naar GPT-6 Luna in plaats van Gemini 2.5 Flash Lite. In totaal bereikten 53 leesaanvragen de uitvoergrens en één antwoord was onleesbaar. Na herstel bleven geen open leesfouten over. In 233 alinea’s waren alle 908 vergeleken citaten letterlijk terug te vinden in het juiste bronveld. Een citaat kan toch verkeerd zijn uitgelegd. Zo stond bij een tijdsverschil van minder dan honderd jaar dat er ruim een eeuw verstreken was. Na B is de controleopdracht daarvoor aangescherpt.</p>
+        <p><b>Vergelijking met de bestaande site.</b> Vijf vragen kwamen letterlijk overeen met een oudere meting. Bij de drie met vergelijkbare tussensignalen kwam het eerste feit na 6,01 tegenover 2,36 seconden en de eerste concepttekst na 46,46 tegenover 6,99 seconden (bestaand tegenover B). Over alle vijf duurde de gehele aanvraag 57,17 tegenover 109,56 seconden. De oudere meting had een andere belasting en afhandeling. Dit is een indicatie.</p>
+        <p><b>Extra controle na B.</b> Twee van de drie ontbrekende korte antwoorden hadden alleen gedeeltelijk bewijs. Bij het derde herkende de graph de vraag naar het bouwjaar wel, maar de variant ‘sinds wanneer staat … er?’ niet. Bij een benoemd gebouw zoekt de app nu ook met die bouwvraag. De oorspronkelijke tekst blijft bepalend voor de controle. In een losse hertest verscheen bij beide formuleringen dezelfde voorlopige bouwperiode na 1,85 en 1,87 seconden. Na 7,96 en 8,38 seconden waren ook de verschillende dateringen zichtbaar.</p>
+        <p>De twee rondes, twee extra artikelen en de twee losse korte vragen kostten samen circa US$ 2,25 volgens de geregistreerde modelkosten. De vectorproef gebruikte bestaande embeddings. De twee extra artikelen hadden 33 van 33 citaten terug te vinden. Deze losse tests vervangen geen volgende meting van alle 30 vragen.</p>
+        <p><b>Besluit.</b> Behoud het herstel per bron en de snellere herbouw. Meet vervolgens hoe de eerste alinea eerder kan verschijnen zonder verlies van bewijs. Controleer met nieuwe historische vragen of de vectorindex ook buiten deze steekproef dezelfde relevante bronnen vindt. <a href="stappenplan.html#fase3">Bekijk het stappenplan →</a></p>
+      </article>
       <article id="proef-71">
         <small>Proef 71 · 29 december 2026 · Fase 3 · Afgerond</small>
         <h3>Waarom bleven 12 van de 30 artikelen uit?</h3>
