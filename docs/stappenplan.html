@@ -63,7 +63,7 @@
   <p class="lead">De zoekproef werkt. De eerste open vraag is welke stukken we mogen gebruiken. Daarna testen we ontbrekende namen, koppelingen en de kwaliteit van de antwoorden.</p>
   <div class="route"><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
-<aside class="priority"><small>Eerst uitzoeken</small><div><p><b>Wat betekent ‘Plaatsing op internet’ in ZCBS?</b> Ook recente Heemskring-artikelen doorstaan onze nummercontrole. Bevestig de vrijgave voordat we twijfelgevallen opnieuw voor AI of openbare antwoorden gebruiken. <a href="#rechten">Bekijk de controle →</a></p></div></aside>
+<aside class="priority"><small>Na proef 79</small><div><p><b>Veld 21 is verklaard. Hoe zit het met de bijlagen?</b> Een openbaar catalogusrecord kan een afgeschermde PDF hebben. Controleer bij Heemskring de rechten op de tekst en OCR voordat we de selectie uitbreiden. <a href="#rechten">Bekijk de telling per collectie →</a></p></div></aside>
 <ol class="plan">
 <li><a href="#fase1"><small>01 · Eerst</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
 <li><a href="#fase2"><small>02 · Daarna</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
@@ -87,11 +87,26 @@
 <p><a href="specialisten.html#proef-75">Namen en bewijs controleren · proeven 73–78 →</a></p>
 <p><a href="index.html#proef-72">Proef 72 · Kloppen de bronselectie, citaten en compacte teksten?</a></p>
 <p>Controleer de hele bestaande collectie. Voer voortaan dezelfde controles uit bij elk nieuw of gewijzigd document, ook als de OCR pas later komt.</p></div>
-<section id="rechten"><small>1.1 · Open vraag<br>Bronrechten</small><div>
+<section id="rechten"><small>1.1 · Proef 79<br>Veld 21 onderzocht</small><div>
 <h2>Wanneer is Heemskring openbaar?</h2>
-<p>Veld 22 met <code>Medium = Heemskring Magazine</code> identificeert de reeks. Het verschijningsjaar (8) en de aflevering (23) helpen het nummer vinden. Veld 21 heet <em>Plaatsing op internet</em>. De proeftuin accepteert hier vier of vijf cijfers zonder voorloopnul. Ook versie- en contactfilters spelen mee.</p>
-<p><b>Lokale telling op 29 december.</b> Van 536 artikelen horen er 446 bij Heemskring. Alle 68 uit 2023–2026 doorstaan de nummercontrole. Bij 59 zijn al claims opgeslagen. In de graph komen 302 verschillende claims uit 53 van die artikelen voor. Deze telling zegt niets over de toestemming per artikel.</p>
-<p>Vergelijk met de ZCBS-beheerder bekende openbare, nog onvoltooide, afgeschermde en ingetrokken stukken. Onderzoek of het getal een datum codeert. Controleer de vijfjaarstermijn uit het ontwerp aan de hand van de werkelijke vrijgave. Een recent jaartal of een gevuld veld is op zichzelf onvoldoende.</p>
+<p>Veld 22 met <code>Medium = Heemskring Magazine</code> identificeert de reeks. Het verschijningsjaar (8) en de aflevering (23) helpen het nummer vinden. Veld 21 heet <em>Plaatsing op internet</em> en betreft het catalogusrecord.</p>
+<p>Volgens de technische ZCBS-handleiding v4.0 (p. 5-7) betekent nul of leeg dat het record niet is vrijgegeven. Een positief getal, ook 1, betekent gepubliceerd. De dagcode uit de formulierdocumentatie is <code>372 × (jaar − 2000) + 31 × (maand − 1) + dag</code>. Elke maand heeft 31 posities. De lokale code controleert ook of de datum bestaat en niet in de toekomst ligt.</p>
+<p><b>Heemskring.</b> Van 536 artikelen horen er 446 bij deze reeks. Alle 68 uit 2023–2026 hebben een geldige dagcode. Daarvan staan er 59 in de selectie na het contactfilter. In de graph komen 302 verschillende claims uit 53 van die artikelen voor.</p>
+<p><b>Open vraag.</b> Het ZCBS-formulier kent een aparte instelling voor bijlagen. Die ontbreekt in de 35 velden van de artikelenexport. Controleer met de beheerder of de vijfjaarstermijn voor het nummer, de PDF of beide geldt. Bevestig ook hoe de OCR aan een bestand wordt gekoppeld. De telling bewijst geen toestemming voor tekstgebruik.</p>
+<h3>Controle van de zeven collecties</h3>
+<p>Op 29 december 2026 kwamen de sleutels, actuele regels, publicatievelden en OCR-controlesommen overeen met de lokale bestanden inclusief updates. De laatste kolom toont hoeveel extra records met waarde 1 door het contactfilter zouden komen. Die zijn nog uitgesloten.</p>
+<table class="matrix"><thead><tr><th>Collectie</th><th>Actueel</th><th>Dagcode</th><th>Geselecteerd</th><th>Extra bij 1</th></tr></thead><tbody>
+<tr><th>Archief</th><td>2.043</td><td>1.995</td><td>1.880</td><td>0</td></tr>
+<tr><th>Artikelen</th><td>536</td><td>534</td><td>499</td><td>0</td></tr>
+<tr><th>Beeldbank</th><td>12.135</td><td>11.375</td><td>11.352</td><td>724</td></tr>
+<tr><th>Bidprentjes</th><td>1.342</td><td>1.341</td><td>1.341</td><td>0</td></tr>
+<tr><th>Bibliotheek</th><td>1.662</td><td>1.568</td><td>1.568</td><td>48</td></tr>
+<tr><th>Objecten</th><td>1.733</td><td>708</td><td>707</td><td>53</td></tr>
+<tr><th>Transcripties</th><td>5.197</td><td>2.811</td><td>2.811</td><td>1.898</td></tr>
+<tr><th>Totaal</th><td>24.648</td><td>20.332</td><td>20.158</td><td>2.723</td></tr>
+</tbody></table>
+<p>Verder vonden we 929 nullen, 185 lege velden, 2.726 enen en 476 keer −1. Alle negatieve waarden komen uit transcripties en blijven onverklaard. Bij de 4.490 uitgesloten actuele versies vonden we geen gekozen extractie, samenvatting, graphfeit of vectorfragment. Oudere versies en opgeslagen gesprekken vallen buiten die telling.</p>
+<p><a href="index.html#proef-79">Opzet en besluit van proef 79 →</a></p>
 <h3>Voorgestelde regels voor bezoekers</h3>
 <table class="matrix"><thead><tr><th>Bronstatus</th><th>Archief en media</th><th>AI en antwoord</th></tr></thead><tbody>
 <tr><th>Vrijgegeven</th><td>Openbare velden en toegestane bestanden.</td><td>Toegestane inhoud met herleidbare verwijzingen.</td></tr>
@@ -101,8 +116,9 @@
 <p><b>Keuze voor de HKH.</b> De API beschrijft <code>off</code> (niets), <code>find_only</code> (titel, datering en korte samenvatting) en <code>free</code> (ook de tekst). De optie met afzonderlijk goedgekeurde feiten is een aanvullend voorstel. Beslis apart over intern verwerken, versturen naar een externe aanbieder en tonen aan bezoekers. Controleer ook de instellingen voor gegevensgebruik.</p>
 <p>Laat voorlopig letterlijke fragmenten weg. Met herhaalde vragen zou iemand het artikel kunnen reconstrueren. Zoek openbare bevestiging en markeer een onbevestigde aanwijzing als zodanig.</p>
 </div></section>
-<section id="toegang"><small>1.2 · Te testen<br>Alle zeven collecties</small><div>
+<section id="toegang"><small>1.2 · Deels getest<br>Alle zeven collecties</small><div>
 <h2>Wat gebeurt er als de toegang verandert?</h2>
+<p><b>Getest met fictieve versies.</b> Een intrekking kan ook bij gelijktijdig verlies van OCR worden verwerkt. In de geteste bronroutes blijft de ingetrokken tekst na herpublicatie afgeschermd. De nieuwe versie is wel vindbaar. De volgende controles betreffen de hele keten.</p>
 <ol>
 <li>Houd per versie, gebruiker en handeling één beslisregel op de server aan. Toon in actief beheer de invoer, reden en effectieve toegang. Leg bij een ontbrekende reden expliciete goedkeuring vast per nummer, met uitzonderingen per artikel.</li>
 <li>Simuleer bezoeker en medewerker met fictieve gegevens. Houd medewerkersrechten los van beheerrechten en zoekprofielen. Toets vrijgave, intrekking, late OCR en verwijdering. Een ontbrekende regel in een gedeeltelijke update geldt niet als verwijdering.</li>
@@ -114,7 +130,7 @@
 <section id="bron"><small>Laag 1 en 2 / Bronimport<br>Huidige stappen 1–5</small><div>
 <h2>Welke versie van de bron lezen we?</h2>
 <p><b>Werkt al.</b> De app combineert de zeven collectie-exporten met eventuele updates en OCR. Eén collectie en nummer vormen één record. Bij gewijzigde gegevens komt er een nieuwe documentversie. De handmatige dagimport kan ook later ontvangen OCR verwerken. Automatische planning staat uit.</p>
-<p><b>Nog doen.</b> Vergelijk per archiefnummer de ruwe regel, metadata en OCR met de bestanden. Rapporteer ontbrekende en dubbele records en onverklaarde afwijkingen in controlesommen. Controleer per collectie de aantallen openbare, verwerkte, mislukte en nog openstaande documenten. Houd een bron die niet langer openbaar is direct buiten zoekresultaten, ook tijdens een herbouw.</p>
+<p><b>Nog doen.</b> Herhaal de bestandsvergelijking bij elke import. Rapporteer ontbrekende en dubbele records en onverklaarde afwijkingen in controlesommen. Controleer per collectie de aantallen openbare, verwerkte, mislukte en nog openstaande documenten. Houd een bron die niet langer openbaar is direct buiten zoekresultaten, ook tijdens een herbouw.</p>
 <p><b>Test.</b> Bied dezelfde export twee keer aan, wijzig daarna de metadata en voeg ten slotte OCR toe. Verwacht één record, drie versies en één actuele versie. Controleer ook een onderbroken import.</p>
 <a href="kennis.html#overgang">Overgang van het huidige model naar ontwerp 12 →</a>
 </div></section>
