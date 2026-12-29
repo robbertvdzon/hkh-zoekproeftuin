@@ -75,7 +75,7 @@
   <p class="lead">We gaan verder met laag 4. Hoe vinden we de juiste bronnen, ook als een naam anders is geschreven of een feit nog op controle wacht?</p>
   <div class="route"><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
-<aside class="priority"><small>Fase 2 · Proef 86 afgerond</small><div><p><b>De huidige feitenindex blijft.</b> Extra treffers verdringen ook relevante bronnen. <a href="#proef86">Bekijk de uitkomsten →</a> · <a href="#identiteiten">Volgende stap · identiteiten →</a></p></div></aside>
+<aside class="priority"><small>Fase 2 · Proef 87</small><div><p><b>Naamgenoten apart houden.</b> De partnerregel vindt 53 extra mogelijke koppelingen. <a href="#proef87">Bekijk de uitkomsten →</a> · <a href="#verrijking">Volgende stap · verrijking →</a></p></div></aside>
 <ol class="plan">
 <li><a href="#fase1"><small>01 · Basis</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
 <li><a href="#fase2"><small>02 · Nu</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
@@ -90,7 +90,7 @@
 <tr><th><a href="specialisten.html#proef-74">74</a></th><td><b>Vraaganalyse behouden.</b> Gemini 2.5 Flash Lite levert in één aanroep vraagsoort, naam, relatie en periode. Met regels klopte de soort 28 van 30 keer. Jev haalde ook 28, maar is hier alleen op de soort getest.</td></tr>
 <tr><th><a href="specialisten.html#proef-75">75</a></th><td><b>Jev als extra controle testen.</b> Jev herkende 20 van de 21 personen in vooraf gekozen fragmenten. Terra blijft de ruwe extractie doen. <a href="#namen">Opzet naamcontrole</a></td></tr>
 <tr><th><a href="specialisten.html#proef-76">76</a></th><td><b>Bewijscontrole behouden.</b> Jev accepteerde twee foutieve jaartallen. Behoud de controles in code en laat twijfelgevallen afzonderlijk beoordelen. <a href="#validatie">Bewijs per claim</a></td></tr>
-<tr><th><a href="specialisten.html#proef-77">77</a></th><td><b>Jev testen op echte naamgenoten.</b> De 72 van 72 juiste antwoorden kwamen uit geconstrueerde voorbeelden. <a href="#identiteiten">Opzet koppelproef</a></td></tr>
+<tr><th><a href="specialisten.html#proef-77">77</a></th><td><b>Jev getest op 500 echte paren.</b> De 72 van 72 juiste antwoorden kwamen uit geconstrueerde voorbeelden. <a href="#identiteiten">Uitkomsten koppelproef</a></td></tr>
 <tr><th><a href="specialisten.html#proef-78">78</a></th><td><b>Artikelroute behouden.</b> Alle varianten leverden 29 artikelen op bij 30 vragen. Met Cohere 5 kwam de eerste alinea mediaan na 10,22 s in plaats van 6,41 s. De kwaliteitswinst wisselde per vraag en de kosten lagen hoger.</td></tr>
 </tbody></table>
 <p>De drie onderzoeksfasen sluiten aan op de <a href="kennis.html#lagen">vier datalagen</a>. De lokale importgids beschrijft de twaalf uitvoeringsstappen. <a href="index.html#experimenten">Alle metingen →</a></p>
@@ -346,7 +346,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <div><small>Zoekserver · fase 3</small><b>Zoeken in één gepubliceerde versie</b>Controleer het antwoord tegen de originele bronnen.</div>
 </div>
 <p>De vier routes delen dezelfde lijst toegestane documenten. Tekst en vectoren kunnen al starten zodra die lijst vaststaat. Ze hoeven niet op de koppeling van personen te wachten.</p>
-<p><a href="#gebruik">Gebruiksregels</a> · <a href="#opbouw">Tabellen en stappen</a> · <a href="#proef86">Proef 86</a> · <a href="kennis.html#model">Voorbeeldrecords</a></p>
+<p><a href="#gebruik">Gebruiksregels</a> · <a href="#opbouw">Tabellen en stappen</a> · <a href="#proef86">Proef 86</a> · <a href="#proef87">Proef 87</a> · <a href="kennis.html#model">Voorbeeldrecords</a></p>
 </div></section>
 <section id="gebruik"><small>2.1 · Selectie<br>Voorgestelde regels</small><div>
 <h2>Wat mag een zoekresultaat bewijzen?</h2>
@@ -413,10 +413,39 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>De relevantieschatting gebruikt het aandeel duidelijk bruikbare teksten in de gedeelde steekproef plus de volledig beoordeelde verschillen. Een ander model of een andere steekproef kan anders oordelen. Kleine verschillen zijn onvoldoende reden om te wisselen.</p></details>
 <p><a href="index.html#proef-86">Logboek en verbruik</a> · <a href="#identiteiten">Volgende stap · identiteiten →</a></p>
 </div></section>
-<section id="identiteiten"><small>2.4 · Proef gepland<br>Graph</small><div>
-<h2>Wanneer gaat het om dezelfde persoon?</h2>
-<p>Behoud de vaste regels voor duidelijke gevallen. Laat onafhankelijke beoordelaars bijvoorbeeld 500 echte koppelvoorstellen bekijken, verdeeld over makkelijke en lastige gevallen. Neem ook naamgenoten zonder datums en vermeldingen met conflicterende partners op.</p>
-<p>Vergelijk code en Jev op foutieve koppelingen, gemiste koppelingen en twijfel. Meet tijd en kosten. Laat moeilijke gevallen eventueel door een sterker model beoordelen en houd onbesliste gevallen in beheer. Tijdens deze proef voegen we niemand automatisch samen. <a href="specialisten.html#proef-77">Eerdere identiteitsproef →</a></p>
+<section id="identiteiten"><small>2.4 · Proef 87<br>29 december 2026<br>Controlekopie</small><div id="proef87">
+<h2>Zijn twee vermeldingen dezelfde persoon?</h2>
+<p class="ready"><b>Voorlopig alleen voorstellen.</b> Twee vermeldingen krijgen elk hun eigen plek in de graph. Een overeenkomst in naam en partner kan de beheerder helpen om de meest kansrijke paren eerst te bekijken. Geen enkele identiteit is samengevoegd.</p>
+<p>Stel dat op een kaart Jan Vos staat met partner Anna Bakker. Op een andere kaart staat Anna Bakker met partner Jan Vos. Dat ondersteunt een koppeling tussen de twee vermeldingen van Jan. De levensdatums op Anna’s kaart horen wel bij Anna. En een andere partner bij Jan kan ook op een tweede huwelijk wijzen.</p>
+<h3>Wat vinden de regels in de hele selectie?</h3>
+<table class="matrix"><thead><tr><th>14.506 voorstellen</th><th>Mogelijk dezelfde</th><th>Waarschijnlijk anders</th><th>Open</th></tr></thead><tbody>
+<tr><th>Huidige naamvoorstellen</th><td>0</td><td>0</td><td>14.506</td></tr>
+<tr><th>Levensdatums</th><td>2</td><td>38</td><td>14.466</td></tr>
+<tr><th>Ook partnernaam</th><td>55</td><td>38</td><td>14.413</td></tr></tbody></table>
+<p>De partnerregel levert 53 extra suggesties op. Beide regels samen geven richting bij slechts 0,64% van de voorstellen. De berekening zelf duurde circa 0,12 seconde voor alle paren na het inlezen.</p>
+<h3>Dezelfde 500 paren, twee manieren om Jev te vragen</h3>
+<p>Van de 55 positieve codevoorstellen noemde Jev er aanvankelijk maar 5 dezelfde persoon. Bij een kaart van de partner kreeg Jev ook de datums van die partner. Daarom hebben we bij 137 paren de gegevens per persoon apart gezet en de invoer ingekort. De overige 363 antwoorden konden we hergebruiken. Met deze aanpassing steunde Jev alle 55 voorstellen. Beide veranderingen zijn tegelijk getest.</p>
+<p>Bij de 109 paren zonder zichtbaar jaartal stelde Jev 85 koppelingen voor. Dat hoeft geen fout te zijn. De context kan ook andere aanwijzingen bevatten.</p>
+<h3>Welke koppelingen zouden we missen?</h3>
+<p>Terra zag bij 169 van de 500 paren sterke aanwijzingen voor dezelfde persoon. De partnerregel vond er 55, Jev eerst 98 en na het scheiden van rollen 165. Van de 47 paren die Terra als verschillend beoordeelde, wilde Jev er één koppelen. Bij 284 twijfelgevallen stelde Jev met gescheiden rollen 142 koppelingen voor.</p>
+<h3>Tweede beoordeling van 200 paren</h3><p>Astra gaf voor 200 willekeurig gerangschikte paren een tweede oordeel. Daarna bleven aanvragen zonder antwoord. De tabel toont de 190 paren waarover Terra en Astra het eens waren. Bij 10 paren verschilden ze van mening.</p>
+<table class="matrix"><thead><tr><th>Oordeel van beide beoordelaars</th><th>Aantal</th><th>Partnerregel</th><th>Jev met bronvelden</th><th>Jev met rollen</th></tr></thead><tbody>
+<tr><th>Zelfde persoon</th><td>61</td><td>23</td><td>32</td><td>61</td></tr>
+<tr><th>Verschillende personen</th><td>13</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>Twijfel</th><td>116</td><td>0</td><td>52</td><td>51</td></tr>
+</tbody></table>
+<p>Elke methodekolom telt hoe vaak die methode <b>dezelfde persoon</b> voorstelt. Bij twijfel betekent dat een risico op een onterechte koppeling. We weten niet hoeveel daarvan in werkelijkheid juist zijn.</p>
+<p>In de eerste 300 willekeurige paren zag Terra 75 mogelijke koppelingen. De partnerregel vond er maar één. Op deze groep is de dekking dus veel lager dan in de gerichte aanvulling. De aangepaste invoer is op dezelfde gevallen getest en moet nog op nieuwe paren worden getoetst.</p>
+<p><b>Besluit.</b> Toon eerst de voorstellen die door de regels worden gesteund. Gebruik Jev met gescheiden rollen hooguit om resterende voorstellen te sorteren. Test dit op nieuwe, door mensen beoordeelde paren voordat we koppelingen automatisch toelaten. Houd bij de verrijking ieder onbevestigd paar gescheiden.</p>
+
+<details><summary>Hoe zijn de 500 paren gekozen?</summary>
+<p>Van 16.812 actieve naamvoorstellen voor personen voldeden er 14.506 aan de documentselectie van proef 86 aan beide kanten. We koppelden uitsluitend actuele extracties uit verschillende documenten. De selectie sluit onder andere Heemskring en documenten met herkende contactgegevens uit.</p>
+<p>Na 300 willekeurige paren volgden gericht 60 paren met uiteenlopende partnernamen, 19 met twee levensdatums, 55 met dezelfde partnernaam, 60 zonder jaartal in de invoer en 6 overige. Deze groepen zijn in die volgorde gevuld. Alle 55 positieve codevoorstellen zitten in de proef. Bronnen kunnen meermaals voorkomen. Alleen de eerste 300 geven een indruk van de gewone verdeling.</p></details>
+<details><summary>Welke informatie kregen de beoordelaars?</summary>
+<p>Terra en Astra kregen ieder de persoonsnaam, de beschikbare persoonsvelden en maximaal 480 tekens per kant rond de naam of vanaf het begin als de naam niet letterlijk voorkomt. In 43 paren ontbrak aan minstens één kant een letterlijke naam in het fragment én een bruikbare persoonsmatch in de velden. Een naam kan bijvoorbeeld in de OCR anders gespeld zijn.</p>
+<p>De modellen zagen elkaars antwoorden en de codebeslissingen niet. Ze kregen de paren in verschillende volgorde en met verwisselde kanten. De twee modellen kunnen dezelfde vergissing maken. Een redacteur moet een koppeling nog toetsen aan de oorspronkelijke documenten. De proef gaat alleen over bestaande naamvoorstellen. Gemiste schrijfvarianten vallen erbuiten.</p></details>
+<details><summary>Hoe werken de twee proefregels?</summary><p>De eerste zoekt twee identieke volledige levensdatums zonder afwijkende partnernaam. Verschillen zowel geboortejaar als sterfjaar, dan stelt de regel verschillende personen voor. De tweede accepteert daarnaast gelijke namen én gelijke partnernamen met elk minstens twee woorden van drie letters of meer, zonder bekende datumconflicten. Beide regels laten andere gevallen open.</p></details>
+<p><a href="index.html#proef-87">Logboek en verbruik →</a> · <a href="specialisten.html#proef-77">Eerdere identiteitsproef →</a> · <a href="#verrijking">2.5 · Verrijking →</a></p>
 </div></section>
 <section id="verrijking"><small>2.5 · Verrijking</small><div>
 <h2>Welke vermeldingen horen bij elkaar?</h2>
