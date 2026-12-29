@@ -63,7 +63,7 @@
   <p class="lead">De zoekproef werkt. De eerste open vraag is welke stukken we mogen gebruiken. Daarna testen we ontbrekende namen, koppelingen en de kwaliteit van de antwoorden.</p>
   <div class="route"><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
-<aside class="priority"><small>Na proef 80</small><div><p><b>De datums per nummer bevestigen en de toegangsregel aansluiten.</b> De lokale controle signaleert twee afleveringen met tegenstrijdige jaren en twee artikelen zonder nummer. Bij opnieuw openen controleert de nieuwe code welke bronversies nog actueel zijn. <a href="#afleveringen">Stand en volgende stappen →</a></p></div></aside>
+<aside class="priority"><small>Proef 81 · In uitvoering</small><div><p><b>Eerst rechten en bewijs.</b> De lokale zoekserver schermt Heemskring af. De verschijningsdagen ontbreken nog. Alle bewijsposities zijn gecontroleerd. De inhoudelijke controle loopt. <a href="#controle81">Bekijk de meting en open punten →</a></p></div></aside>
 <ol class="plan">
 <li><a href="#fase1"><small>01 · Eerst</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
 <li><a href="#fase2"><small>02 · Daarna</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
@@ -93,7 +93,7 @@
 <p>Volgens de technische ZCBS-handleiding v4.0 (p. 5-7) betekent nul of leeg dat het record niet is vrijgegeven. Een positief getal, ook 1, betekent gepubliceerd. De dagcode uit de formulierdocumentatie is <code>372 × (jaar − 2000) + 31 × (maand − 1) + dag</code>. Elke maand heeft 31 posities. De lokale code controleert ook of de datum bestaat en niet in de toekomst ligt.</p>
 <p><b>Heemskring.</b> Van 536 artikelen horen er 446 bij deze reeks. Alle 68 uit 2023–2026 hebben een geldige dagcode. Daarvan staan er 59 in de selectie na het contactfilter. In de graph komen 302 verschillende claims uit 53 van die artikelen voor.</p>
 <h3>Besloten · vijf jaar per verschijningsdatum</h3>
-<p>Voor een redactioneel vrijgegeven Heemskring-artikel mogen we de feiten gebruiken in antwoorden. De volledige tekst, OCR en PDF blijven voor bezoekers afgeschermd tot vijf kalenderjaren na de verschijningsdatum van het nummer. Een nummer dat op 15 november 2024 verscheen, komt dus op 15 november 2029 in aanmerking voor vrijgave. De gewone toegangscontrole blijft gelden. Deze regel moet nog worden ingebouwd.</p>
+<p>Voor een redactioneel vrijgegeven Heemskring-artikel mogen we de feiten gebruiken in antwoorden. De volledige tekst, OCR en PDF blijven voor bezoekers afgeschermd tot vijf kalenderjaren na de verschijningsdatum van het nummer. Een nummer dat op 15 november 2024 verscheen, komt dus op 15 november 2029 in aanmerking voor vrijgave. De gewone toegangscontrole blijft gelden. De lokale POC sluit bij twijfel het hele artikel uit. Afzonderlijke vrijgave van feiten in eigen woorden blijft open.</p>
 <p>Gebruik de echte verschijningsdatum. Publicatie op internet, het importmoment of alleen een jaartal kunnen die niet vervangen. Bij twijfel blijft de tekst afgeschermd en tonen we geen geschatte vrijgavedatum.</p>
 <p><b>Bronvermelding.</b> Toon titel, jaar en nummer, de bevestigde vrijgavedatum zodra die bekend is en een uitnodiging om lid te worden en Heemskring thuis te ontvangen. Een vast, vooraf goedgekeurd kort fragment is nog een optie. Voorkom dat herhaald doorvragen het artikel alsnog prijsgeeft.</p>
 <p>De afzonderlijke bijlage-instelling van ZCBS betreft extra bestanden in <code>addenda</code> (handleiding §3.7.4 en §7.8). Of de artikel-PDF daaronder valt is onbevestigd. Controleer ook de directe toegang tot PDF en OCR.</p>
@@ -120,6 +120,23 @@
 <p><b>Externe verwerking nog afstemmen.</b> Het aangepaste API-ontwerp kent voor bezoekers <code>off</code> (uitsluiten) en <code>facts</code> (toegestane feiten en brongegevens). Toestemming om feiten te gebruiken is geen toestemming om afgeschermde teksten naar een externe aanbieder te sturen. Controleer ook de instellingen voor gegevensgebruik.</p>
 <p>Laat voorlopig letterlijke fragmenten weg. Met herhaalde vragen zou iemand het artikel kunnen reconstrueren. Zoek openbare bevestiging en markeer een onbevestigde aanwijzing als zodanig.</p>
 </div></section>
+<section id="controle81"><small>1.2 · Proef 81<br>29 december 2026</small><div>
+<h2>Wat is al gecontroleerd?</h2>
+<h3>Publicatierechten · gedeeltelijk klaar</h3>
+<p>Van de 446 Heemskringartikelen voldeden er 425 aan de eerdere selectie. De POC houdt deze nu ook buiten de openbare zoekresultaten, citaten en nieuwe modelinvoer zolang de datum niet bevestigd is. Dat kost voorlopig ook de feiten uit die stukken. De oorspronkelijke gegevens blijven lokaal bewaard.</p>
+<p>We onderzochten 315 artikel-pdf’s met voorbeelden uit alle 75 bekende nummers. Daarvan hadden 308 bestanden een leesbare tekstlaag. Zeven hadden geen bruikbare tekstlaag. In de tekst en bij visuele controle van geselecteerde pagina’s vonden we geen bevestigde verschijningsdag. Een gevonden datum betrof een historische gebeurtenis. Twee afwijkingen in de catalogus konden we verklaren met gedrukte nummer- en jaarvermeldingen. De bronbestanden zijn ongewijzigd.</p>
+<p><b>Nog nodig.</b> Controleer een uitgifteregister van de redactie. Leg per nummer de dag en herkomst vast. Laat daarna uitsluitend gecontroleerde feiten in eigen woorden toe met een verwijzing en ledenbericht. Controleer de bestandsrechten ook op de oorspronkelijke website. Een verborgen link in de POC beveiligt het bestand daar niet.</p>
+<h3>Ruwe extractie · technische controle klaar</h3>
+<table><thead><tr><th>Controle</th><th>Resultaat op de lokale controlekopie</th></tr></thead><tbody>
+<tr><th>Actuele lezingen</th><td>20.158 documenten uit zeven collecties met zowel een samenvatting als een compacte tekst.</td></tr>
+<tr><th>Vindplaatsen</th><td>Alle 216.843 fragmenten komen letterlijk overeen met het aangegeven veld en de positie.</td></tr>
+<tr><th>Bewijs</th><td>72.107 van 122.366 claims hebben meerdere fragmenten. 1.049 hebben er geen. Geen daarvan heet volledig.</td></tr>
+<tr><th>Jaartallen</th><td>62 samenvattingen en 432 compacte teksten bevatten een getal tussen 1000 en 2099 dat niet los in de bronvelden staat. Samen gaat het om 447 documenten. Dit kan ook een uitgeschreven jaar, catalogusnummer of afwijkende schrijfwijze zijn.</td></tr>
+<tr><th>Inhoud</th><td>26.633 gemarkeerde claims. De eerste 100 opgeslagen adviezen van deze ronde geven 97 bevestigingen, één correctievoorstel en twee onbesliste gevallen. Dit is een gerichte selectie en geen kwaliteitspercentage voor het archief.</td></tr>
+</tbody></table>
+<p>Een kleine leesproef van één korte bron per collectie bracht ook lege catalogusbeschrijvingen aan het licht. Twee gekozen documenten met een voorlopige titel hebben geen beschrijving of OCR. Een gevulde samenvatting kan dus weinig informatie bevatten.</p>
+<p><b>Nog nodig.</b> Loop de jaarsignalen na, beoordeel de resterende claims en leg beslissingen naast de ruwe lezing vast. Houd twijfel apart. De beoordelaar mag meerdere passages combineren. Een foutieve modelreactie blijft open. De lokale ronde stopt na drie opeenvolgende ongeldige adviezen, bij de quotumgrens of na 24 uur. <a href="index.html#proef-81">Opzet en kosten →</a></p>
+</div></section>
 <section id="afleveringen"><small>1.2 · Proef 80<br>Controle gebouwd</small><div>
 <h2>Welke afleveringen vragen aandacht?</h2>
 <p>Bij 446 artikelen vonden we 75 verschillende nummers. Voor 426 artikelen zijn de jaartallen binnen hun aflevering consistent. Dat geeft nog geen exacte verschijningsdatum.</p>
@@ -129,11 +146,11 @@
 <tr><th>Onbekend</th><td>2</td><td>Het nummer ontbreekt. Zoek de juiste aflevering.</td></tr>
 </tbody></table>
 <p><b>Getest.</b> Het lokale register berekent de grens met een bevestigde datum en herkomst. Het weigert dubbele nummers en houdt conflicten apart. De tests bestrijken de dag vóór, op en na de grens. Bij 29 februari gebruikt de proef 28 februari als het vijfde jaar geen schrikkeljaar is.</p>
-<p><b>Nog te bouwen.</b> Koppel de controle aan actief beheer met wijzigingshistorie en aan de zoekserver. Valideer de datums aan de hand van de uitgaven. Het register geeft zelf niets vrij. <a href="index.html#proef-80">Proef 80 in het logboek →</a></p>
+<p><b>Nog te bouwen.</b> Maak het register bewerkbaar in actief beheer met wijzigingshistorie. De lokale zoekserver leest het register bij het starten. De toegang hangt ook af van de gewone bronregels. <a href="index.html#proef-80">Proef 80 in het logboek →</a></p>
 </div></section>
 <section id="toegang"><small>1.3 · Deels getest<br>Alle zeven collecties</small><div>
 <h2>Wat gebeurt er als de toegang verandert?</h2>
-<p><b>Getest met fictieve versies.</b> Een intrekking kan ook bij gelijktijdig verlies van OCR worden verwerkt. In de geteste bronroutes blijft de ingetrokken tekst na herpublicatie afgeschermd. De nieuwe versie is wel vindbaar. De nieuwe zoekcode legt bij ieder onderzoek de gebruikte documentversies vast. Bij hervatten of teruglezen vervalt de sessie als een bron is ingetrokken, vervangen of de controlelijst ontbreekt. Dit is getest met fictieve gegevens. Een bestaande verbinding tijdens intrekking vraagt nog aandacht.</p>
+<p><b>Getest met fictieve versies.</b> Een intrekking kan ook bij gelijktijdig verlies van OCR worden verwerkt. In de geteste bronroutes blijft de ingetrokken tekst na herpublicatie afgeschermd. De nieuwe versie is wel vindbaar. De nieuwe zoekcode legt bij ieder onderzoek de gebruikte documentversies vast. Bij hervatten of teruglezen vervalt de sessie als een bron is ingetrokken, vervangen of de controlelijst ontbreekt. Dit is getest met fictieve gegevens. De zoekserver toetst bij een open verbinding ook vóór het volgende bericht de gebruikte versies. Na intrekking wist de browser de getoonde resultaten. Al gelezen tekst kan niet worden teruggehaald.</p>
 <ol>
 <li>Houd per versie, gebruiker en handeling één beslisregel op de server aan. Toon in actief beheer de invoer, reden en effectieve toegang. Leg bij een ontbrekende reden expliciete goedkeuring vast per nummer, met uitzonderingen per artikel.</li>
 <li>Simuleer bezoeker en medewerker met fictieve gegevens. Houd medewerkersrechten los van beheerrechten en zoekprofielen. Toets vrijgave, intrekking, late OCR en verwijdering. Een ontbrekende regel in een gedeeltelijke update geldt niet als verwijdering.</li>
@@ -198,9 +215,9 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 </div></section>
 <section id="validatie"><small>Laag 3 / Validatie<br>Huidige stappen 9 en 11</small><div>
 <h2>Ondersteunt de bron de bewering?</h2>
-<p><a href="index.html#proef-68">Proef 68</a> controleerde alle openbare lezingen technisch. De aparte beoordelaar gaf op een kopie 37 adviezen. De nachtelijke verwerking en toepassing van correcties staan nog uit.</p>
+<p><a href="index.html#proef-68">Proef 68</a> controleerde alle openbare lezingen technisch. De aparte beoordelaar gaf op een kopie 37 adviezen. De bewaker kan een ronde starten. Toepassing van correcties en een vaste nachtelijke planning staan nog open.</p>
 <p><b>Nu.</b> Stap 9 zoekt citaten letterlijk terug. Stap 11 controleert de opgeslagen plaatsen opnieuw. Vanaf 100 claims sinds het laatste controlepunt moet minstens 80% alle opgegeven fragmenten hebben. Dit meet vindbaarheid. Een citaat met Heemskerk kan letterlijk kloppen terwijl de claim ten onrechte Beverwijk noemt.</p>
-<p><b>Voorstel voor de nacht.</b> Laat de bestaande technische controle tijdens deze import staan. Laat later een zwaarder model alle actuele claims met status <code>te beoordelen</code> behandelen, gegroepeerd per document. Geef de volledige openbare bron, de betrokken entiteiten, rollen en alle passages mee. Bewaar de beoordeling apart met model, tijdstip, reden en verwijzing naar de oorspronkelijke claim.</p>
+<p><b>Controle na de import.</b> De technische controle blijft staan. Laat een zwaarder model alle actuele claims met status <code>te beoordelen</code> behandelen, gegroepeerd per document. Geef de volledige openbare bron, de betrokken entiteiten, rollen en alle passages mee. Bewaar de beoordeling apart met model, tijdstip, reden en verwijzing naar de oorspronkelijke claim.</p>
 <ul>
 <li><b>Bevestigen</b> en waar nodig ontbrekende citaten aanvullen.</li>
 <li><b>Corrigeren</b> met een nieuwe formulering, juiste rollen of datum en controleerbaar bewijs.</li>
