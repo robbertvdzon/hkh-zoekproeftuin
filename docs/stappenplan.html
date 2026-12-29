@@ -63,7 +63,7 @@
   <p class="lead">De zoekproef werkt. De eerste open vraag is welke stukken we mogen gebruiken. Daarna testen we ontbrekende namen, koppelingen en de kwaliteit van de antwoorden.</p>
   <div class="route"><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
-<aside class="priority"><small>Na proef 79</small><div><p><b>Verschijningsdatums van Heemskring vaststellen.</b> De termijn loopt per nummer. Controleer de echte verschijningsdatum voordat de volledige tekst of PDF beschikbaar komt. <a href="#rechten">Bekijk de afspraak en de telling →</a></p></div></aside>
+<aside class="priority"><small>Na proef 80</small><div><p><b>De datums per nummer bevestigen en de toegangsregel aansluiten.</b> De lokale controle signaleert twee afleveringen met tegenstrijdige jaren en twee artikelen zonder nummer. Bij opnieuw openen controleert de nieuwe code welke bronversies nog actueel zijn. <a href="#afleveringen">Stand en volgende stappen →</a></p></div></aside>
 <ol class="plan">
 <li><a href="#fase1"><small>01 · Eerst</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
 <li><a href="#fase2"><small>02 · Daarna</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
@@ -94,7 +94,7 @@
 <p><b>Heemskring.</b> Van 536 artikelen horen er 446 bij deze reeks. Alle 68 uit 2023–2026 hebben een geldige dagcode. Daarvan staan er 59 in de selectie na het contactfilter. In de graph komen 302 verschillende claims uit 53 van die artikelen voor.</p>
 <h3>Besloten · vijf jaar per verschijningsdatum</h3>
 <p>Voor een redactioneel vrijgegeven Heemskring-artikel mogen we de feiten gebruiken in antwoorden. De volledige tekst, OCR en PDF blijven voor bezoekers afgeschermd tot vijf kalenderjaren na de verschijningsdatum van het nummer. Een nummer dat op 15 november 2024 verscheen, komt dus op 15 november 2029 in aanmerking voor vrijgave. De gewone toegangscontrole blijft gelden. Deze regel moet nog worden ingebouwd.</p>
-<p><b>Datum nog vaststellen.</b> Bij de artikelen uit 2021–2026 bevat veld 23 alleen een nummer of is het leeg. Nummer 75 staat bij twee verschillende jaren. Leg daarom per aflevering een gecontroleerde verschijningsdatum met herkomst vast. Gebruik hiervoor geen internetdatum, importdatum of geschatte eerste dag van het jaar. Bij twijfel blijft de volledige inhoud afgeschermd en tonen we geen geschatte vrijgavedatum.</p>
+<p>Gebruik de echte verschijningsdatum. Publicatie op internet, het importmoment of alleen een jaartal kunnen die niet vervangen. Bij twijfel blijft de tekst afgeschermd en tonen we geen geschatte vrijgavedatum.</p>
 <p><b>Bronvermelding.</b> Toon titel, jaar en nummer, de bevestigde vrijgavedatum zodra die bekend is en een uitnodiging om lid te worden en Heemskring thuis te ontvangen. Een vast, vooraf goedgekeurd kort fragment is nog een optie. Voorkom dat herhaald doorvragen het artikel alsnog prijsgeeft.</p>
 <p>De afzonderlijke bijlage-instelling van ZCBS betreft extra bestanden in <code>addenda</code> (handleiding §3.7.4 en §7.8). Of de artikel-PDF daaronder valt is onbevestigd. Controleer ook de directe toegang tot PDF en OCR.</p>
 <h3>Controle van de zeven collecties</h3>
@@ -117,17 +117,28 @@
 <tr><th>Heemskring onder embargo</th><td>Geen gewone treffer, PDF, afbeelding of miniatuur.</td><td>Feiten in eigen woorden met bronvermelding. Geen volledige tekst of PDF.</td></tr>
 <tr><th>In bewerking, ingetrokken of onbekend</th><td>Geen vermelding.</td><td>Ook geen afgeleide feiten, samenvattingen of citaten.</td></tr>
 </tbody></table>
-<p><b>Externe verwerking nog afstemmen.</b> De API beschrijft <code>off</code> (niets), <code>find_only</code> (titel, datering en korte samenvatting) en <code>free</code> (ook de tekst). Toestemming om feiten te gebruiken is geen toestemming om afgeschermde teksten naar een externe aanbieder te sturen. Controleer ook de instellingen voor gegevensgebruik.</p>
+<p><b>Externe verwerking nog afstemmen.</b> Het aangepaste API-ontwerp kent voor bezoekers <code>off</code> (uitsluiten) en <code>facts</code> (toegestane feiten en brongegevens). Toestemming om feiten te gebruiken is geen toestemming om afgeschermde teksten naar een externe aanbieder te sturen. Controleer ook de instellingen voor gegevensgebruik.</p>
 <p>Laat voorlopig letterlijke fragmenten weg. Met herhaalde vragen zou iemand het artikel kunnen reconstrueren. Zoek openbare bevestiging en markeer een onbevestigde aanwijzing als zodanig.</p>
 </div></section>
-<section id="toegang"><small>1.2 · Deels getest<br>Alle zeven collecties</small><div>
+<section id="afleveringen"><small>1.2 · Proef 80<br>Controle gebouwd</small><div>
+<h2>Welke afleveringen vragen aandacht?</h2>
+<p>Bij 446 artikelen vonden we 75 verschillende nummers. Voor 426 artikelen zijn de jaartallen binnen hun aflevering consistent. Dat geeft nog geen exacte verschijningsdatum.</p>
+<table class="matrix"><thead><tr><th>Aflevering</th><th>Artikelen</th><th>Wat controleren we?</th></tr></thead><tbody>
+<tr><th>43</th><td>6</td><td>De export noemt 2010 en 2015.</td></tr>
+<tr><th>75</th><td>12</td><td>De export noemt 2025 en 2026.</td></tr>
+<tr><th>Onbekend</th><td>2</td><td>Het nummer ontbreekt. Zoek de juiste aflevering.</td></tr>
+</tbody></table>
+<p><b>Getest.</b> Het lokale register berekent de grens met een bevestigde datum en herkomst. Het weigert dubbele nummers en houdt conflicten apart. De tests bestrijken de dag vóór, op en na de grens. Bij 29 februari gebruikt de proef 28 februari als het vijfde jaar geen schrikkeljaar is.</p>
+<p><b>Nog te bouwen.</b> Koppel de controle aan actief beheer met wijzigingshistorie en aan de zoekserver. Valideer de datums aan de hand van de uitgaven. Het register geeft zelf niets vrij. <a href="index.html#proef-80">Proef 80 in het logboek →</a></p>
+</div></section>
+<section id="toegang"><small>1.3 · Deels getest<br>Alle zeven collecties</small><div>
 <h2>Wat gebeurt er als de toegang verandert?</h2>
-<p><b>Getest met fictieve versies.</b> Een intrekking kan ook bij gelijktijdig verlies van OCR worden verwerkt. In de geteste bronroutes blijft de ingetrokken tekst na herpublicatie afgeschermd. De nieuwe versie is wel vindbaar. De volgende controles betreffen de hele keten.</p>
+<p><b>Getest met fictieve versies.</b> Een intrekking kan ook bij gelijktijdig verlies van OCR worden verwerkt. In de geteste bronroutes blijft de ingetrokken tekst na herpublicatie afgeschermd. De nieuwe versie is wel vindbaar. De nieuwe zoekcode legt bij ieder onderzoek de gebruikte documentversies vast. Bij hervatten of teruglezen vervalt de sessie als een bron is ingetrokken, vervangen of de controlelijst ontbreekt. Dit is getest met fictieve gegevens. Een bestaande verbinding tijdens intrekking vraagt nog aandacht.</p>
 <ol>
 <li>Houd per versie, gebruiker en handeling één beslisregel op de server aan. Toon in actief beheer de invoer, reden en effectieve toegang. Leg bij een ontbrekende reden expliciete goedkeuring vast per nummer, met uitzonderingen per artikel.</li>
 <li>Simuleer bezoeker en medewerker met fictieve gegevens. Houd medewerkersrechten los van beheerrechten en zoekprofielen. Toets vrijgave, intrekking, late OCR en verwijdering. Een ontbrekende regel in een gedeeltelijke update geldt niet als verwijdering.</li>
 <li>Controleer ook bestaande feiten, graph, tekstindex, vectoren, snel antwoord, externe modelinvoer, foto’s en directe mediakoppelingen. Trek toegang meteen in, ook tijdens herbouw.</li>
-<li>Controleer opnieuw bij chat, wijzigen, hervatten en teruglezen. De specificaties verschillen over oude passages na verlies van medewerkersrechten. Scherm ze bij twijfel af. Test later ook delen en PDF.</li>
+<li>Controleer opnieuw bij chat, wijzigen, hervatten en teruglezen. De aangepaste specificatie vereist de huidige rechten van de lezer, ook na verlies van medewerkersrechten. Test later ook delen en PDF.</li>
 </ol>
 <p class="ready"><b>Geslaagd wanneer</b> de verwachte toegang per geval klopt en unieke afgeschermde testzinnen nergens terugkomen bij onbevoegden, ook na herhaald doorvragen. Houd twijfelgevallen buiten nieuwe externe proeven.</p>
 </div></section>
@@ -179,7 +190,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p><b>5 · Broninvoer.</b> Daarna volgt de JSON met de openbare documentvelden. De lokale importgids toont per poging de toen gebruikte instructies, typenlijst, invoer en het antwoord. Echte documentgegevens blijven lokaal.</p></div>
 <a href="kennis.html#run">Wat bewaren we per lezing? →</a>
 </div></section>
-<section id="namen"><small>1.3 · Proef gepland<br>Na vrijgave</small><div>
+<section id="namen"><small>1.4 · Proef gepland<br>Na vrijgave</small><div>
 <h2>Welke personen heeft Terra gemist?</h2>
 <p>Laat code mogelijke namen vergelijken met de opgeslagen entiteiten. Vraag Jev alleen om de ontbrekende kandidaten in hun zin te beoordelen. Bewaar voorstellen apart van Terra’s oorspronkelijke lezing. Onderzoek bij een gemiste persoon ook de rol en de bijbehorende feiten.</p>
 <p>Neem initialen, oude spelling en OCR-fouten op. Laat ook passages zonder gevonden kandidaat onafhankelijk lezen. Zo tellen we namen die beide methoden missen. Meet gemiste namen, valse meldingen, tijd, kosten en onderhoud op een aparte controleset.</p>
