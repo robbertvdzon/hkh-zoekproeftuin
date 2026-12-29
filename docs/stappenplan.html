@@ -18,6 +18,27 @@
     .phase{background:var(--teal);color:white;padding:1.5rem 2rem;margin-top:3rem;scroll-margin-top:5rem;border-radius:10px}
     #fase2{background:#795013}#fase3{background:#314e80}.phase small{color:white}.phase h2{margin:.4em 0}.phase p{max-width:76ch;margin-bottom:0}
     .ready{border-left:4px solid var(--teal);background:#e6eee6;padding:1rem}
+    .intro{max-width:none;margin:2rem 0 1.4rem}
+    .intro .lead{max-width:65ch}
+    .phase a{color:white}
+    .plan a{border-top:5px solid var(--teal)}
+    .plan li:nth-child(2) a{border-top-color:#795013}
+    .plan li:nth-child(3) a{border-top-color:#314e80}
+    .plan li:last-child a{border-top-color:#536867}
+    .plan span{line-height:1.45}
+    .route{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;font-size:.92rem}
+    .priority{border:1px solid #e0cba1;background:#fff5df;padding:1.25rem;border-radius:8px}
+    .priority small{color:#874519}
+    .priority p{margin:0}
+    .matrix{border-collapse:collapse;width:100%;font-size:.92rem;text-align:left}
+    .matrix th,.matrix td{padding:.65rem .5rem;vertical-align:top;border-bottom:1px solid var(--line)}
+    .matrix thead{background:#e6eee6}
+    .matrix tbody th{min-width:5rem}
+    .matrix a{font-weight:bold}
+    .matrix tr:target{background:#fff5df}
+    tr[id]{scroll-margin-top:5rem}
+    #later{background:#43595a}
+    @media(max-width:760px){.plan{grid-template-columns:1fr 1fr}.matrix{font-size:.82rem}.matrix td,.matrix th{padding:.4rem .2rem}}
   </style>
 </head>
 <body id="home">
@@ -37,25 +58,59 @@
 </nav>
 <main>
 <div class="intro">
-  <small>Werkplan · 28 december 2026</small>
-  <h1>Drie fasen voor een <em>doorzoekbaar archief</em></h1>
-  <p class="lead">Eerst de bron en de feiten controleren. Dan de gegevens voor snelle zoekopdrachten opbouwen. Pas daarna het hele antwoordproces verbeteren.</p>
-  <p>De fasen bepalen de volgorde van het werk. Ze verwijzen naar de <a href="kennis.html#lagen">vier datalagen in het ontwerp</a>. De twaalf stappen in de lokale importgids beschrijven de huidige uitvoering.</p>
+  <small>Centraal stappenplan · 29 december 2026</small>
+  <h1>Van archiefstuk tot <em>antwoord</em></h1>
+  <p class="lead">De zoekproef werkt. De eerste open vraag is welke stukken we mogen gebruiken. Daarna testen we ontbrekende namen, koppelingen en de kwaliteit van de antwoorden.</p>
+  <div class="route"><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
+<aside class="priority"><small>Eerst uitzoeken</small><div><p><b>Wat betekent ‘Plaatsing op internet’ in ZCBS?</b> Ook recente Heemskring-artikelen doorstaan onze nummercontrole. Bevestig de vrijgave voordat we twijfelgevallen opnieuw voor AI of openbare antwoorden gebruiken. <a href="#rechten">Bekijk de controle →</a></p></div></aside>
 <ol class="plan">
-<li><a href="#fase1"><small>Fase 1 · Lagen 1–3</small>Ruwe extractie valideren<span>Bestanden → bronkopie → extractie en beoordeling</span></a></li>
-<li><a href="#fase2"><small>Fase 2 · Laag 4</small>Zoekgegevens opbouwen<span>Kennis, graph, tekst en vectoren apart testen</span></a></li>
-<li><a href="#fase3"><small>Fase 3 · Vraag tot antwoord</small>Zoekopdrachten combineren<span>Queries, AI, parallel werk en snelle feedback</span></a></li>
+<li><a href="#fase1"><small>01 · Eerst</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
+<li><a href="#fase2"><small>02 · Daarna</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
+<li><a href="#fase3"><small>03 · Testen</small>Vraag en antwoord<span>Bronkeuze, voortgang, illustraties en correcties</span></a></li>
+<li><a href="#later"><small>04 · Later</small>HKH-website<span>Profielen, accounts, gelijktijdige vragen en modelbeheer</span></a></li>
 </ol>
-<aside>
-<small>Eerstvolgende test</small>
-<div><p>Leg de stand van alle zeven collecties vast en vergelijk de bestanden met de database. Maak per document zichtbaar welke versie is ingelezen, welke lezing erbij hoort en wat nog gecontroleerd moet worden. Test vervanging en late OCR op een kopie.</p>
-<a href="#prompts">Prompts van Terra</a> · <a href="#validatie">Nachtelijke controle</a> · <a href="#snelheid">Snelheidsmetingen</a></div>
-</aside>
+<section id="besluiten"><small>Besloten<br>Proeven 73–78</small><div>
+<h2>Waar zetten we welk model in?</h2>
+<p>We kiezen per taak op kwaliteit, snelheid, kosten en onderhoud. Bij vergelijkbare resultaten geven we de voorkeur aan gewone code. De links openen de metingen achter elk besluit.</p>
+<table class="matrix"><thead><tr><th>Proef</th><th>Uitkomst en besluit</th></tr></thead><tbody>
+<tr><th><a href="specialisten.html#proef-73">73</a></th><td><b>Bronselectie blijft in code.</b> Met Cohere 5 erbij steeg het aantal vragen met een verwachte bron in de eerste tien van 145 naar 154 van 160. In de eerste dertig was dat 153 naar 155. De proef las maximaal 1.000 tekens per kandidaat en mat geen volledigheid van de selectie.</td></tr>
+<tr><th><a href="specialisten.html#proef-74">74</a></th><td><b>Vraaganalyse behouden.</b> Gemini 2.5 Flash Lite levert in één aanroep vraagsoort, naam, relatie en periode. Met regels klopte de soort 28 van 30 keer. Jev haalde ook 28, maar is hier alleen op de soort getest.</td></tr>
+<tr><th><a href="specialisten.html#proef-75">75</a></th><td><b>Jev als extra controle testen.</b> Jev herkende 20 van de 21 personen in vooraf gekozen fragmenten. Terra blijft de ruwe extractie doen. <a href="#namen">Opzet naamcontrole</a></td></tr>
+<tr><th><a href="specialisten.html#proef-76">76</a></th><td><b>Bewijscontrole behouden.</b> Jev accepteerde twee foutieve jaartallen. Behoud de controles in code en laat twijfelgevallen afzonderlijk beoordelen. <a href="#validatie">Bewijs per claim</a></td></tr>
+<tr><th><a href="specialisten.html#proef-77">77</a></th><td><b>Jev testen op echte naamgenoten.</b> De 72 van 72 juiste antwoorden kwamen uit geconstrueerde voorbeelden. <a href="#identiteiten">Opzet koppelproef</a></td></tr>
+<tr><th><a href="specialisten.html#proef-78">78</a></th><td><b>Artikelroute behouden.</b> Alle varianten leverden 29 artikelen op bij 30 vragen. Met Cohere 5 kwam de eerste alinea mediaan na 10,22 s in plaats van 6,41 s. De kwaliteitswinst wisselde per vraag en de kosten lagen hoger.</td></tr>
+</tbody></table>
+<p>De drie onderzoeksfasen sluiten aan op de <a href="kennis.html#lagen">vier datalagen</a>. De lokale importgids beschrijft de twaalf uitvoeringsstappen. <a href="index.html#experimenten">Alle metingen →</a></p>
+</div></section>
 <div class="phase" id="fase1"><small>Fase 1 · Lagen 1, 2 en 3</small><h2>Zijn de bronkopie en de ruwe extractie betrouwbaar?</h2>
 <p><a href="specialisten.html#proef-75">Namen en bewijs controleren · proeven 73–78 →</a></p>
 <p><a href="index.html#proef-72">Proef 72 · Kloppen de bronselectie, citaten en compacte teksten?</a></p>
 <p>Controleer de hele bestaande collectie. Voer voortaan dezelfde controles uit bij elk nieuw of gewijzigd document, ook als de OCR pas later komt.</p></div>
+<section id="rechten"><small>1.1 · Open vraag<br>Bronrechten</small><div>
+<h2>Wanneer is Heemskring openbaar?</h2>
+<p>Veld 22 met <code>Medium = Heemskring Magazine</code> identificeert de reeks. Het verschijningsjaar (8) en de aflevering (23) helpen het nummer vinden. Veld 21 heet <em>Plaatsing op internet</em>. De proeftuin accepteert hier vier of vijf cijfers zonder voorloopnul. Ook versie- en contactfilters spelen mee.</p>
+<p><b>Lokale telling op 29 december.</b> Van 536 artikelen horen er 446 bij Heemskring. Alle 68 uit 2023–2026 doorstaan de nummercontrole. Bij 59 zijn al claims opgeslagen. In de graph komen 302 verschillende claims uit 53 van die artikelen voor. Deze telling zegt niets over de toestemming per artikel.</p>
+<p>Vergelijk met de ZCBS-beheerder bekende openbare, nog onvoltooide, afgeschermde en ingetrokken stukken. Onderzoek of het getal een datum codeert. Controleer de vijfjaarstermijn uit het ontwerp aan de hand van de werkelijke vrijgave. Een recent jaartal of een gevuld veld is op zichzelf onvoldoende.</p>
+<h3>Voorgestelde regels voor bezoekers</h3>
+<table class="matrix"><thead><tr><th>Bronstatus</th><th>Archief en media</th><th>AI en antwoord</th></tr></thead><tbody>
+<tr><th>Vrijgegeven</th><td>Openbare velden en toegestane bestanden.</td><td>Toegestane inhoud met herleidbare verwijzingen.</td></tr>
+<tr><th>Heemskring onder embargo</th><td>Geen gewone treffer, PDF, afbeelding of miniatuur.</td><td>Standaard uitgesloten. Na akkoord eventueel goedgekeurde feiten in eigen woorden met titel, jaar, nummer en melding over het embargo.</td></tr>
+<tr><th>In bewerking, ingetrokken of onbekend</th><td>Geen vermelding.</td><td>Ook geen afgeleide feiten, samenvattingen of citaten.</td></tr>
+</tbody></table>
+<p><b>Keuze voor de HKH.</b> De API beschrijft <code>off</code> (niets), <code>find_only</code> (titel, datering en korte samenvatting) en <code>free</code> (ook de tekst). De optie met afzonderlijk goedgekeurde feiten is een aanvullend voorstel. Beslis apart over intern verwerken, versturen naar een externe aanbieder en tonen aan bezoekers. Controleer ook de instellingen voor gegevensgebruik.</p>
+<p>Laat voorlopig letterlijke fragmenten weg. Met herhaalde vragen zou iemand het artikel kunnen reconstrueren. Zoek openbare bevestiging en markeer een onbevestigde aanwijzing als zodanig.</p>
+</div></section>
+<section id="toegang"><small>1.2 · Te testen<br>Alle zeven collecties</small><div>
+<h2>Wat gebeurt er als de toegang verandert?</h2>
+<ol>
+<li>Houd per versie, gebruiker en handeling één beslisregel op de server aan. Toon in actief beheer de invoer, reden en effectieve toegang. Leg bij een ontbrekende reden expliciete goedkeuring vast per nummer, met uitzonderingen per artikel.</li>
+<li>Simuleer bezoeker en medewerker met fictieve gegevens. Houd medewerkersrechten los van beheerrechten en zoekprofielen. Toets vrijgave, intrekking, late OCR en verwijdering. Een ontbrekende regel in een gedeeltelijke update geldt niet als verwijdering.</li>
+<li>Controleer ook bestaande feiten, graph, tekstindex, vectoren, snel antwoord, externe modelinvoer, foto’s en directe mediakoppelingen. Trek toegang meteen in, ook tijdens herbouw.</li>
+<li>Controleer opnieuw bij chat, wijzigen, hervatten en teruglezen. De specificaties verschillen over oude passages na verlies van medewerkersrechten. Scherm ze bij twijfel af. Test later ook delen en PDF.</li>
+</ol>
+<p class="ready"><b>Geslaagd wanneer</b> de verwachte toegang per geval klopt en unieke afgeschermde testzinnen nergens terugkomen bij onbevoegden, ook na herhaald doorvragen. Houd twijfelgevallen buiten nieuwe externe proeven.</p>
+</div></section>
 <section id="bron"><small>Laag 1 en 2 / Bronimport<br>Huidige stappen 1–5</small><div>
 <h2>Welke versie van de bron lezen we?</h2>
 <p><b>Werkt al.</b> De app combineert de zeven collectie-exporten met eventuele updates en OCR. Eén collectie en nummer vormen één record. Bij gewijzigde gegevens komt er een nieuwe documentversie. De handmatige dagimport kan ook later ontvangen OCR verwerken. Automatische planning staat uit.</p>
@@ -104,6 +159,12 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p><b>5 · Broninvoer.</b> Daarna volgt de JSON met de openbare documentvelden. De lokale importgids toont per poging de toen gebruikte instructies, typenlijst, invoer en het antwoord. Echte documentgegevens blijven lokaal.</p></div>
 <a href="kennis.html#run">Wat bewaren we per lezing? →</a>
 </div></section>
+<section id="namen"><small>1.3 · Proef gepland<br>Na vrijgave</small><div>
+<h2>Welke personen heeft Terra gemist?</h2>
+<p>Laat code mogelijke namen vergelijken met de opgeslagen entiteiten. Vraag Jev alleen om de ontbrekende kandidaten in hun zin te beoordelen. Bewaar voorstellen apart van Terra’s oorspronkelijke lezing. Onderzoek bij een gemiste persoon ook de rol en de bijbehorende feiten.</p>
+<p>Neem initialen, oude spelling en OCR-fouten op. Laat ook passages zonder gevonden kandidaat onafhankelijk lezen. Zo tellen we namen die beide methoden missen. Meet gemiste namen, valse meldingen, tijd, kosten en onderhoud op een aparte controleset.</p>
+<p>Voor beide Jev-proeven bevestigen we eerst de openbare selectie en het budget. Pas bij bewezen winst overwegen we een nachtelijke controle. <a href="specialisten.html#proef-75">Eerste 80 fragmenten →</a></p>
+</div></section>
 <section id="validatie"><small>Laag 3 / Validatie<br>Huidige stappen 9 en 11</small><div>
 <h2>Ondersteunt de bron de bewering?</h2>
 <p><a href="index.html#proef-68">Proef 68</a> controleerde alle openbare lezingen technisch. De aparte beoordelaar gaf op een kopie 37 adviezen. De nachtelijke verwerking en toepassing van correcties staan nog uit.</p>
@@ -131,6 +192,11 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p><b>Test.</b> Toon de verbindingen van de Laurentiuskerk uit meerdere bronnen bij elkaar. Houd twee naamgenoten met onverenigbare levensdata uit elkaar. Toon bij conflicterende trouwjaren beide lezingen en hun bronnen. Controleer dat een vervallen versie geen extra stem krijgt.</p>
 <p><a href="kennis.html#voorbeeld">Probeer het voorbeeld met twee trouwjaren</a> · <a href="kennis.html#model">Bekijk tabellen en voorbeeldrecords</a></p>
 </div></section>
+<section id="identiteiten"><small>2.1 · Proef gepland<br>Graph</small><div>
+<h2>Wanneer gaat het om dezelfde persoon?</h2>
+<p>Behoud de vaste regels voor duidelijke gevallen. Laat onafhankelijke beoordelaars bijvoorbeeld 500 echte koppelvoorstellen bekijken, verdeeld over makkelijke en lastige gevallen. Neem ook naamgenoten zonder datums en vermeldingen met conflicterende partners op.</p>
+<p>Vergelijk code en Jev op foutieve koppelingen, gemiste koppelingen en twijfel. Meet tijd en kosten. Laat moeilijke gevallen eventueel door een sterker model beoordelen en houd onbesliste gevallen in beheer. Tijdens deze proef voegen we niemand automatisch samen. <a href="specialisten.html#proef-77">Eerdere identiteitsproef →</a></p>
+</div></section>
 <section id="zoeken"><small>Laag 4 / Losse queries</small><div>
 <h2>Test elk onderdeel afzonderlijk</h2>
 <p><a href="index.html#proef-69">Proef 69</a> testte zes routes op alle openbare documenten. De losse vectorproef beperkte zich tot 2.465 documenten. <a href="index.html#proef-70">Proef 70</a> meet ook de volledige vectorindex op de kopie.</p>
@@ -156,13 +222,34 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p><a href="index.html#proef-71">Waarom 12 artikelen uitbleven</a> · dezelfde vragen opnieuw gemeten, inclusief controle van de citaten.</p>
 <p><a href="index.html#proef-70">Van eerste antwoord tot artikelcontrole</a> · drie rondes met 30 vragen, plus de zichtbare wachttijd in Chrome.</p>
 <p><a href="index.html#proef-69">Eerste meting op het volledige archief</a> · 160 zoekvragen en 30 metingen van de publieke bronnenlijst. Het maken en controleren van artikelen volgt apart.</p>
-<p>Vergelijk eerst zoeken met en zonder AI-vraaganalyse. Test daarna de volgorde van graph, feiten, tekst en vectoren, het samenvoegen en rangschikken van bronnen en het moment waarop de schrijver begint. Meet per AI-aanroep de invoer, het model, de wachttijd, het resultaat en de kosten.</p>
+<p><b>Werkt al.</b> De gecombineerde vraaganalyse, de zoekopdracht, zoeken op naam en het snelle graphantwoord starten parallel. Meerdere lezers verwerken bronnen tegelijk. Bij een concrete vraag kan een voorlopig antwoord verschijnen. De bezoeker kan daarna met de bestaande selectie een uitgebreider artikel aanvragen. Bij een open vraag begint het artikelproces direct.</p>
+<p><b>Bronkeuze.</b> Houd de rangschikking in code. Meet binnen de 120.000 tekens voor de schrijver hoeveel relevante bronnen ontbreken, hoeveel irrelevante of dubbele informatie meegaat en welke unieke details behouden blijven. Een korte bron met één bijzondere gebeurtenis kan veel toevoegen. Onderzoek extra zoektermen en historische schrijfwijzen alleen bij aantoonbare hiaten.</p>
 <p>Herhaal de 160 zoekvragen en de 30 artikelvragen op een vaste archiefstand. Vergelijk met HKH en met de losse resultaten uit fase 2. Controleer ook uitbreiden van een kort antwoord, een artikel wijzigen met extra bronnen en hervatten na een herstart.</p>
 <p class="ready"><b>Klaar voor gebruik wanneer</b> de bezoeker vroeg bruikbare informatie ziet, de kwaliteit van het uiteindelijke antwoord op peil blijft en beweringen naar de originele bronnen leiden. Test het wisselen van zoekversie en terugschakelen zonder lopende vragen te verstoren.</p>
 </div></section>
-<section id="snelheid"><small>Zoekervaring<br>Volgende vergelijking</small><div>
+<section id="controle"><small>3.1 · Deels gebouwd<br>Broncontrole</small><div>
+<h2>Klopt ook de gecorrigeerde tekst?</h2>
+<p>De proeftuin controleert het korte antwoord en het artikel. Test bij de eerste versie én na bewerking of elke verwijzing, elk citaat en elke foto bij de juiste bronversie hoort. Vergelijk de inhoud met de oorspronkelijke passage in context. Toon tegenstrijdige lezingen en blijvende onzekerheid bij de alinea.</p>
+<p><b>Nog onderzoeken.</b> Laat een tweede, onafhankelijke controle alleen voorgestelde correcties beoordelen. Tel hoeveel fouten die voorkomt en hoeveel goede wijzigingen ze tegenhoudt. Bewaar origineel, wijziging, reden en bewijs. Een citaat terugvinden bewijst op zichzelf de conclusie nog niet.</p>
+<p>Bij vragen over een artikel dient de eerdere tekst als context. Onderbouw antwoorden opnieuw met bronnen. Houd een wijzigingsverzoek apart van een vraag, hergebruik het dossier en zoek waar nodig extra bronnen. Test ook dubbele verzending, uitval van één lezer, herstart en teruglezen zonder dubbele kosten.</p>
+</div></section>
+<section id="fotos"><small>3.2 · Te bespreken<br>Beeldbank</small><div>
+<h2>Welke foto past bij deze alinea?</h2>
+<p>De beschrijving kan bewijs leveren. De beste illustratie kan juist een foto met weinig tekst zijn die de bronselectie niet haalde. Nu kiest de app uit de geselecteerde bronnen. We willen de illustraties apart onderzoeken.</p>
+<ol>
+<li>Zoek per alinea in de hele toegestane beeldbank met bestaande metadata en feiten. Neem ook foto’s mee waarvan de beschrijving als dubbel is afgevallen.</li>
+<li>Beoordeel over het hele artikel welke beelden iets toevoegen. Spreid ze, vermijd visuele dubbelen en laat een alinea zonder foto als er geen goede kandidaat is.</li>
+<li>Vergelijk op bijvoorbeeld 100 toegestane beelden eenmalige beschrijvingen door verschillende modellen en kwaliteitscontrole met code. Onderzoek ook zoeken op visuele gelijkenis via embeddings. Vraag vooraf toestemming voor externe beeldverwerking en spreek kosten af.</li>
+<li>Bewaar afgeleide kenmerken per beeldversie en model. Een automatisch beeldbijschrift geldt niet als historisch bewijs. Toon catalogustitel, datering, nummer en bronlink, ook wanneer het beeld niet laadt.</li>
+<li>Vergelijk de huidige en nieuwe artikelen blind op relevantie, afwisseling en beeldkwaliteit. Meet eenmalige kosten apart van de tijd en kosten per vraag.</li>
+</ol>
+</div></section>
+<section id="snelheid"><small>3.3 · Gebouwd<br>Opnieuw meten</small><div>
 <h2>Hoe snel kan de bezoeker beginnen met lezen?</h2>
-<p class="lead">Een lang artikel mag anderhalve minuut of langer kosten. Laat de bezoeker meteen zien wat er gebeurt en geef zo vroeg mogelijk iets bruikbaars om te lezen.</p>
+<p class="lead">Een lang artikel mag anderhalve minuut of langer kosten. De bezoeker moet snel iets bruikbaars kunnen lezen.</p>
+<p><b>Nu in de proeftuin.</b> Archief doorzoeken, bronnen lezen, artikel schrijven en bronnen controleren hebben elk een eigen voortgangsring met percentage en geschatte resterende tijd. Eerdere zoekopdrachten verbeteren de voorspelling. Bij uitloop vertraagt de ring. Pas na afronding verschijnt het vinkje.</p>
+<p>Feiten en één wisselende foto blijven in beeld tot de schrijver de hoofdtekst begint te streamen. Een vroege inleiding blijft zo niet lang alleen staan. Het concept groeit mee, wijzigingen lichten op. Pauzeren en teruglezen van vondsten zijn nog ideeën.</p>
+<p>De tijden hieronder en in <a href="specialisten.html#proef-78">proef 78</a> dateren van vóór deze weergave. Meet nu ook wanneer de hoofdtekst zichtbaar wordt.</p>
 <h3>Wat zagen we bij dezelfde vragen?</h3>
 <p>Bij acht vergelijkbare artikelen in <a href="proef51.html">proef 51</a> kwam het eerste feit eerder bij HKH. De proeftuin leverde het volledige concept eerder. De medianen komen uit servermetingen op verschillende machines en momenten.</p>
 <table style="width:100%;text-align:left"><thead><tr><th>Vanaf de vraag</th><th>HKH</th><th>Proeftuin toen</th></tr></thead>
@@ -170,14 +257,8 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <tr><td>Concept klaar</td><td>60,87 s</td><td>30,20 s</td></tr>
 <tr><td>Afgerond</td><td>75,53 s</td><td>65,15 s</td></tr></tbody></table>
 <p>In <a href="proef66.html">proef 66</a> verscheen bij variant G de eerste voortgang na 0,33 s over vijf vragen. Bij drie artikelvragen duurde het eerste feit 17,5 s en de eerste alinea 20,6 s. De snellere compacte variant C gaf na 9,7 s een feit, maar leverde minder feitmeldingen op. We kozen G onder meer vanwege de naamcontrole. Deze proef had andere vragen en geen gelijktijdige HKH-meting.</p>
-<h3>Wat werkt al?</h3>
-<p>Vraaganalyse, zoeken en een mogelijk graphantwoord starten parallel. De app zoekt ook rechtstreeks in feiten en compacte teksten. Vanaf drie feiten uit twee bronnen kan de schrijver aan de opening beginnen terwijl de lezers doorwerken. De eindcontrole gebruikt de originele bronnen.</p>
-<h3>Wat willen we als eerste testen?</h3>
-<ol>
-<li><b>Concrete vraag.</b> Toon een voorlopig kort antwoord zodra de graph dat verantwoord toelaat. Laat de controle per bron binnenkomen, toon afwijkende lezingen en hergebruik de selectie als de bezoeker een artikel vraagt.</li>
-<li><b>Open vraag.</b> Probeer een passend, al opgeslagen feit met vindplaats te tonen terwijl de AI nog leest. Houd de naamcontrole en toon de voorlopige status. Vergelijk met een kleine eerste groep relevante bronnen die voorrang krijgt op de overige bronnen.</li>
-<li><b>Tijdens het wachten.</b> Wissel beschikbare feitjes en één passende foto af in de voortgang. Vervang die door de eerste leesbare alinea. Laat het concept zichtbaar doorgroeien en markeer latere correcties.</li>
-</ol>
+<h3>Volgende vergelijking</h3>
+<p>Probeer bij open vragen een al opgeslagen feit met vindplaats te tonen terwijl de AI leest. Vergelijk dit met een kleine eerste groep relevante bronnen die voorrang krijgt. Bewaak de naamcontrole en de voorlopige status.</p>
 <p><b>Meet in de browser.</b> Herhaal dezelfde vragen bij HKH en de proeftuin, met en zonder opgewarmde caches. Meet vanaf de klik de eerste reactie, het eerste bruikbare feit of korte antwoord, de eerste alinea, de langste stilte en de afronding. Meet per zoekstap waar de tijd blijft. Rapporteer per vraagsoort de mediaan en de langzaamste 10%. Tel ook onjuiste vroege feiten, persoonsverwisselingen, ontbrekende bronnen, correcties en kosten.</p>
 <p><b>Beslisregel voor de proef.</b> Streef naar een eerste bruikbaar feit minstens zo snel als HKH bij dezelfde vragen. Een snellere voortgangsmelding telt daarvoor niet mee. Behoud de controle op naam en bron en vergelijk de uiteindelijke artikelen inhoudelijk.</p>
 </div></section>
@@ -190,6 +271,17 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <li>Houd in actief beheer de originele en gecorrigeerde versie naast elkaar. Toon per collectie wat is bevestigd, gewijzigd, afgewezen en nog openstaat. Dit scherm hoort bij de nog te bouwen beoordeling.</li>
 </ul>
 <p><a href="kennis.html">Ontwerp 12 · Archiefkennis</a> · <a href="index.html#experimenten">Alle proeven</a></p>
+</div></section>
+<div class="phase" id="later"><small>04 · Uitgesteld</small><h2>Wat bewaren we voor de HKH-website?</h2>
+<p>De proeftuin bepaalt de zoekervaring. De websitespecificaties leveren functionele aandachtspunten. Een aparte functie voor verdieping vervalt.</p></div>
+<section id="website"><small>Na de basis</small><div>
+<h2>Profielen, capaciteit en beheer</h2>
+<ul>
+<li><b>Zoekprofielen.</b> Kies later per profiel hoeveel onderzoek en welk budget een vraag krijgt. Houd de toegang tot bronnen daarvan gescheiden.</li>
+<li><b>Accounts en gelijktijdige bezoekers.</b> Werk login, rechten, delen en PDF uit. Meet daarna wachttijd, geheugengebruik, kosten en geweigerde aanroepen bij toenemende drukte.</li>
+<li><b>Automatisch modelbeheer.</b> Vergelijk maandelijks per taak alternatieven bij OpenRouter met vaste proefvragen. Toets kwaliteit, snelheid en kosten. Stel vooraf een ondergrens en minimale winst vast. Voorzie een terugvalmodel als een model verdwijnt en maak terugschakelen mogelijk.</li>
+</ul>
+<p>De functionele keuzes komen uit hoofdstukken 5 en 10 van het HKH-ontwerp en de API voor accounts en technisch beheer. De besluiten en volgende stappen houden we op deze pagina bij. <a href="#besluiten">Terug naar de modelkeuzes ↑</a></p>
 </div></section>
 </main>
 <footer><a href="#home">Naar boven ↑</a></footer>
