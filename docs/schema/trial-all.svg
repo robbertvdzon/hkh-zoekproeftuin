@@ -636,7 +636,7 @@
 </g>
 </g>
 <!-- source_record -->
-<g id="node17" class="node">
+<g id="node18" class="node">
 <title>source_record</title>
 <polygon fill="#fffdf8" stroke="none" points="1130.89,-2508.2 1130.89,-2612.6 1270.17,-2612.6 1270.17,-2508.2 1130.89,-2508.2"/>
 <polygon fill="none" stroke="#cbd5cd" points="1130.89,-2508.2 1130.89,-2612.6 1270.17,-2612.6 1270.17,-2508.2 1130.89,-2508.2"/>
@@ -1235,8 +1235,23 @@
 </a>
 </g>
 </g>
-<!-- ingestion_job -->
+<!-- graph_revision -->
 <g id="node15" class="node">
+<title>graph_revision</title>
+<polygon fill="#fffdf8" stroke="none" points="28.53,-3865 28.53,-3943.8 183.73,-3943.8 183.73,-3865 28.53,-3865"/>
+<polygon fill="none" stroke="#cbd5cd" points="28.53,-3865 28.53,-3943.8 183.73,-3943.8 183.73,-3865 28.53,-3865"/>
+<polygon fill="#a03d25" stroke="none" points="29.53,-3917.2 29.53,-3942.8 182.73,-3942.8 182.73,-3917.2 29.53,-3917.2"/>
+<text xml:space="preserve" text-anchor="start" x="58.8" y="-3927.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00" fill="white">revision</text>
+<text xml:space="preserve" text-anchor="start" x="108.66" y="-3927.1" font-family="Helvetica,sans-Serif" font-size="13.00" fill="white"> &#45; graph</text>
+<text xml:space="preserve" text-anchor="start" x="34.53" y="-3900.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#a04025">PK</text>
+<text xml:space="preserve" text-anchor="start" x="57.87" y="-3899.2" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#132d31">id</text>
+<text xml:space="preserve" text-anchor="start" x="129.31" y="-3899.2" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#496662">integer *</text>
+<text xml:space="preserve" text-anchor="start" x="39.81" y="-3874.8" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#a04025"> </text>
+<text xml:space="preserve" text-anchor="start" x="57.87" y="-3873.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#132d31">generation</text>
+<text xml:space="preserve" text-anchor="start" x="129.31" y="-3873.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#496662">bigint *</text>
+</g>
+<!-- ingestion_job -->
+<g id="node16" class="node">
 <title>ingestion_job</title>
 <polygon fill="#fffdf8" stroke="none" points="564.72,-1831.2 564.72,-2063.6 754.57,-2063.6 754.57,-1831.2 564.72,-1831.2"/>
 <polygon fill="none" stroke="#cbd5cd" points="564.72,-1831.2 564.72,-2063.6 754.57,-2063.6 754.57,-1831.2 564.72,-1831.2"/>
@@ -1278,7 +1293,7 @@
 </g>
 </g>
 <!-- ontology_alias -->
-<g id="node16" class="node">
+<g id="node17" class="node">
 <title>ontology_alias</title>
 <polygon fill="#fffdf8" stroke="none" points="318.67,-1885.2 318.67,-1989.6 445.67,-1989.6 445.67,-1885.2 318.67,-1885.2"/>
 <polygon fill="none" stroke="#cbd5cd" points="318.67,-1885.2 318.67,-1989.6 445.67,-1989.6 445.67,-1885.2 318.67,-1885.2"/>
@@ -1305,7 +1320,7 @@
 </g>
 </g>
 <!-- summary_run -->
-<g id="node18" class="node">
+<g id="node19" class="node">
 <title>summary_run</title>
 <polygon fill="#fffdf8" stroke="none" points="270.26,-2665.6 270.26,-2949.2 494.07,-2949.2 494.07,-2665.6 270.26,-2665.6"/>
 <polygon fill="none" stroke="#cbd5cd" points="270.26,-2665.6 270.26,-2949.2 494.07,-2949.2 494.07,-2665.6 270.26,-2665.6"/>
@@ -1362,7 +1377,7 @@
 </g>
 </g>
 <!-- summary_summary -->
-<g id="node19" class="node">
+<g id="node20" class="node">
 <title>summary_summary</title>
 <polygon fill="#fffdf8" stroke="none" points="14.09,-2691.6 14.09,-2847.2 198.17,-2847.2 198.17,-2691.6 14.09,-2691.6"/>
 <polygon fill="none" stroke="#cbd5cd" points="14.09,-2691.6 14.09,-2847.2 198.17,-2847.2 198.17,-2691.6 14.09,-2691.6"/>
@@ -1404,7 +1419,7 @@
 </g>
 </g>
 <!-- vector_chunk -->
-<g id="node20" class="node">
+<g id="node21" class="node">
 <title>vector_chunk</title>
 <polygon fill="#fffdf8" stroke="none" points="575.55,-1371.4 575.55,-1501.4 743.74,-1501.4 743.74,-1371.4 575.55,-1371.4"/>
 <polygon fill="none" stroke="#cbd5cd" points="575.55,-1371.4 575.55,-1501.4 743.74,-1501.4 743.74,-1371.4 575.55,-1371.4"/>
@@ -1434,7 +1449,7 @@
 </g>
 </g>
 <!-- vector_embedding -->
-<g id="node21" class="node">
+<g id="node22" class="node">
 <title>vector_embedding</title>
 <polygon fill="#fffdf8" stroke="none" points="286.51,-1383.4 286.51,-1513.4 477.83,-1513.4 477.83,-1383.4 286.51,-1383.4"/>
 <polygon fill="none" stroke="#cbd5cd" points="286.51,-1383.4 286.51,-1513.4 477.83,-1513.4 477.83,-1383.4 286.51,-1383.4"/>

@@ -30,6 +30,7 @@
 <h1>Waar staan <em>de gegevens?</em></h1>
 <p><a href="kennis.html#model">Ontwerp 12 · bekijk het voorgestelde datamodel →</a></p>
 <p><a href="datamodel.html">Datamodel met fictieve records · bekijk de tekening en voorbeeldrecords →</a></p>
+<p>In <a href="index.html#proef-69">proef 69</a> telt de kopie 22 tabellen. Graph.revision bevat één generatienummer. Elke wijziging van de vier graphtabellen past dat binnen dezelfde transactie aan. V16 voegt een index voor openbare documenten toe.</p>
 <p>De controlekopie van <a href="index.html#proef-68">proef 68</a> heeft vanaf V14 21 tabellen in zeven schema’s. De extra tabel extraction.review_batch bewaart per controle de opdracht, invoer, het antwoord, de tijd en het tokenverbruik. De oorspronkelijke import gebruikt nog 20 tabellen. Ingestion.job volgt de verwerking per documentversie. Summary.run verwijst via extraction_run_id naar de bijbehorende lezing. Graph.fact koppelt beweringen zonder lijn aan elke betrokken knoop. In extraction.assessment staan handmatige oordelen en modeladviezen per document en lezing. In extraction.adjustment staan tijdstip, reden, vorige waarde en correctie bij één entiteit of bewering. Kies het overzicht voor de verwijzingen tussen schema’s. Elk deeldiagram toont de interne sleutels.</p>
 </div>
 <h3 id="trial">Proef 27 · <a href="proef27.html">Bekijk de meting</a></h3>
@@ -54,6 +55,6 @@
 <footer><a href="code.html">Naar de module-interfaces</a><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/schema.py">Diagrammen genereren ↗</a></footer>
 </main>
 <script src="schema/links.js?v=20"></script>
-<script src="schema/trial.js?v=68"></script>
-<script src="schema.js?v=68"></script>
+<script src="schema/trial.js?v=69"></script>
+<script src="schema.js?v=69"></script>
 </body></html>
