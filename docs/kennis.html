@@ -15,15 +15,14 @@
 </header>
 <nav aria-label="Hoofdnavigatie">
   <a href="index.html">Home</a>
-  <a href="collecties.html">Collecties</a>
-  <a href="typenlijst.html">Typenlijst</a>
-  <a href="code.html">Code</a>
+  <a href="importeren.html">Import</a>
+  <a href="zoeklaag.html">Zoeklaag</a>
   <a href="zoeken.html">Zoeken</a>
-  <a href="databases.html">Databases</a>
-  <span aria-current="page">Archiefkennis</span>
-  <a href="resultaten.html">Resultaten</a>
+  <a href="databases.html">Database</a>
+  <a href="resultaten.html" aria-current="page">Resultaten</a>
   <a href="stappenplan.html">Stappenplan</a>
 </nav>
+<p style="font-size:.88rem;color:#824122"><a href="resultaten.html#archief">Resultaten</a> / Historisch verslag · <a href="index.html">Huidige werking →</a></p>
 
 <main>
 <div class="opening"><small>Ontwerp 12 · ter bespreking · 28 december 2026</small>
@@ -142,7 +141,7 @@
 </div>
 <details><summary>Wie voert dit uit en waar draaien de modellen?</summary>
 <p>De beheerapp op de Mac start de import handmatig. <code>ingestion.job</code> houdt de voortgang bij. <code>source</code> kiest per collectie en nummer de nieuwste exportregel en vergelijkt metadata en OCR afzonderlijk. Dezelfde inhoud opnieuw aanbieden voegt niets toe. Later ontvangen OCR of gewijzigde metadata levert een nieuwe documentversie op.</p>
-<p><code>extraction</code> leest uitsluitend de betreffende bron. Voor vaste velden kunnen we Kotlin-regels inzetten, voor vrije tekst Codex via het abonnement of een expliciet gekozen API. De <a href="index.html#proef-67">bidprentjesproef</a> testte die scheiding. De route, modelversie, regels en prompt horen bij de lezing. <code>summary</code> kan onafhankelijk een nieuwe tekstversie maken.</p>
+<p><code>extraction</code> leest uitsluitend de betreffende bron. Voor vaste velden kunnen we Kotlin-regels inzetten, voor vrije tekst Codex via het abonnement of een expliciet gekozen API. De <a href="archief-index.html#proef-67">bidprentjesproef</a> testte die scheiding. De route, modelversie, regels en prompt horen bij de lezing. <code>summary</code> kan onafhankelijk een nieuwe tekstversie maken.</p>
 <p><code>knowledge</code> krijgt de gekozen gegevens via module-interfaces. <code>graph</code> maakt daaruit de verbindingen. Beheer vergelijkt twee opbouwen en geeft de gekozen versie vrij. De zoekserver op Windows gebruikt alleen de gepubliceerde selectie met leestoegang en OpenRouter voor modelaanroepen. De losse website vraagt via REST het antwoord op. Beheerfuncties en ruwe modelberichten horen niet op de publieke server.</p>
 </details>
 <details><summary>Waarom blijft de typenlijst nodig?</summary>
@@ -892,7 +891,7 @@ for (const button of document.querySelectorAll('[data-step]')) {
 </tbody></table></div></article>
 </section>
 <section id="overgang"><small>04 / Overgang</small>
-<p><a href="index.html#proef-68">Proef 68</a> testte het bewaren van ruwe claims na nieuwe OCR, aparte adviezen en de herbouw van de graph op een kopie.</p>
+<p><a href="archief-index.html#proef-68">Proef 68</a> testte het bewaren van ruwe claims na nieuwe OCR, aparte adviezen en de herbouw van de graph op een kopie.</p>
 <h2>Hoe komen we hier met de huidige gegevens?</h2>
 <p>De eerste stap is een kopie van de bestaande database. De lopende import blijft ongemoeid. We hoeven voor de eerste vergelijking geen nieuwe modelaanroepen te doen.</p>
 <ol>

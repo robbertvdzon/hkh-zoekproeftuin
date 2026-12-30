@@ -49,10 +49,10 @@ function report(article) {
   summary.append(label, heading.textContent)
   heading.remove()
   for (const link of article.querySelectorAll('a[href^="#"]')) {
-    link.setAttribute('href', 'index.html' + link.getAttribute('href'))
+    link.setAttribute('href', 'archief-index.html' + link.getAttribute('href'))
   }
   const permalink = document.createElement('a')
-  permalink.href = 'index.html#' + article.id
+  permalink.href = 'archief-index.html#' + article.id
   permalink.textContent = 'Proef ' + number + ' in het logboek ↗'
   details.append(summary, ...article.childNodes, permalink)
   return {number, text, details}
@@ -62,7 +62,7 @@ addEventListener('hashchange', revealTarget)
 revealTarget()
 
 async function loadReports() {
-  const response = await fetch('index.html')
+  const response = await fetch('archief-index.html')
   if (!response.ok) return
   const page = new DOMParser().parseFromString(await response.text(), 'text/html')
   reports = Array.from(page.querySelectorAll('#experimenten article[id^="proef-"]'), report)

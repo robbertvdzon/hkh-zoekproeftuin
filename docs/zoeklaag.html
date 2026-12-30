@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zoeklaag · HKH-zoekproeftuin</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="gids.css">
+  <script defer src="gids.js"></script>
+</head>
+<body class="guide" data-page="zoeklaag">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="importeren.html">Import</a>
+  <span aria-current="page">Zoeklaag</span>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Database</a>
+  <a href="resultaten.html">Resultaten</a>
+  <a href="stappenplan.html">Stappenplan</a>
+</nav>
+<main id="top">
+<div class="intro"><small>HKH / 03 · Zoeklaag</small>
+<h1>Van feiten naar <em>vindbare bronnen</em></h1><p class="lead">De zoekapp gebruikt drie soorten indexen. Je kunt daarnaast op de werkkopie onderzoeken hoe feiten zijn samengebracht.</p></div>
+<div class="flow"><div class="lane"><div class="data">Openbare documentversies</div><div class="data">Gekozen extracties en teksten</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action">Woordindexen maken</div><div class="action">Knopen en relaties afleiden</div><div class="ai">Bronfragmenten omzetten</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="file">Geheugen · woorden en spelling</div><div class="data">graph.* · knopen en feiten</div><div class="data">vector.* · tekst en vector</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action"><a href="zoeken.html">Zeven parallelle zoekroutes →</a></div></div></div>
+<div class="jump"><a href="#actueel">01 Welke lezing telt?</a><a href="#tekst">02 Woorden en spelling indexeren</a><a href="#graph">03 Van vermeldingen naar een graph</a><a href="#vector">04 Zoeken op betekenis</a><a href="#kennis">05 Wat staat apart op de werkkopie?</a></div>
+<section id="actueel"><small>01 / Code</small><div><h2>Welke lezing telt?</h2><p class="from"><b>Invoer</b> De zoekserver leest de database die bij het starten is ingesteld. De lokale POC gebruikt de werkkopie hkh_layer89. De importgids leest hkh_full.</p><p>Per archiefnummer telt de nieuwste toegestane versie. De feitenroute zoekt in beschrijvingen uit gekozen lezingen met status proef en volledig bewijs. De tekstroute voor samenvattingen combineert de samenvatting en de compacte tekst. Vóór de bronselectie worden de kandidaat-ID’s opnieuw op actualiteit gecontroleerd.</p><p class="to"><b>Uitvoer</b> Een verzameling heldere verwijzingen naar bronversies. Een nieuwe import verschijnt pas in de werkkopie nadat die ook is bijgewerkt.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresPublicDocuments.kt · 182–191</figcaption><pre><span data-n="182">     AND NOT (${issues.released(alias)}))</span>
+<span data-n="183">&quot;&quot;&quot;</span>
+<span data-n="184">val latest = isLatest(&quot;d&quot;)</span>
+<span data-n="185"><mark>private fun isLatest(alias: String) = &quot;&quot;&quot;</mark></span>
+<span data-n="186">    NOT EXISTS (SELECT 1 FROM source.document later</span>
+<span data-n="187">                WHERE later.record_id=$alias.record_id AND later.version&gt;$alias.version)</span>
+<span data-n="188">&quot;&quot;&quot;</span>
+<span data-n="189"></span>
+<span data-n="190">val reader = RowMapper { row, _ -&gt;</span>
+<span data-n="191">    val fields = PublicColumns.publicNames.mapNotNull { name -&gt;</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/database/impl/SelectedClaims.kt · 44–53</figcaption><pre><span data-n="44">            .list().groupBy({ it.first }, { it.second })</span>
+<span data-n="45">    }</span>
+<span data-n="46"></span>
+<span data-n="47"><mark>    override fun searchable() = db.sql(&quot;&quot;&quot;</mark></span>
+<span data-n="48">        select c.document_id,string_agg(c.description,chr(31) order by c.id)</span>
+<span data-n="49">        from extraction.claim c join extraction.run r on r.id=c.run_id and r.document_id=c.document_id</span>
+<span data-n="50">        where r.status=&#x27;gekozen&#x27; and c.status=&#x27;proef&#x27; and c.proof_status=&#x27;volledig&#x27;</span>
+<span data-n="51">        group by c.document_id</span>
+<span data-n="52">    &quot;&quot;&quot;).query { rs, _ -&gt; rs.getLong(1) to rs.getString(2) }.list().toMap()</span>
+<span data-n="53">}</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/summary/internal/database/impl/SelectedTexts.kt · 8–17</figcaption><pre><span data-n="8">@Component</span>
+<span data-n="9">@Profile(&quot;trial&quot;)</span>
+<span data-n="10">internal class SelectedTexts(private val db: JdbcClient) : CompactTexts {</span>
+<span data-n="11"><mark>    private val selected = &quot;&quot;&quot;</mark></span>
+<span data-n="12">        from summary.summary s</span>
+<span data-n="13">        join summary.run r on r.id=s.run_id and r.document_id=s.document_id</span>
+<span data-n="14">        join extraction.run x on x.id=r.extraction_run_id and x.document_id=s.document_id</span>
+<span data-n="15">        where r.status=&#x27;gekozen&#x27; and x.status=&#x27;gekozen&#x27;</span>
+<span data-n="16">    &quot;&quot;&quot;</span>
+<span data-n="17">    private val body = &quot;concat_ws(chr(31),s.summary,s.compressed_text)&quot;</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/search/internal/SearchService.kt · 39–48</figcaption><pre><span data-n="39">require(query.text.length in 1..200 &amp;&amp; terms.isNotEmpty())</span>
+<span data-n="40">var cost: java.math.BigDecimal? = java.math.BigDecimal.ZERO</span>
+<span data-n="41">val routes = parallelSearch(query, terms) { cost = it }</span>
+<span data-n="42"><mark>val rankings = details.current(routes)</mark></span>
+<span data-n="43">val combined = measure(&quot;combined&quot;) { combine(rankings) }</span>
+<span data-n="44">val selected = shortlist(combined, rankings, terms.size)</span>
+<span data-n="45">log.info(&quot;stap=selectie kandidaten={} gekozen={}&quot;, combined.hits.take(10).size, selected?.size)</span>
+<span data-n="46">val ids = combined.hits.map { it.documentId }</span>
+<span data-n="47">val documents = when (query.view) {</span>
+<span data-n="48">    SearchView.FULL -&gt; details.describe(ids, terms)</span></pre></figure><figure><figcaption>zoekserver/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/article/internal/SourceSelection.kt · 66–75</figcaption><pre><span data-n="66">// Ook naamtreffers kunnen sinds het parallelle zoeken zijn ingetrokken.</span>
+<span data-n="67">// Alleen opnieuw opgehaalde versies mogen door naar de tekstlezers en de rangschikker.</span>
+<span data-n="68">val requested = (listOfNotNull(first) + ids + named.map { it.id }).distinct()</span>
+<span data-n="69"><mark>val byId = sources.currentById(requested)</mark></span>
+<span data-n="70">val current = requested.mapNotNull(byId::get) + magazine.filter { Magazine.matches(it, topic, plan) }</span>
+<span data-n="71">val ranking = ArticleRanking(compact, if (mode == ModelMode.DEFAULT) reranker else null).reorder(topic.question, ids.filter(byId::containsKey), charge)</span>
+<span data-n="72">val weights = ranking.mapIndexed { i,id -&gt; id to (32-i).coerceAtLeast(0) }.toMap()</span>
+<span data-n="73">// Een zeldzaam detail uit de vraag kan een kort bijschrift boven een lange tekst tillen.</span>
+<span data-n="74">val detailWords = if (plan.concrete &amp;&amp; topic.name != null) Regex(&quot;&quot;&quot;[\p{L}]{6,}|\b[12]\d{3}\b&quot;&quot;&quot;)</span>
+<span data-n="75">    .findAll(topic.question.lowercase()).map { it.value }.toSet() else emptySet()</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=source.document" target="_blank" rel="noopener noreferrer">source.document ↗</a> · <a href="http://127.0.0.1:8876/?work=extraction.run" target="_blank" rel="noopener noreferrer">extraction.run ↗</a> · <a href="http://127.0.0.1:8876/?work=summary.summary" target="_blank" rel="noopener noreferrer">summary.summary ↗</a></p></div></section>
+<section id="tekst"><small>02 / Code</small><div><h2>Woorden en spelling indexeren</h2><p class="from"><b>Invoer</b> De openbare brontekst inclusief beschikbare OCR, de gekozen feiten en de twee afgeleide teksten.</p><p>Voor de volledige tekst vergelijkt de applicatie de ID’s en PostgreSQL-rijversies (xmin) met de vorige lijst. Bij een wijziging bouwt ze de woordindex opnieuw. De feiten en de kortere teksten gebruiken eigen herbruikbare indexen. BM25 beloont onder meer zeldzame woorden en houdt rekening met tekstlengte.</p><p class="to"><b>Uitvoer</b> Zoeken op exacte termen en op schrijfvarianten. De fuzzy route vergelijkt sets van drie opeenvolgende tekens. Ze deelt het aantal gemeenschappelijke drietallen door het aantal verschillende drietallen samen.</p><p class="limit"><b>Grens</b> De minimale overeenkomst is 0,48. Voor ieder zoekwoord telt per document de beste variant. De index in het geheugen kan bij een herstart opnieuw worden gemaakt.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresKeywords.kt · 38–55</figcaption><pre><span data-n="38">// Controleer ook intrekkingen en wijzigingen binnen een versie. Lees alleen openbare data.</span>
+<span data-n="39">private fun currentIndex(): KeywordIndex = loadLock.withLock {</span>
+<span data-n="40">    val visible = &quot;${PostgresPublicDocuments.fromPublic} where ${PostgresPublicDocuments.latest}&quot;</span>
+<span data-n="41"><mark>    val versionSql = &quot;select d.id, d.xmin::text $visible order by d.id&quot;</mark></span>
+<span data-n="42">    val versions = db.query(versionSql) { row, _ -&gt; &quot;${row.getLong(1)}:${row.getString(2)}&quot; }</span>
+<span data-n="43">    observer?.rows(versionSql, emptyList(), versions)</span>
+<span data-n="44">    snapshot?.let { (previous, index) -&gt; if (previous == versions) return index }</span>
+<span data-n="45"></span>
+<span data-n="46">    val sql = &quot;select d.id, d.xmin::text, ${PostgresPublicDocuments.searchText} $visible order by d.id&quot;</span>
+<span data-n="47">    val loaded = mutableListOf&lt;String&gt;()</span>
+<span data-n="48">    val documents = db.query(sql) { row, _ -&gt;</span>
+<span data-n="49">        loaded.add(&quot;${row.getLong(1)}:${row.getString(2)}&quot;)</span>
+<span data-n="50">        row.getLong(1) to row.getString(3)</span>
+<span data-n="51">    }.toMap()</span>
+<span data-n="52">    observer?.rows(sql, emptyList(), documents.keys.toList())</span>
+<span data-n="53">    val index = KeywordIndex(documents)</span>
+<span data-n="54">    snapshot = loaded to index</span>
+<span data-n="55">    return index</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/KeywordIndex.kt · 30–39</figcaption><pre><span data-n="30">val matched = mutableMapOf&lt;Long, MutableList&lt;String&gt;&gt;()</span>
+<span data-n="31">for (word in words.flatMap { tokens(it) }.distinct().sorted()) {</span>
+<span data-n="32">    val documents = counts[word] ?: continue</span>
+<span data-n="33"><mark>    val rarity = ln((lengths.size + 1.0) / (documents.size + 0.5))</mark></span>
+<span data-n="34">    for ((id, count) in documents) {</span>
+<span data-n="35">        val weight = rarity * frequency(count, lengths.getValue(id))</span>
+<span data-n="36">        scores[id] = scores.getOrDefault(id, 0.0) + weight</span>
+<span data-n="37">        matched.getOrPut(id) { mutableListOf() }.add(word)</span>
+<span data-n="38">    }</span>
+<span data-n="39">}</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/SpellingIndex.kt · 31–47</figcaption><pre><span data-n="31">        // Zelfs bij maximale overlap kan een veel langer of korter woord de grens niet halen.</span>
+<span data-n="32">        if (minOf(candidate.size, wanted.size) &lt; MIN * maxOf(candidate.size, wanted.size)) continue</span>
+<span data-n="33">        val common = wanted.count { candidate.binarySearch(it) &gt;= 0 }</span>
+<span data-n="34"><mark>        val similarity = common.toDouble() / (wanted.size + candidate.size - common)</mark></span>
+<span data-n="35">        if (similarity &lt; MIN) continue</span>
+<span data-n="36">        for (id in documents.getValue(vocabulary[i]).keys) {</span>
+<span data-n="37">            if (similarity &gt; best.getOrDefault(id, 0.0)) best[id] = similarity</span>
+<span data-n="38">        }</span>
+<span data-n="39">    }</span>
+<span data-n="40">    return best</span>
+<span data-n="41">}</span>
+<span data-n="42"></span>
+<span data-n="43">// Drie UTF-16-eenheden passen zonder hashbotsingen in één Long.</span>
+<span data-n="44">private fun trigrams(word: String): LongArray {</span>
+<span data-n="45">    val padded = &quot;  $word &quot;</span>
+<span data-n="46">    return LongArray(word.length + 1) { i -&gt;</span>
+<span data-n="47">        (padded[i].code.toLong() shl 32) or (padded[i+1].code.toLong() shl 16) or padded[i+2].code.toLong()</span></pre></figure></details></div></section>
+<section id="graph"><small>03 / Code</small><div><h2>Van vermeldingen naar een graph</h2><p class="from"><b>Invoer</b> Na de eindcontrole kan de importbewaker een herbouw aanvragen. Beheer leest gekozen beweringen met status proef, type en deelnemers.</p><p>De graph koppelt brongebonden vermeldingen aan knopen. Een naam alleen is onvoldoende om personen samen te voegen. Voor bepaalde typen telt een passende locatie mee. Een tegenstrijdige expliciete plaatsrelatie blokkeert die locatieaanwijzing. Ook redactionele keuzes kunnen de koppeling beïnvloeden.</p><p class="to"><b>Uitvoer</b> De herbouw vervangt aansluitingen en losse feiten in een transactie. Een lijn vereist precies twee volledige deelnemers op verschillende knopen. Bij andere aantallen blijft een bewering via graph.fact te vinden. De oorspronkelijke rollen en citaten blijven in extraction.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>tools/full_archive.py · 211–220</figcaption><pre><span data-n="211">    audit.check_evidence(documents, runs, counts)</span>
+<span data-n="212">    log(final=dict(counts))</span>
+<span data-n="213">    if not (ROOT / &quot;pause&quot;).exists():</span>
+<span data-n="214"><mark>        post(&quot;graph/rebuild&quot;)</mark></span>
+<span data-n="215">        log(graph=&quot;rebuilt&quot;)</span>
+<span data-n="216"></span>
+<span data-n="217"></span>
+<span data-n="218">def run():</span>
+<span data-n="219">    plan = selected_collections(ROOT / &quot;collection&quot;)</span>
+<span data-n="220">    log(plan=plan or &quot;alle collecties&quot;, reserve=RESERVE)</span></pre></figure><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/database/impl/PostgresExtractionRepository.kt · 117–134</figcaption><pre><span data-n="117">      and exists(select from extraction.run r where r.id=c.run_id and r.status=&#x27;gekozen&#x27;)</span>
+<span data-n="118">&quot;&quot;&quot;, reason, claimId) == 1</span>
+<span data-n="119"></span>
+<span data-n="120"><mark>override fun graph(current: Set&lt;Long&gt;): List&lt;GraphFact&gt; {</mark></span>
+<span data-n="121">    val records = db.query(&quot;&quot;&quot;</span>
+<span data-n="122">        select c.id, c.document_id, c.type_id, c.description,</span>
+<span data-n="123">               e.id as entity_id, e.type_id as entity_type, e.name, p.role,</span>
+<span data-n="124">            e.confidence=&#x27;hoog&#x27; and e.proof_status=&#x27;volledig&#x27; as verified</span>
+<span data-n="125">        from extraction.claim c join extraction.run r on r.id=c.run_id</span>
+<span data-n="126">        join extraction.participant p on p.claim_id=c.id join extraction.entity e on e.id=p.entity_id</span>
+<span data-n="127">        where r.status=&#x27;gekozen&#x27; and c.status=&#x27;proef&#x27; and c.type_id is not null</span>
+<span data-n="128">        order by c.id, p.id</span>
+<span data-n="129">    &quot;&quot;&quot;) { row, _ -&gt;</span>
+<span data-n="130">        val entity = GraphParticipant(</span>
+<span data-n="131">            row.getLong(&quot;entity_id&quot;), row.getString(&quot;entity_type&quot;).orEmpty(),</span>
+<span data-n="132">            row.getString(&quot;name&quot;), row.getString(&quot;role&quot;)</span>
+<span data-n="133">        )</span>
+<span data-n="134">        val fact = GraphFact(</span></pre></figure><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/internal/LocationMatch.kt · 13–28</figcaption><pre><span data-n="13">    if (fields == null) return null</span>
+<span data-n="14">    val name = entity.name.trim().lowercase()</span>
+<span data-n="15">    if (name.length &lt; 4 || name in unknown) return null</span>
+<span data-n="16"><mark>    val place = when (entity.typeId) {</mark></span>
+<span data-n="17">        &quot;E553&quot;, &quot;E368&quot; -&gt; if (fields.street.clean() == name) fields.place else null</span>
+<span data-n="18">        &quot;E558&quot; -&gt; if (fields.district.clean() == name) fields.place else null</span>
+<span data-n="19">        &quot;E040&quot; -&gt; {</span>
+<span data-n="20">            if (fields.restingPlace.clean() != name || name.count { it == &#x27;,&#x27; } != 1) return null</span>
+<span data-n="21">            if (name.substringBefore(&#x27;,&#x27;).trim().split(&#x27; &#x27;).distinct().size &lt; 3) return null</span>
+<span data-n="22">            name.substringAfter(&#x27;,&#x27;)</span>
+<span data-n="23">        }</span>
+<span data-n="24">        else -&gt; null</span>
+<span data-n="25">    }</span>
+<span data-n="26">    return place.clean()?.takeIf { it !in unknown &amp;&amp; placeName.matches(it) }</span>
+<span data-n="27">}</span></pre></figure><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/internal/TrialProjection.kt · 33–45</figcaption><pre><span data-n="33"></span>
+<span data-n="34">fun connections(assignments: Map&lt;Long, Long&gt;): List&lt;ConnectionRow&gt; = facts.mapNotNull { fact -&gt;</span>
+<span data-n="35">    // Twee overgebleven deelnemers kunnen bijvoorbeeld een getuige en een locatie zijn.</span>
+<span data-n="36"><mark>    if (!fact.participantsComplete) return@mapNotNull null</mark></span>
+<span data-n="37">    val pair = fact.participants.map { assignments.getValue(it.entityId) }</span>
+<span data-n="38">    // Zonder eenduidig paar zou een pijl een willekeurige rol suggereren.</span>
+<span data-n="39">    if (pair.size != 2 || pair.first() == pair.last()) return@mapNotNull null</span>
+<span data-n="40">    val directed = fact.typeId.startsWith(&quot;R&quot;) &amp;&amp; fact.typeId !in symmetric</span>
+<span data-n="41">    val (from, to) = if (directed) pair else pair.sorted()</span>
+<span data-n="42">    ConnectionRow(fact.claimId, fact.documentId, fact.typeId, fact.description, from, to, directed)</span>
+<span data-n="43">}</span>
+<span data-n="44"></span>
+<span data-n="45">private companion object {</span></pre></figure><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/internal/TrialGraphService.kt · 80–89</figcaption><pre><span data-n="80">    })</span>
+<span data-n="81">}</span>
+<span data-n="82"></span>
+<span data-n="83"><mark>private fun publish(projection: TrialProjection): GraphBuild {</mark></span>
+<span data-n="84">    val assignments = repository.assignments()</span>
+<span data-n="85">    val connections = projection.connections(assignments)</span>
+<span data-n="86">    val standalone = projection.standalone(assignments, connections)</span>
+<span data-n="87">    repository.replaceFacts(standalone)</span>
+<span data-n="88">    log.info(&quot;stap=graph_beweringen zonder_lijn={} knoopkoppelingen={}&quot;, standalone.distinctBy { it.claimId }.size, standalone.size)</span>
+<span data-n="89">    val result = repository.replaceConnections(connections)</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/graph/internal/database/impl/GraphRows.kt · 46–55</figcaption><pre><span data-n="46">    select c.document_id,n.id,n.label,c.claim_id,c.description,n.type_id,c.type_id,</span>
+<span data-n="47">           case when c.type_id=&#x27;R027&#x27; and n.id=c.from_node and target.type_id=&#x27;E365&#x27;</span>
+<span data-n="48">                then lower(trim(target.label)) end,false,c.from_node,c.to_node</span>
+<span data-n="49"><mark>    from graph.connection c join graph.node n on n.id in (c.from_node,c.to_node)</mark></span>
+<span data-n="50">    join graph.node target on target.id=c.to_node</span>
+<span data-n="51">    union all</span>
+<span data-n="52">    select f.document_id,n.id,n.label,f.claim_id,f.description,n.type_id,f.type_id,null::text,false,null,null</span>
+<span data-n="53">    from graph.fact f join graph.node n on n.id=f.node_id</span>
+<span data-n="54"></span>
+<span data-n="55">&quot;&quot;&quot;</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=graph.node" target="_blank" rel="noopener noreferrer">graph.node ↗</a> · <a href="http://127.0.0.1:8876/?work=graph.match" target="_blank" rel="noopener noreferrer">graph.match ↗</a> · <a href="http://127.0.0.1:8876/?work=graph.connection" target="_blank" rel="noopener noreferrer">graph.connection ↗</a> · <a href="http://127.0.0.1:8876/?work=graph.fact" target="_blank" rel="noopener noreferrer">graph.fact ↗</a></p></div></section>
+<section id="vector"><small>04 / AI + code</small><div><h2>Zoeken op betekenis</h2><p class="from"><b>Invoer</b> De vectorbouwer van beheer neemt de openbare velden van nog niet geïndexeerde documenten voor het gekozen model.</p><p>De bouwer verdeelt die velden in overlappende fragmenten. Het model maakt per fragment een reeks getallen. Bij het zoeken vergelijkt PostgreSQL de vraagvector met fragmenten van actuele documenten met dezelfde modelnaam. De hoogste cosinusovereenkomst per document telt.</p><p class="to"><b>Uitvoer</b> vector.chunk bewaart de fragmenten en vector.embedding de bijbehorende vectoren. De zoekserver controleert de dekking en schrijft zelf geen vectoren.</p><p class="limit"><b>Grens</b> Ten hoogste 1.100 UTF-16-eenheden per fragment met ongeveer 150 overlap. Normaal één document per groep en maximaal 12 fragmenten per modelverzoek. De optionele batchstand gebruikt groepen tot 96 documenten, maximaal 96 fragmenten per verzoek en vier werkers.</p><details><summary>Model, invoer en antwoord</summary><p>De lokale zoekserver is ingesteld op <code>baai/bge-m3</code> via OpenRouter. Invoer is tekst, uitvoer is een vector met 1.024 waarden. Een embedding gebruikt geen chatprompt. Zonder ingesteld model blijft de route leeg. Bij ontbrekende dekking faalt de vectorroute. Andere zoekmethoden kunnen doorgaan.</p></details><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/vector/internal/Passages.kt · 6–19</figcaption><pre><span data-n="6">val parts = mutableListOf&lt;String&gt;()</span>
+<span data-n="7">var start = 0</span>
+<span data-n="8">while (start &lt; text.length) {</span>
+<span data-n="9"><mark>    var end = minOf(text.length, start + 1100)</mark></span>
+<span data-n="10">    if (end &lt; text.length) {</span>
+<span data-n="11">        val space = text.lastIndexOf(&#x27; &#x27;, end)</span>
+<span data-n="12">        if (space &gt; start + 850) end = space</span>
+<span data-n="13">        if (text[end].isLowSurrogate()) end--</span>
+<span data-n="14">    }</span>
+<span data-n="15">    parts.add(text.substring(start, end))</span>
+<span data-n="16">    if (end == text.length) break</span>
+<span data-n="17">    start = end - 150</span>
+<span data-n="18">    if (text[start].isLowSurrogate()) start--</span>
+<span data-n="19">}</span></pre></figure><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/vector/internal/LocalIndex.kt · 29–42</figcaption><pre><span data-n="29">override fun build(): IndexState {</span>
+<span data-n="30">    if (!running.compareAndSet(false,true)) return status()</span>
+<span data-n="31">    try {</span>
+<span data-n="32"><mark>        val pending = sources.currentIds() - store.indexed(encoder.model)</mark></span>
+<span data-n="33">        val groups = pending.chunked(if (batch) 96 else 1)</span>
+<span data-n="34">        java.util.concurrent.Executors.newFixedThreadPool(if (batch) 4 else 1).use { pool -&gt;</span>
+<span data-n="35">            for ((index, ids) in groups.withIndex()) {</span>
+<span data-n="36">                val docs = sources.currentById(ids)</span>
+<span data-n="37">                val chunks = ids.associateWith { passages(docs.getValue(it).fields) }</span>
+<span data-n="38">                val vectors = encodePassages(chunks, if (batch) 96 else 12, pool) { encoder.encode(it) }</span>
+<span data-n="39">                for ((id, texts) in chunks) {</span>
+<span data-n="40">                    store.insert(id, encoder.model, texts, vectors.getValue(id))</span>
+<span data-n="41">                }</span>
+<span data-n="42">                log.info(&quot;stap=indexeren groep={} totaal={} documenten={}&quot;, index+1, groups.size, ids.size)</span></pre></figure><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/vector/internal/RouterEncoder.kt · 12–21</figcaption><pre><span data-n="12">) {</span>
+<span data-n="13">    fun encode(texts: List&lt;String&gt;, cost: (java.math.BigDecimal?) -&gt; Unit = {}): List&lt;List&lt;Double&gt;&gt; {</span>
+<span data-n="14">        check(model.isNotBlank()) { &quot;Stel het embeddingmodel expliciet in&quot; }</span>
+<span data-n="15"><mark>        val result = router.embed(model,texts)</mark></span>
+<span data-n="16">        cost(result.costUsd)</span>
+<span data-n="17">        check(result.vectors.size == texts.size &amp;&amp; result.vectors.all { it.size == 1024 })</span>
+<span data-n="18">        LoggerFactory.getLogger(javaClass).info(&quot;stap=vector model={} invoer={} kostenUsd={}&quot;,</span>
+<span data-n="19">            model,result.inputTokens,result.costUsd)</span>
+<span data-n="20">        return result.vectors</span>
+<span data-n="21">    }</span></pre></figure><figure><figcaption>zoekserver/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/vector/internal/RouterIndex.kt · 29–38</figcaption><pre><span data-n="29">override fun searchWithCost(query: String, cost: (java.math.BigDecimal?) -&gt; Unit): List&lt;VectorHit&gt; {</span>
+<span data-n="30">    val ids = sources.currentIds()</span>
+<span data-n="31">    if (ids.isEmpty() || model.isBlank()) return emptyList()</span>
+<span data-n="32"><mark>    check(vectors.indexed(model).containsAll(ids))</mark></span>
+<span data-n="33">    val result = router.embed(model, listOf(query))</span>
+<span data-n="34">    cost(result.costUsd)</span>
+<span data-n="35">    val vector = result.vectors.single()</span>
+<span data-n="36">    require(vector.size == 1024)</span>
+<span data-n="37">    return vectors.nearest(model, ids, vector)</span>
+<span data-n="38">}</span></pre></figure><figure><figcaption>zoekserver/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/vector/internal/database/impl/PublishedVectors.kt · 19–30</figcaption><pre><span data-n="19">db.sql(&quot;SET LOCAL plan_cache_mode = force_custom_plan&quot;).update()</span>
+<span data-n="20">return db.sql(&quot;&quot;&quot;</span>
+<span data-n="21">    with best as (</span>
+<span data-n="22"><mark>        select distinct on (c.document_id) c.document_id,c.content as passage,</mark></span>
+<span data-n="23">               1 - (e.embedding &lt;=&gt; cast(:vector as public.vector)) as score</span>
+<span data-n="24">        from vector.chunk c join vector.embedding e on c.id=e.chunk_id</span>
+<span data-n="25">        where e.model=:model and c.document_id in (:ids)</span>
+<span data-n="26">        order by c.document_id,score desc,c.position</span>
+<span data-n="27">    )</span>
+<span data-n="28">    select * from best order by score desc,document_id</span>
+<span data-n="29">&quot;&quot;&quot;).param(&quot;ids&quot;, documents).param(&quot;model&quot;, model).param(&quot;vector&quot;, vector.toString())</span>
+<span data-n="30">    .query(VectorHit::class.java).list().requireNoNulls()</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=vector.chunk" target="_blank" rel="noopener noreferrer">vector.chunk ↗</a> · <a href="http://127.0.0.1:8876/?work=vector.embedding" target="_blank" rel="noopener noreferrer">vector.embedding ↗</a></p></div></section>
+<section id="kennis"><small>05 / Code</small><div><h2>Wat staat apart op de werkkopie?</h2><p class="from"><b>Invoer</b> De aanvullende SQL-opbouw leest de toegelaten versies en beoordelingen op dezelfde werkkopie. De publieke zoekcode gebruikt de graph, feiten, teksten en vectoren hierboven rechtstreeks.</p><p>Een bouwronde legt invoer en regels vast. Onvoldoende onderbouwde kandidaten en onvolledige deelnemers kunnen als aanwijzing apart blijven. Geaccepteerde rollen verwijzen naar identiteiten en bewijs verwijst naar de oorspronkelijke claim. De bundelregels herkennen onder meer vaste beschrijvingen van dezelfde ligging.</p><p class="to"><b>Uitvoer</b> Een group_id groepeert voor weergave. Elke claim houdt zijn eigen herkomst. Tel verschillende documentversies om het aantal bronnen te bepalen. De publieke zoekserver doet geen rechtstreekse zoekopdracht op knowledge.fact of routes89.bundle.</p><p class="limit"><b>Grens</b> De herbouw van de extra kennislaag, de reguliere graph en de vectorindex zijn afzonderlijke handelingen. Wis nooit de originele bestanden, bronkopie of ruwe extractie om een index te vernieuwen.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>tools/knowledge88/build.sql · 5–24</figcaption><pre><span data-n="5">SET LOCAL lock_timeout=&#x27;10s&#x27;;</span>
+<span data-n="6">INSERT INTO build(rules,decisions,catalog)</span>
+<span data-n="7">SELECT &#x27;88.2&#x27;,decisions,catalog FROM revisions RETURNING id AS b \gset</span>
+<span data-n="8"><mark>INSERT INTO input SELECT :b,e.* FROM eligible e;</mark></span>
+<span data-n="9">ANALYZE input;</span>
+<span data-n="10"></span>
+<span data-n="11">-- Selecteer de claim precies één keer. Een correctie vraagt een nieuwe extractie.</span>
+<span data-n="12">CREATE TEMP TABLE candidates ON COMMIT DROP AS</span>
+<span data-n="13">SELECT c.*, c.xmin::text stamp, usable(c) AND NOT EXISTS (</span>
+<span data-n="14"> SELECT FROM extraction.assessment a WHERE a.claim_id=c.id AND a.verdict&lt;&gt;&#x27;bevestigen&#x27;</span>
+<span data-n="15">) allowed</span>
+<span data-n="16">FROM input i JOIN extraction.claim c USING(document_id,run_id)</span>
+<span data-n="17">WHERE i.build_id=:b AND NOT EXISTS (</span>
+<span data-n="18"> SELECT FROM extraction.assessment a WHERE a.claim_id=c.id AND a.verdict=&#x27;afwijzen&#x27;</span>
+<span data-n="19">);</span>
+<span data-n="20">ANALYZE candidates;</span>
+<span data-n="21">CREATE TEMP TABLE actors ON COMMIT DROP AS</span>
+<span data-n="22">SELECT p.claim_id,p.id,p.role,e.id entity_id,e.document_id,e.type_id,e.name,</span>
+<span data-n="23"> clean(e.name) label,e.proof_status=&#x27;volledig&#x27; AND e.type_id IS NOT NULL AND clean(e.name)&lt;&gt;&#x27;&#x27; valid</span>
+<span data-n="24">FROM candidates c JOIN extraction.participant p ON p.claim_id=c.id</span></pre></figure><figure><figcaption>tools/knowledge88/build.sql · 77–92</figcaption><pre><span data-n="77"> THEN RAISE EXCEPTION &#x27;Controleer keten van redactiebesluiten&#x27;; END IF;</span>
+<span data-n="78">END $$;</span>
+<span data-n="79">INSERT INTO identity SELECT DISTINCT :b,dest,type_id FROM links;</span>
+<span data-n="80"><mark>INSERT INTO assignment SELECT :b,entity_id,dest,document_id,name,label,basis FROM links;</mark></span>
+<span data-n="81">ANALYZE assignment;</span>
+<span data-n="82"></span>
+<span data-n="83">-- Geen semantische gok. Dezelfde rollen, waarden, tijd én tekst moeten overeenkomen.</span>
+<span data-n="84">CREATE TEMP TABLE grouped ON COMMIT DROP AS</span>
+<span data-n="85">WITH signatures AS (</span>
+<span data-n="86"> SELECT p.claim_id,jsonb_agg(jsonb_build_array(p.role,l.dest) ORDER BY p.id) roles</span>
+<span data-n="87"> FROM actors p JOIN accepted USING(claim_id) JOIN links l USING(entity_id) GROUP BY p.claim_id</span>
+<span data-n="88">)</span>
+<span data-n="89">SELECT c.id,min(c.id) OVER(PARTITION BY c.kind,c.type_id,c.original_type,c.value_text,</span>
+<span data-n="90"> c.date,c.time_text,c.modality,c.confidence,s.roles,clean(c.description)) fact_id</span>
+<span data-n="91">FROM candidates c JOIN signatures s ON s.claim_id=c.id;</span>
+<span data-n="92">ANALYZE grouped;</span></pre></figure><figure><figcaption>tools/routes89/bundles.sql · 23–41</figcaption><pre><span data-n="23"> ELSE false END</span>
+<span data-n="24">$$;</span>
+<span data-n="25"></span>
+<span data-n="26"><mark>CREATE TABLE IF NOT EXISTS bundle (</mark></span>
+<span data-n="27"> build_id bigint, fact_id bigint, group_id bigint NOT NULL, primary key(build_id,fact_id)</span>
+<span data-n="28">);</span>
+<span data-n="29">CREATE INDEX IF NOT EXISTS bundle_members ON bundle(build_id,group_id);</span>
+<span data-n="30">-- De route staat alleen op de lokale kopie. Neem geen afhankelijkheid op de wisbare laag.</span>
+<span data-n="31">CREATE TEMP TABLE current_support ON COMMIT DROP AS TABLE live_support;</span>
+<span data-n="32">ANALYZE current_support;</span>
+<span data-n="33">TRUNCATE bundle;</span>
+<span data-n="34">WITH parts AS (</span>
+<span data-n="35"> SELECT f.build_id,f.id,s.claim_id,clean(s.description) sentence,</span>
+<span data-n="36"> array_agg(a.identity_id ORDER BY p.id) identities,</span>
+<span data-n="37"> array_agg(a.normalized ORDER BY p.id) labels,array_agg(i.type_id ORDER BY p.id) types,</span>
+<span data-n="38"> array_agg(CASE WHEN p.role=&#x27;straat&#x27; AND i.type_id=&#x27;E553&#x27; THEN &#x27;weg&#x27; ELSE p.role END ORDER BY p.id) roles</span>
+<span data-n="39"> FROM current_support s JOIN fact f ON f.build_id=s.build_id AND f.id=s.fact_id</span>
+<span data-n="40"> JOIN extraction.participant p ON p.claim_id=s.claim_id</span>
+<span data-n="41"> JOIN assignment a ON a.build_id=s.build_id AND a.entity_id=p.entity_id</span></pre></figure><figure><figcaption>tools/routes89/rebuild · 15–22</figcaption><pre><span data-n="15">    db &lt;tools/knowledge88/reset.sql ;;</span>
+<span data-n="16">  *) echo &#x27;rebuild init|reset&#x27; &gt;&amp;2; exit 2 ;;</span>
+<span data-n="17">esac</span>
+<span data-n="18"><mark>db &lt;tools/knowledge88/build.sql</mark></span>
+<span data-n="19">tools/routes89/db bundles</span>
+<span data-n="20">tools/routes89/db proof</span>
+<span data-n="21">db &lt;tools/knowledge88/check.sql</span>
+<span data-n="22">db &lt;tools/knowledge88/test.sql</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=knowledge.assignment" target="_blank" rel="noopener noreferrer">knowledge.assignment ↗</a> · <a href="http://127.0.0.1:8876/?work=knowledge.support" target="_blank" rel="noopener noreferrer">knowledge.support ↗</a> · <a href="http://127.0.0.1:8876/?work=routes89.bundle" target="_blank" rel="noopener noreferrer">routes89.bundle ↗</a> · <a href="http://127.0.0.1:8876/?work=routes89.evidence" target="_blank" rel="noopener noreferrer">routes89.evidence ↗</a></p></div></section>
+
+</main>
+<footer><a href="#top">↑ Naar boven</a><a href="zoeken.html">Verder naar Zoeken →</a></footer>
+</body></html>

@@ -56,12 +56,10 @@
 </header>
 <nav aria-label="Hoofdnavigatie">
   <a href="index.html">Home</a>
-  <a href="collecties.html">Collecties</a>
-  <a href="typenlijst.html">Typenlijst</a>
-  <a href="code.html">Code</a>
+  <a href="importeren.html">Import</a>
+  <a href="zoeklaag.html">Zoeklaag</a>
   <a href="zoeken.html">Zoeken</a>
-  <a href="databases.html">Databases</a>
-  <a href="kennis.html">Archiefkennis</a>
+  <a href="databases.html">Database</a>
   <span aria-current="page">Resultaten</span>
   <a href="stappenplan.html">Stappenplan</a>
 </nav>
@@ -69,8 +67,11 @@
 <div class="intro">
   <small>Onderzoeksarchief · HKH</small>
   <h1>Proeven en <em>besluiten</em></h1>
-  <div class="route"><a href="#proeven">Zoek een proef</a><a href="#achtergrond">Onderbouwing per fase</a><a href="index.html#module-3">Eerste zoekmetingen</a><a href="stappenplan.html">Open verbeterpunten →</a></div>
+  <div class="route"><a href="#proeven">Zoek een proef</a><a href="#achtergrond">Onderbouwing per fase</a><a href="archief-index.html#module-3">Eerste zoekmetingen</a><a href="stappenplan.html">Open verbeterpunten →</a></div>
 </div>
+<details id="archief"><summary>Oude gidsen, ontwerpen en technisch logboek</summary>
+  <p><a href="archief-index.html#experimenten">Volledig logboek</a> · <a href="archief-index.html#architectuur">Architectuur</a> · <a href="archief-zoeken.html">Zoekproeven</a> · <a href="archief-databases.html">Schemaschetsen</a></p>
+  <p><a href="collecties.html">Collecties</a> · <a href="typenlijst.html">Typenlijst</a> · <a href="kennis.html">Ontwerp archiefkennis</a> · <a href="code.html">Moduleoverzicht</a> · <a href="specialisten.html">Modelvergelijkingen</a></p></details>
 <section id="keuzelijst"><small>POC 1.0</small><div>
 <h2>Wat hebben we besloten?</h2>
 <details><summary>Bronnen en publicatierechten</summary>
@@ -85,6 +86,9 @@
 <details><summary>Antwoorden, artikelen en broncontrole</summary>
 <p>Geef bij een concrete vraag eerst een kort antwoord. Laat de bezoeker zelf kiezen voor een artikel. Begin bij open vragen met compacte informatie en controleer het concept tegen de toegestane bronnen. Houd vragen over de inhoud gescheiden van wijzigingen aan de tekst.</p>
 <p><a href="#controle">Controle</a> · <a href="#proef99">Bewerken en chat</a> · <a href="#proef100">Vergelijking met HKH</a></p></details>
+<details><summary>Wanneer kiezen we een goedkoper model?</summary>
+<p>Bij Budget beperken we de eerste bronselectie en gebruiken we een goedkopere lezer. De eerste test met een goedkopere redacteur leverde een concept op waarvan de controle vastliep. Daarom blijft de standaardredacteur ook in Budget actief. Gratis gebruikt uitsluitend de gratis route en laat de vraagvector weg.</p>
+<p><a href="archief-index.html#proef-109">Vergelijking op één straatvraag</a> · <a href="zoeken.html">Actuele instellingen</a></p></details>
 <details><summary>Foto’s bij het artikel</summary>
 <p>Zoek per alinea ook buiten de tekstselectie. Een illustratie krijgt een eigen beeldbanklink. De browser spreidt de foto’s over het artikel en toont er automatisch maximaal vijf.</p>
 <p><a href="#proef98">Eerste proef</a> · <a href="#proef107">Eindcontrole POC 1.0</a></p></details>
@@ -93,7 +97,7 @@
 <h2>Zoek een proef</h2>
 <label for="zoek">Nummer, onderwerp of model</label>
 <input id="zoek" type="search" placeholder="Bijvoorbeeld 106, Heemskring of Terra" hidden>
-<p id="aantal" role="status"><a href="index.html#experimenten">Open het volledige onderzoekslogboek →</a></p>
+<p id="aantal" role="status"><a href="archief-index.html#experimenten">Open het volledige onderzoekslogboek →</a></p>
 <div id="lijst"></div>
 </div></section>
 <div id="achtergrond"><h2>Onderbouwing per fase</h2>
@@ -126,13 +130,13 @@
 <tr><th><a href="specialisten.html#proef-77">77</a></th><td><b>Jev getest op 500 echte paren.</b> De 72 van 72 juiste antwoorden kwamen uit geconstrueerde voorbeelden. <a href="#identiteiten">Uitkomsten koppelproef</a></td></tr>
 <tr><th><a href="specialisten.html#proef-78">78</a></th><td><b>Artikelroute behouden.</b> Alle varianten leverden 29 artikelen op bij 30 vragen. Met Cohere 5 kwam de eerste alinea mediaan na 10,22 s in plaats van 6,41 s. De kwaliteitswinst wisselde per vraag en de kosten lagen hoger.</td></tr>
 </tbody></table>
-<p>De drie onderzoeksfasen sluiten aan op de <a href="kennis.html#lagen">vier datalagen</a>. De lokale importgids beschrijft de twaalf uitvoeringsstappen. <a href="index.html#experimenten">Alle metingen →</a></p>
+<p>De drie onderzoeksfasen sluiten aan op de <a href="kennis.html#lagen">vier datalagen</a>. De lokale importgids beschrijft de twaalf uitvoeringsstappen. <a href="archief-index.html#experimenten">Alle metingen →</a></p>
 </div></section>
 </details>
 <details class="dossier"><summary>1 · Brondata, rechten en extractie</summary>
 <div class="phase" id="fase1"><small>Fase 1 · Lagen 1, 2 en 3</small><h2>Zijn de bronkopie en de ruwe extractie betrouwbaar?</h2>
 <p><a href="specialisten.html#proef-75">Namen en bewijs controleren · proeven 73–78 →</a></p>
-<p><a href="index.html#proef-72">Proef 72 · Kloppen de bronselectie, citaten en compacte teksten?</a></p>
+<p><a href="archief-index.html#proef-72">Proef 72 · Kloppen de bronselectie, citaten en compacte teksten?</a></p>
 <p>Controleer de hele bestaande collectie. Voer voortaan dezelfde controles uit bij elk nieuw of gewijzigd document, ook als de OCR pas later komt.</p></div>
 <section id="rechten"><small>1.1 · Proef 79<br>Veld 21 onderzocht</small><div>
 <h2>Wanneer is Heemskring openbaar?</h2>
@@ -157,7 +161,7 @@
 <tr><th>Totaal</th><td>24.648</td><td>20.332</td><td>20.158</td><td>2.723</td></tr>
 </tbody></table>
 <p>Verder vonden we 929 nullen, 185 lege velden, 2.726 enen en 476 keer −1. Alle negatieve waarden komen uit transcripties en blijven onverklaard. Bij de 4.490 uitgesloten actuele versies vonden we geen gekozen extractie, samenvatting, graphfeit of vectorfragment. Oudere versies en opgeslagen gesprekken vallen buiten die telling.</p>
-<p><a href="index.html#proef-79">Opzet en besluit van proef 79 →</a></p>
+<p><a href="archief-index.html#proef-79">Opzet en besluit van proef 79 →</a></p>
 <h3>Voorgestelde regels voor bezoekers</h3>
 <table class="matrix"><thead><tr><th>Bronstatus</th><th>Archief en media</th><th>AI en antwoord</th></tr></thead><tbody>
 <tr><th>Vrijgegeven</th><td>Openbare velden en toegestane bestanden.</td><td>Toegestane inhoud met herleidbare verwijzingen.</td></tr>
@@ -194,7 +198,7 @@ Geef uitsluitend een JSON-array van paren [id,&quot;XY&quot;] in invoervolgorde.
 <li>In 376 documenten ontbreekt bij minstens één feit een citaat. Die gaan altijd door. Bij de overige documenten in de steekproef vroegen 33 van 197 om vervolgcontrole. Omgerekend geeft dat circa 2.230 documenten. Voor de vorige aanpak waren dit er op dezelfde steekproef circa 1.780.</li>
 <li>Bij gemiddeld 59,5 seconden per document uit 97 eerdere geslaagde Astra-aanvragen kost de nieuwe route circa 37 uur extra, samen 38 uur. De vorige route vraagt op deze steekproef ongeveer 31 uur inclusief Terra. Het verschil met de raming bij proef 84 komt door de nieuwe selectie en berekening per document.</li>
 <li>Als alleen inhoudelijke twijfel en ontbrekende citaten naar Astra gaan, blijven circa 1.220 documenten over. Dat is circa 21,5 uur inclusief Terra. Het aparte werk aan typeringen komt daar nog bij. Geen van deze scenario’s meet parallelle uitvoering, uitval of herhalingen.</li></ul>
-<p><b>Besluit.</b> Bewaar beide oordelen afzonderlijk. Test vervolgens of terugkerende typeproblemen per definitie te verhelpen zijn. Houd relaties met twijfel buiten de graph tot ze gecontroleerd zijn. De proef heeft geen gegevens gewijzigd en de bulkcontrole blijft gepauzeerd. <a href="index.html#proef-85">Naar het onderzoekslogboek →</a></p>
+<p><b>Besluit.</b> Bewaar beide oordelen afzonderlijk. Test vervolgens of terugkerende typeproblemen per definitie te verhelpen zijn. Houd relaties met twijfel buiten de graph tot ze gecontroleerd zijn. De proef heeft geen gegevens gewijzigd en de bulkcontrole blijft gepauzeerd. <a href="archief-index.html#proef-85">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="controle84"><small>Proef 84<br>29 december 2026</small><div>
 <h2>Wat leveren de omliggende zinnen op?</h2>
@@ -223,7 +227,7 @@ Geef uitsluitend een JSON-array van paren [id,&quot;B&quot;], [id,&quot;T&quot;]
 <ul><li>23.464 feiten passen in 346 groepen van hoogstens 80 feiten en 145.000 tekens. Met 75,9 seconden voor zes groepen komt dat op 73 minuten. Met de vijf grote groepen als maat is dat circa 80 minuten. 775 feiten zonder fragment gaan direct naar vervolgcontrole. Eén groot document met 182 feiten moet apart in delen worden verwerkt.</li>
 <li>Terra verwees 16 van 212 feiten met volledig teruggevonden bewijs en 62 van 160 met onvolledig bewijs door. Bij dezelfde verhoudingen gaat het inclusief ontbrekend bewijs om circa 3.120 feiten. Bij onafhankelijke verwijzingen per feit zijn dit circa 2.280 documenten.</li>
 <li>De 97 eerdere geslaagde Astra-aanvragen duurden gemiddeld 59,5 seconden per document. Dat geeft ongeveer 38 uur vervolgwerk, samen circa 39 uur. Deze grove raming houdt geen rekening met uitval, parallel werk of extra controles op gemiste fouten. Het grote document zit alleen in de statistische schatting van het vervolg.</li></ul>
-<p><b>Besluit.</b> Geen automatische goedkeuring. Beproef controle van bronvelden en typering op een nieuwe, onafhankelijk beoordeelde selectie. Er zijn geen feiten gewijzigd. <a href="index.html#proef-84">Naar het onderzoekslogboek →</a></p>
+<p><b>Besluit.</b> Geen automatische goedkeuring. Beproef controle van bronvelden en typering op een nieuwe, onafhankelijk beoordeelde selectie. Er zijn geen feiten gewijzigd. <a href="archief-index.html#proef-84">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="controle83"><small>Proef 83<br>29 december 2026</small><div>
 <h2>Hoeveel twijfelgevallen herkent Terra?</h2>
@@ -240,7 +244,7 @@ Geef uitsluitend een JSON-array van paren [id,&quot;B&quot;], [id,&quot;T&quot;]
 <li>775 feiten missen bewijsfragmenten. Eén uitzonderlijk lang document met 182 feiten vraagt een aparte verwerking in delen. Die tijd komt erbij.</li>
 <li>In de eerste variant verwees Terra 111 van de 160 onvolledig onderbouwde feiten door en 16 van de 212 met volledig teruggevonden bewijs. Bij dezelfde verhoudingen zijn inclusief ontbrekend bewijs ongeveer 3.670 feiten nader te bekijken. Dit is een scenario, geen telling.</li></ul>
 <p>Als doorverwijzingen binnen een document onafhankelijk zijn, gaat het om circa 2.530 documenten. De 97 geslaagde Astra-aanvragen kostten gemiddeld 59,5 seconden per document (mediaan 24,2). Dat zou circa 42 uur extra met één lezer kosten. Omvang, samenhang, wachttijden en uitval maken dit erg onzeker. Parallel werken is hier niet gemeten.</p>
-<p><b>Besluit.</b> Geen automatische goedkeuring. Laat eerst een mens de verschillen beoordelen en test daarna met de omliggende originele zinnen op nieuwe voorbeelden. De gegevens zijn ongewijzigd. <a href="index.html#proef-83">Naar het onderzoekslogboek →</a></p>
+<p><b>Besluit.</b> Geen automatische goedkeuring. Laat eerst een mens de verschillen beoordelen en test daarna met de omliggende originele zinnen op nieuwe voorbeelden. De gegevens zijn ongewijzigd. <a href="archief-index.html#proef-83">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="controle82"><small>Proef 82<br>29 december 2026</small><div>
 <h2>Kunnen we de feitencontrole verkorten?</h2>
@@ -251,7 +255,7 @@ Geef uitsluitend een JSON-array van paren [id,&quot;B&quot;], [id,&quot;T&quot;]
 </tbody></table>
 <p>Voor de tweede groep moet iedere claim een hoge zekerheid hebben, stellig zijn geformuleerd en volledig teruggevonden bewijs hebben. Alleen het voorgestelde type mag de reden voor controle zijn. In een gemengd document beoordelen we alle open claims samen met de originele bron. Zo hoeft de lezer dat document maar één keer op te halen.</p>
 <p><b>Besluit.</b> Een selectie van vier documenten per collectie liet al een mogelijk inhoudelijk probleem zien. Een plaats die bij een persoon hoort hoeft bijvoorbeeld niet de vestigingsplaats van een bedrijf te zijn. We geven de tweede groep lagere prioriteit en blijven die inhoudelijk toetsen. De beoordeling van de typebenaming blijft een aparte taak.</p>
-<p><b>Uitvoering gepauzeerd.</b> Eén verdeler start maximaal zeven lezers. Vóór iedere nieuwe opdracht controleert hij het resterende abonnement. Bij 30% of minder gaat hij met één lezer verder. Vanaf 26% resterend start geen nieuwe opdracht, met een procentpunt marge voor de afgesproken 25%. Lopende aanvragen mogen afronden. <a href="index.html#proef-82">Meting en beperkingen →</a></p>
+<p><b>Uitvoering gepauzeerd.</b> Eén verdeler start maximaal zeven lezers. Vóór iedere nieuwe opdracht controleert hij het resterende abonnement. Bij 30% of minder gaat hij met één lezer verder. Vanaf 26% resterend start geen nieuwe opdracht, met een procentpunt marge voor de afgesproken 25%. Lopende aanvragen mogen afronden. <a href="archief-index.html#proef-82">Meting en beperkingen →</a></p>
 </div></section>
 <section id="controle81"><small>1.2 · Proef 81<br>29 december 2026</small><div>
 <h2>Wat is al gecontroleerd?</h2>
@@ -268,7 +272,7 @@ Geef uitsluitend een JSON-array van paren [id,&quot;B&quot;], [id,&quot;T&quot;]
 <tr><th>Inhoud</th><td>26.633 gemarkeerde claims. De eerste 100 opgeslagen adviezen van deze ronde geven 97 bevestigingen, één correctievoorstel en twee onbesliste gevallen. Dit is een gerichte selectie en geen kwaliteitspercentage voor het archief.</td></tr>
 </tbody></table>
 <p>Een kleine leesproef van één korte bron per collectie bracht ook lege catalogusbeschrijvingen aan het licht. Twee gekozen documenten met een voorlopige titel hebben geen beschrijving of OCR. Een gevulde samenvatting kan dus weinig informatie bevatten.</p>
-<p><b>Nog nodig.</b> Loop de jaarsignalen na, beoordeel de resterende claims en leg beslissingen naast de ruwe lezing vast. Houd twijfel apart. De beoordelaar mag meerdere passages combineren. Een foutieve modelreactie blijft open. De lokale ronde stopt na drie opeenvolgende ongeldige adviezen, bij de quotumgrens of na 24 uur. <a href="index.html#proef-81">Opzet en kosten →</a></p>
+<p><b>Nog nodig.</b> Loop de jaarsignalen na, beoordeel de resterende claims en leg beslissingen naast de ruwe lezing vast. Houd twijfel apart. De beoordelaar mag meerdere passages combineren. Een foutieve modelreactie blijft open. De lokale ronde stopt na drie opeenvolgende ongeldige adviezen, bij de quotumgrens of na 24 uur. <a href="archief-index.html#proef-81">Opzet en kosten →</a></p>
 </div></section>
 <section id="afleveringen"><small>1.2 · Proef 80<br>Controle gebouwd</small><div>
 <h2>Welke afleveringen vragen aandacht?</h2>
@@ -279,7 +283,7 @@ Geef uitsluitend een JSON-array van paren [id,&quot;B&quot;], [id,&quot;T&quot;]
 <tr><th>Onbekend</th><td>2</td><td>Het nummer ontbreekt. Zoek de juiste aflevering.</td></tr>
 </tbody></table>
 <p><b>Getest.</b> Het lokale register berekent de grens met een bevestigde datum en herkomst. Het weigert dubbele nummers en houdt conflicten apart. De tests bestrijken de dag vóór, op en na de grens. Bij 29 februari gebruikt de proef 28 februari als het vijfde jaar geen schrikkeljaar is.</p>
-<p><b>Nog te bouwen.</b> Maak het register bewerkbaar in actief beheer met wijzigingshistorie. De lokale zoekserver leest het register bij het starten. De toegang hangt ook af van de gewone bronregels. <a href="index.html#proef-80">Proef 80 in het logboek →</a></p>
+<p><b>Nog te bouwen.</b> Maak het register bewerkbaar in actief beheer met wijzigingshistorie. De lokale zoekserver leest het register bij het starten. De toegang hangt ook af van de gewone bronregels. <a href="archief-index.html#proef-80">Proef 80 in het logboek →</a></p>
 </div></section>
 <section id="toegang"><small>1.3 · Deels getest<br>Alle zeven collecties</small><div>
 <h2>Wat gebeurt er als de toegang verandert?</h2>
@@ -348,7 +352,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 </div></section>
 <section id="validatie"><small>Laag 3 / Validatie<br>Huidige stappen 9 en 11</small><div>
 <h2>Ondersteunt de bron de bewering?</h2>
-<p><a href="index.html#proef-68">Proef 68</a> controleerde alle openbare lezingen technisch. De aparte beoordelaar gaf op een kopie 37 adviezen. De bewaker kan een ronde starten. Toepassing van correcties en een vaste nachtelijke planning staan nog open.</p>
+<p><a href="archief-index.html#proef-68">Proef 68</a> controleerde alle openbare lezingen technisch. De aparte beoordelaar gaf op een kopie 37 adviezen. De bewaker kan een ronde starten. Toepassing van correcties en een vaste nachtelijke planning staan nog open.</p>
 <p><b>Nu.</b> Stap 9 zoekt citaten letterlijk terug. Stap 11 controleert de opgeslagen plaatsen opnieuw. Vanaf 100 claims sinds het laatste controlepunt moet minstens 80% alle opgegeven fragmenten hebben. Dit meet vindbaarheid. Een citaat met Heemskerk kan letterlijk kloppen terwijl de claim ten onrechte Beverwijk noemt.</p>
 <p><b>Controle na de import.</b> De technische controle blijft staan. Beoordeel inhoud en typering apart. Bewaar adviezen met model, tijdstip, reden en verwijzing naar de oorspronkelijke claim. Zie <a href="#controle85">proef 85</a> voor de vergelijking.</p>
 <ul>
@@ -367,7 +371,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <details class="dossier"><summary>2 · Zoekgegevens en graph</summary>
 <div class="phase" id="fase2"><small>Fase 2 · Laag 4</small><h2>Kunnen we alle zoekgegevens wissen en snel terugbouwen?</h2>
 <p><a href="specialisten.html#proef-73">Bronnen sorteren en identiteiten vergelijken · proeven 73–78 →</a></p>
-<p><a href="index.html#proef-72">Proef 72 · Levert een nieuwe graph dezelfde verbindingen op?</a></p>
+<p><a href="archief-index.html#proef-72">Proef 72 · Levert een nieuwe graph dezelfde verbindingen op?</a></p>
 <p>Leg de invoer per zoekversie vast. Bouw eerst een proefversie op een kopie en vergelijk haar met de huidige zoekfunctie.</p></div>
 <section id="laag4"><small>Ontwerpvoorstel<br>Fase 2 · Laag 4<br>29 december 2026</small><div>
 <h2>Van losse vermeldingen naar doorzoekbare kennis</h2>
@@ -444,11 +448,11 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 </tbody></table>
 <p>Bij de eerste 100 vragen waren er 89 beoordeelbaar. A en B vonden na het budget 87 van 89 verwachte verwijzingen, C vond er 86. De laatste 60 vragen bleven apart. A vond 74 van 80 verwijzingen en B en C elk 73. Dit zijn historisch bekende vragen. Van de 149 beoordeelbare vragen hebben er 129 één verwachte bron en 20 twee. Beide verliezen betreffen de beeldbank.</p></details>
 <details><summary>Hoe is dit gemeten en wat valt erbuiten?</summary>
-<p>De 160 vragen uit <a href="index.html#proef-69">proef 69</a> bevatten 180 verwijzingen naar 171 unieke documenten. Alle 171 koppelingen zijn vergeleken op collectie en archiefnummer. De proef sloot de Heemskring uit via het mediumveld. Bij 11 vragen viel daarmee de enige referentie weg. Deze tellen wel mee voor snelheid. Voor kwaliteit blijven 169 verwijzingen naar 160 documenten over. De referenties zijn geen volledige lijst van alle goede antwoorden.</p>
+<p>De 160 vragen uit <a href="archief-index.html#proef-69">proef 69</a> bevatten 180 verwijzingen naar 171 unieke documenten. Alle 171 koppelingen zijn vergeleken op collectie en archiefnummer. De proef sloot de Heemskring uit via het mediumveld. Bij 11 vragen viel daarmee de enige referentie weg. Deze tellen wel mee voor snelheid. Voor kwaliteit blijven 169 verwijzingen naar 160 documenten over. De referenties zijn geen volledige lijst van alle goede antwoorden.</p>
 <p>A gebruikt gekozen claims met status proef en volledig teruggevonden bewijs. B voegt alleen stellige nieuwe typevoorstellen met hoge zekerheid en volledig bewijs toe. C voegt ook de overige gemarkeerde claims toe. De proef sluit afgewezen claims uit. Alle varianten gebruiken dezelfde Kotlin-woordherkenning en BM25. De tijden betreffen het zoeken in de opgebouwde feitenindex in het geheugen. P95 is de grens waar 95% van de metingen onder of op valt.</p>
 <p>De overige ranglijsten komen uit proef 69, gefilterd op de toegestane documenten. De vectorroute stond in die meting uit. We herhaalden de gewogen combinatie en simuleerden de selectie met maximaal 120.000 UTF-16-eenheden, zonder dubbele brontekst. Er was geen extra vraaganalyse, fotovoorkeur of artikelgeneratie. De aantallen voorspellen dus niet hoeveel bronnen de schrijver in de publieke app krijgt.</p>
 <p>De relevantieschatting gebruikt het aandeel duidelijk bruikbare teksten in de gedeelde steekproef plus de volledig beoordeelde verschillen. Een ander model of een andere steekproef kan anders oordelen. Kleine verschillen zijn onvoldoende reden om te wisselen.</p></details>
-<p><a href="index.html#proef-86">Logboek en verbruik</a> · <a href="#identiteiten">Volgende stap · identiteiten →</a></p>
+<p><a href="archief-index.html#proef-86">Logboek en verbruik</a> · <a href="#identiteiten">Volgende stap · identiteiten →</a></p>
 </div></section>
 <section id="identiteiten"><small>2.4 · Proef 87<br>29 december 2026<br>Controlekopie</small><div id="proef87">
 <h2>Zijn twee vermeldingen dezelfde persoon?</h2>
@@ -482,7 +486,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>Terra en Astra kregen ieder de persoonsnaam, de beschikbare persoonsvelden en maximaal 480 tekens per kant rond de naam of vanaf het begin als de naam niet letterlijk voorkomt. In 43 paren ontbrak aan minstens één kant een letterlijke naam in het fragment én een bruikbare persoonsmatch in de velden. Een naam kan bijvoorbeeld in de OCR anders gespeld zijn.</p>
 <p>De modellen zagen elkaars antwoorden en de codebeslissingen niet. Ze kregen de paren in verschillende volgorde en met verwisselde kanten. De twee modellen kunnen dezelfde vergissing maken. Een redacteur moet een koppeling nog toetsen aan de oorspronkelijke documenten. De proef gaat alleen over bestaande naamvoorstellen. Gemiste schrijfvarianten vallen erbuiten.</p></details>
 <details><summary>Hoe werken de twee proefregels?</summary><p>De eerste zoekt twee identieke volledige levensdatums zonder afwijkende partnernaam. Verschillen zowel geboortejaar als sterfjaar, dan stelt de regel verschillende personen voor. De tweede accepteert daarnaast gelijke namen én gelijke partnernamen met elk minstens twee woorden van drie letters of meer, zonder bekende datumconflicten. Beide regels laten andere gevallen open.</p></details>
-<p><a href="index.html#proef-87">Logboek en verbruik →</a> · <a href="specialisten.html#proef-77">Eerdere identiteitsproef →</a> · <a href="#verrijking">2.5 · Verrijking →</a></p>
+<p><a href="archief-index.html#proef-87">Logboek en verbruik →</a> · <a href="specialisten.html#proef-77">Eerdere identiteitsproef →</a> · <a href="#verrijking">2.5 · Verrijking →</a></p>
 </div></section>
 <section id="verrijking"><small>2.5 · Proef 88<br>29 december 2026<br>Lokale proef</small><div id="proef88">
 <h2>Wat kun je veilig samenbrengen?</h2>
@@ -514,7 +518,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <tr><th>Huidig met aanvullingen per bewering</th><td>68</td><td>146</td><td>160</td><td>73 / 80</td></tr>
 </tbody></table>
 <p>De namen helpen de eerste treffer. Na combinatie wint één vraag een verwachte bron en verliest een andere een verwijzing. De tweede ronde met namen volgde op de eerste resultaten. Dit is een verkennende vergelijking op bekende vragen. Zoals in proef 86 bleven de andere ranglijsten vast en stond de vectorroute uit. Er zijn geen nieuwe artikelen geschreven of beoordeeld.</p>
-<p><a href="index.html#proef-88">Logboek en kosten →</a> · <a href="kennis.html#voorbeeld">Voorbeeld met twee trouwjaren →</a> · <a href="#zoeken">Afzonderlijke zoekroutes →</a></p>
+<p><a href="archief-index.html#proef-88">Logboek en kosten →</a> · <a href="kennis.html#voorbeeld">Voorbeeld met twee trouwjaren →</a> · <a href="#zoeken">Afzonderlijke zoekroutes →</a></p>
 </div></section>
 <section id="zoeken"><small>2.6 · Proef 89<br>29 december 2026<br>Lokale testkopie</small><div id="proef89">
 <h2>Welke zoekroute vindt de juiste bron?</h2>
@@ -569,14 +573,14 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>De metingen zijn lokaal en kunnen variëren met de belasting. De bronselectie sluit onder meer alle Heemskringen uit. De proeven met tikfouten, namen en omschrijvingen hebben elk een eigen doel. Het zijn geen onafhankelijke beoordelingen van de uiteindelijke artikelen.</p>
 </details>
 <p><b>Volgende stap in fase 3.</b> Test de gecombineerde selectie op nieuwe vragen. Beoordeel zowel gemiste bronnen als overbodige treffers, meet de eerste zichtbare reactie en controleer ingetrokken rechten op alle routes vóór ingebruikname. De publieke zoekfunctie is ongewijzigd.</p>
-<p>Eerdere metingen staan in <a href="index.html#proef-69">proef 69</a> en <a href="index.html#proef-70">proef 70</a>.</p>
-<p><a href="index.html#proef-89">Logboek en kosten →</a> · <a href="#fase3">Verder naar fase 3 →</a> · <a href="kennis.html#publication">Wisselen van zoekversie →</a></p>
+<p>Eerdere metingen staan in <a href="archief-index.html#proef-69">proef 69</a> en <a href="archief-index.html#proef-70">proef 70</a>.</p>
+<p><a href="archief-index.html#proef-89">Logboek en kosten →</a> · <a href="#fase3">Verder naar fase 3 →</a> · <a href="kennis.html#publication">Wisselen van zoekversie →</a></p>
 </div></section>
 </details>
 <details class="dossier"><summary>3 · Vraag, antwoord en eindcontrole</summary>
 <div class="phase" id="fase3"><small>Fase 3 · Querylaag</small><h2>Hoe krijgt de bezoeker snel een goed antwoord?</h2>
 <p><a href="specialisten.html#proef-78">Kwaliteit, tijd en kosten van artikelen · proeven 73–78 →</a></p>
-<p><a href="index.html#proef-72">Proef 72 · Helpt het om alleen afgebroken bronlezingen opnieuw te doen?</a></p>
+<p><a href="archief-index.html#proef-72">Proef 72 · Helpt het om alleen afgebroken bronlezingen opnieuw te doen?</a></p>
 <p>Combineer nu de geteste onderdelen. Leg voor concrete en open vragen afzonderlijk vast welke queries en AI-aanroepen nodig zijn, wat parallel kan en welke resultaten op elkaar moeten wachten.</p></div>
 <section id="proef107"><small>Fase 3 · Proef 107<br>30 december 2026<br>POC 1.0</small><div>
 <h2>Wat kan de lokale versie?</h2>
@@ -606,7 +610,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <ol><li>Toets intrekkingen op alle routes, inclusief afgeleide gegevens, opgeslagen antwoorden en afbeeldingen. Controleer de verschijningsdatums per aflevering.</li>
 <li>Onderzoek de gemiste bronnen en ontbrekende feiten. Beoordeel nieuwe antwoorden blind naast HKH, inclusief de betekenis van correcties. Meet daarbij eerste feit, eerste alinea, eindtijd en kosten.</li>
 <li>Beoordeel de foto’s redactioneel en onderzoek visuele dubbelen. Houd modelbeheer, profielen en gelijktijdige bezoekers bij de ontwikkeling van de website.</li></ol>
-<p><a href="index.html#proef-107">Naar het onderzoekslogboek →</a></p>
+<p><a href="archief-index.html#proef-107">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="proef106"><small>Fase 3 · Proef 106<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Heemskring als feitenbron</h2>
@@ -624,7 +628,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 
 <p><b>Handmatige aanvulling.</b> Twee feiten ontbraken in de extractie. Voor deze proef zijn ze lokaal geparafraseerd met controle van versie, archiefnummer en bewijsplaats. Bij de drie extra herhalingen zonder deze aanvullingen bleef de datering bij een latere foto steken en ontbrak de uitleg over het ontstaan van twee wegen. Een biografisch detail kwam wel rechtstreeks uit de bestaande extractie.</p>
 <p><b>Besluit.</b> Behoud de gescheiden toegang. De controle op een afgeleid feit kan een fout in de extractie missen. Onderzoek op een nieuwe steekproef hoe vaak plaatsnamen en dateringen ontbreken en hoeveel geselecteerde bronnen echt bijdragen. De gewone zoekindex en graph blijven afgeschermde documenten uitsluiten.</p>
-<p><a href="index.html#proef-106">Naar het onderzoekslogboek →</a></p>
+<p><a href="archief-index.html#proef-106">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="proef101"><small>Fase 3 · Proef 101<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Waar verdween de informatie?</h2><p class="lead">Van 282 verwijzingen waren er 186 lokaal beschikbaar. Daarvan kwamen er 78 in de leesselectie. Ook daarna ging informatie verloren.</p>
@@ -635,7 +639,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>De lokale testkopie omvatte 19.733 toegankelijke documenten. Van de 96 andere verwijzingen betroffen er 77 De Heemskring. De vrijgavelijst ontbrak hier, waardoor deze artikelen afgeschermd bleven. Achttien andere sleutels stonden buiten de actieve set. Eén sleutel ontbrak in de lokale database. Dit zegt niets over de feitelijke publicatiedatum van elk nummer.</p>
 <p>De gesplitste schrijfwijze kwam voor in 18 beschikbare HKH-verwijzingen, in 17 compacte teksten, in 11 ruwe feitbeschrijvingen en in 3 beschrijvingen van graphfeiten. Geen van de 18 bereikte oorspronkelijk de leesselectie. De oorspronkelijke tekst blijft dus belangrijk. Deze telling meet woordgebruik en bewijst geen ontbrekende identiteit.</p></details>
 <p><b>Besluit</b> · Pak eerst de selectie aan. Beoordeel de vrijgave van feiten en het tonen van een artikel afzonderlijk. Houd de toegangscontrole intact.</p>
-<p><a href="index.html#proef-101">Naar het onderzoekslogboek →</a></p>
+<p><a href="archief-index.html#proef-101">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="proef102"><small>Fase 3 · Proef 102<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Komen korte vermeldingen en schrijfvarianten nu mee?</h2><p class="lead">Bij dezelfde negen vragen steeg de overlap van 78 naar 98 en daarna 101 van 186 beschikbare verwijzingen. Bij zeven vragen bleef het aantal gelijk.</p>
@@ -644,21 +648,21 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <details><summary>Wat verandert aan de selectie?</summary><p>Bij één open trefwoord van 8 tot 40 letters zonder herkende straatnaam zoekt de app ook naar een spatie of koppelteken. Er moeten minimaal vijf letters voor en drie na de scheiding staan, in hetzelfde veld. Bij eenvoudige lijstvragen met een meervoud op s telt het enkelvoud mee. Andere schrijfwijzen blijven mogelijk. De controles op actualiteit en openbaarheid en de grens van 120.000 tekens blijven gelden.</p>
 <p>Ronde B leverde acht gecontroleerde artikelen en één aanwijzing op. Aan het begin waren er vijf artikelen, één kort antwoord, één aanwijzing en twee lege uitkomsten. De eerdere verbeteringen aan de vraagsoort en de bewonersinstructie tellen hierin mee. De proeven meten geen precisie over alle nieuwe treffers. Een extra treffer kan ook afleiden.</p></details>
 <p><b>Besluit</b> · Behoud de twee gerichte aanpassingen. Test andere naamvarianten en controleer ook welke irrelevante treffers de lezer krijgt.</p>
-<p><a href="index.html#proef-102">Naar het onderzoekslogboek →</a></p>
+<p><a href="archief-index.html#proef-102">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="proef103"><small>Fase 3 · Proef 103<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Wie schrijft de eerste alinea?</h2><p class="lead">De losse oproep voor een inleiding is vervallen. Bij de lijstvraag begint het artikel nu met meer voorbeelden. Bij de groeivraag geeft het eerst de ontwikkeling van het hele dorp.</p>
 <p><b>Hypothese</b> · De schrijver kan een representatievere opening maken als alle lezers klaar zijn.</p>
 <p>De vier lezers kunnen parallel werken. Zolang ze bezig zijn blijven feiten en beelden zichtbaar. Eén schrijver ontvangt de verzamelde feiten en maakt het hele concept. De eerste woorden verschijnen tijdens het schrijven.</p><table class="matrix"><thead><tr><th>Mediaan bij acht artikelen</th><th>B · Losse opening</th><th>C · Eén schrijver</th></tr></thead><tbody><tr><th>Eerste feit</th><td>2,29 s</td><td>2,47 s</td></tr><tr><th>Eerste woorden hoofdtekst</th><td>42,94 s</td><td>47,28 s</td></tr><tr><th>Eerste leesbare alinea</th><td>42,94 s</td><td>47,79 s</td></tr><tr><th>Afgerond</th><td>84,50 s</td><td>104,58 s</td></tr></tbody></table><p>Ronde B en C gebruikten dezelfde acht open vragen. Elke vraag is opnieuw uitgevoerd. De hoeveelheid bewijs varieerde en er liepen proeven tegelijk. De tijden zijn medianen vanaf de aanvraag. De eerste alinea telt zodra die volledig te lezen is. De vergelijking geeft geen garantie dat de wijziging tijd bespaart.</p>
 <p><b>Besluit</b> · Behoud de eenvoudigere schrijfstap. Onderzoek als volgende waar de bronlezers veel tijd verliezen aan lange antwoorden en herhaalde pogingen.</p>
-<p><a href="index.html#proef-103">Naar het onderzoekslogboek →</a></p>
+<p><a href="archief-index.html#proef-103">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="proef104"><small>Fase 3 · Proef 104<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Kan een tussenkop een alinea verdringen?</h2><p class="lead">In ronde C verdween bij de lijstvraag één alinea doordat de controle alleen haar tussenkop teruggaf. De app weigert dat antwoord nu en vraagt voor die alinea een nieuw oordeel.</p>
 <p><b>Hypothese</b> · Een controle die alleen een kop terugstuurt moet opnieuw worden uitgevoerd.</p>
 <p>Een geautomatiseerde test speelt de fout na en controleert dat de volledige tekst na een geldig oordeel bewaard blijft. Bij twee nieuwe aanvragen gaf de lijstvraag zes alinea’s met 37 controleerbare citaatverwijzingen en de datumvraag opnieuw alleen een aanwijzing. De lijst bevatte geen alinea die alleen uit de eigen kop bestond.</p><p>Ook inhoudelijk ging er iets mis. In een biografie botste een genoemde ambtsduur met de begin- en eindmaand. De eerste controle nam beide lezingen als feit over. De nieuwe instructie laat het model het verschil in maanden uitrekenen. Bij hercontrole van dezelfde conceptalinea benoemde het model het verschil en schreef het de afwijkende duur toe aan de bron. Bij de tweede hercontrole bleef de tekst onder de tussenkop behouden.</p><p>In ronde C waren alle 306 gebruikte citaten bij 54 alinea’s terug te vinden. Geen enkel los jaartal ontbrak in de gekoppelde bronnen. Toch misten deze controles beide fouten. Twee geslaagde hercontroles geven nog geen algemeen foutpercentage.</p><p>De controle vergelijkt letterlijke citaten en zoekt jaartallen in de gekoppelde oorspronkelijke bronnen. Dat bewijst nog niet dat een bron de hele zin ondersteunt. De fout met de kop illustreert die beperking.</p>
 <p><b>Besluit</b> · De technische fout is afgevangen. Inhoudelijke controle van de correcties blijft open. Vergelijk ook wat er vóór en na een correctie met een bewering gebeurt.</p>
-<p><a href="index.html#proef-104">Naar het onderzoekslogboek →</a></p>
+<p><a href="archief-index.html#proef-104">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="proef105"><small>Fase 3 · Proef 105<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Helpen kleinere leesgroepen?</h2><p class="lead">Bij drie herhaalde vragen was de eerste alinea eerder leesbaar. Bij twee brede vragen kwam het eerste feit later. Het bewonersartikel werd korter en miste details.</p>
@@ -669,7 +673,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <details><summary>Omvang en kosten van proeven 101–105</summary>
 <p>De analyse hergebruikte opgeslagen antwoorden. Daarna volgden 31 zoekopdrachten (9 + 9 + 8 + 2 + 3) en twee gerichte hercontroles. De providerlogs bevatten 7.169.704 invoertokens en 916.964 uitvoertokens. Geregistreerd via OpenRouter was US$ 1,1532 extra en US$ 5,3661 inclusief proeven 94–100. Vier nieuwe zoekopdrachten meldden onvolledige kosten. De registratie is geen definitieve afrekening.</p></details>
 <p><b>Besluit</b> · Gebruik de kleinere groepen voor brede artikelen. Behoud de eerdere indeling voor bewoners en concrete vragen. Meet vervolgens op nieuwe vragen hoe snel het eerste feit komt en welke relevante details behouden blijven.</p>
-<p><a href="index.html#proef-105">Naar het onderzoekslogboek →</a></p>
+<p><a href="archief-index.html#proef-105">Naar het onderzoekslogboek →</a></p>
 </div></section>
 <section id="proef100"><small>Fase 3 · Proef 100<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Hoe ver zijn we ten opzichte van HKH?</h2><p class="lead">Bij dertien identieke vragen had de beoordelaar op basis van de tekst bij negen een voorkeur voor HKH en bij vier voor de proeftuin. Voor negen vragen met een artikel aan beide kanten was HKH eerder klaar.</p>
@@ -681,28 +685,28 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>Daarna zijn vijf lastige vragen opnieuw getest. Een losse zoekterm krijgt nu een artikel en de bronlezer krijgt bij bewoners een expliciet veld voor de persoonsnaam. Vier leverden een artikel op, waarvan één slechts een losse historische vermelding. Bij de vijfde ontbrak een passende bron. Deze resultaten veranderen de eerdere score niet.</p>
 <h3>Verbruik van de zeven proeven samen</h3><p>De tekstmodellen registreerden 31.269.388 invoer- en 2.802.480 uitvoertokens. Gemini 2.5 Flash Lite registreerde US$ 1,53 en GPT-6 Luna US$ 2,68. De opgeslagen vectorkosten waren minder dan één cent. Drie vragen hadden een onvolledig kostenbericht, waaronder een afgebroken schrijfactie. De geregistreerde US$ 4,21 is daarom geen gecontroleerd factuurbedrag. Het afgesproken plafond was US$ 15.</p>
 <p><b>Vervolg.</b> Volgende prioriteit is volledigheid bij brede onderwerpen en spellingvarianten. Herhaal daarna de vergelijking op een nieuwe set met onafhankelijke lezers.</p>
-<p><a href="index.html#proef-100">Logboek en opzet →</a> · <a href="#proef99">Vorige proef →</a></p>
+<p><a href="archief-index.html#proef-100">Logboek en opzet →</a> · <a href="#proef99">Vorige proef →</a></p>
 </div></section>
 <section id="proef99"><small>Fase 3 · Proef 99<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Blijven wijzigingen, chat en hervatten gescheiden?</h2><p class="lead">Eén gemengd verzoek is tweemaal geprobeerd. De controle wees eerst een spelerslijst aan als anekdote. Na aanscherping wees zij een familieverhaal aan. De browser toonde zes in plaats van vier foto’s. Eén chatvraag en één serverherstart zijn getest.</p>
 <p>De chat gaf een onderbouwd antwoord en liet het document intact. Het gemengde verzoek wijzigde tekst en foto’s. Een opstelling is geen wedstrijdverslag. De onderbouwing van losse deelwensen vraagt nog aandacht, ook als het artikel zelf beter is.</p>
 <p>De lokale testserver is na het eerste feit gestopt. Dezelfde opdracht kreeg na herstart een gecontroleerde versie. Een tweede keer opvragen gaf dezelfde berichten. De browserproef speelde bewaarde berichten af. Een harde crash met een geopende browser en gelijktijdige bezoekers is niet nagebootst.</p>
 <p><b>Vervolg.</b> Test vervolgens een abrupte uitval bij het schrijven en bij een bewerking, inclusief een verbonden browser.</p>
-<p><a href="index.html#proef-99">Logboek en opzet →</a> · <a href="#proef98">Vorige proef →</a></p>
+<p><a href="archief-index.html#proef-99">Logboek en opzet →</a> · <a href="#proef98">Vorige proef →</a></p>
 </div></section>
 <section id="proef98"><small>Fase 3 · Proef 98<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Kan een illustratie buiten de bronselectie vallen?</h2><p class="lead">Bij zes van de 30 vragen leverde de afzonderlijke selectie samen 29 extra fotokandidaten buiten de tekstselectie. In een browserproef kwamen drie daarvan tussen vijf getoonde beelden terecht.</p>
 <p>Bij een herkend onderwerp zoekt de app op naam in de vrijgegeven catalogus. De tekst van de alinea bepaalt mee welke bijschriften passen. Per artikel komen maximaal vijf aanvullende kandidaten door. De browser verdeelt normaal één foto per drie alinea’s, naar boven afgerond met een maximum van vijf. Hij vermijdt dezelfde URL en aangrenzende foto’s. Een expliciete fotowens kan dit aantal veranderen.</p>
 <p>In de vervolgvariant doen ook foto's mee die al als tekstbron waren gevonden maar buiten de eerste acht opgehaalde foto's vielen. In de tien herhalingen kwamen 30 extra kandidaten uit die bestaande bronnen. Dat kan nieuw beeld van buiten de selectie verdringen. Een illustratie krijgt een eigen cataloguslink en verandert de feitnummers niet. De pixels zijn niet extern beoordeeld. Verschillende uitsneden kunnen nog dubbel zijn.</p>
 <p><b>Vervolg.</b> Vergelijk beide groepen bij de keuze per alinea en beoordeel de zichtbare relevantie. Externe beeldanalyse blijft een afzonderlijke beslissing.</p>
-<p><a href="index.html#proef-98">Logboek en opzet →</a> · <a href="#proef97">Vorige proef →</a></p>
+<p><a href="archief-index.html#proef-98">Logboek en opzet →</a> · <a href="#proef97">Vorige proef →</a></p>
 </div></section>
 <section id="proef97"><small>Fase 3 · Proef 97<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Houden correcties stand naast de bron?</h2><p class="lead">In de tweede ronde vonden we alle 965 gebruikte citaten terug bij 245 definitieve alinea’s, waarvan 78 met gewijzigde tekst. Geen los jaartal ontbrak in de gekoppelde documenten.</p>
 <p>Een apart programma vergelijkt tekst en verwijzingen met de openbare archiefkopie van de proef. Een jaartal in de bron kan bij een foto horen terwijl de zin over de bouw gaat. Daarom zijn ook tien korte wijzigingen bij verschillende vragen naast de citaten en bronvelden gelegd. De selectie was gericht op overzichtelijke voorbeelden. Soms leverde alleen de fotodatering de extra informatie. Deze steekproef meet geen algemeen foutenpercentage.</p>
 <p>Na twee mislukte controles volgt een derde poging per ontbrekende alinea. De instructie vraagt onbewezen jaren weg te laten. Ook de nieuwe tekst moet de controle doorstaan. Alle vier opgeslagen onvolledige beoordelingen uit de drie rondes kwamen bij hervatten tot een gecontroleerde versie. Een afzonderlijke verbindingsfout tijdens het schrijven had geen opgeslagen controle. Het artikel uit de volgende ronde is afzonderlijk geteld.</p>
 <p><b>Vervolg.</b> Behoud de controle op letterlijk bewijs. Meet met onafhankelijk beoordeelde goede en foute correcties welke betekenisfouten een tweede beoordelaar tegenhoudt.</p>
-<p><a href="index.html#proef-97">Logboek en opzet →</a> · <a href="#proef96">Vorige proef →</a></p>
+<p><a href="archief-index.html#proef-97">Logboek en opzet →</a> · <a href="#proef96">Vorige proef →</a></p>
 </div></section>
 <section id="proef96"><small>Fase 3 · Proef 96<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Wanneer kun je echt beginnen met lezen?</h2><p class="lead">Bij 30 vragen steeg de mediaan tot de eerste zichtbare alinea van 37,58 naar 46,49 s. De traagste 10% begon wel eerder. Een derde variant is op tien vragen herhaald.</p>
@@ -710,7 +714,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>Een losse inleiding blijft verborgen tot de hoofdtekst begint. De meetcode volgt nu dat moment. Zonder inleiding telt de eerste complete alinea. De tijden komen uit de antwoordstroom. Laden, opmaak en scrollen in de browser vallen erbuiten.</p>
 <details><summary>Wat leverde de derde variant op?</summary><p>Op dezelfde tien geselecteerde vragen duurde het in ronde twee 4,37 s tot het eerste feit, 53,32 s tot de alinea en 115,20 s tot het einde. Met de nieuwe vraaganalyse en kortere schrijfinstructies werd dat 2,70 s, 49,56 s en 107,35 s. Beide gaven negen gecontroleerde artikelen. De eerste versie haalde bij deze tien 46,96 s tot de alinea. De testservers werkten tegelijk en de belasting wisselde. Er is geen algemene snelheidswinst aangetoond.</p></details>
 <p><b>Vervolg.</b> Meet opnieuw met gelijke belasting. Onderzoek lange bronlezingen en herhaalde modeluitvoer voordat we de selectie verder verkleinen.</p>
-<p><a href="index.html#proef-96">Logboek en opzet →</a> · <a href="#proef95">Vorige proef →</a></p>
+<p><a href="archief-index.html#proef-96">Logboek en opzet →</a> · <a href="#proef95">Vorige proef →</a></p>
 </div></section>
 <section id="proef95"><small>Fase 3 · Proef 95<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Hoe goed zijn de open antwoorden?</h2><p class="lead">Dezelfde 30 open vragen gaven eerst 26 en daarna 27 gecontroleerde artikelen. In de tweede ronde bleven één concept, één lege lezing en één vraag zonder passende bron over.</p>
@@ -718,14 +722,14 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>De eerste versie haalde bij een vraag over een gebruiksvoorwerp ook scheepswrakken op. In ronde twee bleef één toepasselijke bron over. Bij een winkel verdween juist nuttige informatie. Een vraag over meerdere verenigingen kreeg vooral één club en een vraag over de eerste uitgave van een blad begon bij nummer twee. Een goedgekeurd artikel kan dus een deel van de vraag missen.</p>
 <p>Na deze ronde hebben we ook de verwerking van JSON met Markdown-opmaak verbeterd. De app liet eerder de herkende naam weg. Het model krijgt bij veel materiaal als richtlijn ongeveer tien onderscheidende feiten per deelgroep en doorgaans zes tot acht alinea’s. Dat zijn schrijfadviezen. De bestaande tekstgrens blijft gelden.</p>
 <p><b>Vervolg.</b> Beoordeel ook gemiste onderwerpen. Test schrijfvarianten van namen met onafhankelijke voorbeelden.</p>
-<p><a href="index.html#proef-95">Logboek en opzet →</a> · <a href="#proef94">Vorige proef →</a></p>
+<p><a href="archief-index.html#proef-95">Logboek en opzet →</a> · <a href="#proef94">Vorige proef →</a></p>
 </div></section>
 <section id="proef94"><small>Fase 3 · Proef 94<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Welke andere uitleg past ook?</h2><p class="lead">Twee rondes met dezelfde 50 concrete vragen uit proef 93. De brede regel opperde bij tien vragen andere vermeldingen, waaronder vrijwel gelijke foto’s. Na aanscherping bij vier. De tweede ronde gaf 48 korte bevestigingen, één artikel en één aanwijzing. De mediaan tot afronding was 4,30 s.</p>
 <p>Een naam of straat kan bij verschillende plaatsen, opnamen of tijdvakken horen. Bij één bevestiging zoeken we nu binnen de geselecteerde bronnen naar extra beschrijvingen. Een tweede vermelding telt nooit automatisch als bewijs. De lezer kan het letterlijke fragment vergelijken.</p>
 <p>Bij een luchtfoto betekende ‘boven’ de bovenkant van het beeld. Daarom moet een bijschrift bij dit soort vragen ook het maken van de opname beschrijven. Bij zes gerichte herhalingen verdween die suggestie. Een eerder gemiste datering kreeg toen wel een bevestiging. De laatste aanscherping is op die zes gevallen getest.</p>
 <p><b>Vervolg.</b> Laat twijfel zichtbaar. Test op nieuwe vragen hoe vaak een suggestie ook echt een andere uitleg geeft.</p>
-<p><a href="index.html#proef-94">Logboek en opzet →</a> · <a href="#proef93">Vorige proef →</a></p>
+<p><a href="archief-index.html#proef-94">Logboek en opzet →</a> · <a href="#proef93">Vorige proef →</a></p>
 </div></section>
 <section id="proef93"><small>Fase 3 · Proef 93<br>30 december 2026<br>Lokale testkopie</small><div>
 <h2>Hoe snel krijg je op een korte vraag een goed antwoord?</h2>
@@ -751,7 +755,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>Een simulatie behield de eerste bron en bij voldoende overeenkomsten alle bronnen met hoogstens één treffend woord minder dan de beste. In E bleven van 3.664 geselecteerde bronvermeldingen er 1.538 over, met behoud van alle referenties. Op de 50 vragen uit proef 92 verdwenen echter drie gebruikte bewijsbronnen. Daarom is dit filter afgewezen. De snelheid van deze simulatie is niet als modelwinst meegeteld.</p></details>
 <details><summary>Hoe onafhankelijk is de vergelijking?</summary><p>De referenties zijn vooraf gekozen uit bronnen buiten de oude referentieset. Het gaat om zelfgemaakte, brongebonden vragen. Alleen A gebruikte voor het eerst deze vragen. De volgende rondes hergebruikten de set voor ontwikkeling en controle. De beoordeling was handmatig en niet blind. Per server liepen twee vragen tegelijk. Testrondes overlapten deels en verschillen in cache, serverbelasting en modeluitvoer kunnen de resultaten beïnvloeden.</p></details>
 <p><b>Vervolg.</b> Toon naast het hoofdantwoord andere onderbouwde mogelijkheden. Meet vervolgens opnieuw hoe snel bezoekers iets relevants te lezen krijgen, ook bij open vragen.</p>
-<p><a href="index.html#proef-93">Logboek en kosten →</a> · <a href="#proef92">Vorige proef →</a></p>
+<p><a href="archief-index.html#proef-93">Logboek en kosten →</a> · <a href="#proef92">Vorige proef →</a></p>
 </div></section>
 <section id="proef92"><small>Fase 3 · Proef 92<br>29 december 2026<br>Lokale testkopie</small><div>
 <h2>Hoeveel korte antwoorden houden stand bij controle?</h2>
@@ -773,7 +777,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <details><summary>Hertest van twaalf vragen na de adrescorrectie</summary>
 <p>De app toont bij een huisnummervraag met meerdere passende adressen de afzonderlijke bijschriften en vraagt om een straat of periode. Dit werkte in de hertest en in de browser. Zes korte antwoorden, twee aanwijzingen, één keuze en drie lege uitkomsten. De vraag over hervatting van onderwijs kreeg nu een schatting. Het gemiste bouwdeel bleef leeg. Deze twaalf uitkomsten staan los van de scores van ronde E.</p></details>
 <p><b>Besluit.</b> Behoud de verbeteringen in de lokale proef. De beoordeling is handmatig en de vragen zijn tijdens het ontwikkelen hergebruikt. Vergelijk hierna op ongeziene vragen met verborgen versielabels. Meet ook de tijd tot het eerste bruikbare antwoord en controleer expliciet wanneer een titel volstaat.</p>
-<p><a href="index.html#proef-92">Logboek en kosten →</a> · <a href="#proef91">Vorige proef →</a></p>
+<p><a href="archief-index.html#proef-92">Logboek en kosten →</a> · <a href="#proef91">Vorige proef →</a></p>
 </div></section>
 <section id="proef91"><small>Fase 3 · Proef 91<br>29 december 2026<br>Lokale testkopie</small><div>
 <h2>Wat valt er wél uit de bron te halen?</h2>
@@ -794,7 +798,7 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p>Bij twee van de zes ontbrekende referenties vond ik in een andere bron rechtstreeks het gevraagde antwoord. Voor de vier overige is dat nog onzeker. De score voor de vooraf gekozen bronnen blijft 39 van 45.</p>
 <p>Deze 45 vragen komen uit de eerdere testset. Zeven zijn ingekort tot één deelvraag. We gebruikten lokale zoekregels zonder nieuwe vectoren of AI-antwoorden. Bij de eerste vijf is de eerdere vraaganalyse hergebruikt en is een lege modelcontrole gesimuleerd voor de aanwijzingen. De browsercontrole gebruikte ook twee opgeslagen antwoorden. Deze proef meet geen nieuwe modelsnelheid of antwoordkwaliteit.</p>
 <p><b>Volgende stap.</b> Beoordeel ook de vier resterende gevallen in context. Test daarna alle 50 vragen met de echte vraaganalyse en broncontrole. Tel bevestigde antwoorden, tegenspraak, aanwijzingen, gemiste antwoorden en onjuiste stelligheid apart.</p>
-<p><a href="index.html#proef-91">Logboek en kosten →</a> · <a href="#proef90">Eerdere vergelijking →</a></p>
+<p><a href="archief-index.html#proef-91">Logboek en kosten →</a> · <a href="#proef90">Eerdere vergelijking →</a></p>
 </div></section>
 <section id="proef90"><small>Fase 3 · Proef 90<br>29 december 2026<br>Lokale testkopie</small><div>
 <h2>Welke bronnen krijgt de schrijver?</h2>
@@ -843,13 +847,13 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <li>Na een betaalweigering start de lezer voor die vraag geen nieuwe modelaanvragen. Lopende aanvragen kunnen nog afronden. Bij afsluiten wacht de app tot vijf seconden per groep achtergrondtaken op het beëindigen van sessiewerk.</li>
 <li>Na de meting is een controle op jaartallen toegevoegd. Ontbreekt een viercijferig jaar uit de kop of gecorrigeerde tekst in alle gekoppelde documenten, dan krijgt de eindredacteur alleen de nog openstaande alinea’s terug met de ontbrekende jaren. Blijft de onderbouwing uit, dan blijft de controle onvolledig. Een getal kan ook een hoeveelheid zijn. Een teruggevonden jaar bewijst de gebeurtenis nog niet.</li></ul>
 <p><b>Volgende stap.</b> Beoordeel verloren details en uitspraken blind naast de originele passages. Toets de nieuwe controle op een onafhankelijke reeks, meet hoe vaak een lezer zijn uitvoergrens bereikt en verbeter de drie concrete vragen zonder kort antwoord. Onderzoek daarna de <a href="#fotos">afzonderlijke fotokeuze</a>.</p>
-<p><a href="index.html#proef-90">Logboek en kosten →</a> · <a href="#controle">Controle na correctie →</a></p>
+<p><a href="archief-index.html#proef-90">Logboek en kosten →</a> · <a href="#controle">Controle na correctie →</a></p>
 </div></section>
 <section id="volgorde"><small>Uitvoering per vraag</small><div>
 <h2>Volg de vraag van klik tot broncontrole</h2>
-<p><a href="index.html#proef-71">Waarom 12 artikelen uitbleven</a> · dezelfde vragen opnieuw gemeten, inclusief controle van de citaten.</p>
-<p><a href="index.html#proef-70">Van eerste antwoord tot artikelcontrole</a> · drie rondes met 30 vragen, plus de zichtbare wachttijd in Chrome.</p>
-<p><a href="index.html#proef-69">Eerste meting op het volledige archief</a> · 160 zoekvragen en 30 metingen van de publieke bronnenlijst. Het maken en controleren van artikelen volgt apart.</p>
+<p><a href="archief-index.html#proef-71">Waarom 12 artikelen uitbleven</a> · dezelfde vragen opnieuw gemeten, inclusief controle van de citaten.</p>
+<p><a href="archief-index.html#proef-70">Van eerste antwoord tot artikelcontrole</a> · drie rondes met 30 vragen, plus de zichtbare wachttijd in Chrome.</p>
+<p><a href="archief-index.html#proef-69">Eerste meting op het volledige archief</a> · 160 zoekvragen en 30 metingen van de publieke bronnenlijst. Het maken en controleren van artikelen volgt apart.</p>
 <p><b>Werkt al.</b> De gecombineerde vraaganalyse, de zoekopdracht, zoeken op naam en het snelle graphantwoord starten parallel. Meerdere lezers verwerken bronnen tegelijk. Bij een concrete vraag kan een voorlopig antwoord verschijnen. De bezoeker kan daarna met de bestaande selectie een uitgebreider artikel aanvragen. Bij een open vraag begint het artikelproces direct.</p>
 <p><b>Bronkeuze.</b> Houd de rangschikking in code. Meet binnen de 120.000 tekens voor de schrijver hoeveel relevante bronnen ontbreken, hoeveel irrelevante of dubbele informatie meegaat en welke unieke details behouden blijven. Een korte bron met één bijzondere gebeurtenis kan veel toevoegen. Onderzoek extra zoektermen en historische schrijfwijzen alleen bij aantoonbare hiaten.</p>
 <p>De eerste vergelijking van 160 zoekvragen en 30 artikelvragen staat in <a href="#proef90">proef 90</a>. Vergelijk met HKH en met de losse resultaten uit fase 2. Controleer ook uitbreiden van een kort antwoord, een artikel wijzigen met extra bronnen en hervatten na een herstart.</p>
@@ -895,12 +899,12 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <section id="keuzes"><small>Besluiten van 27–28 december</small><div>
 <h2>Wat laten we voorlopig zo?</h2>
 <ul>
-<li><a href="index.html#proef-65">Foto’s en bibliotheek</a> blijven afzonderlijke opdrachten. Bundeling kostte feiten. We accepteren ook de korte wachttijd aan het einde van een groep.</li>
-<li><a href="index.html#proef-67">Bidprentjes</a> blijven voorlopig via Terra lopen. Test later vaste velden met code en gebruik AI voor opmerkingen en uitzonderingen. Vergelijk ook rollen en citaten.</li>
-<li><a href="index.html#proef-66">Artikelen</a> mogen vroeg beginnen met compact materiaal. Bewaak de nuance en controleer achteraf tegen de oorspronkelijke bron.</li>
+<li><a href="archief-index.html#proef-65">Foto’s en bibliotheek</a> blijven afzonderlijke opdrachten. Bundeling kostte feiten. We accepteren ook de korte wachttijd aan het einde van een groep.</li>
+<li><a href="archief-index.html#proef-67">Bidprentjes</a> blijven voorlopig via Terra lopen. Test later vaste velden met code en gebruik AI voor opmerkingen en uitzonderingen. Vergelijk ook rollen en citaten.</li>
+<li><a href="archief-index.html#proef-66">Artikelen</a> mogen vroeg beginnen met compact materiaal. Bewaak de nuance en controleer achteraf tegen de oorspronkelijke bron.</li>
 <li>Houd in actief beheer de originele en gecorrigeerde versie naast elkaar. Toon per collectie wat is bevestigd, gewijzigd, afgewezen en nog openstaat. Dit scherm hoort bij de nog te bouwen beoordeling.</li>
 </ul>
-<p><a href="kennis.html">Ontwerp 12 · Archiefkennis</a> · <a href="index.html#experimenten">Alle proeven</a></p>
+<p><a href="kennis.html">Ontwerp 12 · Archiefkennis</a> · <a href="archief-index.html#experimenten">Alle proeven</a></p>
 </div></section>
 </details>
 <details class="dossier"><summary>4 · Uitgangspunten voor de HKH-site</summary>
@@ -917,6 +921,6 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 </div></section>
 </details>
 </main>
-<script src="resultaten.js"></script>
+<script src="resultaten.js?v=2"></script>
 <footer><a href="#home">Naar boven ↑</a></footer>
 </body></html>

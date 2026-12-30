@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Databases · HKH-zoekproeftuin</title>
+  <link rel="stylesheet" href="stijl.css?v=6">
+  <link rel="stylesheet" href="code.css?v=2">
+  <link rel="stylesheet" href="schema.css">
+</head>
+<body id="home">
+<header>
+  <a href="/"><b>R<i>⁄</i>Z</b> Robbert van der Zon</a>
+  <a href="https://github.com/robbertvdzon/hkh-zoekproeftuin">GitHub ↗</a>
+</header>
+<nav aria-label="Hoofdnavigatie">
+  <a href="index.html">Home</a>
+  <a href="importeren.html">Import</a>
+  <a href="zoeklaag.html">Zoeklaag</a>
+  <a href="zoeken.html">Zoeken</a>
+  <a href="databases.html">Database</a>
+  <a href="resultaten.html" aria-current="page">Resultaten</a>
+  <a href="stappenplan.html">Stappenplan</a>
+</nav>
+<p style="font-size:.88rem;color:#824122"><a href="resultaten.html#archief">Resultaten</a> / Historisch verslag · <a href="index.html">Huidige werking →</a></p>
+<main>
+<div class="heading">
+<small>Spring Modulith · proef 25</small>
+<h1>Waar staan <em>de gegevens?</em></h1>
+<p><a href="kennis.html#model">Ontwerp 12 · bekijk het voorgestelde datamodel →</a></p>
+<p><a href="datamodel.html">Datamodel met fictieve records · bekijk de tekening en voorbeeldrecords →</a></p>
+<p>In <a href="archief-index.html#proef-69">proef 69</a> telt de kopie 22 tabellen. Graph.revision bevat één generatienummer. Elke wijziging van de vier graphtabellen past dat binnen dezelfde transactie aan. V16 voegt een index voor openbare documenten toe.</p>
+<p>De controlekopie van <a href="archief-index.html#proef-68">proef 68</a> heeft vanaf V14 21 tabellen in zeven schema’s. De extra tabel extraction.review_batch bewaart per controle de opdracht, invoer, het antwoord, de tijd en het tokenverbruik. De oorspronkelijke import gebruikt nog 20 tabellen. Ingestion.job volgt de verwerking per documentversie. Summary.run verwijst via extraction_run_id naar de bijbehorende lezing. Graph.fact koppelt beweringen zonder lijn aan elke betrokken knoop. In extraction.assessment staan handmatige oordelen en modeladviezen per document en lezing. In extraction.adjustment staan tijdstip, reden, vorige waarde en correctie bij één entiteit of bewering. Kies het overzicht voor de verwijzingen tussen schema’s. Elk deeldiagram toont de interne sleutels.</p>
+</div>
+<h3 id="trial">Proef 27 · <a href="proef27.html">Bekijk de meting</a></h3>
+<div class="tabs" aria-label="Actuele schema’s">
+<a href="#trial-all">Alle tabellen</a><a href="#trial-ingestion">Wachtrij</a><a href="#trial-source">Bronnen</a><a href="#trial-ontology">Typen</a><a href="#trial-summary">Samenvatting</a><a href="#trial-extraction">Feiten</a><a href="#trial-graph">Graph</a><a href="#trial-vector">Vector</a>
+</div>
+<details id="old"><summary>Eerder profiel · poort 8097</summary>
+<div class="tabs" aria-label="Eerdere schema’s">
+<a href="#archive">Feiten en bewijs</a><a href="#graph">Graph</a><a href="#source">Bronnen</a>
+<a href="#extraction">Extractie</a><a href="#ontology">Typen</a><a href="#sqlite">SQLite-invoer</a>
+</div>
+</details>
+<div id="schema">
+<h2></h2>
+<p id="info"></p>
+<div class="legend"><span><b>PK</b> primaire sleutel · <b>FK</b> verwijzing · <b>*</b> expliciet verplicht</span>
+<button id="zoom">Vergroten</button><a id="open" target="_blank" rel="noopener">Open SVG ↗</a></div>
+<div class="canvas"><img alt=""></div>
+<p class="legend">Een pijl wijst naar de tabel met de bijbehorende sleutel. Een stippellijn wijst van een view naar de gegevens die ze leest. Samengestelde sleutels staan hieronder voluit.</p>
+<details open><summary>Alle verbindingen</summary><ul></ul></details>
+</div>
+<footer><a href="code.html">Naar de module-interfaces</a><a href="https://github.com/robbertvdzon/hkh-zoekproeftuin/blob/main/tools/schema.py">Diagrammen genereren ↗</a></footer>
+</main>
+<script src="schema/links.js?v=20"></script>
+<script src="schema/trial.js?v=69"></script>
+<script src="schema.js?v=69"></script>
+</body></html>
