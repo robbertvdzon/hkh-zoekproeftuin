@@ -26,36 +26,63 @@
 <main id="top">
 <div class="intro"><small>HKH / 03 · Zoeklaag</small>
 <h1>Van feiten naar <em>vindbare bronnen</em></h1><p class="lead">De zoekapp gebruikt drie soorten indexen. Je kunt daarnaast op de werkkopie onderzoeken hoe feiten zijn samengebracht.</p></div>
-<div class="flow"><div class="lane"><div class="data">Openbare documentversies</div><div class="data">Gekozen extracties en teksten</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action">Woordindexen maken</div><div class="action">Knopen en relaties afleiden</div><div class="ai">Bronfragmenten omzetten</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="file">Geheugen · woorden en spelling</div><div class="data">graph.* · knopen en feiten</div><div class="data">vector.* · tekst en vector</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action"><a href="zoeken.html">Zeven parallelle zoekroutes →</a></div></div></div>
-<div class="jump"><a href="#actueel">01 Welke lezing telt?</a><a href="#tekst">02 Woorden en spelling indexeren</a><a href="#graph">03 Van vermeldingen naar een graph</a><a href="#vector">04 Zoeken op betekenis</a><a href="#kennis">05 Wat staat apart op de werkkopie?</a></div>
-<section id="actueel"><small>01 / Code</small><div><h2>Welke lezing telt?</h2><p class="from"><b>Invoer</b> De zoekserver leest de database die bij het starten is ingesteld. De lokale POC gebruikt de werkkopie hkh_layer89. De importgids leest hkh_full.</p><p>Per archiefnummer telt de nieuwste toegestane versie. De feitenroute zoekt in beschrijvingen uit gekozen lezingen met status proef en volledig bewijs. De tekstroute voor samenvattingen combineert de samenvatting en de compacte tekst. Vóór de bronselectie worden de kandidaat-ID’s opnieuw op actualiteit gecontroleerd.</p><p class="to"><b>Uitvoer</b> Een verzameling heldere verwijzingen naar bronversies. Een nieuwe import verschijnt pas in de werkkopie nadat die ook is bijgewerkt.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresPublicDocuments.kt · 182–191</figcaption><pre><span data-n="182">     AND NOT (${issues.released(alias)}))</span>
-<span data-n="183">&quot;&quot;&quot;</span>
-<span data-n="184">val latest = isLatest(&quot;d&quot;)</span>
-<span data-n="185"><mark>private fun isLatest(alias: String) = &quot;&quot;&quot;</mark></span>
-<span data-n="186">    NOT EXISTS (SELECT 1 FROM source.document later</span>
-<span data-n="187">                WHERE later.record_id=$alias.record_id AND later.version&gt;$alias.version)</span>
-<span data-n="188">&quot;&quot;&quot;</span>
-<span data-n="189"></span>
-<span data-n="190">val reader = RowMapper { row, _ -&gt;</span>
-<span data-n="191">    val fields = PublicColumns.publicNames.mapNotNull { name -&gt;</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/database/impl/SelectedClaims.kt · 44–53</figcaption><pre><span data-n="44">            .list().groupBy({ it.first }, { it.second })</span>
-<span data-n="45">    }</span>
-<span data-n="46"></span>
-<span data-n="47"><mark>    override fun searchable() = db.sql(&quot;&quot;&quot;</mark></span>
-<span data-n="48">        select c.document_id,string_agg(c.description,chr(31) order by c.id)</span>
-<span data-n="49">        from extraction.claim c join extraction.run r on r.id=c.run_id and r.document_id=c.document_id</span>
-<span data-n="50">        where r.status=&#x27;gekozen&#x27; and c.status=&#x27;proef&#x27; and c.proof_status=&#x27;volledig&#x27;</span>
-<span data-n="51">        group by c.document_id</span>
-<span data-n="52">    &quot;&quot;&quot;).query { rs, _ -&gt; rs.getLong(1) to rs.getString(2) }.list().toMap()</span>
-<span data-n="53">}</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/summary/internal/database/impl/SelectedTexts.kt · 8–17</figcaption><pre><span data-n="8">@Component</span>
+<div class="flow"><div class="lane"><div class="file">1 · Export, updates en OCR</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action">Importeren en versies bepalen</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="data">2 · Bronkopie in PostgreSQL<br>source.record en source.document</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="ai">Extraheren en controleren</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="data">3 · Ruwe feiten en passages</div><div class="data">3 · Samenvatting en compacte tekst</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action">Kopieer geselecteerde gegevens uit 3 en de benodigde bronvelden uit 2</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="data">4 · Bronvelden en OCR<br>search_source</div><div class="data">4 · Feiten en bewijs<br>search_extraction</div><div class="data">4 · Korte teksten<br>search_summary</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="data">4 · Woordindexen in geheugen</div><div class="data">4 · Graph</div><div class="data">4 · Vectoren van bronfragmenten</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action"><a href="zoeken.html">Zoeken → schrijven → controleren → aanpassen</a></div></div></div><p>De zoekserver leest alleen laag 4. De bronvelden en OCR reizen rechtstreeks van 2 naar 4. Zo kan de eindcontrole de oorspronkelijke tekst raadplegen. De graph en vectorindex hebben elk een eigen bouwstap.</p>
+<div class="jump"><a href="#kopie">01 Wat wordt gekopieerd?</a><a href="#actueel">02 Welke lezing telt?</a><a href="#tekst">03 Woorden en spelling indexeren</a><a href="#graph">04 Van vermeldingen naar een graph</a><a href="#vector">05 Zoeken op betekenis</a><a href="#kennis">06 Wat staat apart op de werkkopie?</a></div>
+<section id="kopie"><small>01 / Code</small><div><h2>Wat wordt gekopieerd?</h2><p class="from"><b>Invoer</b> De werkkopie hkh_layer89 bevat de import, de ruwe extracties en de afgeleide gegevens in gescheiden schema’s.</p><p>De bouwer kopieert de velden voor lezen en publicatiecontrole van alle documentversies, de gekozen onderbouwde claims met vindplaatsen en de bijbehorende gekozen teksten. Hij voegt claimbeschrijvingen per document samen voor de tekstindex. Dezelfde versie-ID’s houden de herkomst controleerbaar.</p><p class="to"><b>Uitvoer</b> Vijf fysieke tabellen. De rol hkh_search_reader kan deze tabellen, de graph en de vectorindex lezen. De drie input-views zijn alleen voor de bouwer. De app controleert publicatiedatum, actualiteit, contactgegevens en Heemskring-beperkingen op de kopie.</p><p class="limit"><b>Grens</b> Herbouw met tools/search_layer/rebuild. Bronwijzigingen in deze werkkopie worden in dezelfde transactie gespiegeld. Na nieuwe extracties moet de bouwer opnieuw draaien. De reguliere herbouw van proef 89 doet dat aan het einde. Import en werkkopie zijn aparte databases.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>tools/search_layer/build.sql · 25–38</figcaption><pre><span data-n="25">    volume_count, ocr</span>
+<span data-n="26">FROM source.document;</span>
+<span data-n="27"></span>
+<span data-n="28"><mark>CREATE OR REPLACE VIEW search_extraction.input AS</mark></span>
+<span data-n="29">SELECT c.id,c.document_id,c.run_id,c.description,c.kind,c.confidence,c.status,c.passages,c.proof_status,c.modality</span>
+<span data-n="30">FROM extraction.claim c JOIN extraction.run r ON r.id=c.run_id AND r.document_id=c.document_id</span>
+<span data-n="31">WHERE r.status=&#x27;gekozen&#x27; AND c.status=&#x27;proef&#x27; AND c.proof_status=&#x27;volledig&#x27;;</span>
+<span data-n="32"></span>
+<span data-n="33">CREATE OR REPLACE VIEW search_summary.input AS</span>
+<span data-n="34">SELECT s.document_id,s.run_id,r.extraction_run_id,s.summary,s.compressed_text</span>
+<span data-n="35">FROM summary.summary s</span>
+<span data-n="36">JOIN summary.run r ON r.id=s.run_id AND r.document_id=s.document_id</span>
+<span data-n="37">JOIN extraction.run x ON x.id=r.extraction_run_id AND x.document_id=s.document_id</span>
+<span data-n="38">WHERE r.status=&#x27;gekozen&#x27; AND x.status=&#x27;gekozen&#x27;;</span></pre></figure><figure><figcaption>tools/search_layer/build.sql · 60–68</figcaption><pre><span data-n="60">INSERT INTO search_source.document TABLE search_source.input;</span>
+<span data-n="61">INSERT INTO search_extraction.claim TABLE search_extraction.input;</span>
+<span data-n="62">INSERT INTO search_summary.summary TABLE search_summary.input;</span>
+<span data-n="63"><mark>INSERT INTO search_extraction.text</mark></span>
+<span data-n="64">SELECT document_id,string_agg(description,chr(31) ORDER BY id)</span>
+<span data-n="65">FROM search_extraction.claim GROUP BY document_id;</span>
+<span data-n="66"></span>
+<span data-n="67">-- Houd met name intrekkingen en nieuwere versies synchroon, ook tussen twee herbouwrondes.</span>
+<span data-n="68">CREATE OR REPLACE FUNCTION search_source.mirror() RETURNS trigger LANGUAGE plpgsql AS $$</span></pre></figure><figure><figcaption>tools/search_layer/build.sql · 92–98</figcaption><pre><span data-n="92"></span>
+<span data-n="93">-- Alleen fysieke leestabellen. De drie input-views zijn uitsluitend voor de bouwer.</span>
+<span data-n="94">GRANT USAGE ON SCHEMA search_source,search_extraction,search_summary,graph,vector TO hkh_search_reader;</span>
+<span data-n="95"><mark>GRANT SELECT ON search_source.record,search_source.document,search_extraction.claim,search_extraction.text,</mark></span>
+<span data-n="96">    search_summary.summary,graph.revision,graph.node,graph.match,graph.connection,graph.fact,</span>
+<span data-n="97">    vector.chunk,vector.embedding TO hkh_search_reader;</span>
+<span data-n="98">ANALYZE search_source.record;</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=search_source.record" target="_blank" rel="noopener noreferrer">search_source.record ↗</a> · <a href="http://127.0.0.1:8876/?work=search_source.document" target="_blank" rel="noopener noreferrer">search_source.document ↗</a> · <a href="http://127.0.0.1:8876/?work=search_extraction.claim" target="_blank" rel="noopener noreferrer">search_extraction.claim ↗</a> · <a href="http://127.0.0.1:8876/?work=search_extraction.text" target="_blank" rel="noopener noreferrer">search_extraction.text ↗</a> · <a href="http://127.0.0.1:8876/?work=search_summary.summary" target="_blank" rel="noopener noreferrer">search_summary.summary ↗</a></p></div></section>
+<section id="actueel"><small>02 / Code</small><div><h2>Welke lezing telt?</h2><p class="from"><b>Invoer</b> De zoekserver leest de database die bij het starten is ingesteld. De lokale POC gebruikt de werkkopie hkh_layer89. De importgids leest hkh_full.</p><p>Per archiefnummer telt de nieuwste toegestane versie. De feitenroute zoekt in beschrijvingen uit gekozen lezingen met status proef en volledig bewijs. De tekstroute voor samenvattingen combineert de samenvatting en de compacte tekst. Vóór de bronselectie worden de kandidaat-ID’s opnieuw op actualiteit gecontroleerd.</p><p class="to"><b>Uitvoer</b> Een verzameling heldere verwijzingen naar bronversies. Een nieuwe import verschijnt pas in de werkkopie nadat die ook is bijgewerkt.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PublicSql.kt · 43–51</figcaption><pre><span data-n="43">         AND NOT (${issues.released(alias, schema)}))</span>
+<span data-n="44">    &quot;&quot;&quot;</span>
+<span data-n="45">    val latest = isLatest(&quot;d&quot;)</span>
+<span data-n="46"><mark>    private fun isLatest(alias: String) = &quot;&quot;&quot;</mark></span>
+<span data-n="47">        NOT EXISTS (SELECT 1 FROM $schema.document later</span>
+<span data-n="48">                    WHERE later.record_id=$alias.record_id AND later.version&gt;$alias.version)</span>
+<span data-n="49">    &quot;&quot;&quot;</span>
+<span data-n="50"></span>
+<span data-n="51">}</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/extraction/internal/database/impl/SelectedClaims.kt · 45–54</figcaption><pre><span data-n="45">        .list().groupBy({ it.first }, { it.second })</span>
+<span data-n="46">}</span>
+<span data-n="47"></span>
+<span data-n="48"><mark>override fun searchable() = db.sql(if (server) &quot;&quot;&quot;</mark></span>
+<span data-n="49">    select document_id, descriptions from search_extraction.text</span>
+<span data-n="50">&quot;&quot;&quot; else &quot;&quot;&quot;</span>
+<span data-n="51">    select c.document_id,string_agg(c.description,chr(31) order by c.id)</span>
+<span data-n="52">    from $selected c</span>
+<span data-n="53">    group by c.document_id</span>
+<span data-n="54">&quot;&quot;&quot;).query { rs, _ -&gt; rs.getLong(1) to rs.getString(2) }.list().toMap()</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/summary/internal/database/impl/SelectedTexts.kt · 8–17</figcaption><pre><span data-n="8">@Component</span>
 <span data-n="9">@Profile(&quot;trial&quot;)</span>
-<span data-n="10">internal class SelectedTexts(private val db: JdbcClient) : CompactTexts {</span>
-<span data-n="11"><mark>    private val selected = &quot;&quot;&quot;</mark></span>
-<span data-n="12">        from summary.summary s</span>
-<span data-n="13">        join summary.run r on r.id=s.run_id and r.document_id=s.document_id</span>
-<span data-n="14">        join extraction.run x on x.id=r.extraction_run_id and x.document_id=s.document_id</span>
-<span data-n="15">        where r.status=&#x27;gekozen&#x27; and x.status=&#x27;gekozen&#x27;</span>
-<span data-n="16">    &quot;&quot;&quot;</span>
-<span data-n="17">    private val body = &quot;concat_ws(chr(31),s.summary,s.compressed_text)&quot;</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/search/internal/SearchService.kt · 39–48</figcaption><pre><span data-n="39">require(query.text.length in 1..200 &amp;&amp; terms.isNotEmpty())</span>
+<span data-n="10">internal class SelectedTexts(private val db: JdbcClient, environment: org.springframework.core.env.Environment) : CompactTexts {</span>
+<span data-n="11"><mark>    private val selected = if (environment.matchesProfiles(&quot;server&quot;)) {</mark></span>
+<span data-n="12">        &quot;from search_summary.summary s where true&quot;</span>
+<span data-n="13">    } else &quot;&quot;&quot;</span>
+<span data-n="14">        from summary.summary s</span>
+<span data-n="15">        join summary.run r on r.id=s.run_id and r.document_id=s.document_id</span>
+<span data-n="16">        join extraction.run x on x.id=r.extraction_run_id and x.document_id=s.document_id</span>
+<span data-n="17">        where r.status=&#x27;gekozen&#x27; and x.status=&#x27;gekozen&#x27;</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/search/internal/SearchService.kt · 39–48</figcaption><pre><span data-n="39">require(query.text.length in 1..200 &amp;&amp; terms.isNotEmpty())</span>
 <span data-n="40">var cost: java.math.BigDecimal? = java.math.BigDecimal.ZERO</span>
 <span data-n="41">val routes = parallelSearch(query, terms) { cost = it }</span>
 <span data-n="42"><mark>val rankings = details.current(routes)</mark></span>
@@ -73,25 +100,25 @@
 <span data-n="72">val weights = ranking.mapIndexed { i,id -&gt; id to (32-i).coerceAtLeast(0) }.toMap()</span>
 <span data-n="73">// Een zeldzaam detail uit de vraag kan een kort bijschrift boven een lange tekst tillen.</span>
 <span data-n="74">val detailWords = if (plan.concrete &amp;&amp; topic.name != null) Regex(&quot;&quot;&quot;[\p{L}]{6,}|\b[12]\d{3}\b&quot;&quot;&quot;)</span>
-<span data-n="75">    .findAll(topic.question.lowercase()).map { it.value }.toSet() else emptySet()</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=source.document" target="_blank" rel="noopener noreferrer">source.document ↗</a> · <a href="http://127.0.0.1:8876/?work=extraction.run" target="_blank" rel="noopener noreferrer">extraction.run ↗</a> · <a href="http://127.0.0.1:8876/?work=summary.summary" target="_blank" rel="noopener noreferrer">summary.summary ↗</a></p></div></section>
-<section id="tekst"><small>02 / Code</small><div><h2>Woorden en spelling indexeren</h2><p class="from"><b>Invoer</b> De openbare brontekst inclusief beschikbare OCR, de gekozen feiten en de twee afgeleide teksten.</p><p>Voor de volledige tekst vergelijkt de applicatie de ID’s en PostgreSQL-rijversies (xmin) met de vorige lijst. Bij een wijziging bouwt ze de woordindex opnieuw. De feiten en de kortere teksten gebruiken eigen herbruikbare indexen. BM25 beloont onder meer zeldzame woorden en houdt rekening met tekstlengte.</p><p class="to"><b>Uitvoer</b> Zoeken op exacte termen en op schrijfvarianten. De fuzzy route vergelijkt sets van drie opeenvolgende tekens. Ze deelt het aantal gemeenschappelijke drietallen door het aantal verschillende drietallen samen.</p><p class="limit"><b>Grens</b> De minimale overeenkomst is 0,48. Voor ieder zoekwoord telt per document de beste variant. De index in het geheugen kan bij een herstart opnieuw worden gemaakt.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresKeywords.kt · 38–55</figcaption><pre><span data-n="38">// Controleer ook intrekkingen en wijzigingen binnen een versie. Lees alleen openbare data.</span>
-<span data-n="39">private fun currentIndex(): KeywordIndex = loadLock.withLock {</span>
-<span data-n="40">    val visible = &quot;${PostgresPublicDocuments.fromPublic} where ${PostgresPublicDocuments.latest}&quot;</span>
-<span data-n="41"><mark>    val versionSql = &quot;select d.id, d.xmin::text $visible order by d.id&quot;</mark></span>
-<span data-n="42">    val versions = db.query(versionSql) { row, _ -&gt; &quot;${row.getLong(1)}:${row.getString(2)}&quot; }</span>
-<span data-n="43">    observer?.rows(versionSql, emptyList(), versions)</span>
-<span data-n="44">    snapshot?.let { (previous, index) -&gt; if (previous == versions) return index }</span>
-<span data-n="45"></span>
-<span data-n="46">    val sql = &quot;select d.id, d.xmin::text, ${PostgresPublicDocuments.searchText} $visible order by d.id&quot;</span>
-<span data-n="47">    val loaded = mutableListOf&lt;String&gt;()</span>
-<span data-n="48">    val documents = db.query(sql) { row, _ -&gt;</span>
-<span data-n="49">        loaded.add(&quot;${row.getLong(1)}:${row.getString(2)}&quot;)</span>
-<span data-n="50">        row.getLong(1) to row.getString(3)</span>
-<span data-n="51">    }.toMap()</span>
-<span data-n="52">    observer?.rows(sql, emptyList(), documents.keys.toList())</span>
-<span data-n="53">    val index = KeywordIndex(documents)</span>
-<span data-n="54">    snapshot = loaded to index</span>
-<span data-n="55">    return index</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/KeywordIndex.kt · 30–39</figcaption><pre><span data-n="30">val matched = mutableMapOf&lt;Long, MutableList&lt;String&gt;&gt;()</span>
+<span data-n="75">    .findAll(topic.question.lowercase()).map { it.value }.toSet() else emptySet()</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=search_source.document" target="_blank" rel="noopener noreferrer">search_source.document ↗</a> · <a href="http://127.0.0.1:8876/?work=search_extraction.claim" target="_blank" rel="noopener noreferrer">search_extraction.claim ↗</a> · <a href="http://127.0.0.1:8876/?work=search_summary.summary" target="_blank" rel="noopener noreferrer">search_summary.summary ↗</a></p></div></section>
+<section id="tekst"><small>03 / Code</small><div><h2>Woorden en spelling indexeren</h2><p class="from"><b>Invoer</b> De openbare brontekst inclusief beschikbare OCR, de gekozen feiten en de twee afgeleide teksten.</p><p>Voor de volledige tekst vergelijkt de applicatie de ID’s en PostgreSQL-rijversies (xmin) met de vorige lijst. Bij een wijziging bouwt ze de woordindex opnieuw. De feiten en de kortere teksten gebruiken eigen herbruikbare indexen. BM25 beloont onder meer zeldzame woorden en houdt rekening met tekstlengte.</p><p class="to"><b>Uitvoer</b> Zoeken op exacte termen en op schrijfvarianten. De fuzzy route vergelijkt sets van drie opeenvolgende tekens. Ze deelt het aantal gemeenschappelijke drietallen door het aantal verschillende drietallen samen.</p><p class="limit"><b>Grens</b> De minimale overeenkomst is 0,48. Voor ieder zoekwoord telt per document de beste variant. De index in het geheugen kan bij een herstart opnieuw worden gemaakt.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresKeywords.kt · 41–58</figcaption><pre><span data-n="41">// Controleer ook intrekkingen en wijzigingen binnen een versie. Lees alleen openbare data.</span>
+<span data-n="42">private fun currentIndex(): KeywordIndex = loadLock.withLock {</span>
+<span data-n="43">    val visible = &quot;${publication.fromPublic} where ${publication.latest}&quot;</span>
+<span data-n="44"><mark>    val versionSql = &quot;select d.id, d.xmin::text $visible order by d.id&quot;</mark></span>
+<span data-n="45">    val versions = db.query(versionSql) { row, _ -&gt; &quot;${row.getLong(1)}:${row.getString(2)}&quot; }</span>
+<span data-n="46">    observer?.rows(versionSql, emptyList(), versions)</span>
+<span data-n="47">    snapshot?.let { (previous, index) -&gt; if (previous == versions) return index }</span>
+<span data-n="48"></span>
+<span data-n="49">    val sql = &quot;select d.id, d.xmin::text, ${publication.searchText} $visible order by d.id&quot;</span>
+<span data-n="50">    val loaded = mutableListOf&lt;String&gt;()</span>
+<span data-n="51">    val documents = db.query(sql) { row, _ -&gt;</span>
+<span data-n="52">        loaded.add(&quot;${row.getLong(1)}:${row.getString(2)}&quot;)</span>
+<span data-n="53">        row.getLong(1) to row.getString(3)</span>
+<span data-n="54">    }.toMap()</span>
+<span data-n="55">    observer?.rows(sql, emptyList(), documents.keys.toList())</span>
+<span data-n="56">    val index = KeywordIndex(documents)</span>
+<span data-n="57">    snapshot = loaded to index</span>
+<span data-n="58">    return index</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/KeywordIndex.kt · 30–39</figcaption><pre><span data-n="30">val matched = mutableMapOf&lt;Long, MutableList&lt;String&gt;&gt;()</span>
 <span data-n="31">for (word in words.flatMap { tokens(it) }.distinct().sorted()) {</span>
 <span data-n="32">    val documents = counts[word] ?: continue</span>
 <span data-n="33"><mark>    val rarity = ln((lengths.size + 1.0) / (documents.size + 0.5))</mark></span>
@@ -117,7 +144,7 @@
 <span data-n="45">    val padded = &quot;  $word &quot;</span>
 <span data-n="46">    return LongArray(word.length + 1) { i -&gt;</span>
 <span data-n="47">        (padded[i].code.toLong() shl 32) or (padded[i+1].code.toLong() shl 16) or padded[i+2].code.toLong()</span></pre></figure></details></div></section>
-<section id="graph"><small>03 / Code</small><div><h2>Van vermeldingen naar een graph</h2><p class="from"><b>Invoer</b> Na de eindcontrole kan de importbewaker een herbouw aanvragen. Beheer leest gekozen beweringen met status proef, type en deelnemers.</p><p>De graph koppelt brongebonden vermeldingen aan knopen. Een naam alleen is onvoldoende om personen samen te voegen. Voor bepaalde typen telt een passende locatie mee. Een tegenstrijdige expliciete plaatsrelatie blokkeert die locatieaanwijzing. Ook redactionele keuzes kunnen de koppeling beïnvloeden.</p><p class="to"><b>Uitvoer</b> De herbouw vervangt aansluitingen en losse feiten in een transactie. Een lijn vereist precies twee volledige deelnemers op verschillende knopen. Bij andere aantallen blijft een bewering via graph.fact te vinden. De oorspronkelijke rollen en citaten blijven in extraction.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>tools/full_archive.py · 211–220</figcaption><pre><span data-n="211">    audit.check_evidence(documents, runs, counts)</span>
+<section id="graph"><small>04 / Code</small><div><h2>Van vermeldingen naar een graph</h2><p class="from"><b>Invoer</b> Na de eindcontrole kan de importbewaker een herbouw aanvragen. Beheer leest gekozen beweringen met status proef, type en deelnemers.</p><p>De graph koppelt brongebonden vermeldingen aan knopen. Een naam alleen is onvoldoende om personen samen te voegen. Voor bepaalde typen telt een passende locatie mee. Een tegenstrijdige expliciete plaatsrelatie blokkeert die locatieaanwijzing. Ook redactionele keuzes kunnen de koppeling beïnvloeden.</p><p class="to"><b>Uitvoer</b> De herbouw vervangt aansluitingen en losse feiten in een transactie. Een lijn vereist precies twee volledige deelnemers op verschillende knopen. Bij andere aantallen blijft een bewering via graph.fact te vinden. De oorspronkelijke rollen en citaten blijven in extraction.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>tools/full_archive.py · 211–220</figcaption><pre><span data-n="211">    audit.check_evidence(documents, runs, counts)</span>
 <span data-n="212">    log(final=dict(counts))</span>
 <span data-n="213">    if not (ROOT / &quot;pause&quot;).exists():</span>
 <span data-n="214"><mark>        post(&quot;graph/rebuild&quot;)</mark></span>
@@ -188,7 +215,7 @@
 <span data-n="53">    from graph.fact f join graph.node n on n.id=f.node_id</span>
 <span data-n="54"></span>
 <span data-n="55">&quot;&quot;&quot;</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=graph.node" target="_blank" rel="noopener noreferrer">graph.node ↗</a> · <a href="http://127.0.0.1:8876/?work=graph.match" target="_blank" rel="noopener noreferrer">graph.match ↗</a> · <a href="http://127.0.0.1:8876/?work=graph.connection" target="_blank" rel="noopener noreferrer">graph.connection ↗</a> · <a href="http://127.0.0.1:8876/?work=graph.fact" target="_blank" rel="noopener noreferrer">graph.fact ↗</a></p></div></section>
-<section id="vector"><small>04 / AI + code</small><div><h2>Zoeken op betekenis</h2><p class="from"><b>Invoer</b> De vectorbouwer van beheer neemt de openbare velden van nog niet geïndexeerde documenten voor het gekozen model.</p><p>De bouwer verdeelt die velden in overlappende fragmenten. Het model maakt per fragment een reeks getallen. Bij het zoeken vergelijkt PostgreSQL de vraagvector met fragmenten van actuele documenten met dezelfde modelnaam. De hoogste cosinusovereenkomst per document telt.</p><p class="to"><b>Uitvoer</b> vector.chunk bewaart de fragmenten en vector.embedding de bijbehorende vectoren. De zoekserver controleert de dekking en schrijft zelf geen vectoren.</p><p class="limit"><b>Grens</b> Ten hoogste 1.100 UTF-16-eenheden per fragment met ongeveer 150 overlap. Normaal één document per groep en maximaal 12 fragmenten per modelverzoek. De optionele batchstand gebruikt groepen tot 96 documenten, maximaal 96 fragmenten per verzoek en vier werkers.</p><details><summary>Model, invoer en antwoord</summary><p>De lokale zoekserver is ingesteld op <code>baai/bge-m3</code> via OpenRouter. Invoer is tekst, uitvoer is een vector met 1.024 waarden. Een embedding gebruikt geen chatprompt. Zonder ingesteld model blijft de route leeg. Bij ontbrekende dekking faalt de vectorroute. Andere zoekmethoden kunnen doorgaan.</p></details><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/vector/internal/Passages.kt · 6–19</figcaption><pre><span data-n="6">val parts = mutableListOf&lt;String&gt;()</span>
+<section id="vector"><small>05 / AI + code</small><div><h2>Zoeken op betekenis</h2><p class="from"><b>Invoer</b> De vectorbouwer van beheer neemt de openbare velden van nog niet geïndexeerde documenten voor het gekozen model.</p><p>De bouwer verdeelt die velden in overlappende fragmenten. Het model maakt per fragment een reeks getallen. Bij het zoeken vergelijkt PostgreSQL de vraagvector met fragmenten van actuele documenten met dezelfde modelnaam. De hoogste cosinusovereenkomst per document telt.</p><p class="to"><b>Uitvoer</b> vector.chunk bewaart de fragmenten en vector.embedding de bijbehorende vectoren. De zoekserver controleert de dekking en schrijft zelf geen vectoren.</p><p class="limit"><b>Grens</b> Ten hoogste 1.100 UTF-16-eenheden per fragment met ongeveer 150 overlap. Normaal één document per groep en maximaal 12 fragmenten per modelverzoek. De optionele batchstand gebruikt groepen tot 96 documenten, maximaal 96 fragmenten per verzoek en vier werkers.</p><details><summary>Model, invoer en antwoord</summary><p>De lokale zoekserver is ingesteld op <code>baai/bge-m3</code> via OpenRouter. Invoer is tekst, uitvoer is een vector met 1.024 waarden. Een embedding gebruikt geen chatprompt. Zonder ingesteld model blijft de route leeg. Bij ontbrekende dekking faalt de vectorroute. Andere zoekmethoden kunnen doorgaan.</p></details><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/vector/internal/Passages.kt · 6–19</figcaption><pre><span data-n="6">val parts = mutableListOf&lt;String&gt;()</span>
 <span data-n="7">var start = 0</span>
 <span data-n="8">while (start &lt; text.length) {</span>
 <span data-n="9"><mark>    var end = minOf(text.length, start + 1100)</mark></span>
@@ -244,7 +271,7 @@
 <span data-n="28">    select * from best order by score desc,document_id</span>
 <span data-n="29">&quot;&quot;&quot;).param(&quot;ids&quot;, documents).param(&quot;model&quot;, model).param(&quot;vector&quot;, vector.toString())</span>
 <span data-n="30">    .query(VectorHit::class.java).list().requireNoNulls()</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=vector.chunk" target="_blank" rel="noopener noreferrer">vector.chunk ↗</a> · <a href="http://127.0.0.1:8876/?work=vector.embedding" target="_blank" rel="noopener noreferrer">vector.embedding ↗</a></p></div></section>
-<section id="kennis"><small>05 / Code</small><div><h2>Wat staat apart op de werkkopie?</h2><p class="from"><b>Invoer</b> De aanvullende SQL-opbouw leest de toegelaten versies en beoordelingen op dezelfde werkkopie. De publieke zoekcode gebruikt de graph, feiten, teksten en vectoren hierboven rechtstreeks.</p><p>Een bouwronde legt invoer en regels vast. Onvoldoende onderbouwde kandidaten en onvolledige deelnemers kunnen als aanwijzing apart blijven. Geaccepteerde rollen verwijzen naar identiteiten en bewijs verwijst naar de oorspronkelijke claim. De bundelregels herkennen onder meer vaste beschrijvingen van dezelfde ligging.</p><p class="to"><b>Uitvoer</b> Een group_id groepeert voor weergave. Elke claim houdt zijn eigen herkomst. Tel verschillende documentversies om het aantal bronnen te bepalen. De publieke zoekserver doet geen rechtstreekse zoekopdracht op knowledge.fact of routes89.bundle.</p><p class="limit"><b>Grens</b> De herbouw van de extra kennislaag, de reguliere graph en de vectorindex zijn afzonderlijke handelingen. Wis nooit de originele bestanden, bronkopie of ruwe extractie om een index te vernieuwen.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>tools/knowledge88/build.sql · 5–24</figcaption><pre><span data-n="5">SET LOCAL lock_timeout=&#x27;10s&#x27;;</span>
+<section id="kennis"><small>06 / Code</small><div><h2>Wat staat apart op de werkkopie?</h2><p class="from"><b>Invoer</b> De aanvullende SQL-opbouw leest de toegelaten versies en beoordelingen op dezelfde werkkopie. De publieke zoekcode gebruikt de graph, de zoekkopieën en de vectoren.</p><p>Een bouwronde legt invoer en regels vast. Onvoldoende onderbouwde kandidaten en onvolledige deelnemers kunnen als aanwijzing apart blijven. Geaccepteerde rollen verwijzen naar identiteiten en bewijs verwijst naar de oorspronkelijke claim. De bundelregels herkennen onder meer vaste beschrijvingen van dezelfde ligging.</p><p class="to"><b>Uitvoer</b> Een group_id groepeert voor weergave. Elke claim houdt zijn eigen herkomst. Tel verschillende documentversies om het aantal bronnen te bepalen. De publieke zoekserver doet geen rechtstreekse zoekopdracht op knowledge.fact of routes89.bundle.</p><p class="limit"><b>Grens</b> De herbouw van de extra kennislaag, de reguliere graph en de vectorindex zijn afzonderlijke handelingen. Wis nooit de originele bestanden, bronkopie of ruwe extractie om een index te vernieuwen.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>tools/knowledge88/build.sql · 5–24</figcaption><pre><span data-n="5">SET LOCAL lock_timeout=&#x27;10s&#x27;;</span>
 <span data-n="6">INSERT INTO build(rules,decisions,catalog)</span>
 <span data-n="7">SELECT &#x27;88.2&#x27;,decisions,catalog FROM revisions RETURNING id AS b \gset</span>
 <span data-n="8"><mark>INSERT INTO input SELECT :b,e.* FROM eligible e;</mark></span>
@@ -296,14 +323,16 @@
 <span data-n="38"> array_agg(CASE WHEN p.role=&#x27;straat&#x27; AND i.type_id=&#x27;E553&#x27; THEN &#x27;weg&#x27; ELSE p.role END ORDER BY p.id) roles</span>
 <span data-n="39"> FROM current_support s JOIN fact f ON f.build_id=s.build_id AND f.id=s.fact_id</span>
 <span data-n="40"> JOIN extraction.participant p ON p.claim_id=s.claim_id</span>
-<span data-n="41"> JOIN assignment a ON a.build_id=s.build_id AND a.entity_id=p.entity_id</span></pre></figure><figure><figcaption>tools/routes89/rebuild · 15–22</figcaption><pre><span data-n="15">    db &lt;tools/knowledge88/reset.sql ;;</span>
+<span data-n="41"> JOIN assignment a ON a.build_id=s.build_id AND a.entity_id=p.entity_id</span></pre></figure><figure><figcaption>tools/routes89/rebuild · 15–24</figcaption><pre><span data-n="15">    db &lt;tools/knowledge88/reset.sql ;;</span>
 <span data-n="16">  *) echo &#x27;rebuild init|reset&#x27; &gt;&amp;2; exit 2 ;;</span>
 <span data-n="17">esac</span>
 <span data-n="18"><mark>db &lt;tools/knowledge88/build.sql</mark></span>
 <span data-n="19">tools/routes89/db bundles</span>
 <span data-n="20">tools/routes89/db proof</span>
 <span data-n="21">db &lt;tools/knowledge88/check.sql</span>
-<span data-n="22">db &lt;tools/knowledge88/test.sql</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=knowledge.assignment" target="_blank" rel="noopener noreferrer">knowledge.assignment ↗</a> · <a href="http://127.0.0.1:8876/?work=knowledge.support" target="_blank" rel="noopener noreferrer">knowledge.support ↗</a> · <a href="http://127.0.0.1:8876/?work=routes89.bundle" target="_blank" rel="noopener noreferrer">routes89.bundle ↗</a> · <a href="http://127.0.0.1:8876/?work=routes89.evidence" target="_blank" rel="noopener noreferrer">routes89.evidence ↗</a></p></div></section>
+<span data-n="22">db &lt;tools/knowledge88/test.sql</span>
+<span data-n="23"></span>
+<span data-n="24">tools/search_layer/rebuild</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?work=knowledge.assignment" target="_blank" rel="noopener noreferrer">knowledge.assignment ↗</a> · <a href="http://127.0.0.1:8876/?work=knowledge.support" target="_blank" rel="noopener noreferrer">knowledge.support ↗</a> · <a href="http://127.0.0.1:8876/?work=routes89.bundle" target="_blank" rel="noopener noreferrer">routes89.bundle ↗</a> · <a href="http://127.0.0.1:8876/?work=routes89.evidence" target="_blank" rel="noopener noreferrer">routes89.evidence ↗</a></p></div></section>
 
 </main>
 <footer><a href="#top">↑ Naar boven</a><a href="zoeken.html">Verder naar Zoeken →</a></footer>

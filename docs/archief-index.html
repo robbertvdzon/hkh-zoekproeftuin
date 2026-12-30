@@ -185,6 +185,16 @@
     <div>
       <h2>Onderzoekslogboek</h2>
       <p>Bekijk het <a href="resultaten.html#proeven">doorzoekbare overzicht van de proeven</a>. De <a href="#module-3">metingen van module 3</a> vormen het vertrekpunt voor latere vergelijkingen.</p>
+      <article id="proef-111">
+        <small>Proef 111 · 30 december 2026 · Laag 4 · Lokaal getest</small>
+        <h3>Kunnen zoeken en schrijven zonder toegang tot de ruwe extractie?</h3>
+        <p>Hypothese · Met eigen leestabellen voor bronvelden, feiten en teksten moet de zoekserver dezelfde informatie kunnen leveren. De ingestelde leesrol heeft geen toegang tot de bron- en extractietabellen.</p>
+        <p>De eerste opbouw duurde 3,6 seconden en de tweede 5,2 seconden. Beide bevatten 24.648 documentversies, 95.733 gekozen claims met volledige vindplaatsen, 19.679 documenten met feittekst en 20.158 samenvattingen met compacte tekst. Dit meet de vijf kopieën. Het opnieuw aanmaken van de graph en embeddings valt erbuiten.</p>
+        <p>Bij 12 vragen kwamen de eerste 10 resultaten inclusief volgorde en fragmenten overeen met de vorige server. Beide draaiden zonder vraagvector voor deze vergelijking. De mediaan na de eerste vraag ging van 461 naar 450 ms. Deze kleine steekproef bewijst geen snelheidswinst. De vectorroute werkte in een afzonderlijke zoekopdracht met alle zeven routes.</p>
+        <p>Bij 5 artikelen en 6 korte antwoorden bleven bronselectie, alinea’s en controle-uitkomsten gelijk bij herhaling met opgeslagen zoeklijsten en modeluitvoer. Dit meet hergebruik en toegang, geen nieuwe beoordeling door een model. Ook het intrekken van publicatie en het invoegen en verwijderen van een versie zijn in een teruggedraaide transactie getest.</p>
+        <p>Besluit · De zoekserver blijft op laag 4. Na een nieuwe extractie moeten de leeskopieën worden ververst. De aanvullende bundeling van feiten blijft apart te beoordelen.</p>
+        <p><a href="zoeklaag.html#kopie">Opbouw en toegangsregels</a> · <a href="databases.html#zoekkopie">Vijf tabellen</a></p>
+      </article>
       <article id="proef-110">
         <small>Proef 110 · 30 december 2026 · Twee korte vragen en een lokale verbindingstest</small>
         <h3>Kunnen we wachten op het antwoord en de volledige prijs?</h3>

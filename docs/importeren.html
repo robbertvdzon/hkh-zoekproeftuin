@@ -184,16 +184,16 @@
 <span data-n="71">        return db.queryForObject(sql, Long::class.java, *fields.values.toTypedArray())!!</span>
 <span data-n="72">    }</span>
 <span data-n="73">}</span></pre></figure></details><p class="links"><a href="http://127.0.0.1:8876/?table=source.record" target="_blank" rel="noopener noreferrer">source.record ↗</a> · <a href="http://127.0.0.1:8876/?table=source.document" target="_blank" rel="noopener noreferrer">source.document ↗</a></p></div></section>
-<section id="rechten"><small>04 / Code</small><div><h2>Bepalen wat openbaar is</h2><p class="from"><b>Invoer</b> De nieuwste versie, de gecodeerde publicatiedag, de collectie en het lokale register met verschijningsdatums.</p><p>De code rekent de internetwaarde om naar een geldige kalenderdag en vergelijkt die met vandaag in Amsterdam. Een contactfilter en een vaste lijst toegestane velden beperken wat naar de zoekroute gaat. Bij een ongeldige datum geeft een oud openbaar document geen vervangende toegang.</p><p class="to"><b>Uitvoer</b> Openbare document-ID’s voor de normale route. Voor afgeschermde Heemskring-nummers bestaat een aparte route voor toegestane feiten.</p><p class="limit"><b>Grens</b> Heemskring komt pas vijf jaar na de bevestigde verschijningsdatum voor volledige vrijgave in aanmerking. Onbekende of conflicterende datums houden het artikel dicht. Alleen het specifieke medium Heemskring Magazine kan via de aparte feitenroute mee, met geldige internetpublicatie. Een feitenkaart geeft geen toegang tot pdf of volledige OCR.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresPublicDocuments.kt · 164–173</figcaption><pre><span data-n="164">val validFormat = &quot;$alias.internet_publication ~ &#x27;^[1-9][0-9]{3,4}$&#x27;&quot;</span>
-<span data-n="165">val index = &quot;($alias.internet_publication::integer - 1)&quot;</span>
-<span data-n="166">val month = &quot;make_date(2000 + $index / 372, 1 + $index % 372 / 31, 1)&quot;</span>
-<span data-n="167"><mark>val placed = &quot;($month + $index % 31)&quot;</mark></span>
-<span data-n="168">return &quot;&quot;&quot;</span>
-<span data-n="169">    $validFormat AND CASE WHEN $validFormat THEN</span>
-<span data-n="170">        extract(day from $placed) = 1 + $index % 31</span>
-<span data-n="171">        AND $placed &lt;= (now() AT TIME ZONE &#x27;Europe/Amsterdam&#x27;)::date</span>
-<span data-n="172">    ELSE false END</span>
-<span data-n="173">    AND ${if (factsOnly) magazineRule(alias) else &quot;(NOT (${isMagazine(alias)}) OR (${issues.released(alias)}))&quot;}</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/PublicColumns.kt · 1–15</figcaption><pre><span data-n="1">package nl.vdzon.hkh.zoekproeftuin.source.internal</span>
+<section id="rechten"><small>04 / Code</small><div><h2>Bepalen wat openbaar is</h2><p class="from"><b>Invoer</b> De nieuwste versie, de gecodeerde publicatiedag, de collectie en het lokale register met verschijningsdatums.</p><p>De code rekent de internetwaarde om naar een geldige kalenderdag en vergelijkt die met vandaag in Amsterdam. Een contactfilter en een vaste lijst toegestane velden beperken wat naar de zoekroute gaat. Bij een ongeldige datum geeft een oud openbaar document geen vervangende toegang.</p><p class="to"><b>Uitvoer</b> Openbare document-ID’s voor de normale route. Voor afgeschermde Heemskring-nummers bestaat een aparte route voor toegestane feiten.</p><p class="limit"><b>Grens</b> Heemskring komt pas vijf jaar na de bevestigde verschijningsdatum voor volledige vrijgave in aanmerking. Onbekende of conflicterende datums houden het artikel dicht. Alleen het specifieke medium Heemskring Magazine kan via de aparte feitenroute mee, met geldige internetpublicatie. Een feitenkaart geeft geen toegang tot pdf of volledige OCR.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PublicSql.kt · 25–34</figcaption><pre><span data-n="25">val validFormat = &quot;$alias.internet_publication ~ &#x27;^[1-9][0-9]{3,4}$&#x27;&quot;</span>
+<span data-n="26">val index = &quot;($alias.internet_publication::integer - 1)&quot;</span>
+<span data-n="27">val month = &quot;make_date(2000 + $index / 372, 1 + $index % 372 / 31, 1)&quot;</span>
+<span data-n="28"><mark>val placed = &quot;($month + $index % 31)&quot;</mark></span>
+<span data-n="29">return &quot;&quot;&quot;</span>
+<span data-n="30">    $validFormat AND CASE WHEN $validFormat THEN</span>
+<span data-n="31">        extract(day from $placed) = 1 + $index % 31</span>
+<span data-n="32">        AND $placed &lt;= (now() AT TIME ZONE &#x27;Europe/Amsterdam&#x27;)::date</span>
+<span data-n="33">    ELSE false END</span>
+<span data-n="34">    AND ${if (factsOnly) magazineRule(alias) else &quot;(NOT (${isMagazine(alias)}) OR (${issues.released(alias, schema)}))&quot;}</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/PublicColumns.kt · 1–15</figcaption><pre><span data-n="1">package nl.vdzon.hkh.zoekproeftuin.source.internal</span>
 <span data-n="2"></span>
 <span data-n="3">object PublicColumns {</span>
 <span data-n="4"><mark>    val publicNames = listOf(</mark></span>
@@ -207,49 +207,49 @@
 <span data-n="12">        &quot;resting_place&quot;, &quot;sellers_or_lenders&quot;, &quot;spouse_first_names&quot;, &quot;spouse_surname&quot;, &quot;street&quot;,</span>
 <span data-n="13">        &quot;subcategory&quot;, &quot;theme&quot;, &quot;transaction_date&quot;, &quot;transaction_kind&quot;, &quot;volume_count&quot;, &quot;ocr&quot;</span>
 <span data-n="14">    )</span>
-<span data-n="15">}</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/IssueCalendar.kt · 34–43</figcaption><pre><span data-n="34">fun released(alias: String): String {</span>
-<span data-n="35">    if (confirmed.isEmpty()) return &quot;false&quot;</span>
-<span data-n="36">    val values = confirmed.entries.joinToString { (number, date) -&gt;</span>
-<span data-n="37"><mark>        &quot;(&#x27;$number&#x27;,&#x27;${date.year}&#x27;,date &#x27;${date.plusYears(5)}&#x27;)&quot;</mark></span>
-<span data-n="38">    }</span>
-<span data-n="39">    return &quot;&quot;&quot;</span>
-<span data-n="40">        EXISTS (SELECT FROM (VALUES $values) AS issue_dates(number,yr,release_day)</span>
-<span data-n="41">            WHERE issue_dates.number=ltrim(trim($alias.issue),&#x27;0&#x27;)</span>
-<span data-n="42">              AND issue_dates.yr=trim($alias.publication_year)</span>
-<span data-n="43">              AND issue_dates.release_day &lt;= (now() AT TIME ZONE &#x27;Europe/Amsterdam&#x27;)::date</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresPublicDocuments.kt · 177–186</figcaption><pre><span data-n="177">private fun isMagazine(alias: String) =</span>
-<span data-n="178">    &quot;r.collection=&#x27;artikelen&#x27; AND coalesce($alias.medium,&#x27;&#x27;) ~* &#x27;heem[[:space:]-]*skring&#x27;&quot;</span>
-<span data-n="179"></span>
-<span data-n="180"><mark>private fun magazineRule(alias: String) = &quot;&quot;&quot;</mark></span>
-<span data-n="181">    (${isMagazine(alias)} AND lower(trim($alias.medium))=&#x27;heemskring magazine&#x27;</span>
-<span data-n="182">     AND NOT (${issues.released(alias)}))</span>
-<span data-n="183">&quot;&quot;&quot;</span>
-<span data-n="184">val latest = isLatest(&quot;d&quot;)</span>
-<span data-n="185">private fun isLatest(alias: String) = &quot;&quot;&quot;</span>
-<span data-n="186">    NOT EXISTS (SELECT 1 FROM source.document later</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresPublicDocuments.kt · 80–104</figcaption><pre><span data-n="80">    else db.queryForList(&quot;$sql AND d.id=any(?)&quot;, Long::class.java, only.toTypedArray()).toSet()</span>
-<span data-n="81">}</span>
-<span data-n="82"></span>
-<span data-n="83"><mark>override fun magazineCards(facts: Map&lt;Long, List&lt;String&gt;&gt;): List&lt;TrialDocument&gt; {</mark></span>
-<span data-n="84">    val notes = MagazineNotes.load()</span>
-<span data-n="85">    val ids = facts.keys + notes.keys</span>
-<span data-n="86">    if (ids.isEmpty()) return emptyList()</span>
-<span data-n="87">    // Alleen binnen de bronmodule vergelijken met de originele tekst.</span>
-<span data-n="88">    val sql = &quot;&quot;&quot;</span>
-<span data-n="89">        SELECT d.id,r.number,d.title,d.issue,d.publication_year,d.ocr,d.description</span>
-<span data-n="90">        $magazineFrom AND d.id=any(?) ORDER BY d.id</span>
-<span data-n="91">    &quot;&quot;&quot;</span>
-<span data-n="92">    return db.query(sql, RowMapper { row, _ -&gt;</span>
-<span data-n="93">        val id = row.getLong(1)</span>
-<span data-n="94">        val number = row.getString(2)</span>
-<span data-n="95">        val original = listOfNotNull(row.getString(6), row.getString(7)).joinToString(&quot; &quot;)</span>
-<span data-n="96">        val lines = MagazineNotes.safe(original, number, notes[id].orEmpty(), facts[id].orEmpty())</span>
-<span data-n="97">        val label = listOfNotNull(&quot;Heemskring&quot;, row.getString(5), row.getString(4)?.let { &quot;nr. $it&quot; },</span>
-<span data-n="98">            row.getString(3)).joinToString(&quot; · &quot;)</span>
-<span data-n="99">        TrialDocument(-id, &quot;heemskring&quot;, number, label,</span>
-<span data-n="100">            lines.mapIndexed { i, text -&gt; &quot;feit_${i+1}&quot; to text }.toMap())</span>
-<span data-n="101">    }, ids.toTypedArray()).filter { it.fields.isNotEmpty() }</span>
-<span data-n="102">}</span>
-<span data-n="103"></span>
-<span data-n="104">override fun allCurrent(ids: Set&lt;Long&gt;): Boolean {</span></pre></figure></details></div></section>
+<span data-n="15">}</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/IssueCalendar.kt · 35–44</figcaption><pre><span data-n="35">require(schema == &quot;source&quot; || schema == &quot;search_source&quot;)</span>
+<span data-n="36">if (confirmed.isEmpty()) return &quot;false&quot;</span>
+<span data-n="37">val values = confirmed.entries.joinToString { (number, date) -&gt;</span>
+<span data-n="38"><mark>    &quot;(&#x27;$number&#x27;,&#x27;${date.year}&#x27;,date &#x27;${date.plusYears(5)}&#x27;)&quot;</mark></span>
+<span data-n="39">}</span>
+<span data-n="40">return &quot;&quot;&quot;</span>
+<span data-n="41">    EXISTS (SELECT FROM (VALUES $values) AS issue_dates(number,yr,release_day)</span>
+<span data-n="42">        WHERE issue_dates.number=ltrim(trim($alias.issue),&#x27;0&#x27;)</span>
+<span data-n="43">          AND issue_dates.yr=trim($alias.publication_year)</span>
+<span data-n="44">          AND issue_dates.release_day &lt;= (now() AT TIME ZONE &#x27;Europe/Amsterdam&#x27;)::date</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PublicSql.kt · 38–47</figcaption><pre><span data-n="38">private fun isMagazine(alias: String) =</span>
+<span data-n="39">    &quot;r.collection=&#x27;artikelen&#x27; AND coalesce($alias.medium,&#x27;&#x27;) ~* &#x27;heem[[:space:]-]*skring&#x27;&quot;</span>
+<span data-n="40"></span>
+<span data-n="41"><mark>private fun magazineRule(alias: String) = &quot;&quot;&quot;</mark></span>
+<span data-n="42">    (${isMagazine(alias)} AND lower(trim($alias.medium))=&#x27;heemskring magazine&#x27;</span>
+<span data-n="43">     AND NOT (${issues.released(alias, schema)}))</span>
+<span data-n="44">&quot;&quot;&quot;</span>
+<span data-n="45">val latest = isLatest(&quot;d&quot;)</span>
+<span data-n="46">private fun isLatest(alias: String) = &quot;&quot;&quot;</span>
+<span data-n="47">    NOT EXISTS (SELECT 1 FROM $schema.document later</span></pre></figure><figure><figcaption>core/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/source/internal/database/impl/PostgresPublicDocuments.kt · 86–110</figcaption><pre><span data-n="86">    else db.queryForList(&quot;$sql AND d.id=any(?)&quot;, Long::class.java, only.toTypedArray()).toSet()</span>
+<span data-n="87">}</span>
+<span data-n="88"></span>
+<span data-n="89"><mark>override fun magazineCards(facts: Map&lt;Long, List&lt;String&gt;&gt;): List&lt;TrialDocument&gt; {</mark></span>
+<span data-n="90">    val notes = MagazineNotes.load()</span>
+<span data-n="91">    val ids = facts.keys + notes.keys</span>
+<span data-n="92">    if (ids.isEmpty()) return emptyList()</span>
+<span data-n="93">    // Alleen binnen de bronmodule vergelijken met de originele tekst.</span>
+<span data-n="94">    val sql = &quot;&quot;&quot;</span>
+<span data-n="95">        SELECT d.id,r.number,d.title,d.issue,d.publication_year,d.ocr,d.description</span>
+<span data-n="96">        $magazineFrom AND d.id=any(?) ORDER BY d.id</span>
+<span data-n="97">    &quot;&quot;&quot;</span>
+<span data-n="98">    return db.query(sql, RowMapper { row, _ -&gt;</span>
+<span data-n="99">        val id = row.getLong(1)</span>
+<span data-n="100">        val number = row.getString(2)</span>
+<span data-n="101">        val original = listOfNotNull(row.getString(6), row.getString(7)).joinToString(&quot; &quot;)</span>
+<span data-n="102">        val lines = MagazineNotes.safe(original, number, notes[id].orEmpty(), facts[id].orEmpty())</span>
+<span data-n="103">        val label = listOfNotNull(&quot;Heemskring&quot;, row.getString(5), row.getString(4)?.let { &quot;nr. $it&quot; },</span>
+<span data-n="104">            row.getString(3)).joinToString(&quot; · &quot;)</span>
+<span data-n="105">        TrialDocument(-id, &quot;heemskring&quot;, number, label,</span>
+<span data-n="106">            lines.mapIndexed { i, text -&gt; &quot;feit_${i+1}&quot; to text }.toMap())</span>
+<span data-n="107">    }, ids.toTypedArray()).filter { it.fields.isNotEmpty() }</span>
+<span data-n="108">}</span>
+<span data-n="109"></span>
+<span data-n="110">override fun allCurrent(ids: Set&lt;Long&gt;): Boolean {</span></pre></figure></details></div></section>
 <section id="wachtrij"><small>05 / Code</small><div><h2>Open werk bepalen</h2><p class="from"><b>Invoer</b> Actuele documenten per collectie en reeds verwerkte lezingen.</p><p>De coördinator vergelijkt de twee lijsten onder een slot. Na uitval kan een opgeslagen lezing al klaar zijn terwijl de opdracht nog op RUNNING staat. De synchronisatie herstelt dat verschil. Voor het lezen controleert iedere lezer opnieuw de versie.</p><p class="to"><b>Uitvoer</b> Ingestion.job registreert de opdracht en het aantal pogingen. Verouderd werk krijgt SUPERSEDED, succes DONE en een mislukte lezing RETRY.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>beheer/src/main/kotlin/nl/vdzon/hkh/zoekproeftuin/ingestion/internal/ImportCoordinator.kt · 44–53</figcaption><pre><span data-n="44">    dirty = false</span>
 <span data-n="45">    try {</span>
 <span data-n="46">        val current = collections.associateWith(sources::current)</span>
