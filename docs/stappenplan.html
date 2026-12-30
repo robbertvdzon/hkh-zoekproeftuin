@@ -75,7 +75,7 @@
   <p class="lead">Fase 3 is begonnen. Welke bronnen krijgen de lezers, hoe snel verschijnt een antwoord en blijft elk detail na correctie herleidbaar?</p>
   <div class="route"><a href="#stand">Voortgang</a><a href="#besluiten">Besluiten per proef</a><a href="#rechten">Heemskring</a><a href="#namen">Namen</a><a href="#identiteiten">Identiteiten</a><a href="#fotos">Foto’s</a><a href="#snelheid">Snelheid</a><a href="#prompts">Prompts</a></div>
 </div>
-<aside class="priority"><small>Fase 3 · Proef 92</small><div><p><b>Van 22 naar 4 lege uitkomsten op 50 vragen.</b> Bij 35 vragen vond de beoordelaar het antwoord goed onderbouwd. Waar mist nog nuance? <a href="#proef92">Bekijk de vijf rondes en de hertest →</a></p></div></aside>
+<aside class="priority"><small>Fase 3 · Proef 93</small><div><p><b>Vijftig nieuwe vragen over het archief.</b> De eerste versie schreef 26 keer een artikel voor een korte vraag. Lees hoe de antwoorden veranderden en wanneer je sneller kon beginnen met lezen. <a href="#proef93">Resultaten en beoordeling →</a></p></div></aside>
 <ol class="plan">
 <li><a href="#fase1"><small>01 · Basis</small>Bron en extractie<span>Vrijgave, versies, bewijs en ontbrekende personen</span></a></li>
 <li><a href="#fase2"><small>02 · Getest</small>Zoekgegevens<span>Identiteiten, graph, tekst en vectoren opnieuw opbouwen</span></a></li>
@@ -94,7 +94,7 @@
 <tr><th><a href="#proef87">2.4 · Naamgenoten</a></th><td>500 paren getest</td><td>Voorstellen beoordelen. Geen automatische samenvoeging.</td></tr>
 <tr><th><a href="#verrijking">2.5 · Verrijking</a></th><td>Lokaal getest</td><td>Feiten, rollen en bewijs herbouwd. <a href="#proef88">Proef 88 →</a></td></tr>
 <tr><th><a href="#zoeken">2.6 · Losse zoekroutes</a></th><td>Lokaal getest</td><td>Feiten, graph, tekst en vectoren gemeten. <a href="#proef89">Proef 89 →</a></td></tr>
-<tr><th><a href="#fase3">3 · Vraag en antwoord</a></th><td>In uitvoering</td><td><a href="#proef92">Proef 92</a> beoordeeld. Volgende stap is een blinde vergelijking met nieuwe vragen, met extra aandacht voor dubbelzinnigheid en snelheid.</td></tr>
+<tr><th><a href="#fase3">3 · Vraag en antwoord</a></th><td>In uitvoering</td><td><a href="#proef93">Proef 93</a> afgerond. Volgende stap is alternatieve lezingen zichtbaar maken en sneller de eerste bruikbare informatie tonen.</td></tr>
 <tr><th><a href="#later">4 · HKH-website</a></th><td>Uitgesteld</td><td>Profielen, capaciteit en automatisch modelbeheer.</td></tr>
 </tbody></table>
 </div></section>
@@ -555,6 +555,32 @@ Gebruik geen kennis van andere delen. Verbind geen personen of gebeurtenissen ui
 <p><a href="specialisten.html#proef-78">Kwaliteit, tijd en kosten van artikelen · proeven 73–78 →</a></p>
 <p><a href="index.html#proef-72">Proef 72 · Helpt het om alleen afgebroken bronlezingen opnieuw te doen?</a></p>
 <p>Combineer nu de geteste onderdelen. Leg voor concrete en open vragen afzonderlijk vast welke queries en AI-aanroepen nodig zijn, wat parallel kan en welke resultaten op elkaar moeten wachten.</p></div>
+<section id="proef93"><small>Fase 3 · Proef 93<br>30 december 2026<br>Lokale testkopie</small><div>
+<h2>Hoe snel krijg je op een korte vraag een goed antwoord?</h2>
+<p>Voor 50 nieuwe vragen lagen het verwachte antwoord en minstens één bron vooraf vast. Ze komen uit de archiefcollectie, de beeldbank, de bibliotheek, de objecten en de artikelen. In de eerste ronde zat elke referentiebron al in de selectie. Toch bleven vijf antwoorden leeg en schreef de app 26 keer een heel artikel.</p>
+<h3>Van uitgebreide omweg naar kort antwoord</h3>
+<table class="matrix"><thead><tr><th>Ronde</th><th>Kort</th><th>Artikel</th><th>Leeg</th><th>Eerste antwoord</th><th>Klaar</th><th>90% klaar</th><th>US$</th></tr></thead><tbody>
+<tr><th>A</th><td>19</td><td>26</td><td>5</td><td>4,56 s</td><td>10,50 s</td><td>49,11 s</td><td>0,61</td></tr>
+<tr><th>B</th><td>38</td><td>6</td><td>6</td><td>5,04 s</td><td>5,11 s</td><td>14,00 s</td><td>0,38</td></tr>
+<tr><th>C</th><td>39</td><td>2</td><td>9</td><td>4,31 s</td><td>4,35 s</td><td>8,23 s</td><td>0,32</td></tr>
+<tr><th>D</th><td>45</td><td>1</td><td>4</td><td>4,27 s</td><td>4,36 s</td><td>8,18 s</td><td>0,32</td></tr>
+<tr><th>E</th><td>49</td><td>1</td><td>0</td><td>4,67 s</td><td>4,70 s</td><td>9,95 s</td><td>0,06</td></tr>
+</tbody></table>
+<p>De eerste tijd is de mediaan tot het eerste bevestigde korte antwoord of de eerste conceptalinea, alleen waar beschikbaar. De twee andere tijden omvatten alle 50 vragen, ook lege uitkomsten. De middelste is de mediaan en de laatste de tijd waarbinnen 45 van de 50 klaar waren.</p>
+<p><b>Eerder klaar is niet altijd eerder iets te lezen.</b> De eerste versie gaf vaak alvast een los feit tijdens het schrijven. De mediaan tot een voorlopig antwoord, eerste feit, eerste alinea of bevestiging was 2,79 seconden bij 47 vragen. In E was dat 4,60 seconden bij 50 vragen. Een los feit kan zijdelings relevant zijn. Alle tijden zijn aan de antwoordstroom gemeten, zonder schermopbouw.</p>
+<h3>Wat de handmatige controle liet zien</h3>
+<p>In E leverden alle vragen inhoud op. Bij <b>45 van 50</b> vond ik het antwoord passend en onderbouwd. Bij drie vragen ontbrak een tweede lezing of mogelijke locatie. Eén antwoord voegde een ongerelateerd voorbeeld toe en één vraag gaf het antwoord al grotendeels weg. Het lokale rapport bevat alle oordelen. De eerste versie verwisselde in de openingszin onder meer de instelling die verhuisde.</p>
+<p><b>Herhaling met de laatste code.</b> Alle 50 vragen leverden opnieuw inhoud op, 49 keer kort en eenmaal een artikel. Mediane tijd tot eerste antwoord of alinea 4,10 s, tot afronding 4,14 s. Voor 90% was de vraag binnen 8,89 s klaar. De laatste acht zijn apart herhaald omdat tijdens de test het draaiende programmabestand werd vervangen. De acht afgebroken pogingen tellen alleen mee bij het verbruik. Een vraag over een foto leverde een andere locatie op. Twee opnamen passen gedeeltelijk, maar de eerdere bron beschrijft de gevraagde positie duidelijker.</p>
+<p>Een extra promptproef met twaalf vragen gaf bij die foto weer de eerdere locatie, maar verwisselde bij een verhuizing de instelling en maakte de alternatieven niet structureel zichtbaar. Daarom bleef die instructie buiten de gekozen versie.</p>
+<details><summary>Wat veranderde er tussen de rondes?</summary>
+<p><b>A</b> gebruikte de versie van proef 92. <b>B</b> herkende meer vragen naar één waarde, ook bij veel context. Een vraag zonder straat, bewoners of afzonderlijke zoeknaam kan de namenlijst overslaan. <b>C</b> controleerde de boekentitel en auteursnaam rechtstreeks bij een exact passend voorstel. Extra getallen en lange woorden kregen een aanvullende controle. Die versie gaf negen keer geen uitsluitsel.</p>
+<p><b>D</b> splitste lange beschrijvingen in letterlijk citeerbare stukken van maximaal 500 tekens. <b>E</b> gaf de controle één kans om een afgekeurde verwijzing te herstellen, met maximaal drie al geselecteerde bronnen. Dat gebeurde twee keer. Bij stilzwijgen van het model volgt geen tweede poging. <b>F</b> beperkte die herkansing tot bronnen waarin de gevraagde naam voorkomt als er een naam bekend is. De woordcontrole houdt ook rekening met klinkerwisseling. Dit zijn technische controles. Een gevonden woord garandeert geen juiste interpretatie.</p></details>
+<details><summary>Waarom laten we de bronselectie breed?</summary>
+<p>Een simulatie behield de eerste bron en bij voldoende overeenkomsten alle bronnen met hoogstens één treffend woord minder dan de beste. In E bleven van 3.664 geselecteerde bronvermeldingen er 1.538 over, met behoud van alle referenties. Op de 50 vragen uit proef 92 verdwenen echter drie gebruikte bewijsbronnen. Daarom is dit filter afgewezen. De snelheid van deze simulatie is niet als modelwinst meegeteld.</p></details>
+<details><summary>Hoe onafhankelijk is de vergelijking?</summary><p>De referenties zijn vooraf gekozen uit bronnen buiten de oude referentieset. Het gaat om zelfgemaakte, brongebonden vragen. Alleen A gebruikte voor het eerst deze vragen. De volgende rondes hergebruikten de set voor ontwikkeling en controle. De beoordeling was handmatig en niet blind. Per server liepen twee vragen tegelijk. Testrondes overlapten deels en verschillen in cache, serverbelasting en modeluitvoer kunnen de resultaten beïnvloeden.</p></details>
+<p><b>Vervolg.</b> Toon naast het hoofdantwoord andere onderbouwde mogelijkheden. Meet vervolgens opnieuw hoe snel bezoekers iets relevants te lezen krijgen, ook bij open vragen.</p>
+<p><a href="index.html#proef-93">Logboek en kosten →</a> · <a href="#proef92">Vorige proef →</a></p>
+</div></section>
 <section id="proef92"><small>Fase 3 · Proef 92<br>29 december 2026<br>Lokale testkopie</small><div>
 <h2>Hoeveel korte antwoorden houden stand bij controle?</h2>
 <p>Vijf praktijkvragen en 45 vragen met een bekende bron gingen vijf keer door de hele zoekroute. De laatste volledige ronde leverde 41 korte antwoorden, één vergelijking van afwijkende dateringen, vier aanwijzingen en vier lege uitkomsten op.</p>
