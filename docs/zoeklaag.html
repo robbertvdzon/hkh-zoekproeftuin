@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="stijl.css?v=6">
   <link rel="stylesheet" href="gids.css">
   <script defer src="gids.js"></script>
+  <link rel="stylesheet" href="datastroom.css">
 </head>
 <body class="guide" data-page="zoeklaag">
 <header>
@@ -26,7 +27,48 @@
 <main id="top">
 <div class="intro"><small>HKH / 03 · Zoeklaag</small>
 <h1>Van feiten naar <em>vindbare bronnen</em></h1><p class="lead">De zoekapp gebruikt drie soorten indexen. Je kunt daarnaast op de werkkopie onderzoeken hoe feiten zijn samengebracht.</p></div>
-<div class="flow"><div class="lane"><div class="file">1 · Export, updates en OCR</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action">Importeren en versies bepalen</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="data">2 · Bronkopie in PostgreSQL<br>source.record en source.document</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="ai">Extraheren en controleren</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="data">3 · Ruwe feiten en passages</div><div class="data">3 · Samenvatting en compacte tekst</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action">Kopieer geselecteerde gegevens uit 3 en de benodigde bronvelden uit 2</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="data">4 · Bronvelden en OCR<br>search_source</div><div class="data">4 · Feiten en bewijs<br>search_extraction</div><div class="data">4 · Korte teksten<br>search_summary</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="data">4 · Woordindexen in geheugen</div><div class="data">4 · Graph</div><div class="data">4 · Vectoren van bronfragmenten</div></div><div class="down" aria-hidden="true">↓</div><div class="lane"><div class="action"><a href="zoeken.html">Zoeken → schrijven → controleren → aanpassen</a></div></div></div><p>De zoekserver leest alleen laag 4. De bronvelden en OCR reizen rechtstreeks van 2 naar 4. Zo kan de eindcontrole de oorspronkelijke tekst raadplegen. De graph en vectorindex hebben elk een eigen bouwstap.</p>
+<div id="hkh-datastroom" lang="nl">
+
+<div class="key">
+<svg viewBox="0 0 34 24" aria-hidden="true" stroke="var(--d)" fill="color-mix(in srgb,var(--d) 13%,var(--background))"><path d="M4 5V19A13 4 0 0 0 30 19V5Z"/><ellipse cx="17" cy="5" rx="13" ry="4"/></svg>Gegevens
+<svg viewBox="0 0 34 24" aria-hidden="true" stroke="var(--p)" fill="color-mix(in srgb,var(--p) 10%,var(--background))"><ellipse cx="17" cy="12" rx="16" ry="9"/></svg>Proces
+</div>
+<div class="tank wide"><small>01 · Bestanden</small><h2>Brondata van het archief</h2><span>ZCBS-tekstbestanden · updates.txt · OCR indien aanwezig</span></div>
+<div class="down"></div>
+<div class="oval action"><small>Code</small><b><a href="importeren.html">Bronnen importeren</a></b><span>Nieuwste regel kiezen, OCR koppelen en wijzigingen herkennen</span></div>
+<div class="down"></div>
+<div class="tank wide"><small>02 · PostgreSQL</small><h2>Brondata in de database</h2><span>source.record · collectie en archiefnummer</span><span>source.document · metadata en OCR per versie</span></div>
+<div class="fork"><i></i><i></i></div>
+<div class="paths">
+<div class="stream-side">
+<div class="tank"><small>Uit laag 2</small><b>Bronvelden en OCR</b><span>Versie en publicatieregels</span></div>
+<div class="down stretch"></div>
+<div class="oval"><small>Code</small><b>Brondata kopiëren</b><span>Originele tekst behouden voor broncontrole en indexering</span></div>
+</div>
+<div class="stream-side">
+<div class="oval"><small>Code</small><b>Werk inplannen</b><span>Toegang en open werk toetsen</span></div>
+<div class="down"></div>
+<div class="tank"><b>Wachtrij</b><span>ingestion.job</span><span>Eén document per opdracht</span></div>
+<div class="down"></div>
+<div class="oval"><small>AI + code</small><b>Gegevens extraheren</b><span>Tot 14 lezers tegelijk</span><span>Terra leest, code zoekt citaten</span></div>
+<div class="down"></div>
+<div class="tank last"><small>03 · Bewaren</small><b>Ruwe extractie</b><span>Feiten, citaten, entiteiten en rollen</span><span>Samenvatting en compacte tekst</span></div>
+<div class="down"></div>
+<div class="oval"><small>Code</small><b>Extracties selecteren</b><span>Gekozen teksten en feiten met volledig bewijs kopiëren</span></div>
+</div>
+</div>
+<div class="fork merge"></div><div class="down"></div>
+<div class="oval action"><b><a href="#kopie">Zoekdata opbouwen</a></b><span>Bronnen koppelen aan gekozen extracties</span><span>Graph en indexen apart opbouwen</span></div>
+<div class="down"></div>
+<div class="tank wide"><small>04 · Herbouwbaar</small><h2>Alles voor de zoekserver</h2>
+<div class="parts"><div><b>Bronkopieën</b>Tekst, versie en publicatieregels</div><div><b>Feiten en teksten</b>Bewijs, samenvatting en compacte tekst</div><div><b>Kennisgraph</b>Identiteiten en relaties</div><div><b>Tekst- en vectorindex</b>Woorden, spelling en betekenis</div></div></div>
+<div class="fork"><i></i><i></i></div>
+<div class="use">
+<div class="oval"><b><a href="zoeken.html">Zoeken en antwoorden</a></b><span>Bronnen vinden en rangschikken</span></div>
+<div class="oval"><b>Artikelen maken</b><span>Schrijven, controleren en aanpassen</span></div>
+</div>
+</div>
+<p>De zoekserver leest alleen laag 4. De bronvelden en OCR reizen rechtstreeks van 2 naar 4. Zo kan de eindcontrole de oorspronkelijke tekst raadplegen. De graph en vectorindex hebben elk een eigen bouwstap.</p>
 <div class="jump"><a href="#kopie">01 Wat wordt gekopieerd?</a><a href="#actueel">02 Welke lezing telt?</a><a href="#tekst">03 Woorden en spelling indexeren</a><a href="#graph">04 Van vermeldingen naar een graph</a><a href="#vector">05 Zoeken op betekenis</a><a href="#kennis">06 Wat staat apart op de werkkopie?</a></div>
 <section id="kopie"><small>01 / Code</small><div><h2>Wat wordt gekopieerd?</h2><p class="from"><b>Invoer</b> De werkkopie hkh_layer89 bevat de import, de ruwe extracties en de afgeleide gegevens in gescheiden schema’s.</p><p>De bouwer kopieert de velden voor lezen en publicatiecontrole van alle documentversies, de gekozen onderbouwde claims met vindplaatsen en de bijbehorende gekozen teksten. Hij voegt claimbeschrijvingen per document samen voor de tekstindex. Dezelfde versie-ID’s houden de herkomst controleerbaar.</p><p class="to"><b>Uitvoer</b> Vijf fysieke tabellen. De rol hkh_search_reader kan deze tabellen, de graph en de vectorindex lezen. De drie input-views zijn alleen voor de bouwer. De app controleert publicatiedatum, actualiteit, contactgegevens en Heemskring-beperkingen op de kopie.</p><p class="limit"><b>Grens</b> Herbouw met tools/search_layer/rebuild. Bronwijzigingen in deze werkkopie worden in dezelfde transactie gespiegeld. Na nieuwe extracties moet de bouwer opnieuw draaien. De reguliere herbouw van proef 89 doet dat aan het einde. Import en werkkopie zijn aparte databases.</p><details><summary>Bekijk de implementatie · gemarkeerde regels</summary><figure><figcaption>tools/search_layer/build.sql · 25–38</figcaption><pre><span data-n="25">    volume_count, ocr</span>
 <span data-n="26">FROM source.document;</span>
